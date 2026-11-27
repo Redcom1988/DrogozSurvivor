@@ -447,7 +447,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
             CharacterModel characterModel = modelRoot.GetComponentInChildren<CharacterModel>();
             if (!characterModel)
                 characterModel = modelRoot.AddComponent<CharacterModel>();
-            characterModel.body = null;
+            characterModel.body = prefabCharacterBody;
             characterModel.visibility = VisibilityLevel.Visible;
             characterModel.temporaryOverlays.Clear();
             SkinnedMeshRenderer[] renderers = modelRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true);
