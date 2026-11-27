@@ -1325,32 +1325,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: mdlDrogoz
       objectReference: {fileID: 0}
-    - target: {fileID: 1270080959768547870, guid: f37bd46fcc522af47adb9adf5b0e2be9,
+    - target: {fileID: 5211451674066613888, guid: f37bd46fcc522af47adb9adf5b0e2be9,
         type: 3}
       propertyPath: m_UpdateWhenOffscreen
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1270080959768547870, guid: f37bd46fcc522af47adb9adf5b0e2be9,
-        type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: c89da05535af91d47bb7a0d89e01f837, type: 2}
-    - target: {fileID: 4441944304551427030, guid: f37bd46fcc522af47adb9adf5b0e2be9,
-        type: 3}
-      propertyPath: m_UpdateWhenOffscreen
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4441944304551427030, guid: f37bd46fcc522af47adb9adf5b0e2be9,
-        type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: 79796d6e7b6f1a547bca89c1e8028ad4, type: 2}
-    - target: {fileID: 8319796975347308027, guid: f37bd46fcc522af47adb9adf5b0e2be9,
-        type: 3}
-      propertyPath: m_UpdateWhenOffscreen
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8319796975347308027, guid: f37bd46fcc522af47adb9adf5b0e2be9,
+    - target: {fileID: 5211451674066613888, guid: f37bd46fcc522af47adb9adf5b0e2be9,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
