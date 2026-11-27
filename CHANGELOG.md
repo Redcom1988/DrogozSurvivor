@@ -1,0 +1,146 @@
+# Changelog
+
+## 0.1.12
+
+- Rebuilt the low-poly model to remove spikes, disconnected debris, and material gaps.
+- Set Drogoz model scale to 2.0 and grounded the scaled model from its feet.
+- Added a guarded Run-state restart so walking cannot freeze at the end of a clip.
+- Set Booster horizontal acceleration to 20m/s² and maximum added speed to 24m/s.
+- Replaced Fire Spit with a transparent green-yellow amorphous blob on both the live projectile and ghost.
+- Added pulsing and rotation to the Fire Spit blob.
+- Fixed Fire Spit visual scaling on the live projectile.
+- Added nine extracted Paladins explosion variants and the Paladins impact sound.
+- Added extracted Paladins Rocket Launcher shoot, impact, and explosion audio.
+- Added extracted Paladins Thrust, Salvo arm, and Fire Spit shoot audio.
+- Added extracted Paladins walking and third-person Booster flight audio.
+- Added the missing rocket launcher model and attached it to the weapon bone.
+- Brightened the HGStandard character materials and reduced specular highlights.
+- Normal Salvo now arms the current magazine and waits for Primary.
+- Salvo now uses SkillTransformationController overrides like the EnforcerAlts pattern.
+- Combustible Burn and knockback now apply only to Fire Spit detonations.
+- Increased Fire Spit detonation force and Combustible upward knockback.
+
+## 0.1.11
+
+- Rebuilt the loadout display with a wrapper root and a grounded child model.
+- The loadout model no longer depends on its root position to stay on the floor.
+- Uses the supplied Champion Drogoz icon for survivor select.
+- Uses the supplied Rain of Fire icon for Reign of Terror.
+- Added a dedicated root Assets folder for final models, textures, icons, and previews.
+- Moved OriginalAsset to Assets/Source/Paladins and updated the source tools.
+
+## 0.1.10
+
+- Increased the Fire Spit model scale from 1.25 to 1.75.
+- Added a separate Fire Spit VisualScale setting.
+
+## 0.1.9
+
+- Replaced the rendered portrait with the official Paladins Drogoz thumbnail.
+- Added real Paladins Rocket Launcher, Fire Spit, Thrust, and Salvo icons.
+- Added real Paladins Combustible, Fusillade, and Wyrm Jets talent icons.
+- Reign of Terror uses the Paladins Salvo icon because it is a custom talent.
+
+## 0.1.8
+
+- Locomotion clips now loop, so walking no longer stops after two steps.
+- The loadout model now uses the first idle pose.
+- The loadout model is grounded to the floor.
+
+## 0.1.7
+
+- Restored controlled Booster horizontal acceleration.
+- Booster horizontal acceleration is 18m/s² with a 30m/s cap.
+- Booster keeps momentum above the cap without adding more speed.
+- Added an expanding Fire Spit blast flash to guarantee a visible explosion.
+
+## 0.1.6
+
+- Slowed Fire Spit from 35m/s to 20m/s.
+- Increased Fire Spit detonation radius from 8m to 12m.
+- Added a custom Paladins-style Fire Spit explosion effect.
+- Increased default Combustible Burn stacks from 1 to 8.
+- Increased Drogoz model scale from 1.25 to 1.875.
+
+## 0.1.5
+
+- Booster no longer adds horizontal speed by default.
+- Booster only maintains existing horizontal momentum.
+- Added hard clamps to prevent Booster speed overshoot.
+- Vertical Booster speed remains capped.
+
+## 0.1.4
+
+- Added Wyrm Jets and Reign of Terror to the Talent row.
+- Combined all four selectable passives into DrogozMiscComponent.
+- Wyrm Jets doubles Booster vertical speed and raises vertical acceleration by 57%.
+- Reign of Terror makes Salvo instant, refills 6 rockets, and reduces Salvo cooldown by 5 seconds.
+- Reign of Terror transforms Primary into an automatic six-rocket barrage, then starts reload.
+- Added a rendered Drogoz portrait for character select and loadouts.
+- Restored the RocketSurvivor-style primary rocket and trail.
+
+## 0.1.3
+
+- Booster now preserves horizontal momentum while flying.
+- Booster no longer uses the normal walk-speed air-control cap.
+- Added Booster horizontal acceleration and maximum added speed settings.
+- Existing momentum above the Booster speed setting is kept.
+
+## 0.1.2
+
+- Applied real Paladins body, head, wing, and weapon textures.
+- Renamed the head renderer correctly.
+- Added a 25% model size increase with a config option.
+- Enabled gradual rocket splash falloff by default.
+- Enabled gradual Fire Spit detonation falloff by default.
+- Kept direct rocket hits at full damage.
+- Cleared display body overlays in the loadout screen.
+- Ported the real Paladins Fire Spit projectile mesh and texture.
+- Disabled Fire Spit gravity by default.
+- Enlarged the Fire Spit hitbox by 2.5 times.
+- Ported the real Paladins rocket mesh and textures.
+- Reduced enemy rocket knockback from 1200 to 600 force.
+- Changed Booster to add upward force without replacing velocity.
+- Increased Booster lift acceleration by 30%.
+- Increased Thrust upward and forward travel.
+
+## 0.1.1
+
+- Added Booster fuel, flight, air refill, and a fuel HUD.
+- Added Thrust launch and cooldown refunds.
+- Added Fire Spit, Mark, and rocket-triggered detonation.
+- Added Salvo with stock consumption and automatic reload.
+- Added Combustible and Fusillade talents.
+- Added test commands for Thrust refunds and Booster fuel.
+- Added R2API Networking for client cooldown refunds.
+- Extracted Paladins package values with UE Explorer's UELib.
+- Verified 441 raw package values with 0 mismatches.
+- Applied the verified Loogie gravity scale of 0.7.
+- Added reload recovery after interrupted reloads.
+- Fixed Fusillade direct-hit detection and direct-hit AOE resistance.
+- Limited rocket self-damage to the blast radius.
+- Blocked Salvo when the primary has no ammo.
+- Routed Fire Spit direct hits through the normal overlap damage pipeline.
+- Fixed the Fire Spit direct-hit box position and gravity scale.
+- Added per-source Mark tracking for co-op.
+- Added server-side refund message checks.
+- Bumped the network protocol version to 0.1.1.
+
+## 0.1.0
+
+- Added the Drogoz survivor shell.
+- Added the animated low-poly Drogoz model.
+- Added 74 animation clips and a custom AnimatorController.
+- Added movement animation driving.
+- Added Rocket Launcher with 6 stocks.
+- Added 340% rocket damage and 8m splash.
+- Added a 1.8-second full reload.
+- Added direct-hit splash marking for the future Fusillade talent.
+- Added configurable rocket-jump self-knockback.
+- Rockets deal 25% self damage by default.
+- Added default body and display skins.
+- Fixed the loadout skin-row crash.
+- Moved the talent row above Primary.
+- Split the model into wings, body, and gun renderers.
+- Disabled the display Animator to keep the default bind pose.
+- Added a neutral unlit placeholder material.

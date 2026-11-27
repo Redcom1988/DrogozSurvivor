@@ -1,0 +1,1423 @@
+{
+  "tools": {
+    "wwiser": "v20260808",
+    "vgmstream": "r2168",
+    "ffmpeg": "9.0.1"
+  },
+  "protected_files": {
+    "drogoz_firespit_explosion.ogg": "1b0936a9e07c41457e44d44b0f3c39f9313c4ad1d631e996ad5e57311c975225",
+    "drogoz_firespit_explosion_01.ogg": "1b0936a9e07c41457e44d44b0f3c39f9313c4ad1d631e996ad5e57311c975225",
+    "drogoz_firespit_explosion_02.ogg": "bf9245dfe47f1c7ee786cb410f70a311bdb4d441bccbf2b1076c2a8f798332a4",
+    "drogoz_firespit_explosion_03.ogg": "01ca53ce31a26b543840dbb153200816d931615f409447411069e7d949d57228",
+    "drogoz_firespit_explosion_04.ogg": "f9b48ec08d8d91e6abd8eb769fce54341b4905dd8e4a35191f3ef3c279e39163",
+    "drogoz_firespit_explosion_05.ogg": "514df1f5c28193084354bca4e9757624c60ed85d6eeb20e024d2cab6bf0b0063",
+    "drogoz_firespit_explosion_06.ogg": "01b0bb51f2aede8c91d72c44c129161356605b518995c351d93edfce1d1f6a72",
+    "drogoz_firespit_explosion_07.ogg": "528e498fd733f59a8064bba5dc45c2e11e33d5d13a54b78dba38f884d65dcfac",
+    "drogoz_firespit_explosion_08.ogg": "37600d0552c6ab9ba3ef1f73f468a34fb617dd02a5f067252ca36bcdcb81b24d",
+    "drogoz_firespit_explosion_09.ogg": "a13531756edf0f6cf2f4f57f2614bce62edb867b3852bf9713b9e79a437f77ad",
+    "drogoz_firespit_impact.ogg": "95476238147546ec1bc5fbd320285bb1ae549d187df2dff2262eb7972e46bd4b"
+  },
+  "outputs": [
+    {
+      "output": "drogoz_rocket_shoot_01.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        417355842,
+        657141352
+      ],
+      "random_selections": [
+        1,
+        1
+      ],
+      "duration_seconds": 1.193,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_1p_play_r__1_1.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_01.wav",
+      "sha256": "2a18b857eafb97a13438f113d3b1cf4cc30e92df39c98087edd46265ac5d77e0",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_02.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        417355842,
+        702485728
+      ],
+      "random_selections": [
+        1,
+        2
+      ],
+      "duration_seconds": 1.298,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_1p_play_r__1_2.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_02.wav",
+      "sha256": "8ad66f7b900e938c89307dcbff923f06790787173c3b6bc9fa07386b4e13693d",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_03.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        417355842,
+        813928889
+      ],
+      "random_selections": [
+        1,
+        3
+      ],
+      "duration_seconds": 1.168,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_1p_play_r__1_3.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_03.wav",
+      "sha256": "a6a9e73ffc0d0d37846f08b1f5940d0aaadc2c1af4a812ff80f5b27878c01c5a",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_04.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        417355842,
+        303817687
+      ],
+      "random_selections": [
+        1,
+        4
+      ],
+      "duration_seconds": 1.304,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_1p_play_r__1_4.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_04.wav",
+      "sha256": "8a71a93f5321ca8384e73b8b78fc29973307a75dcb1d1c4ed99e8d683f6f5b5d",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_05.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        417355842,
+        604002246
+      ],
+      "random_selections": [
+        1,
+        5
+      ],
+      "duration_seconds": 1.379,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_1p_play_r__1_5.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_05.wav",
+      "sha256": "9b9b46ed943b4193bc440d5947caf4dce27480a29285bcc8d151b97aba7c73c8",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_06.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        438981705,
+        657141352
+      ],
+      "random_selections": [
+        2,
+        1
+      ],
+      "duration_seconds": 1.193,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_1p_play_r__2_1.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_06.wav",
+      "sha256": "7874512595946b416a2f63e6644418b177d29e2eb2a23d70c596669244966f7b",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_07.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        438981705,
+        702485728
+      ],
+      "random_selections": [
+        2,
+        2
+      ],
+      "duration_seconds": 1.298,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_1p_play_r__2_2.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_07.wav",
+      "sha256": "90626486e6fbde4a58e1eee52846a93303e05ad8629656cc954b1749f1a5b307",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_08.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        438981705,
+        813928889
+      ],
+      "random_selections": [
+        2,
+        3
+      ],
+      "duration_seconds": 1.182,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_1p_play_r__2_3.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_08.wav",
+      "sha256": "43e74d83b795e05551f3dbe0c1723d6164d8f28fed377abdc3945e318bb4edb0",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_09.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        438981705,
+        303817687
+      ],
+      "random_selections": [
+        2,
+        4
+      ],
+      "duration_seconds": 1.304,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_1p_play_r__2_4.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_09.wav",
+      "sha256": "cddc729f7fae8e36f7816922147d80e77f53f820aa2dbb287e36f08e51e2e63d",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_10.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        438981705,
+        604002246
+      ],
+      "random_selections": [
+        2,
+        5
+      ],
+      "duration_seconds": 1.379,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_1p_play_r__2_5.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_10.wav",
+      "sha256": "4fc0e19312cf9a2fcaa18f6dfd5939a61b32adb8fbe10a27d0ab5c6bda7fd0df",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_11.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        177226299,
+        657141352
+      ],
+      "random_selections": [
+        3,
+        1
+      ],
+      "duration_seconds": 1.193,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_1p_play_r__3_1.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_11.wav",
+      "sha256": "5e2515a2dacbf71ccf6b5b6756b4441e3431fc68ec4aebdab3122813f02667ed",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_12.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        177226299,
+        702485728
+      ],
+      "random_selections": [
+        3,
+        2
+      ],
+      "duration_seconds": 1.298,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_1p_play_r__3_2.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_12.wav",
+      "sha256": "34575b7027532c58333a59cbdf8790527791076392eedeaf661aba933a30e8ab",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_13.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        177226299,
+        813928889
+      ],
+      "random_selections": [
+        3,
+        3
+      ],
+      "duration_seconds": 1.168,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_1p_play_r__3_3.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_13.wav",
+      "sha256": "2771f4858f4541eb73ae3228e1cbbf20174089ef7d4fbc55183e555ad79d47c1",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_14.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        177226299,
+        303817687
+      ],
+      "random_selections": [
+        3,
+        4
+      ],
+      "duration_seconds": 1.304,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_1p_play_r__3_4.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_14.wav",
+      "sha256": "80706a5d4149cca908f471d129ffbdede19b8b6c5aa8d7dcd1489b9238a9962f",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_15.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        177226299,
+        604002246
+      ],
+      "random_selections": [
+        3,
+        5
+      ],
+      "duration_seconds": 1.379,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_1p_play_r__3_5.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_15.wav",
+      "sha256": "ae2721b26d36394b3b276006ab345aa2bed6e3fe13a3ed84cf04bf4cb0426ee3",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_01.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        858821199,
+        747763866
+      ],
+      "random_selections": [
+        1,
+        1
+      ],
+      "duration_seconds": 1.193,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__1_1.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_01.wav",
+      "sha256": "03030bff20a79d68b9c22cb37503fb5593f54b9817e7a0ecc0f57b253f1e4b68",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_02.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        858821199,
+        636624549
+      ],
+      "random_selections": [
+        1,
+        2
+      ],
+      "duration_seconds": 1.298,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__1_2.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_02.wav",
+      "sha256": "efd131f035d4513cb8a8615d8c10f08c4b322029f2c952ba1e3d2f58403929ed",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_03.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        858821199,
+        551608673
+      ],
+      "random_selections": [
+        1,
+        3
+      ],
+      "duration_seconds": 1.297,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__1_3.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_03.wav",
+      "sha256": "61e1325a818deb59329f1074fa30cc1ce1e39db92e566776686f7851dfc02f58",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_04.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        858821199,
+        623350171
+      ],
+      "random_selections": [
+        1,
+        4
+      ],
+      "duration_seconds": 1.361,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__1_4.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_04.wav",
+      "sha256": "c06a929818fb1cdec78310b1f12b786b5b382030b1038e036fee2b9444711557",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_05.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        858821199,
+        215894332
+      ],
+      "random_selections": [
+        1,
+        5
+      ],
+      "duration_seconds": 1.379,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__1_5.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_05.wav",
+      "sha256": "7c94c4cbe9393e0d659f01716c2275001a1ab2be9f3afabf88781bbf20803eef",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_06.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        858821199,
+        962473486
+      ],
+      "random_selections": [
+        1,
+        6
+      ],
+      "duration_seconds": 1.364,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__1_6.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_06.wav",
+      "sha256": "1df485623329cdfd39cc0e096a8e057838b676a0cb5e7c219ec46da8b0d3b450",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_07.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        362486756,
+        747763866
+      ],
+      "random_selections": [
+        2,
+        1
+      ],
+      "duration_seconds": 1.193,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__2_1.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_07.wav",
+      "sha256": "56d70d48024e29ca7ee862c2c00aa22989dba3316172454d52a77766bd376af1",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_08.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        362486756,
+        636624549
+      ],
+      "random_selections": [
+        2,
+        2
+      ],
+      "duration_seconds": 1.298,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__2_2.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_08.wav",
+      "sha256": "c895ce16571b144319d111d3799e36ec00d83d337e10d81aeb981eb2de3c42d1",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_09.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        362486756,
+        551608673
+      ],
+      "random_selections": [
+        2,
+        3
+      ],
+      "duration_seconds": 1.297,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__2_3.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_09.wav",
+      "sha256": "4c6f6dff07e418a1ace9fd41b36b8cf73524c206bfb91a03085977913412240d",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_10.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        362486756,
+        623350171
+      ],
+      "random_selections": [
+        2,
+        4
+      ],
+      "duration_seconds": 1.361,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__2_4.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_10.wav",
+      "sha256": "1ee3e25946831a16825aafdbbbe06a179c1d8e5c407933eb1b9341767221076b",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_11.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        362486756,
+        215894332
+      ],
+      "random_selections": [
+        2,
+        5
+      ],
+      "duration_seconds": 1.379,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__2_5.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_11.wav",
+      "sha256": "8cc79010645324b999b2f43e1e34a2e343a16dda0df0a961baf327ed84825bfd",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_12.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        362486756,
+        962473486
+      ],
+      "random_selections": [
+        2,
+        6
+      ],
+      "duration_seconds": 1.364,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__2_6.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_12.wav",
+      "sha256": "590cd44cf4f090e214e5a005465613a16c330413618fdaa69382576bf7b5080d",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_13.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        1036991366,
+        747763866
+      ],
+      "random_selections": [
+        3,
+        1
+      ],
+      "duration_seconds": 1.193,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__3_1.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_13.wav",
+      "sha256": "d97674718ae2d069d0bdbccf21fce58be91ec793f5003eae1e7cee54443e5778",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_14.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        1036991366,
+        636624549
+      ],
+      "random_selections": [
+        3,
+        2
+      ],
+      "duration_seconds": 1.298,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__3_2.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_14.wav",
+      "sha256": "4b9f09f34c737596395347b71c2f486942846760d2f453a1848038287a328313",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_15.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        1036991366,
+        551608673
+      ],
+      "random_selections": [
+        3,
+        3
+      ],
+      "duration_seconds": 1.297,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__3_3.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_15.wav",
+      "sha256": "cc3df76acbbc9436ad0fa1d674ab824bc20534602d2aa569fc2e980d8f5fd1b3",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_16.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        1036991366,
+        623350171
+      ],
+      "random_selections": [
+        3,
+        4
+      ],
+      "duration_seconds": 1.361,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__3_4.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_16.wav",
+      "sha256": "fd6c218a2432f0cb4dcd1dabde8111a614a292020b0c021fa75789b55ebc3870",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_17.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        1036991366,
+        215894332
+      ],
+      "random_selections": [
+        3,
+        5
+      ],
+      "duration_seconds": 1.379,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__3_5.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_17.wav",
+      "sha256": "13717b252057d496ecea91acb0c928252e4bf8195470f0c0c654e7dcb762edb5",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot_3p_18.ogg",
+      "event_name": "wep_drogoz_fire_3p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 4132972815,
+      "wem_ids": [
+        1036991366,
+        962473486
+      ],
+      "random_selections": [
+        3,
+        6
+      ],
+      "duration_seconds": 1.364,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_fire_3p_play_r__3_6.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_shoot_3p_18.wav",
+      "sha256": "559bcf400a706b2c4250c1ee331e774c4ecc80d99d2c9dcf28d44379d03a7e07",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_impact_01.ogg",
+      "event_name": "wep_drogoz_impact",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 2874452062,
+      "wem_ids": [
+        822096058
+      ],
+      "random_selections": [
+        1
+      ],
+      "duration_seconds": 0.886,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_impact_r__1.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_impact_01.wav",
+      "sha256": "dc5656cdc35d0fc7ad5ab837e288ce9652a19cadf98da4c851cc4afd4dccda84",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_impact_02.ogg",
+      "event_name": "wep_drogoz_impact",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 2874452062,
+      "wem_ids": [
+        630305332
+      ],
+      "random_selections": [
+        2
+      ],
+      "duration_seconds": 0.922,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_impact_r__2.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_impact_02.wav",
+      "sha256": "5b3580fd040f8409a5d3ddae5c259b50366e1c35279c074dbcbe37e10e90d2e0",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_impact_03.ogg",
+      "event_name": "wep_drogoz_impact",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 2874452062,
+      "wem_ids": [
+        766726479
+      ],
+      "random_selections": [
+        3
+      ],
+      "duration_seconds": 0.966,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_impact_r__3.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_impact_03.wav",
+      "sha256": "2948a04ef85d3aeeb62ca359ea13795ef2c1b899e89f800ad4e7fd23ecf6eb07",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_impact_04.ogg",
+      "event_name": "wep_drogoz_impact",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 2874452062,
+      "wem_ids": [
+        458782661
+      ],
+      "random_selections": [
+        4
+      ],
+      "duration_seconds": 0.906,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_impact_r__4.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_impact_04.wav",
+      "sha256": "8db0e246b6ff4d6838a7ab0c6cebdcb12ce2f9915e1b68c5c0fe69c41e4cae73",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_explosion_01.ogg",
+      "event_name": "wep_drogoz_explo_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 670395695,
+      "wem_ids": [
+        905633586
+      ],
+      "random_selections": [
+        1
+      ],
+      "duration_seconds": 1.436,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_explo_play_r__1.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_explosion_01.wav",
+      "sha256": "dd9039b30753c77d2caa119dc8cfe5943300903a6a2079f099bb6679b2af850b",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_explosion_02.ogg",
+      "event_name": "wep_drogoz_explo_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 670395695,
+      "wem_ids": [
+        439409034
+      ],
+      "random_selections": [
+        2
+      ],
+      "duration_seconds": 1.902,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_explo_play_r__2.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_explosion_02.wav",
+      "sha256": "ed1403fb55f296ec9e00ccb395e8584ce03afda6b0fb56bd089c1e4c29b56578",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_explosion_03.ogg",
+      "event_name": "wep_drogoz_explo_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 670395695,
+      "wem_ids": [
+        721039125
+      ],
+      "random_selections": [
+        3
+      ],
+      "duration_seconds": 1.822,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_explo_play_r__3.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_rocket_explosion_03.wav",
+      "sha256": "ab33c6e3fb80d907ee875104cb591a8fe041c3f9b299e7f0bf812f5c9880b3fe",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_thrust_01.ogg",
+      "event_name": "drogoz_sp_thruster_launch_1p_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 2680482783,
+      "wem_ids": [
+        661831707,
+        896071594
+      ],
+      "random_selections": [],
+      "duration_seconds": 2.164,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/drogoz_sp_thruster_launch_1p_play__mix.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_thrust_01.wav",
+      "sha256": "3e2f02decdb5570fbbf73d7efa67e6a01b9517413221fae795cb99ee192d4a46",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_thrust_02.ogg",
+      "event_name": "drogoz_sp_thruster_launch_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 603617659,
+      "wem_ids": [
+        559896919,
+        879865458
+      ],
+      "random_selections": [],
+      "duration_seconds": 2.094,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/drogoz_sp_thruster_launch_play__mix.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_thrust_02.wav",
+      "sha256": "13635f1c2fa2d71fda7735287ab82d69a7aef1cf8fe5d0263ecfb46a1eb4a45c",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_thrust_loop_01.ogg",
+      "event_name": "drogoz_mvt_booster_lp_1p_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 1684586861,
+      "wem_ids": [
+        88663543,
+        275189572,
+        229493705
+      ],
+      "random_selections": [
+        1,
+        1
+      ],
+      "duration_seconds": 34.156,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/drogoz_mvt_booster_lp_1p_play_r__1_1.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_thrust_loop_01.wav",
+      "sha256": "d83de34063bc4b540e619b97bcdf0b472de5d80774962a385a0cd4f147e8d890",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_thrust_loop_02.ogg",
+      "event_name": "drogoz_mvt_booster_lp_1p_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 1684586861,
+      "wem_ids": [
+        88663543,
+        275189572,
+        184742627
+      ],
+      "random_selections": [
+        1,
+        2
+      ],
+      "duration_seconds": 34.156,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/drogoz_mvt_booster_lp_1p_play_r__1_2.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_thrust_loop_02.wav",
+      "sha256": "05e79ddf26f06f2fdca4c87ca6a4dd9d23f9b2402a633b9312804ead5a6fc222",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_thrust_loop_03.ogg",
+      "event_name": "drogoz_mvt_booster_lp_1p_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 1684586861,
+      "wem_ids": [
+        88663543,
+        275189572,
+        286766878
+      ],
+      "random_selections": [
+        1,
+        3
+      ],
+      "duration_seconds": 34.156,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/drogoz_mvt_booster_lp_1p_play_r__1_3.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_thrust_loop_03.wav",
+      "sha256": "e4f6c1259c4f3ff3738659221ab0f02ed0ed6107a90f1fa08ee6ba4ea6207d24",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_thrust_loop_04.ogg",
+      "event_name": "drogoz_mvt_booster_lp_1p_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 1684586861,
+      "wem_ids": [
+        88663543,
+        595792997,
+        229493705
+      ],
+      "random_selections": [
+        2,
+        1
+      ],
+      "duration_seconds": 33.282,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/drogoz_mvt_booster_lp_1p_play_r__2_1.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_thrust_loop_04.wav",
+      "sha256": "cf14df028e231db2f48a87d399b3e1e63a6956801af1e4fdfd1fbcce7f101d2e",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_thrust_loop_05.ogg",
+      "event_name": "drogoz_mvt_booster_lp_1p_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 1684586861,
+      "wem_ids": [
+        88663543,
+        595792997,
+        184742627
+      ],
+      "random_selections": [
+        2,
+        2
+      ],
+      "duration_seconds": 33.282,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/drogoz_mvt_booster_lp_1p_play_r__2_2.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_thrust_loop_05.wav",
+      "sha256": "c947c8941bf0cb6365ddd0530765523b8806c415945a8ec73192690420267524",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_thrust_loop_06.ogg",
+      "event_name": "drogoz_mvt_booster_lp_1p_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 1684586861,
+      "wem_ids": [
+        88663543,
+        595792997,
+        286766878
+      ],
+      "random_selections": [
+        2,
+        3
+      ],
+      "duration_seconds": 33.282,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/drogoz_mvt_booster_lp_1p_play_r__2_3.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_thrust_loop_06.wav",
+      "sha256": "71e7e172f1f8da84cfba301ec590b9565465d303ee3c1ad1c2a298083dee9789",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_thrust_loop_07.ogg",
+      "event_name": "drogoz_mvt_booster_lp_1p_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 1684586861,
+      "wem_ids": [
+        88663543,
+        403009305,
+        229493705
+      ],
+      "random_selections": [
+        3,
+        1
+      ],
+      "duration_seconds": 24.55,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/drogoz_mvt_booster_lp_1p_play_r__3_1.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_thrust_loop_07.wav",
+      "sha256": "bcc88cd37cd785ba0383d3fee6af31bf52ec760c6cb7278d5a454002d9727b55",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_thrust_loop_08.ogg",
+      "event_name": "drogoz_mvt_booster_lp_1p_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 1684586861,
+      "wem_ids": [
+        88663543,
+        403009305,
+        184742627
+      ],
+      "random_selections": [
+        3,
+        2
+      ],
+      "duration_seconds": 23.643,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/drogoz_mvt_booster_lp_1p_play_r__3_2.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_thrust_loop_08.wav",
+      "sha256": "c7160eef3d8972fa8d42b3d976851e3fcdb8d1faca409265c6f5e81d3f1612ae",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_thrust_loop_09.ogg",
+      "event_name": "drogoz_mvt_booster_lp_1p_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 1684586861,
+      "wem_ids": [
+        88663543,
+        403009305,
+        286766878
+      ],
+      "random_selections": [
+        3,
+        3
+      ],
+      "duration_seconds": 23.311,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/drogoz_mvt_booster_lp_1p_play_r__3_3.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_thrust_loop_09.wav",
+      "sha256": "967b1e6c1587db09340deef476b46a2d19843ea2af13a8d87ba0d51d31e7af1a",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_salvo_arm_01.ogg",
+      "event_name": "wep_drogoz_salvo_readybeep_play (action event A)",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3051239666,
+      "wem_ids": [
+        746463931
+      ],
+      "random_selections": [],
+      "duration_seconds": 1.3,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/00000000-0210-event__mix.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_salvo_arm_01.wav",
+      "sha256": "c8c23f727ec90bbfaa198563c36a95096c203223fca2ce4210f4458676f27352",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_salvo_arm_02.ogg",
+      "event_name": "wep_drogoz_salvo_readybeep_play (action event B)",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3061726275,
+      "wem_ids": [
+        519152858
+      ],
+      "random_selections": [],
+      "duration_seconds": 0.879,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/00000000-0212-event__mix.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_salvo_arm_02.wav",
+      "sha256": "809c3eb757945cfdb1b72fe404cc856ea2386b943b92be75f431544615e9dddc",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_salvo_arm_steam_1p.ogg",
+      "event_name": "wep_drogoz_salvo_ready_steam_loop_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3868408468,
+      "wem_ids": [
+        113761667,
+        750423338
+      ],
+      "random_selections": [],
+      "duration_seconds": 4.9,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_salvo_ready_steam_loop_1p_play_m__mix.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_salvo_arm_steam_1p.wav",
+      "sha256": "d19996391145d5f2a2fd921fa8955f76925db4377dfb88ccac89338dab98e3cc",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_salvo_arm_steam_3p.ogg",
+      "event_name": "wep_drogoz_salvo_ready_steam_loop_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 2719870438,
+      "wem_ids": [
+        750423338,
+        874939569
+      ],
+      "random_selections": [],
+      "duration_seconds": 4.9,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/wep_drogoz_salvo_ready_steam_loop_play_m__mix.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_salvo_arm_steam_3p.wav",
+      "sha256": "2a4fb062632d77cae4de102a2103caf53d45f73ffb945bd8b94bac661dee1bb2",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_firespit_shoot_01.ogg",
+      "event_name": "drogoz_sp_loogie_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 3765626070,
+      "wem_ids": [
+        107642942
+      ],
+      "random_selections": [],
+      "duration_seconds": 2.463,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/drogoz_sp_loogie_fire_1p_play__mix.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_firespit_shoot_01.wav",
+      "sha256": "d3eaff37eb3b4baa6a1344b1fe2c1ab52028475eefd5896de899734ca5dd2ea1",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_firespit_shoot_02.ogg",
+      "event_name": "drogoz_sp_loogie_fire_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 448397160,
+      "wem_ids": [
+        46865093
+      ],
+      "random_selections": [],
+      "duration_seconds": 2.446,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "recipe": "tools/paladins_additional_txtp_variants/drogoz_sp_loogie_fire_play__mix.txtp",
+      "wav": "tools/rendered_wav_additional/drogoz_firespit_shoot_02.wav",
+      "sha256": "ec5d175c9738d85e0afe7a6c65d28b7d74f6fd863abefbcbffa78ccd2da1e577",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_shoot.ogg",
+      "alias_of": "drogoz_rocket_shoot_01.ogg",
+      "event_name": "wep_drogoz_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3216544785,
+      "wem_ids": [
+        417355842,
+        657141352
+      ],
+      "duration_seconds": 1.193,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "sha256": "2a18b857eafb97a13438f113d3b1cf4cc30e92df39c98087edd46265ac5d77e0",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_impact.ogg",
+      "alias_of": "drogoz_rocket_impact_01.ogg",
+      "event_name": "wep_drogoz_impact",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 2874452062,
+      "wem_ids": [
+        822096058
+      ],
+      "duration_seconds": 0.886,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "sha256": "dc5656cdc35d0fc7ad5ab837e288ce9652a19cadf98da4c851cc4afd4dccda84",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_rocket_explosion.ogg",
+      "alias_of": "drogoz_rocket_explosion_01.ogg",
+      "event_name": "wep_drogoz_explo_play",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 670395695,
+      "wem_ids": [
+        905633586
+      ],
+      "duration_seconds": 1.436,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "sha256": "dd9039b30753c77d2caa119dc8cfe5943300903a6a2079f099bb6679b2af850b",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_thrust.ogg",
+      "alias_of": "drogoz_thrust_01.ogg",
+      "event_name": "drogoz_sp_thruster_launch_1p_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 2680482783,
+      "wem_ids": [
+        661831707,
+        896071594
+      ],
+      "duration_seconds": 2.164,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "sha256": "3e2f02decdb5570fbbf73d7efa67e6a01b9517413221fae795cb99ee192d4a46",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_thrust_loop.ogg",
+      "alias_of": "drogoz_thrust_loop_01.ogg",
+      "event_name": "drogoz_mvt_booster_lp_1p_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 1684586861,
+      "wem_ids": [
+        88663543,
+        275189572,
+        229493705
+      ],
+      "duration_seconds": 34.156,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "sha256": "d83de34063bc4b540e619b97bcdf0b472de5d80774962a385a0cd4f147e8d890",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_salvo_arm.ogg",
+      "alias_of": "drogoz_salvo_arm_01.ogg",
+      "event_name": "wep_drogoz_salvo_readybeep_play (action event A)",
+      "bank": "ExtractedPaladins/audio_wep/00000000.bnk",
+      "bank_id": 1158939070,
+      "event_id": 3051239666,
+      "wem_ids": [
+        746463931
+      ],
+      "duration_seconds": 1.3,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "sha256": "c8c23f727ec90bbfaa198563c36a95096c203223fca2ce4210f4458676f27352",
+      "decode_test": "pass"
+    },
+    {
+      "output": "drogoz_firespit_shoot.ogg",
+      "alias_of": "drogoz_firespit_shoot_01.ogg",
+      "event_name": "drogoz_sp_loogie_fire_1p_play",
+      "bank": "ExtractedPaladins/audio_pc/00000000.bnk",
+      "bank_id": 4223595851,
+      "event_id": 3765626070,
+      "wem_ids": [
+        107642942
+      ],
+      "duration_seconds": 2.463,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "vorbis",
+      "sha256": "d3eaff37eb3b4baa6a1344b1fe2c1ab52028475eefd5896de899734ca5dd2ea1",
+      "decode_test": "pass"
+    }
+  ]
+}

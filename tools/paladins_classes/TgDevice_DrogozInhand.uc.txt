@@ -1,0 +1,242 @@
+class TgDevice_DrogozInhand extends TgDevice
+	native(ChampDrogoz)
+	hidecategories(Navigation);
+
+var TgPawn_Drogoz m_CachedDrogozPawn;
+var TgDevice m_DrogozLeg2;
+var Vector m_vSalvoProjectileSpawnOffset;
+var bool m_bStartedSalvo;
+var TgDevice m_SalvoDevice;
+var int m_nSalvoRockets;
+
+// Export UTgDevice_DrogozInhand::execCanReload(FFrame&, void* const)
+native function bool CanReload(optional bool bIsAutoReload = false);
+
+// Export UTgDevice_DrogozInhand::execShouldAutoFire(FFrame&, void* const)
+native function bool ShouldAutoFire();
+
+// Export UTgDevice_DrogozInhand::execCanFiringBeLocked(FFrame&, void* const)
+native function bool CanFiringBeLocked();
+
+simulated event bool HasDrogozLeg2()
+{
+	// End:0x4A
+	if(__NFUN_114__(m_DrogozLeg2, none))
+	{
+		m_DrogozLeg2 = TgPawn(Instigator).GetDeviceByClass(Class'TgGame.TgDevice_DrogozLeg2');
+	}
+	return __NFUN_119__(m_DrogozLeg2, none);
+	//return ReturnValue;	
+}
+
+simulated function FireAmmunition()
+{
+	super.FireAmmunition();
+	// End:0x29
+	if(__NFUN_154__(int(CurrentFireMode), int(1)))
+	{
+		__NFUN_164__(m_nSalvoRockets);
+	}
+	// End:0x78
+	if(__NFUN_130__(__NFUN_154__(int(CurrentFireMode), int(1)), __NFUN_132__(__NFUN_154__(GetCurrentAmmoAmount(), 0), __NFUN_152__(m_nSalvoRockets, 0))))
+	{
+		m_bStartedSalvo = false;
+		NotifyDeviceEvent(5);
+	}
+	//return;	
+}
+
+simulated function bool HasCachedDrogozPawn()
+{
+	// End:0x2B
+	if(__NFUN_114__(m_CachedDrogozPawn, none))
+	{
+		m_CachedDrogozPawn = TgPawn_Drogoz(Instigator);
+	}
+	return __NFUN_119__(m_CachedDrogozPawn, none);
+	//return ReturnValue;	
+}
+
+simulated event SetAmmo(int AmmoCount, optional int ClipSize = -1, optional bool bShouldValidate = false, optional int ValidationIDOverride = 0)
+{
+	super.SetAmmo(AmmoCount, ClipSize);
+	// End:0x9E
+	if(__NFUN_130__(__NFUN_154__(int(Role), int(ROLE_Authority)), HasCachedDrogozPawn()))
+	{
+		m_CachedDrogozPawn.r_nInhandAmmoRemaining = GetCurrentAmmoAmount();
+		m_CachedDrogozPawn.bNetDirty = true;
+	}
+	//return;	
+}
+
+event GiveAmmoWithClientSync(optional int Amount = 1)
+{
+	// End:0x38
+	if(__NFUN_119__(m_SalvoDevice, none))
+	{
+		// End:0x38
+		if(m_SalvoDevice.NativeIsFiring())
+		{
+			return;
+		}
+	}
+	super.GiveAmmoWithClientSync(Amount);
+	//return;	
+}
+
+simulated event Vector GetProjectileSpawnOffset()
+{
+	// End:0x1E
+	if(__NFUN_154__(int(CurrentFireMode), int(1)))
+	{
+		return m_vSalvoProjectileSpawnOffset;
+	}
+	return m_vProjectileSpawnOffset;
+	//return ReturnValue;	
+}
+
+simulated function PrimeSalvo()
+{
+	SetFireMode(1, true);
+	m_nSalvoRockets = GetCurrentAmmoAmount();
+	m_bStartedSalvo = false;
+	// End:0x5A
+	if(HasCachedDrogozPawn())
+	{
+		m_CachedDrogozPawn.r_bSalvoActiveFlag = true;
+	}
+	//return;	
+}
+
+simulated function EndSalvo()
+{
+	// End:0x56
+	if(Instigator.IsLocallyControlled())
+	{
+		SetAmmo(r_nMaxAmmoClipCount,, true);
+		// End:0x56
+		if(__NFUN_150__(int(Role), int(ROLE_Authority)))
+		{
+			ServerStartSalvoReload();
+		}
+	}
+	// End:0x7D
+	if(__NFUN_154__(int(CurrentFireMode), int(1)))
+	{
+		__NFUN_280__(1.0000000, false, 'SalvoPostFireTimer');
+	}
+	SetFireMode(0, true);
+	m_nSalvoRockets = 0;
+	// End:0xC2
+	if(HasCachedDrogozPawn())
+	{
+		m_CachedDrogozPawn.r_bSalvoActiveFlag = false;
+	}
+	//return;	
+}
+
+function SalvoPostFireTimer()
+{
+	//return;	
+}
+
+reliable server function ServerStartSalvoReload()
+{
+	local bool bIsSalvoReloadAllowed;
+
+	bIsSalvoReloadAllowed = __NFUN_132__(__NFUN_154__(int(CurrentFireMode), int(1)), IsTimerActive('SalvoPostFireTimer'));
+	SetAmmo(((bIsSalvoReloadAllowed) ? r_nMaxAmmoClipCount : GetCurrentAmmoAmount()),, true);
+	NotifyDeviceEvent(5);
+	//return;	
+}
+
+simulated event LinkedDeviceEquipped(TgDevice Dev)
+{
+	// End:0x11
+	if(__NFUN_114__(Dev, none))
+	{
+		return;
+	}
+	super.LinkedDeviceEquipped(Dev);
+	switch(Dev.m_nDeviceType)
+	{
+		// End:0xF0
+		case 11041:
+			// End:0xEE
+			if(Dev.__NFUN_197__('TgDevice_Salvo'))
+			{
+				m_SalvoDevice = Dev;
+				Dev.RegisterDelegate(2, PrimeSalvo);
+				Dev.RegisterDelegate(3, EndSalvo);
+			}
+			return;
+		// End:0xFFFF
+		default:
+			//return;
+			break;
+	}	
+}
+
+simulated event LinkedDeviceUnequipped(TgDevice Dev)
+{
+	// End:0x11
+	if(__NFUN_114__(Dev, none))
+	{
+		return;
+	}
+	super.LinkedDeviceUnequipped(Dev);
+	switch(Dev.m_nDeviceType)
+	{
+		// End:0xDB
+		case 11041:
+			// End:0xDB
+			if(Dev.__NFUN_197__('TgDevice_Salvo'))
+			{
+				Dev.UnregisterDelegate(2, PrimeSalvo);
+				Dev.UnregisterDelegate(3, EndSalvo);
+			}
+		// End:0xFFFF
+		default:
+			//return;
+			break;
+	}	
+}
+
+simulated function Projectile ProjectileFire(optional int ProjectileIndex = 0)
+{
+	local TgProj_DrogozRocket drogozProj;
+
+	drogozProj = TgProj_DrogozRocket(super.ProjectileFire(ProjectileIndex));
+	// End:0xA1
+	if(__NFUN_130__(__NFUN_119__(drogozProj, none), __NFUN_132__(__NFUN_151__(m_nSalvoRockets, 0), __NFUN_130__(__NFUN_119__(m_CachedDrogozPawn, none), m_CachedDrogozPawn.r_bSalvoActiveFlag))))
+	{
+		drogozProj.m_bWasFromSalvo = true;
+	}
+	return drogozProj;
+	//return ReturnValue;	
+}
+
+state DeviceFiring
+{
+	simulated function StartFiringLogic()
+	{
+		super.StartFiringLogic();
+		// End:0x2A
+		if(__NFUN_154__(int(CurrentFireMode), int(1)))
+		{
+			m_bStartedSalvo = true;
+		}
+		//return;		
+	}
+	stop;	
+}
+
+defaultproperties
+{
+	m_vSalvoProjectileSpawnOffset=(X=0.0000000,Y=4.5000000,Z=-6.0000000)
+	m_bAimThroughReticule=true
+	m_vMeshViewOffset=(X=10.0000000,Y=2.0000000,Z=-2.0000000)
+	m_fWeaponBob=0.0000000
+	m_vProjectileSpawnOffset=(X=0.0000000,Y=15.0000000,Z=-7.5000000)
+	m_nLinkedDeviceTypes[0]=11041
+}

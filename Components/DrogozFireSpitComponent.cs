@@ -1,0 +1,306 @@
+using DrogozSurvivor.Modules;
+using DrogozSurvivor.Networking;
+using DrogozSurvivor.SkillStates;
+using R2API.Networking.Interfaces;
+using RoR2;
+using RoR2.Projectile;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Networking;
+
+namespace DrogozSurvivor.Components
+{
+    public class DrogozFireSpitComponent : MonoBehaviour, IProjectileImpactBehavior
+    {
+        static readonly List<DrogozFireSpitComponent> liveSpits = new List<DrogozFireSpitComponent>();
+        static GameObject directHitBoxObject;
+        static HitBoxGroup directHitBoxGroup;
+
+        readonly HashSet<HealthComponent> reportedEnemies = new HashSet<HealthComponent>();
+
+        public GameObject explosionEffect;
+        public GameObject impactEffect;
+        ProjectileController controller;
+        ProjectileDamage damage;
+        Rigidbody rigidbody;
+        Collider[] colliders;
+        float age;
+        float shotBaseDamage;
+        bool detonated;
+
+        void Awake()
+        {
+            controller = GetComponent<ProjectileController>();
+            damage = GetComponent<ProjectileDamage>();
+            rigidbody = GetComponent<Rigidbody>();
+            colliders = GetComponentsInChildren<Collider>(true);
+        }
+
+        void Start()
+        {
+            CharacterBody owner = controller && controller.owner ?
+                controller.owner.GetComponent<CharacterBody>() : null;
+            if (owner)
+                shotBaseDamage = owner.damage;
+        }
+
+        void OnEnable()
+        {
+            if (NetworkServer.active && !liveSpits.Contains(this))
+                liveSpits.Add(this);
+        }
+
+        void OnDestroy()
+        {
+            liveSpits.Remove(this);
+        }
+
+        void FixedUpdate()
+        {
+            if (!NetworkServer.active || detonated)
+                return;
+
+            if (rigidbody)
+            {
+                float gravityScale = Mathf.Max(0f, DrogozConfig.FireSpitGravityScale.Value);
+                rigidbody.AddForce(Physics.gravity * gravityScale, ForceMode.Acceleration);
+            }
+
+            age += Time.fixedDeltaTime;
+            if (age >= Mathf.Max(0.1f, DrogozConfig.FireSpitLifetime.Value))
+                Detonate();
+        }
+
+        public void OnProjectileImpact(ProjectileImpactInfo impactInfo)
+        {
+            if (!NetworkServer.active || detonated || !impactInfo.collider || !controller)
+                return;
+
+            HurtBox hurtBox = impactInfo.collider.GetComponent<HurtBox>();
+            if (hurtBox && hurtBox.healthComponent)
+            {
+                HealthComponent health = hurtBox.healthComponent;
+                if (health.gameObject == controller.owner)
+                    return;
+                if (controller.teamFilter && hurtBox.teamIndex == controller.teamFilter.teamIndex)
+                    return;
+
+                if (damage)
+                {
+                    EnsureDirectHitBox();
+                    directHitBoxObject.transform.position = impactInfo.estimatedPointOfImpact;
+                    Vector3 hitPosition = impactInfo.estimatedPointOfImpact;
+                    bool hit = new OverlapAttack
+                    {
+                        attacker = controller.owner,
+                        damage = damage.damage,
+                        damageColorIndex = damage.damageColorIndex,
+                        damageType = damage.damageType,
+                        forceVector = Vector3.zero,
+                        hitBoxGroup = directHitBoxGroup,
+                        inflictor = gameObject,
+                        isCrit = damage.crit,
+                        procChainMask = controller.procChainMask,
+                        procCoefficient = controller.procCoefficient,
+                        teamIndex = controller.teamFilter.teamIndex,
+                        attackOriginPreference = AttackOriginPreference.Attacker,
+                        attackerFiltering = AttackerFiltering.CustomFilter,
+                        filterCallback = attackStruct => attackStruct.healthComponent == health,
+                        modifyOutgoingOverlapInfoCallback = hitList =>
+                        {
+                            for (int i = 0; i < hitList.Count; i++)
+                            {
+                                OverlapAttack.OverlapInfo overlapInfo = hitList[i];
+                                overlapInfo.hitPosition = hitPosition;
+                                hitList[i] = overlapInfo;
+                            }
+                        }
+                    }.Fire();
+                    if (hit)
+                        ReportEnemy(health, true);
+                }
+                else
+                {
+                    ReportEnemy(health, true);
+                }
+                Consume(impactInfo.estimatedPointOfImpact);
+                return;
+            }
+
+            Detonate();
+        }
+
+        static void EnsureDirectHitBox()
+        {
+            if (directHitBoxObject && directHitBoxGroup)
+                return;
+            if (directHitBoxObject)
+                UnityEngine.Object.DestroyImmediate(directHitBoxObject);
+            directHitBoxObject = new GameObject("DrogozFireSpitDirectHitBox",
+                typeof(HitBox), typeof(HitBoxGroup));
+            directHitBoxGroup = directHitBoxObject.GetComponent<HitBoxGroup>();
+            directHitBoxGroup.hitBoxes = new[] { directHitBoxObject.GetComponent<HitBox>() };
+        }
+
+        void ReportEnemy(HealthComponent health, bool directHit)
+        {
+            if (!health || !reportedEnemies.Add(health))
+                return;
+
+            CharacterBody victim = health.body;
+            CharacterBody owner = controller && controller.owner ?
+                controller.owner.GetComponent<CharacterBody>() : null;
+            if (directHit && victim && owner)
+                DrogozMark.Apply(victim, owner.gameObject);
+            if (victim && owner)
+            {
+                DrogozMiscComponent talents = owner.GetComponent<DrogozMiscComponent>();
+                if (talents && talents.HasCombustible && !directHit)
+                    ApplyCombustible(victim, owner);
+            }
+
+            if (owner && owner.skillLocator)
+                RefundThrust(owner, Mathf.Max(0f, DrogozConfig.ThrustRefundPerEnemy.Value));
+        }
+
+        void ApplyCombustible(CharacterBody victim, CharacterBody owner)
+        {
+            Vector3 direction = victim.corePosition - transform.position;
+            if (direction.sqrMagnitude < 0.001f)
+                direction = Vector3.up;
+            direction.y = Mathf.Max(direction.y, 0.6f);
+            direction.Normalize();
+            if (victim.characterMotor)
+                victim.characterMotor.ApplyForce(
+                    direction * Mathf.Max(0f, DrogozConfig.CombustibleKnockbackForce.Value), true, false);
+
+            int stacks = Mathf.Clamp(DrogozConfig.CombustibleBurnStacks.Value, 0, 20);
+            float duration = Mathf.Max(0.1f, DrogozConfig.CombustibleBurnDuration.Value);
+            float multiplier = Mathf.Max(0f, DrogozConfig.CombustibleBurnDamageMultiplier.Value);
+            ProcChainMask procChainMask = controller ? controller.procChainMask : default;
+            for (int i = 0; i < stacks; i++)
+            {
+                DotController.InflictDot(victim.gameObject, owner.gameObject,
+                    victim.mainHurtBox, procChainMask, DotController.DotIndex.Burn,
+                    duration, multiplier, null);
+            }
+        }
+
+        static void RefundThrust(CharacterBody owner, float seconds)
+        {
+            if (seconds <= 0f || float.IsNaN(seconds) || float.IsInfinity(seconds))
+                return;
+
+            if (owner.hasEffectiveAuthority)
+            {
+                Thrust.ReduceCooldown(owner, seconds);
+                return;
+            }
+
+            NetworkIdentity identity = owner.GetComponent<NetworkIdentity>();
+            if (identity && identity.connectionToClient != null)
+                new SyncThrustRefund(identity.netId, seconds).Send(identity.connectionToClient);
+        }
+
+        void Consume(Vector3 position)
+        {
+            if (detonated)
+                return;
+            detonated = true;
+            liveSpits.Remove(this);
+            if (impactEffect)
+            {
+                EffectData effectData = new EffectData
+                {
+                    origin = position,
+                    scale = 1f
+                };
+                EffectManager.SpawnEffect(impactEffect, effectData, true);
+            }
+            if (NetworkServer.active)
+                NetworkServer.Destroy(gameObject);
+        }
+
+        public void Detonate()
+        {
+            if (!NetworkServer.active || detonated)
+                return;
+            detonated = true;
+            liveSpits.Remove(this);
+
+            Vector3 position = transform.position;
+            float radius = Mathf.Max(0.5f, DrogozConfig.FireSpitDetonationRadius.Value);
+            if (explosionEffect)
+            {
+                EffectData effectData = new EffectData
+                {
+                    origin = position,
+                    scale = radius / 12f
+                };
+                EffectManager.SpawnEffect(explosionEffect, effectData, true);
+            }
+
+            if (damage && controller)
+            {
+                float directCoefficient = Mathf.Max(0.01f, DrogozConfig.FireSpitDirectDamage.Value);
+                float baseDamage = shotBaseDamage > 0f ? shotBaseDamage : damage.damage / directCoefficient;
+                BlastAttack attack = new BlastAttack
+                {
+                    position = position,
+                    radius = radius,
+                    baseDamage = baseDamage * Mathf.Max(0f, DrogozConfig.FireSpitDetonationDamage.Value),
+                    baseForce = damage.force,
+                    attacker = controller.owner,
+                    inflictor = gameObject,
+                    teamIndex = controller.teamFilter.teamIndex,
+                    crit = damage.crit,
+                    procCoefficient = controller.procCoefficient,
+                    procChainMask = controller.procChainMask,
+                    damageColorIndex = damage.damageColorIndex,
+                    damageType = damage.damageType,
+                    falloffModel = DrogozConfig.FireSpitUseFalloff.Value ?
+                        BlastAttack.FalloffModel.HalfLinear : BlastAttack.FalloffModel.None,
+                    attackerFiltering = AttackerFiltering.NeverHitSelf
+                };
+                BlastAttack.Result result = attack.Fire();
+                for (int i = 0; i < result.hitPoints.Length; i++)
+                    ReportEnemy(result.hitPoints[i].hurtBox ? result.hitPoints[i].hurtBox.healthComponent : null, false);
+            }
+
+            NetworkServer.Destroy(gameObject);
+        }
+
+        public static void DetonateSpitsInRadius(Vector3 position, float radius,
+            GameObject owner, TeamIndex team)
+        {
+            if (!NetworkServer.active)
+                return;
+            float radiusSqr = Mathf.Max(0f, radius) * Mathf.Max(0f, radius);
+            for (int i = liveSpits.Count - 1; i >= 0; i--)
+            {
+                DrogozFireSpitComponent spit = liveSpits[i];
+                if (!spit || spit.detonated || !spit.controller || spit.controller.owner != owner ||
+                    !spit.controller.teamFilter || spit.controller.teamFilter.teamIndex != team)
+                    continue;
+                if (spit.IsWithinRadius(position, radiusSqr))
+                    spit.Detonate();
+            }
+        }
+
+        bool IsWithinRadius(Vector3 position, float radiusSqr)
+        {
+            float nearestSqr = float.PositiveInfinity;
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                Collider collider = colliders[i];
+                if (!collider || !collider.enabled)
+                    continue;
+                Vector3 closest = collider.ClosestPoint(position);
+                nearestSqr = Mathf.Min(nearestSqr, (closest - position).sqrMagnitude);
+            }
+            if (float.IsPositiveInfinity(nearestSqr))
+                nearestSqr = (transform.position - position).sqrMagnitude;
+            return nearestSqr <= radiusSqr;
+        }
+    }
+}

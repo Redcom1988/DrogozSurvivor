@@ -1,0 +1,109 @@
+class TgDeviceForm_Thrust extends TgDeviceForm;
+
+var array<TgAnimNodeBlendByDrogozFlying> m_FlyingBlendList1P;
+var array<TgAnimNodeBlendByDrogozFlying> m_FlyingBlendList3P;
+
+function ClearAnimNodes(bool bIs3p)
+{
+	super.ClearAnimNodes(bIs3p);
+	((bIs3p) ? m_FlyingBlendList3P : m_FlyingBlendList1P).Length = 0;
+	//return;	
+}
+
+function CacheAnimNode(AnimNode Node, bool bIs3p)
+{
+	local TgAnimNodeBlendByDrogozFlying sAnimNode;
+
+	sAnimNode = TgAnimNodeBlendByDrogozFlying(Node);
+	// End:0x67
+	if(__NFUN_119__(sAnimNode, none))
+	{
+		// End:0x51
+		if(bIs3p)
+		{
+			m_FlyingBlendList3P.AddItem(sAnimNode);			
+		}
+		else
+		{
+			m_FlyingBlendList1P.AddItem(sAnimNode);
+		}
+	}
+	super.CacheAnimNode(Node, bIs3p);
+	//return;	
+}
+
+event StartFire(int nFireMode, optional float fRefireTime, optional Actor Target, optional int nAmmoRemaining)
+{
+	local int I;
+
+	super.StartFire(nFireMode, fRefireTime, Target, nAmmoRemaining);
+	I = 0;
+	J0x3C:
+
+	// End:0xA6 [Loop If]
+	if(__NFUN_150__(I, m_FlyingBlendList1P.Length))
+	{
+		// End:0x98
+		if(__NFUN_119__(m_FlyingBlendList1P[I], none))
+		{
+			m_FlyingBlendList1P[I].m_bInThrust = true;
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x3C;
+	}
+	I = 0;
+	J0xB1:
+
+	// End:0x11B [Loop If]
+	if(__NFUN_150__(I, m_FlyingBlendList3P.Length))
+	{
+		// End:0x10D
+		if(__NFUN_119__(m_FlyingBlendList3P[I], none))
+		{
+			m_FlyingBlendList3P[I].m_bInThrust = true;
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0xB1;
+	}
+	//return;	
+}
+
+event StopFire(int nFireModeNum)
+{
+	local int I;
+
+	super.StopFire(nFireModeNum);
+	I = 0;
+	J0x1E:
+
+	// End:0x88 [Loop If]
+	if(__NFUN_150__(I, m_FlyingBlendList1P.Length))
+	{
+		// End:0x7A
+		if(__NFUN_119__(m_FlyingBlendList1P[I], none))
+		{
+			m_FlyingBlendList1P[I].m_bInThrust = false;
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x1E;
+	}
+	I = 0;
+	J0x93:
+
+	// End:0xFD [Loop If]
+	if(__NFUN_150__(I, m_FlyingBlendList3P.Length))
+	{
+		// End:0xEF
+		if(__NFUN_119__(m_FlyingBlendList3P[I], none))
+		{
+			m_FlyingBlendList3P[I].m_bInThrust = false;
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x93;
+	}
+	//return;	
+}

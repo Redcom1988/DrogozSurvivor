@@ -1,0 +1,10 @@
+class TgDeviceFire_Salvo extends TgDeviceFire
+	native(ChampDrogoz);
+
+var TgDevice_DrogozInhand m_CachedDrogozInhand;
+
+// Export UTgDeviceFire_Salvo::execHasCachedDrogozInhand(FFrame&, void* const)
+native function bool HasCachedDrogozInhand();
+
+// Export UTgDeviceFire_Salvo::execGetPreHitDelay(FFrame&, void* const)
+native function float GetPreHitDelay();

@@ -1,0 +1,256 @@
+class TgProj_Loogie extends TgProj_Simulated
+	native(ChampDrogoz)
+	hidecategories(Navigation);
+
+var bool m_bWasExplodedByRocket;
+var bool m_bIgnoreRocketOwner;
+
+simulated function HideProjectile()
+{
+	super(TgProjectile).HideProjectile();
+	// End:0x67
+	if(__NFUN_119__(c_Mesh, none))
+	{
+		// End:0x67
+		if(m_bWasExplodedByRocket)
+		{
+			c_Mesh.FxActivateIndependant('Loogie_Explosion', 0, Location, Vector(Rotation));
+		}
+	}
+	//return;	
+}
+
+simulated function PlayAdditionalHitFX(Actor HitActor, Vector FXLocation, Vector HitNormal, Vector ProjDir, out array<ParticleSysParam> ExplosionParams)
+{
+	local TgSpecialFx HitWallFx;
+
+	// End:0xE2
+	if(__NFUN_119__(c_Mesh, none))
+	{
+		// End:0xE2
+		if(__NFUN_129__(m_bWasExplodedByRocket))
+		{
+			c_Mesh.FxActivateIndependant('Loogie_Impact', 0, Location, Vector(Rotation));
+			HitWallFx = TgSpecialFx(c_Mesh.FxGet('Loogie_Impact', 0));
+			// End:0xE2
+			if(__NFUN_119__(HitWallFx, none))
+			{
+				HitWallFx.SpawnDecalAt(FXLocation, __NFUN_211__(HitNormal));
+			}
+		}
+	}
+	//return;	
+}
+
+simulated event ScaleAbilityFX()
+{
+	local array<Object> FxList;
+	local TgSpecialFx Fx;
+	local editinline ParticleSystemComponent PSC;
+	local int I, J;
+	local float Radius;
+
+	Radius = __NFUN_172__(m_fProximityDistance, float(16));
+	// End:0x30B
+	if(__NFUN_130__(__NFUN_177__(Radius, 0.0000000), __NFUN_119__(c_Mesh, none)))
+	{
+		FxList = c_Mesh.FxGetAll('AlwaysOn', 0);
+		I = 0;
+		J0x7E:
+
+		// End:0x1A4 [Loop If]
+		if(__NFUN_150__(I, FxList.Length))
+		{
+			Fx = TgSpecialFx(FxList[I]);
+			// End:0x196
+			if(__NFUN_119__(Fx, none))
+			{
+				J = 0;
+				J0xD6:
+
+				// End:0x196 [Loop If]
+				if(__NFUN_150__(J, Fx.c_PSCList.Length))
+				{
+					PSC = Fx.c_PSCList[J].c_PSC;
+					// End:0x188
+					if(__NFUN_119__(PSC, none))
+					{
+						PSC.SetFloatParameter('DamageRadius', Radius);
+					}
+					__NFUN_165__(J);
+					// [Loop Continue]
+					goto J0xD6;
+				}
+			}
+			__NFUN_165__(I);
+			// [Loop Continue]
+			goto J0x7E;
+		}
+		FxList = c_Mesh.FxGetAll('Loogie_Explosion', 0);
+		I = 0;
+		J0x1E5:
+
+		// End:0x30B [Loop If]
+		if(__NFUN_150__(I, FxList.Length))
+		{
+			Fx = TgSpecialFx(FxList[I]);
+			// End:0x2FD
+			if(__NFUN_119__(Fx, none))
+			{
+				J = 0;
+				J0x23D:
+
+				// End:0x2FD [Loop If]
+				if(__NFUN_150__(J, Fx.c_PSCList.Length))
+				{
+					PSC = Fx.c_PSCList[J].c_PSC;
+					// End:0x2EF
+					if(__NFUN_119__(PSC, none))
+					{
+						PSC.SetFloatParameter('DamageRadius', Radius);
+					}
+					__NFUN_165__(J);
+					// [Loop Continue]
+					goto J0x23D;
+				}
+			}
+			__NFUN_165__(I);
+			// [Loop Continue]
+			goto J0x1E5;
+		}
+	}
+	//return;	
+}
+
+simulated event ProxyTouch(Actor Other, PrimitiveComponent OtherComp, Vector HitLocation, Vector HitNormal)
+{
+	local TgProj_DrogozRocket rocketProjectile;
+
+	// End:0x0F
+	if(m_bWasExplodedByRocket)
+	{
+		return;
+	}
+	// End:0x1B0
+	if(__NFUN_130__(__NFUN_130__(__NFUN_119__(Other, none), __NFUN_119__(Other.Owner, none)), __NFUN_129__(m_bHasExploded)))
+	{
+		// End:0x1B0
+		if(__NFUN_132__(Other.Owner.__NFUN_197__('TgProj_DrogozRocket'), Other.Owner.__NFUN_197__('TgDevice_DragonSlam')))
+		{
+			// End:0x1B0
+			if(__NFUN_132__(__NFUN_114__(Other.Owner.Instigator, Instigator), m_bIgnoreRocketOwner))
+			{
+				DetonateFromRocket(Other.Owner, HitLocation, HitNormal);
+				rocketProjectile = TgProj_DrogozRocket(Other.Owner);
+				// End:0x1B0
+				if(__NFUN_119__(rocketProjectile, none))
+				{
+					rocketProjectile.ShutDown();
+				}
+			}
+		}
+	}
+	super(TgProjectile).ProxyTouch(Other, OtherComp, HitLocation, HitNormal);
+	//return;	
+}
+
+simulated event ExplodeOnTarget(Actor Target, Vector HitLocation, Vector HitNormal)
+{
+	// End:0x3F
+	if(__NFUN_130__(m_bWasExplodedByRocket, __NFUN_119__(m_OwnerFireMode, none)))
+	{
+		m_OwnerFireMode.m_bIsAOE = true;
+	}
+	super.ExplodeOnTarget(Target, HitLocation, HitNormal);
+	// End:0xA3
+	if(__NFUN_130__(m_bWasExplodedByRocket, __NFUN_119__(m_OwnerFireMode, none)))
+	{
+		m_OwnerFireMode.m_bIsAOE = false;
+	}
+	//return;	
+}
+
+simulated function DetonateFromRocket(Actor Target, Vector HitLocation, Vector HitNormal)
+{
+	m_bFlashSpecialExplosion = true;
+	m_bWasExplodedByRocket = true;
+	ExplodeOnTarget(Target, HitLocation, HitNormal);
+	//return;	
+}
+
+simulated event ClientExplodeSpecial(Actor Target, Vector HitLocation, Vector HitNormal)
+{
+	local TgProj_DrogozRocket rocketProjectile;
+
+	m_bWasExplodedByRocket = true;
+	// End:0xB6
+	if(__NFUN_130__(__NFUN_154__(int(WorldInfo.NetMode), int(NM_Client)), __NFUN_119__(Target, none)))
+	{
+		rocketProjectile = TgProj_DrogozRocket(Target);
+		// End:0xB6
+		if(__NFUN_130__(__NFUN_119__(rocketProjectile, none), __NFUN_129__(rocketProjectile.m_bIsShutDown)))
+		{
+			rocketProjectile.ShutDown();
+		}
+	}
+	super.ClientExplodeSpecial(Target, HitLocation, HitNormal);
+	//return;	
+}
+
+event bool UseAOE()
+{
+	// End:0x12
+	if(m_bWasExplodedByRocket)
+	{
+		return true;		
+	}
+	else
+	{
+		return false;
+	}
+	//return ReturnValue;	
+}
+
+function bool ApplyTheHit(TgDeviceFire FireMode, ImpactInfo Impact, Actor DamageInstigator)
+{
+	local TgPawn_Drogoz drogozOwner;
+
+	// End:0xF0
+	if(m_bWasExplodedByRocket)
+	{
+		FireMode.ApplyHitSpecial(Impact.HitActor, Impact, 10693);
+		drogozOwner = TgPawn_Drogoz(r_Owner);
+		// End:0xEE
+		if(__NFUN_130__(__NFUN_119__(drogozOwner, none), drogozOwner.r_bCombustibleActive))
+		{
+			FireMode.ApplyHitSpecial(Impact.HitActor, Impact);
+		}
+		return true;
+	}
+	return FireMode.ApplyHit(Impact, DamageInstigator);
+	//return ReturnValue;	
+}
+
+defaultproperties
+{
+	m_fGravityScale=0.7000000
+	m_nShadowFXID=6883
+	// Reference: DynamicLightEnvironmentComponent'TgGame.Default__TgProj_Loogie.MyLightEnvironment'
+	// TemplateOwnerClass: none
+	// TemplateOwnerName: 'MyLightEnvironment'
+	// Archetype: DynamicLightEnvironmentComponent'TgGame.Default__TgProj_Simulated.MyLightEnvironment'
+	begin object name="MyLightEnvironment"
+	end object
+	LightEnvironment=MyLightEnvironment
+	// Reference: CylinderComponent'TgGame.Default__TgProj_Loogie.CollisionCylinder'
+	// TemplateOwnerClass: none
+	// TemplateOwnerName: 'CollisionCylinder'
+	// Archetype: CylinderComponent'TgGame.Default__TgProj_Simulated.CollisionCylinder'
+	begin object name="CollisionCylinder"
+		ReplacementPrimitive=none
+	end object
+	CylinderComponent=CollisionCylinder
+	Components=/* Array type was not detected. */
+	Physics=EPhysics.PHYS_Falling
+	CollisionComponent=CollisionCylinder
+}

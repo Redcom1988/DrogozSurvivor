@@ -1,0 +1,214 @@
+# Drogoz Survivor
+
+A work-in-progress fan port of Drogoz from Paladins to Risk of Rain 2.
+
+Dragon Punch is not implemented.
+
+## Requirements
+
+- Risk of Rain 2
+- BepInEx
+- R2API Core
+- R2API Prefab
+- R2API Language
+- R2API DamageType
+- R2API Networking
+
+All players in a network session must use the same mod version.
+
+## Current content
+
+- Animated low-poly Drogoz model with 74 animation clips and the attached rocket launcher.
+- Real Paladins body, head, wing, and weapon textures.
+- Fire Spit uses a transparent green-yellow amorphous blob with a pulsing and rotating visual.
+- Fire Spit uses extracted Paladins shoot, explosion, and impact audio.
+- Rocket Launcher uses extracted Paladins shoot, impact, and explosion audio.
+- Thrust and Salvo use extracted Paladins audio.
+- Walking uses Paladins footstep sounds. Booster uses the Paladins third-person flying loop.
+- Primary rockets use the RocketSurvivor-style rocket and trail.
+- The supplied official Paladins Drogoz thumbnail is used in character select and loadouts.
+- Real Paladins skill and talent icons are used.
+- Reign of Terror uses the supplied Paladins Rain of Fire talent icon.
+- The model is split into wings, body, and head renderers.
+- The loadout display uses the first idle pose and is grounded to the floor.
+- Model size is 100% bigger than the original model.
+- Rocket Launcher with 6 stocks.
+- Rocket damage: 340% for direct hits and splash.
+- Rocket splash radius: 8m.
+- Rocket splash uses gradual falloff. Splash keeps 50% damage at the edge.
+- Direct rocket hits keep full damage.
+- Fire interval: 0.85 seconds.
+- Full reload: 1.8 seconds.
+- Rocket-jump self-knockback: 600 force.
+- Rockets deal 25% self damage by default.
+- Booster flight with a fuel meter.
+- Booster keeps horizontal momentum while flying.
+- Booster adds controlled horizontal acceleration up to 24m/s, then only maintains speed.
+- Fuel refill starts 0.75 seconds after the last Booster use.
+- Fuel refill works in the air and is 1.5 times faster on the ground.
+- Thrust launches Drogoz up and forward.
+- Fire Spit direct hit: 60% damage and Mark.
+- Fire Spit projectile speed: 20m/s.
+- Mark gives 30% extra damage from the same Drogoz source for 4 seconds.
+- Fire Spit detonation: 360% damage in a 12m radius.
+- Fire Spit uses a custom Paladins-style explosion effect with an expanding blast flash.
+- Fire Spit splash uses gradual falloff. Splash keeps 50% damage at the edge.
+- Your rockets and Salvo rockets detonate nearby Fire Spit.
+- Each enemy hit by Fire Spit reduces Thrust cooldown by 1.5 seconds.
+- Salvo arms the rockets currently in the magazine. Press Primary to fire the armed barrage.
+- Salvo has a 20 second cooldown. Reload starts after the barrage.
+- Combustible applies vanilla Burn and strong upward knockback to Fire Spit detonations only.
+- Fusillade gives 25% extra direct rocket damage.
+- Wyrm Jets doubles Booster vertical speed and raises vertical acceleration by 57%.
+- Reign of Terror makes Salvo instant, refills 6 rockets, transforms Primary into a six-rocket barrage, and reduces Salvo cooldown by 5 seconds.
+- All four options are in the Talent row.
+- Custom Mark debuff.
+- Test console commands for Thrust refunds and Booster fuel.
+
+## Controls
+
+- Hold jump in the air to use Booster.
+- Release jump after fuel runs out before Booster can start again.
+- Fire Spit is consumed by a direct hit.
+- An untouched Fire Spit detonates after 5 seconds.
+
+## Test commands
+
+Enable cheats in the game console, then use:
+
+- `drogoz_thrust_refund [seconds]`
+- `drogoz_booster_fuel [percent]`
+
+Example:
+
+- `drogoz_thrust_refund 1.5`
+- `drogoz_booster_fuel 25`
+
+## Config defaults
+
+### Rocket Launcher
+
+| Setting | Default |
+| --- | --- |
+| Damage | 3.4 (340%) |
+| Radius | 8m |
+| Speed | 75m/s |
+| Force | 600 |
+| FireInterval | 0.85s |
+| ReloadDuration | 1.8s |
+| MaxStock | 6 |
+| SelfKnockback | 600 |
+| SelfKnockbackHorizontal | 1.15 |
+| SelfDamage | true |
+| SelfDamageMultiplier | 0.25 (25%) |
+| UseFalloff | true |
+
+### Body
+
+| Setting | Default |
+| --- | --- |
+| ModelScale | 2.0 |
+
+### Booster
+
+| Setting | Default |
+| --- | --- |
+| FuelCapacity | 100 |
+| FuelDrainRate | 32/s |
+| FuelRefillDelay | 0.75s |
+| FuelRefillRate | 40/s |
+| GroundRefillMultiplier | 1.5 |
+| AirRefillMultiplier | 1.0 |
+| LiftAcceleration | 58.5m/s² |
+| MaxLiftSpeed | 7m/s |
+| HorizontalAcceleration | 20m/s² |
+| MaxHorizontalSpeed | 24m/s |
+| ShowFuelHud | true |
+
+### Thrust
+
+| Setting | Default |
+| --- | --- |
+| Cooldown | 11s |
+| RefundPerEnemy | 1.5s |
+| UpwardVelocity | 22m/s |
+| ForwardVelocity | 6m/s |
+| Duration | 0.25s |
+
+### Fire Spit and Mark
+
+| Setting | Default |
+| --- | --- |
+| Cooldown | 8s |
+| DirectDamage | 0.6 (60%) |
+| DetonationDamage | 3.6 (360%) |
+| DetonationRadius | 12m |
+| UseFalloff | true |
+| Speed | 20m/s |
+| GravityScale | 0 (straight flight) |
+| HitboxScale | 2.5 |
+| VisualScale | 1.75 |
+| Lifetime | 5s |
+| Force | 600 |
+| CastDuration | 0.35s |
+| MarkDamageBonus | 0.3 (30%) |
+| MarkDuration | 4s |
+
+### Salvo
+
+| Setting | Default |
+| --- | --- |
+| Cooldown | 20s |
+| Damage | 1.0 (100%) |
+| ShotInterval | 0.08s |
+| ReloadDelay | 0.5s |
+| ShieldBonus | 1.0 (100% extra) |
+
+### Talents
+
+| Setting | Default |
+| --- | --- |
+| BurnStacks | 8 |
+| BurnDuration | 4s |
+| BurnDamageMultiplier | 0.25 |
+| KnockbackForce | 1200 |
+| DirectBonus | 0.25 (25%) |
+| AllowBothTalents | false |
+
+### Wyrm Jets
+
+| Setting | Default |
+| --- | --- |
+| VerticalSpeedMultiplier | 2.0 |
+| VerticalAccelerationMultiplier | 1.57 |
+
+### Reign of Terror
+
+| Setting | Default |
+| --- | --- |
+| Ammo | 6 |
+| CooldownReduction | 5s |
+
+## Work in progress
+
+- Full multiplayer and AI tests.
+- Final balance pass.
+- More Paladins value verification.
+
+## Asset folders
+
+- `Assets/`: final models, textures, icons, audio, and previews.
+- `Assets/Source/Paladins/`: original Source-engine files.
+- `ExtractedPaladins/`: raw package exports and intermediate files.
+- `DrogozSurvivorUnityProject/Assets/DrogozAssets/`: Unity import copies.
+
+`OriginalAsset` was moved to `Assets/Source/Paladins/`. It is source material only. The runtime mod does not load it directly.
+
+## Credits
+
+- Rocket projectile and self-knockback code adapted from RocketSurvivor by Moffein.
+- Drogoz and Paladins assets belong to Hi-Rez.
+- Fire Spit audio was extracted from the Paladins Wwise banks.
+- See `THIRD_PARTY_NOTICES.md` for the RocketSurvivor MIT notice.
+
+This is an unofficial fan project.

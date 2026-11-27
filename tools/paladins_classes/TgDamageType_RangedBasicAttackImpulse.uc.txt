@@ -1,0 +1,9 @@
+class TgDamageType_RangedBasicAttackImpulse extends TgDamageType;
+
+defaultproperties
+{
+	m_bMinImpulse=400.0000000
+	m_bMaxImpulse=600.0000000
+	m_bMinUpKick=300.0000000
+	m_bMaxUpKick=500.0000000
+}

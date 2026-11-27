@@ -1,0 +1,20 @@
+using R2API;
+
+namespace DrogozSurvivor.Modules
+{
+    internal static class DrogozDamageTypes
+    {
+        internal static DamageAPI.ModdedDamageType RocketSplash;
+        internal static DamageAPI.ModdedDamageType SalvoRocket;
+        internal static bool initialized;
+
+        internal static void Init()
+        {
+            if (initialized)
+                return;
+            RocketSplash = DamageAPI.ReserveDamageType();
+            SalvoRocket = DamageAPI.ReserveDamageType();
+            initialized = true;
+        }
+    }
+}

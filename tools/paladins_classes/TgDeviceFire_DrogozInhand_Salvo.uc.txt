@@ -1,0 +1,13 @@
+class TgDeviceFire_DrogozInhand_Salvo extends TgDeviceFire_DrogozInhand
+	native(ChampDrogoz);
+
+var TgDevice_DrogozInhand m_CachedDrogozInhand;
+
+// Export UTgDeviceFire_DrogozInhand_Salvo::execHasCachedDrogozInhand(FFrame&, void* const)
+native function bool HasCachedDrogozInhand();
+
+// Export UTgDeviceFire_DrogozInhand_Salvo::execGetBonusShieldDamagePerc(FFrame&, void* const)
+native function float GetBonusShieldDamagePerc();
+
+// Export UTgDeviceFire_DrogozInhand_Salvo::execGetPostHitDelay(FFrame&, void* const)
+native function float GetPostHitDelay();

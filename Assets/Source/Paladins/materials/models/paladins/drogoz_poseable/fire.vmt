@@ -1,0 +1,20 @@
+"VertexlitGeneric"
+{
+    "$basetexture" "models\Paladins\Drogoz\Jetpack Fire"               
+    //"$bumpmap" "models\Paladins\Drogoz\DrogozUnused"                
+    "$halflambert" "0"
+    "$phongfresnelranges"    "[0.3 0.5 0.7]"
+
+    "$PhongAlbedoTint" "1"
+
+    "$rimmask"    "1"
+    "$rimlight" "1"                                                
+    "$rimlightexponent" "5"                                        
+    "$rimlightboost" "1"    
+
+    "$phong"                "1"
+    "$phongexponent"            "15"
+    "$phongboost"            "0.5"
+    "$alphatest"  "1"
+    "$AmbientOcclusion" "0"
+}

@@ -1,0 +1,197 @@
+using BepInEx.Configuration;
+
+namespace DrogozSurvivor.Modules
+{
+    internal static class DrogozConfig
+    {
+        internal static ConfigEntry<float> RocketDamage;
+        internal static ConfigEntry<float> RocketRadius;
+        internal static ConfigEntry<float> RocketSpeed;
+        internal static ConfigEntry<float> RocketForce;
+        internal static ConfigEntry<float> RocketFireInterval;
+        internal static ConfigEntry<float> RocketReloadDuration;
+        internal static ConfigEntry<int> RocketMaxStock;
+        internal static ConfigEntry<float> RocketSelfKnockback;
+        internal static ConfigEntry<float> RocketSelfKnockbackHorizontal;
+        internal static ConfigEntry<bool> RocketSelfDamage;
+        internal static ConfigEntry<float> RocketSelfDamageMultiplier;
+        internal static ConfigEntry<bool> RocketUseFalloff;
+
+        internal static ConfigEntry<float> ModelScale;
+
+        internal static ConfigEntry<float> ThrustCooldown;
+        internal static ConfigEntry<float> ThrustRefundPerEnemy;
+        internal static ConfigEntry<float> ThrustUpwardVelocity;
+        internal static ConfigEntry<float> ThrustForwardVelocity;
+        internal static ConfigEntry<float> ThrustDuration;
+
+        internal static ConfigEntry<float> FireSpitCooldown;
+        internal static ConfigEntry<float> FireSpitDirectDamage;
+        internal static ConfigEntry<float> FireSpitDetonationDamage;
+        internal static ConfigEntry<float> FireSpitDetonationRadius;
+        internal static ConfigEntry<bool> FireSpitUseFalloff;
+        internal static ConfigEntry<float> FireSpitSpeed;
+        internal static ConfigEntry<float> FireSpitGravityScale;
+        internal static ConfigEntry<float> FireSpitHitboxScale;
+        internal static ConfigEntry<float> FireSpitVisualScale;
+        internal static ConfigEntry<float> FireSpitLifetime;
+        internal static ConfigEntry<float> FireSpitForce;
+        internal static ConfigEntry<float> FireSpitCastDuration;
+        internal static ConfigEntry<float> MarkDamageBonus;
+        internal static ConfigEntry<float> MarkDuration;
+
+        internal static ConfigEntry<float> SalvoCooldown;
+        internal static ConfigEntry<float> SalvoDamage;
+        internal static ConfigEntry<float> SalvoShotInterval;
+        internal static ConfigEntry<float> SalvoReloadDelay;
+        internal static ConfigEntry<float> SalvoShieldBonus;
+        internal static ConfigEntry<int> CombustibleBurnStacks;
+        internal static ConfigEntry<float> CombustibleBurnDuration;
+        internal static ConfigEntry<float> CombustibleBurnDamageMultiplier;
+        internal static ConfigEntry<float> CombustibleKnockbackForce;
+        internal static ConfigEntry<float> FusilladeDirectBonus;
+        internal static ConfigEntry<bool> AllowBothTalents;
+
+        internal static ConfigEntry<float> WyrmJetsVerticalSpeedMultiplier;
+        internal static ConfigEntry<float> WyrmJetsVerticalAccelerationMultiplier;
+        internal static ConfigEntry<int> ReignOfTerrorAmmo;
+        internal static ConfigEntry<float> ReignOfTerrorCooldownReduction;
+
+        internal static ConfigEntry<float> BoosterFuelCapacity;
+        internal static ConfigEntry<float> BoosterFuelDrainRate;
+        internal static ConfigEntry<float> BoosterFuelRefillDelay;
+        internal static ConfigEntry<float> BoosterFuelRefillRate;
+        internal static ConfigEntry<float> BoosterGroundRefillMultiplier;
+        internal static ConfigEntry<float> BoosterAirRefillMultiplier;
+        internal static ConfigEntry<float> BoosterLiftAcceleration;
+        internal static ConfigEntry<float> BoosterMaxLiftSpeed;
+        internal static ConfigEntry<float> BoosterHorizontalAcceleration;
+        internal static ConfigEntry<float> BoosterMaxHorizontalSpeed;
+        internal static ConfigEntry<bool> BoosterShowFuelHud;
+
+        internal static void Init()
+        {
+            RocketDamage = Config.BindAndOptions("RocketLauncher", "Damage", 3.4f,
+                "Rocket damage coefficient. 3.4 is 340%.");
+            RocketRadius = Config.BindAndOptions("RocketLauncher", "Radius", 8f,
+                "Rocket explosion radius in meters.");
+            RocketSpeed = Config.BindAndOptions("RocketLauncher", "Speed", 75f,
+                "Rocket forward speed in meters per second.");
+            RocketForce = Config.BindAndOptions("RocketLauncher", "Force", 600f,
+                "Rocket knockback force against enemies.");
+            RocketFireInterval = Config.BindAndOptions("RocketLauncher", "FireInterval", 0.85f,
+                "Seconds between rockets before attack speed.");
+            RocketReloadDuration = Config.BindAndOptions("RocketLauncher", "ReloadDuration", 1.8f,
+                "Seconds for a full reload before attack speed.");
+            RocketMaxStock = Config.BindAndOptions("RocketLauncher", "MaxStock", 6,
+                "Maximum Rocket Launcher stocks.");
+            RocketSelfKnockback = Config.BindAndOptions("RocketLauncher", "SelfKnockback", 600f,
+                "Rocket jump force applied to Drogoz.");
+            RocketSelfKnockbackHorizontal = Config.BindAndOptions("RocketLauncher", "SelfKnockbackHorizontal", 1.15f,
+                "Horizontal multiplier for Drogoz rocket jumps.");
+            RocketSelfDamage = Config.BindAndOptions("RocketLauncher", "SelfDamage", true,
+                "Allow rockets to damage Drogoz.");
+            RocketSelfDamageMultiplier = Config.BindAndOptions("RocketLauncher", "SelfDamageMultiplier", 0.25f,
+                "Fraction of rocket damage dealt to Drogoz. 0.25 is 25%.");
+            RocketUseFalloff = Config.BindAndOptions("RocketLauncher", "UseFalloff", true,
+                "Use gradual HalfLinear damage falloff for rocket splash.");
+
+            ModelScale = Config.BindAndOptions("Body", "ModelScale", 2f,
+                "Drogoz model size multiplier. 2 is 100% bigger than the original model.");
+
+            ThrustCooldown = Config.BindAndOptions("Thrust", "Cooldown", 11f,
+                "Seconds for Thrust cooldown.");
+            ThrustRefundPerEnemy = Config.BindAndOptions("Thrust", "RefundPerEnemy", 1.5f,
+                "Seconds removed from Thrust cooldown for each Fire Spit hit.");
+            ThrustUpwardVelocity = Config.BindAndOptions("Thrust", "UpwardVelocity", 22f,
+                "Minimum upward speed in meters per second.");
+            ThrustForwardVelocity = Config.BindAndOptions("Thrust", "ForwardVelocity", 6f,
+                "Forward speed in meters per second.");
+            ThrustDuration = Config.BindAndOptions("Thrust", "Duration", 0.25f,
+                "Seconds before Thrust returns to the main state.");
+
+            FireSpitCooldown = Config.BindAndOptions("FireSpit", "Cooldown", 8f,
+                "Seconds for Fire Spit cooldown.");
+            FireSpitDirectDamage = Config.BindAndOptions("FireSpit", "DirectDamage", 0.6f,
+                "Direct-hit damage coefficient. 0.6 is 60%.");
+            FireSpitDetonationDamage = Config.BindAndOptions("FireSpit", "DetonationDamage", 3.6f,
+                "Detonation damage coefficient. 3.6 is 360%.");
+            FireSpitDetonationRadius = Config.BindAndOptions("FireSpit", "DetonationRadius", 12f,
+                "Fire Spit detonation radius in meters.");
+            FireSpitUseFalloff = Config.BindAndOptions("FireSpit", "UseFalloff", true,
+                "Use gradual HalfLinear damage falloff for Fire Spit detonation.");
+            FireSpitSpeed = Config.BindAndOptions("FireSpit", "Speed", 20f,
+                "Fire Spit projectile speed in meters per second.");
+            FireSpitGravityScale = Config.BindAndOptions("FireSpit", "GravityScale", 0f,
+                "Fire Spit gravity scale. Default 0 keeps it straight. Paladins stores 0.7.");
+            FireSpitHitboxScale = Config.BindAndOptions("FireSpit", "HitboxScale", 2.5f,
+                "Fire Spit collider size multiplier.");
+            FireSpitVisualScale = Config.BindAndOptions("FireSpit", "VisualScale", 1.75f,
+                "Fire Spit model size multiplier.");
+            FireSpitLifetime = Config.BindAndOptions("FireSpit", "Lifetime", 5f,
+                "Seconds before an untouched Fire Spit detonates.");
+            FireSpitForce = Config.BindAndOptions("FireSpit", "Force", 600f,
+                "Fire Spit detonation force.");
+            FireSpitCastDuration = Config.BindAndOptions("FireSpit", "CastDuration", 0.35f,
+                "Fire Spit cast time in seconds before attack speed.");
+            MarkDamageBonus = Config.BindAndOptions("FireSpit", "MarkDamageBonus", 0.3f,
+                "Extra damage from the marked source while Mark is active. 0.3 is 30%.");
+            MarkDuration = Config.BindAndOptions("FireSpit", "MarkDuration", 4f,
+                "Mark duration in seconds.");
+
+            SalvoCooldown = Config.BindAndOptions("Salvo", "Cooldown", 20f,
+                "Seconds for Salvo cooldown.");
+            SalvoDamage = Config.BindAndOptions("Salvo", "Damage", 1f,
+                "Damage coefficient per Salvo rocket. 1 is 100%.");
+            SalvoShotInterval = Config.BindAndOptions("Salvo", "ShotInterval", 0.08f,
+                "Seconds between Salvo rockets.");
+            SalvoReloadDelay = Config.BindAndOptions("Salvo", "ReloadDelay", 0.5f,
+                "Seconds after the last Salvo rocket before reload starts.");
+            SalvoShieldBonus = Config.BindAndOptions("Salvo", "ShieldBonus", 1f,
+                "Extra Salvo damage against shielded targets. 1 is 100% extra. Set 0 to disable.");
+            CombustibleBurnStacks = Config.BindAndOptions("Combustible", "BurnStacks", 8,
+                "Number of vanilla Burn stacks applied per Fire Spit hit.");
+            CombustibleBurnDuration = Config.BindAndOptions("Combustible", "BurnDuration", 4f,
+                "Duration of each vanilla Burn stack in seconds.");
+            CombustibleBurnDamageMultiplier = Config.BindAndOptions("Combustible", "BurnDamageMultiplier", 0.25f,
+                "Vanilla Burn damage multiplier per stack.");
+            CombustibleKnockbackForce = Config.BindAndOptions("Combustible", "KnockbackForce", 1200f,
+                "Extra upward Fire Spit detonation knockback force.");
+            FusilladeDirectBonus = Config.BindAndOptions("Fusillade", "DirectBonus", 0.25f,
+                "Extra direct rocket damage. 0.25 is 25%.");
+            AllowBothTalents = Config.BindAndOptions("Talents", "AllowBothTalents", false,
+                "Allow Combustible and Fusillade effects at the same time for testing.");
+            WyrmJetsVerticalSpeedMultiplier = Config.BindAndOptions("WyrmJets", "VerticalSpeedMultiplier", 2f,
+                "Booster maximum vertical speed multiplier per Wyrm Jets stack.");
+            WyrmJetsVerticalAccelerationMultiplier = Config.BindAndOptions("WyrmJets", "VerticalAccelerationMultiplier", 1.57f,
+                "Booster vertical acceleration multiplier per Wyrm Jets stack.");
+            ReignOfTerrorAmmo = Config.BindAndOptions("ReignOfTerror", "Ammo", 6,
+                "Primary ammo granted when Reign of Terror starts Salvo mode.");
+            ReignOfTerrorCooldownReduction = Config.BindAndOptions("ReignOfTerror", "CooldownReduction", 5f,
+                "Seconds removed from Salvo cooldown per Reign of Terror stack.");
+
+            BoosterFuelCapacity = Config.BindAndOptions("Booster", "FuelCapacity", 100f,
+                "Maximum Booster fuel.");
+            BoosterFuelDrainRate = Config.BindAndOptions("Booster", "FuelDrainRate", 32f,
+                "Fuel used per second while flying.");
+            BoosterFuelRefillDelay = Config.BindAndOptions("Booster", "FuelRefillDelay", 0.75f,
+                "Seconds after the last fuel use before fuel refills.");
+            BoosterFuelRefillRate = Config.BindAndOptions("Booster", "FuelRefillRate", 40f,
+                "Fuel restored per second after the refill delay.");
+            BoosterGroundRefillMultiplier = Config.BindAndOptions("Booster", "GroundRefillMultiplier", 1.5f,
+                "Fuel refill speed multiplier while grounded.");
+            BoosterAirRefillMultiplier = Config.BindAndOptions("Booster", "AirRefillMultiplier", 1f,
+                "Fuel refill speed multiplier while in the air.");
+            BoosterLiftAcceleration = Config.BindAndOptions("Booster", "LiftAcceleration", 58.5f,
+                "Upward acceleration in meters per second squared.");
+            BoosterMaxLiftSpeed = Config.BindAndOptions("Booster", "MaxLiftSpeed", 7f,
+                "Maximum upward speed added by Booster.");
+            BoosterHorizontalAcceleration = Config.BindAndOptions("Booster", "HorizontalAcceleration", 20f,
+                "Horizontal acceleration while Booster is active. Speed is capped by MaxHorizontalSpeed.");
+            BoosterMaxHorizontalSpeed = Config.BindAndOptions("Booster", "MaxHorizontalSpeed", 24f,
+                "Maximum horizontal speed Booster can add. Existing momentum above this value is kept.");
+            BoosterShowFuelHud = Config.BindAndOptions("Booster", "ShowFuelHud", true,
+                "Show the local player Booster fuel meter.");
+        }
+    }
+}

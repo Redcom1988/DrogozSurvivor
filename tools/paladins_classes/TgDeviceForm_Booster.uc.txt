@@ -1,0 +1,119 @@
+class TgDeviceForm_Booster extends TgDeviceForm;
+
+var array<TgAnimNodeBlendByDrogozFlying> m_FlyingBlendList1P;
+var array<TgAnimNodeBlendByDrogozFlying> m_FlyingBlendList3P;
+
+function ClearAnimNodes(bool bIs3p)
+{
+	super.ClearAnimNodes(bIs3p);
+	((bIs3p) ? m_FlyingBlendList3P : m_FlyingBlendList1P).Length = 0;
+	//return;	
+}
+
+function CacheAnimNode(AnimNode Node, bool bIs3p)
+{
+	local TgAnimNodeBlendByDrogozFlying sAnimNode;
+
+	sAnimNode = TgAnimNodeBlendByDrogozFlying(Node);
+	// End:0x67
+	if(__NFUN_119__(sAnimNode, none))
+	{
+		// End:0x51
+		if(bIs3p)
+		{
+			m_FlyingBlendList3P.AddItem(sAnimNode);			
+		}
+		else
+		{
+			m_FlyingBlendList1P.AddItem(sAnimNode);
+		}
+	}
+	super.CacheAnimNode(Node, bIs3p);
+	//return;	
+}
+
+event StartFire(int nFireMode, optional float fRefireTime, optional Actor Target, optional int nAmmoRemaining)
+{
+	local int I;
+
+	super.StartFire(nFireMode, fRefireTime, Target, nAmmoRemaining);
+	I = 0;
+	J0x3C:
+
+	// End:0xA4 [Loop If]
+	if(__NFUN_150__(I, m_FlyingBlendList1P.Length))
+	{
+		// End:0x96
+		if(__NFUN_119__(m_FlyingBlendList1P[I], none))
+		{
+			m_FlyingBlendList1P[I].StartedBooster();
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x3C;
+	}
+	I = 0;
+	J0xAF:
+
+	// End:0x117 [Loop If]
+	if(__NFUN_150__(I, m_FlyingBlendList3P.Length))
+	{
+		// End:0x109
+		if(__NFUN_119__(m_FlyingBlendList3P[I], none))
+		{
+			m_FlyingBlendList3P[I].StartedBooster();
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0xAF;
+	}
+	// End:0x154
+	if(__NFUN_119__(c_Mesh, none))
+	{
+		c_Mesh.FxActivateGroup('Drogoz_Thruster', 0);
+	}
+	//return;	
+}
+
+event StopFire(int nFireModeNum)
+{
+	local int I;
+
+	super.StopFire(nFireModeNum);
+	I = 0;
+	J0x1E:
+
+	// End:0x86 [Loop If]
+	if(__NFUN_150__(I, m_FlyingBlendList1P.Length))
+	{
+		// End:0x78
+		if(__NFUN_119__(m_FlyingBlendList1P[I], none))
+		{
+			m_FlyingBlendList1P[I].StoppedBooster();
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x1E;
+	}
+	I = 0;
+	J0x91:
+
+	// End:0xF9 [Loop If]
+	if(__NFUN_150__(I, m_FlyingBlendList3P.Length))
+	{
+		// End:0xEB
+		if(__NFUN_119__(m_FlyingBlendList3P[I], none))
+		{
+			m_FlyingBlendList3P[I].StoppedBooster();
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x91;
+	}
+	// End:0x133
+	if(__NFUN_119__(c_Mesh, none))
+	{
+		c_Mesh.FxDeactivateGroup('Drogoz_Thruster', 0);
+	}
+	//return;	
+}

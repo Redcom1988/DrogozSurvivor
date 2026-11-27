@@ -1,0 +1,34 @@
+class TgDevice_Thrust extends TgDevice_Charge
+	native(ChampDrogoz)
+	hidecategories(Navigation);
+
+const DEVICE_ID_DROGOZ_THRUST = 13328;
+
+// Export UTgDevice_Thrust::execGetTargetingAim(FFrame&, void* const)
+native function GetTargetingAim(out AimData Aim);
+
+simulated event float GetChargeRange()
+{
+	local float upwardsDistUU, forwardsDistUU;
+
+	upwardsDistUU = __NFUN_171__(GetCurrentFire().GetCustomValue2(), float(16));
+	forwardsDistUU = __NFUN_171__(GetCurrentFire().GetCustomValue1(), float(16));
+	return __NFUN_193__(__NFUN_174__(__NFUN_171__(upwardsDistUU, upwardsDistUU), __NFUN_171__(forwardsDistUU, forwardsDistUU)));
+	//return ReturnValue;	
+}
+
+simulated function bool ShouldInterruptReloadOnFire()
+{
+	return false;
+	//return ReturnValue;	
+}
+
+defaultproperties
+{
+	m_bUsePhysFlying=true
+	m_bIgnoreMovementCorrection=true
+	m_bForce3PViewWhileFiring=false
+	m_AimAssistMagnetScale=(X=0.0000000,Y=0.0000000)
+	m_AimAssistTrackingScale=(X=0.0000000,Y=0.0000000)
+	m_nAimAssistPriorityWhileFiring=1000
+}

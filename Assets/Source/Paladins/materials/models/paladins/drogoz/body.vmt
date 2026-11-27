@@ -1,0 +1,28 @@
+"VertexlitGeneric"
+{
+    "$basetexture" "models\Paladins\Drogoz\Default"            
+    "$bumpmap" "models\Paladins\Drogoz\Bump"           
+    "$halflambert" "0"
+    "$phongfresnelranges"    "[0.3 0.5 0.7]"
+
+    "$PhongAlbedoTint" "1"
+
+    "$rimmask"    "1"
+    "$rimlight" "1"                                                
+    "$rimlightexponent" "5"                                        
+    "$rimlightboost" "1"    
+
+    "$phong"                "1"
+    "$phongexponent"            "15"
+    "$phongboost"            "0.5"
+    "$phong"                "1"
+    "$phongexponent"            "15"
+    "$phongboost"            "0.5"
+    "$selfillum"    "1"
+    "$selfillummaskscale" "1"
+    "$selfIllumFresnel"    "1"
+    "$selfIllumFresnelMinMaxExp"    "[1 1 1]" // RGB
+    "$selfillumtint"    "[15 0 5]" // RGB
+
+    "$selfillummask"    "models\Paladins\Drogoz\Body Glowing"
+}

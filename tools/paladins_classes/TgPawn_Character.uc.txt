@@ -1,0 +1,2525 @@
+class TgPawn_Character extends TgPawn_Biped
+	native(Pawns)
+	config(Game)
+	hidecategories(Navigation);
+
+const TGC_REMEMBER_PLAYER_ATTACKED_TIME = 2;
+const TGC_KILL_COMBO_MAX_TIME = 5;
+const TG_MAX_DISTANCE_FOR_SHARED_VISIBILITY_SQ = 2560000;
+const TG_HIT_INDICATOR_POINTS_TO_INSTIGATOR = 1;
+const TG_UPDATE_ALTITUDE_RTPC_DELAY = 0.5;
+const MAX_EQUIPPED_EMOTES = 4;
+const MAX_EQUIPPED_SPRAYS = 4;
+const NUM_ITEMS_STORE1 = 4;
+const NUM_ITEMS_STORE2 = 12;
+const TG_MAX_PLAYER_STUCK_BOMBS = 6;
+const TG_ROLE_DAMAGE = 10601;
+const TG_ROLE_FLANKER = 10541;
+const TG_ROLE_FRONTLINE = 10542;
+const TG_ROLE_SUPPORT = 15060;
+
+enum EArchetypes
+{
+	ARCHETYPE_TANK,                 // 0
+	ARCHETYPE_DAMAGE,               // 1
+	ARCHETYPE_SUPPORT,              // 2
+	ARCHETYPE_FLANK,                // 3
+	ARCHETYPE_MAX                   // 4
+};
+
+enum EUITargeters
+{
+	TARGETER_KINESSA,               // 0
+	TARGETER_TYRA,                  // 1
+	TARGETER_TORVALD_PROTECTION,    // 2
+	TARGETER_ORACLE,                // 3
+	TARGETER_ASTRO,                 // 4
+	TARGETER_YING_TELEPORT,         // 5
+	TARGETER_TORVALD_NULLIFY,       // 6
+	TARGETER_RIDER,                 // 7
+	TARGETER_VANGUARD_GRAB,         // 8
+	TARGETER_VANGUARD_ULT,          // 9
+	TARGETER_DRUID_LOCKON,          // 10
+	TARGETER_DRUID_FOXAGGRO,        // 11
+	TARGETER_CORVUS_MARK,           // 12
+	TARGETER_REI_LINK,              // 13
+	TARGETER_REI_LINKED,            // 14
+	TARGETER_YAGORATH_ULT,          // 15
+	TARGETER_SHADOW_TELEPORT,       // 16
+	TARGETER_SEVEN_ULT,             // 17
+	TARGETER_VAMPIRE_MARK,          // 18
+	TARGETER_VAMPIRE_MARKED,        // 19
+	TARGETER_KASUMI,                // 20
+	TARGETER_OMEN,                  // 21
+	TARGETER_MAX                    // 22
+};
+
+enum ForceFaceActorReason
+{
+	FFAR_Unknown,                   // 0
+	FFAR_Ability,                   // 1
+	FFAR_Tween,                     // 2
+	FFAR_Death,                     // 3
+	FFAR_Any,                       // 4
+	FFAR_MAX                        // 5
+};
+
+struct native WeaponDOF
+{
+	var bool IsActive;
+	var DOFAndBloomEffect.EDOFType DOFType;
+	var float Falloff;
+	var float BlurKernelSize;
+	var DOFEffect.EFocusType FocusType;
+	var float FocusInnerRadius;
+	var float FocusDistance;
+	var float MaxNearBlurAmount;
+	var float MinBlurAmount;
+	var float MaxFarBlurAmount;
+
+	structdefaultproperties
+	{
+		IsActive=false
+		DOFType=EDOFType.DOFType_SimpleDOF
+		Falloff=0.0000000
+		BlurKernelSize=0.0000000
+		FocusType=EFocusType.FOCUS_Distance
+		FocusInnerRadius=0.0000000
+		FocusDistance=0.0000000
+		MaxNearBlurAmount=0.0000000
+		MinBlurAmount=0.0000000
+		MaxFarBlurAmount=0.0000000
+	}
+};
+
+struct native ForceFaceTargetActor
+{
+	var Actor TargetActor;
+	var float HeightOffset;
+	var Quat InitialQuat;
+	var float InterpTime;
+	var float StartTime;
+	var float Duration;
+	var Object ForceRotationInstigator;
+	var name ViewSocketName;
+	var Rotator rLastForcedViewRot;
+	var TgPawn_Character.ForceFaceActorReason eReason;
+
+	structdefaultproperties
+	{
+		TargetActor=none
+		HeightOffset=0.0000000
+		InitialQuat=(X=0.0000000,Y=0.0000000,Z=0.0000000,W=0.0000000)
+		InterpTime=0.0000000
+		StartTime=0.0000000
+		Duration=0.0000000
+		ForceRotationInstigator=none
+		ViewSocketName="None"
+		rLastForcedViewRot=(Pitch=0,Yaw=0,Roll=0)
+		eReason=ForceFaceActorReason.FFAR_Unknown
+	}
+};
+
+struct native TeleportParams
+{
+	var Vector vTargetLocation;
+	var Rotator rTargetRotation;
+	var bool bPlayFx;
+	var bool bDoBackTrace;
+	var Vector vBackTraceDir;
+	var float fBackTraceIncrement;
+	var float fBackTraceMaxDist;
+	var bool bLookForGround;
+	var float fGroundSearchHeight;
+	var float fGroundSearchRayRadius;
+	var bool bCheckLineOfSight;
+	var float fMovementCorrectionDisableTime;
+	var int nTeleportEnterState;
+	var int nTeleportExitState;
+	var bool bFakeTeleport;
+
+	structdefaultproperties
+	{
+		vTargetLocation=(X=0.0000000,Y=0.0000000,Z=0.0000000)
+		rTargetRotation=(Pitch=0,Yaw=0,Roll=0)
+		bPlayFx=false
+		bDoBackTrace=false
+		vBackTraceDir=(X=0.0000000,Y=0.0000000,Z=0.0000000)
+		fBackTraceIncrement=0.0000000
+		fBackTraceMaxDist=0.0000000
+		bLookForGround=false
+		fGroundSearchHeight=0.0000000
+		fGroundSearchRayRadius=0.0000000
+		bCheckLineOfSight=false
+		fMovementCorrectionDisableTime=0.0000000
+		nTeleportEnterState=0
+		nTeleportExitState=0
+		bFakeTeleport=false
+	}
+};
+
+var bool c_bUpdatePlayerStatUI;
+var bool m_bInHandFiring;
+var bool r_bNearCapturePoint;
+var bool r_bNearPayload;
+var bool r_bNearSiegeMonster;
+var bool r_bVisibleToEnemies;
+var bool s_bAmmoReloadCheat;
+var bool s_bAutomountProtection;
+var bool m_bRecalcMoveSpeed;
+var bool m_bAttemptingAirJump;
+var bool m_bDelayingStopSpecialJumpFx;
+var bool m_bPendingBounce;
+var bool s_bInitiatingJoin;
+var bool r_bJoinForceView;
+var bool c_bInterpolatingFOV;
+var const bool s_bReplicateInhandAmmo;
+var bool m_bPendingPawnModScan;
+var bool m_bInSpawnRoom;
+var bool c_bShouldTickThisFrame;
+var bool r_bCanChangeLoadout;
+var transient float m_fLastCapturePointReclaimedTime;
+var float m_fMinReclaimPointTime;
+var float c_fUpdateAltitudeRTPCDelay;
+var transient float m_fInHandStartFireTime;
+var transient float m_fInHandStopFireTime;
+var float m_fWallDamagePercent;
+var float m_fSiegeDamagePercent;
+var repnotify float r_fZoomAmt;
+var repnotify byte r_nCriticalHit;
+var() float m_fMountZoomOverride;
+var TgDeploy_BombKingStickyBomb r_StuckBombs[6];
+var int m_nCharacterRole;
+var() export editinline TgCustomCharacterComponent m_CustomCharacterComponent;
+var() export editinline PrimitiveComponent m_MountedCollisionComponent;
+var() export editinline PrimitiveComponent m_MeshEncompassingCollisionComponent;
+var array<TgDeviceInterface_MoveSpeedMultiplier> m_CachedMoveSpeedModDevices;
+var array<TgDeviceInterface_AccelMultiplier> m_CachedAccelModDevices;
+var array<TgDeviceInterface_DeployMod> m_CachedDeployModDevices;
+var int m_nAirJumps;
+var(Blades) float m_fAirJumpZSpeed;
+var Vector m_vBounceVelocity;
+var TgPawn_Character m_JoinTargetLocal;
+var TgPawn_Character m_JoinSourceLocal;
+var repnotify TgPawn_Character r_JoinTarget;
+var Vector r_vJoinSourceLocation;
+var Vector r_vJoinTargetLocation;
+var float r_fJoinTweenDuration;
+var float c_fFOVInterpStartTimestamp;
+var float c_fFOVInterpStartValue;
+var float c_fFOVInterpEndTimestamp;
+var float c_fLastAppliedFOV;
+var repnotify TgPawn_Character r_JoinSource;
+var array<ForceFaceTargetActor> m_ForceFaceActors;
+var float m_fForceFaceRotationTime;
+var Rotator m_rForcedRotation;
+var float m_fForceFaceRotationRate;
+var repnotify int r_nInHandCurrentAmmo;
+var repnotify int r_nInHandMaxAmmo;
+var int s_nOppressorMineStackCount;
+var float c_fTickCatchup;
+var float m_fEmoteMoveSpeedCeiling;
+var init int r_nEquippedEmotes[4];
+var init int r_nEquippedSprays[4];
+var int m_DefaultFlankItemStore1Items[4];
+var int m_DefaultFlankItemStore2Items[12];
+var int m_DefaultTankItemStore1Items[4];
+var int m_DefaultTankItemStore2Items[12];
+var int m_DefaultDamageItemStore1Items[4];
+var int m_DefaultDamageItemStore2Items[12];
+var int m_DefaultSupportItemStore1Items[4];
+var int m_DefaultSupportItemStore2Items[12];
+var int m_OverrideItemStore1Items[4];
+var int m_OverrideItemStore2Items[12];
+var() WeaponDOF m_CurrentDOFSettings;
+var float m_fOverriddenFOV;
+var TgCollisionProxy_Capture s_pCaptureProxy;
+var const float fMatchPrepareAnnouncer;
+var const float fMatchPrepareAnnouncerTDM;
+
+replication
+{
+	// Pos:0x000
+	if(bNetDirty)
+		r_JoinSource, r_JoinTarget, 
+		r_bJoinForceView, r_bNearCapturePoint, 
+		r_bNearPayload, r_bVisibleToEnemies, 
+		r_fJoinTweenDuration, r_vJoinSourceLocation, 
+		r_vJoinTargetLocation;
+
+	// Pos:0x00A
+	if(__NFUN_130__(bNetDirty, __NFUN_132__(__NFUN_132__(__NFUN_129__(bNetOwner), bDemoRecording), bNetTimelapse)))
+		r_fZoomAmt, r_nInHandCurrentAmmo, 
+		r_nInHandMaxAmmo;
+
+	// Pos:0x043
+	if(__NFUN_130__(__NFUN_154__(int(Role), int(ROLE_Authority)), bNetDirty))
+		r_StuckBombs, r_nCriticalHit, 
+		r_nEquippedEmotes, r_nEquippedSprays;
+
+	// Pos:0x063
+	if(__NFUN_130__(__NFUN_130__(__NFUN_154__(int(Role), int(ROLE_Authority)), bNetDirty), bNetOwner))
+		r_bCanChangeLoadout;
+}
+
+// Export UTgPawn_Character::execApplyPawnSetup(FFrame&, void* const)
+native function bool ApplyPawnSetup();
+
+// Export UTgPawn_Character::execSetSpawnMana(FFrame&, void* const)
+native function SetSpawnMana();
+
+// Export UTgPawn_Character::execLoadDisconnectedPlayerState(FFrame&, void* const)
+native function LoadDisconnectedPlayerState();
+
+// Export UTgPawn_Character::execOnHealingWell(FFrame&, void* const)
+native function OnHealingWell(bool bTouched);
+
+// Export UTgPawn_Character::execAddEmote(FFrame&, void* const)
+native function AddEmote(int nSlot, int nDeviceId);
+
+// Export UTgPawn_Character::execAddSpray(FFrame&, void* const)
+native function AddSpray(int nSlot, int nDeviceId);
+
+// Export UTgPawn_Character::execApplyItemEffects(FFrame&, void* const)
+native function bool ApplyItemEffects(TgInventoryObject pItem, bool bRemove);
+
+// Export UTgPawn_Character::execOnPawnDied(FFrame&, void* const)
+native function OnPawnDied();
+
+// Export UTgPawn_Character::execSpawnGuard(FFrame&, void* const)
+native function SpawnGuard();
+
+// Export UTgPawn_Character::execPlayMatchStartCue(FFrame&, void* const)
+native function PlayMatchStartCue();
+
+// Export UTgPawn_Character::execTankRequestsHelp(FFrame&, void* const)
+native function TankRequestsHelp();
+
+// Export UTgPawn_Character::execCheckWaitForTeam(FFrame&, void* const)
+native function CheckWaitForTeam();
+
+// Export UTgPawn_Character::execGlobalOnPlayerDied(FFrame&, void* const)
+native function GlobalOnPlayerDied(TgPawn_Character Player);
+
+// Export UTgPawn_Character::execPawnOnDamaged(FFrame&, void* const)
+native function PawnOnDamaged(out OnDamagedParams Params);
+
+// Export UTgPawn_Character::execPawnOnHealed(FFrame&, void* const)
+native function PawnOnHealed(out OnHealedParams Params);
+
+// Export UTgPawn_Character::execPawnOnKilled(FFrame&, void* const)
+native function PawnOnKilled(Actor pVictim);
+
+// Export UTgPawn_Character::execPawnOnAssisted(FFrame&, void* const)
+native function PawnOnAssisted(Actor pVictim, Actor pKiller);
+
+// Export UTgPawn_Character::execPawnOnKilledGlobal(FFrame&, void* const)
+native function PawnOnKilledGlobal(Actor Victim, Actor Killer, array<TgRepInfo_Player> AssistingPlayers);
+
+// Export UTgPawn_Character::execPawnOnRevive(FFrame&, void* const)
+native function PawnOnRevive();
+
+// Export UTgPawn_Character::execPawnOnEnterCombat(FFrame&, void* const)
+native function PawnOnEnterCombat();
+
+// Export UTgPawn_Character::execPawnOnExitCombat(FFrame&, void* const)
+native function PawnOnExitCombat();
+
+// Export UTgPawn_Character::execPawnOnGetHealthNugget(FFrame&, void* const)
+native function PawnOnGetHealthNugget(TgDeploy_HealthNugget nugget);
+
+// Export UTgPawn_Character::execPawnOnEnterCapturePoint(FFrame&, void* const)
+native function PawnOnEnterCapturePoint(TgChaosCapturePoint CapturePoint);
+
+// Export UTgPawn_Character::execPawnOnLeaveCapturePoint(FFrame&, void* const)
+native function PawnOnLeaveCapturePoint(TgChaosCapturePoint CapturePoint);
+
+// Export UTgPawn_Character::execPawnOnTeleported(FFrame&, void* const)
+native function PawnOnTeleported(TgSpawnTeleporterEntrance From, TgSpawnTeleporterExit To, Vector OriginalPawnLocation);
+
+// Export UTgPawn_Character::execDeviceOnStartBuildup(FFrame&, void* const)
+native function DeviceOnStartBuildup(TgDevice Dev);
+
+// Export UTgPawn_Character::execDeviceOnStopBuildup(FFrame&, void* const)
+native function DeviceOnStopBuildup(TgDevice Dev, optional bool WasInterrupted = false);
+
+// Export UTgPawn_Character::execDeviceOnFire(FFrame&, void* const)
+native function DeviceOnFire(TgDevice Dev);
+
+// Export UTgPawn_Character::execProjectileOnFire(FFrame&, void* const)
+native function ProjectileOnFire(TgProjectile Proj);
+
+// Export UTgPawn_Character::execDeviceOnStartFire(FFrame&, void* const)
+native function DeviceOnStartFire(TgDevice Dev);
+
+// Export UTgPawn_Character::execDeviceOnStopFire(FFrame&, void* const)
+native function DeviceOnStopFire(TgDevice Dev, optional bool WasInterrupted = false);
+
+// Export UTgPawn_Character::execDeviceOnTargetHit(FFrame&, void* const)
+native function DeviceOnTargetHit(TgDevice Dev, const out ImpactInfo Impact);
+
+// Export UTgPawn_Character::execDeviceOnTargetHitSpecial(FFrame&, void* const)
+native function DeviceOnTargetHitSpecial(TgDevice Dev, const out ImpactInfo Impact, int nHitSpecialSituationalType);
+
+// Export UTgPawn_Character::execDeviceOnTargetDamaged(FFrame&, void* const)
+native function DeviceOnTargetDamaged(out OnDamagedParams Params);
+
+// Export UTgPawn_Character::execDeviceOnTargetHealed(FFrame&, void* const)
+native function DeviceOnTargetHealed(out OnHealedParams Params);
+
+// Export UTgPawn_Character::execDeviceOnTargetKilled(FFrame&, void* const)
+native function DeviceOnTargetKilled(TgDevice Dev, const out ImpactInfo Impact, float fDamage);
+
+// Export UTgPawn_Character::execDeviceOnReload(FFrame&, void* const)
+native function DeviceOnReload(TgDevice Dev);
+
+// Export UTgPawn_Character::execDeviceOnMiss(FFrame&, void* const)
+native function DeviceOnMiss(TgDevice Dev);
+
+// Export UTgPawn_Character::execDeviceAdjustDamage(FFrame&, void* const)
+native function DeviceAdjustDamage(out AdjustDamageParams Params, out float fDamage);
+
+// Export UTgPawn_Character::execDeviceAdjustHeal(FFrame&, void* const)
+native function DeviceAdjustHeal(const out AdjustHealParams Params, out float fHeal);
+
+// Export UTgPawn_Character::execDropHealthNugget(FFrame&, void* const)
+native function DropHealthNugget(optional Vector SpawnVelocity, optional float fHealOverride = -1.0000000, optional float fHoTOverride = -1.0000000);
+
+// Export UTgPawn_Character::execDropHealthNuggetTeamOnly(FFrame&, void* const)
+native function DropHealthNuggetTeamOnly(int nTaskForce, optional Vector SpawnVelocity, optional float fHealOverride = -1.0000000, optional float fHoTOverride = -1.0000000);
+
+// Export UTgPawn_Character::execUpdateAltitudeRTPC(FFrame&, void* const)
+native function UpdateAltitudeRTPC();
+
+// Export UTgPawn_Character::execGetJumpSpeedMultiplier(FFrame&, void* const)
+native function float GetJumpSpeedMultiplier();
+
+// Export UTgPawn_Character::execGetDeviceMoveSpeedMultiplier(FFrame&, void* const)
+native function float GetDeviceMoveSpeedMultiplier(bool bUpdateSavedMove);
+
+// Export UTgPawn_Character::execGetDiminishedGroundSpeed(FFrame&, void* const)
+native function float GetDiminishedGroundSpeed();
+
+// Export UTgPawn_Character::execGetGroundSpeed(FFrame&, void* const)
+native function float GetGroundSpeed();
+
+// Export UTgPawn_Character::execGetBaseSpeed(FFrame&, void* const)
+native function float GetBaseSpeed();
+
+// Export UTgPawn_Character::execOverrideDistanceFadeRange(FFrame&, void* const)
+native function bool OverrideDistanceFadeRange();
+
+// Export UTgPawn_Character::execGetDefaultHeadMeshId(FFrame&, void* const)
+native function int GetDefaultHeadMeshId();
+
+// Export UTgPawn_Character::execGetRole(FFrame&, void* const)
+native function int GetRole();
+
+// Export UTgPawn_Character::execGetArchetypeBotId(FFrame&, void* const)
+native function int GetArchetypeBotId();
+
+// Export UTgPawn_Character::execTakeHealthDamage(FFrame&, void* const)
+native function TakeHealthDamage(float fDamage, Controller InstigatedBy, Class<DamageType> DamageType, ImpactInfo Impact, ExtraDamageInfo ExtraInfo, optional Actor DamageCauser);
+
+// Export UTgPawn_Character::execQueueBounce(FFrame&, void* const)
+native function QueueBounce(const out Vector vBounceVelocity);
+
+// Export UTgPawn_Character::execUpdateMountMeshCollision(FFrame&, void* const)
+native simulated function UpdateMountMeshCollision(int nMeshId);
+
+// Export UTgPawn_Character::execPlay3dSprayFx(FFrame&, void* const)
+native function Play3dSprayFx(int nSlot);
+
+// Export UTgPawn_Character::execInvokeRewind(FFrame&, void* const)
+native function InvokeRewind(float fDuration, float fRate, float fDelay, bool bIsBuff);
+
+// Export UTgPawn_Character::execAddRequiredPawnMods(FFrame&, void* const)
+native function bool AddRequiredPawnMods();
+
+// Export UTgPawn_Character::execHasForcedRotation(FFrame&, void* const)
+native function bool HasForcedRotation(optional TgPawn_Character.ForceFaceActorReason eReason = 4);
+
+// Export UTgPawn_Character::execIsJoined(FFrame&, void* const)
+native function bool IsJoined();
+
+event PlaybackRewind(float fDuration, float fRate, float fDelay, bool bIsBuff)
+{
+	InvokeRewind(fDuration, fRate, fDelay, bIsBuff);
+	// End:0x88
+	if(__NFUN_130__(__NFUN_154__(int(Role), int(ROLE_Authority)), __NFUN_154__(int(RemoteRole), int(ROLE_AutonomousProxy))))
+	{
+		ClientPlaybackRewind(fDuration, fRate, fDelay, bIsBuff);
+	}
+	//return;	
+}
+
+reliable client simulated function ClientPlaybackRewind(float fDuration, float fRate, float fDelay, bool bIsBuff)
+{
+	InvokeRewind(fDuration, fRate, fDelay, bIsBuff);
+	//return;	
+}
+
+simulated function PostBeginPlay()
+{
+	CollisionChanged();
+	super.PostBeginPlay();
+	// End:0x51
+	if(__NFUN_119__(c_LocalPC, none))
+	{
+		c_LocalPC.CheckHealthFX(1.0000000, 1.0000000, 0.0000000);
+	}
+	//return;	
+}
+
+simulated function PrepareIntro()
+{
+	local TgAnimNodeBlendByIntroduction AnimNodeIterator;
+
+	super(TgPawn).PrepareIntro();
+	// End:0x41
+	foreach m_AnimNodeBlendByIntroductions(AnimNodeIterator)
+	{
+		AnimNodeIterator.PrepareIntroduction();		
+	}	
+	Mesh.ForceSkelUpdate();
+	//return;	
+}
+
+simulated function PlayIntroAnims()
+{
+	local TgAnimNodeBlendByIntroduction AnimNodeIterator;
+
+	// End:0x37
+	foreach m_AnimNodeBlendByIntroductions(AnimNodeIterator)
+	{
+		AnimNodeIterator.PlayIntroduction();		
+	}	
+	//return;	
+}
+
+simulated function PlaySpawnFx()
+{
+	local float fMatchPrepareDelay;
+
+	super(TgPawn).PlaySpawnFx();
+	fMatchPrepareDelay = fMatchPrepareAnnouncer;
+	// End:0x5D
+	if(__NFUN_119__(TgGame_Paladins_TeamDeathMatch(WorldInfo.Game), none))
+	{
+		fMatchPrepareDelay = fMatchPrepareAnnouncerTDM;
+	}
+	__NFUN_280__(fMatchPrepareDelay, false, 'PlayAnnouncerMatchStartCue');
+	//return;	
+}
+
+simulated function PlayAnnouncerMatchStartCue()
+{
+	// End:0x22
+	if(__NFUN_119__(TgPlayerController(Controller), none))
+	{
+		PlayMatchStartCue();
+	}
+	//return;	
+}
+
+event TakeDamage(int Damage, Controller InstigatedBy, Vector HitLocation, Vector Momentum, Class<DamageType> DamageType, optional TraceHitInfo HitInfo, optional Actor DamageCauser)
+{
+	local TgPawn attackerPawn, PetPawn;
+
+	super(TgPawn).TakeDamage(Damage, InstigatedBy, HitLocation, Momentum, DamageType, HitInfo, DamageCauser);
+	// End:0x197
+	if(__NFUN_129__(__NFUN_258__(DamageType, Class'TgGame.TgDamageType_AbilityCost')))
+	{
+		// End:0x197
+		if(__NFUN_119__(InstigatedBy, none))
+		{
+			attackerPawn = TgPawn(InstigatedBy.Pawn);
+			// End:0x104
+			if(__NFUN_119__(attackerPawn.r_Owner, none))
+			{
+				PetPawn = attackerPawn;
+				attackerPawn = attackerPawn.r_Owner;
+			}
+			// End:0x197
+			if(__NFUN_130__(__NFUN_119__(attackerPawn, none), attackerPawn.__NFUN_197__('TgPawn_Character')))
+			{
+				attackerPawn.__NFUN_280__(2.0000000, false, 'RememberPlayerAttackerExpired');
+				// End:0x197
+				if(__NFUN_119__(PetPawn, none))
+				{
+					PetPawn.__NFUN_280__(2.0000000, false, 'RememberPlayerAttackerExpired');
+				}
+			}
+		}
+	}
+	//return;	
+}
+
+function ResetKillCombo()
+{
+	s_nKillCombo = 0;
+	//return;	
+}
+
+simulated function CharacterPawnControllerSet()
+{
+	RecalculateMaterial(IsFriendlyWithLocalPawn());
+	c_bUpdatePlayerStatUI = true;
+	//return;	
+}
+
+simulated function OnRespawn()
+{
+	super(TgPawn).OnRespawn();
+	s_nOppressorMineStackCount = 0;
+	SpawnGuard();
+	ResetCooldownsOnRespawn();
+	// End:0x58
+	if(__NFUN_119__(s_pCaptureProxy, none))
+	{
+		s_pCaptureProxy.SetCaptureEnabled(true);
+	}
+	//return;	
+}
+
+simulated event bool PostPawnSetup()
+{
+	local bool Success;
+	local TgRepInfo_Game GRI;
+
+	Success = super(TgPawn).PostPawnSetup();
+	// End:0x2C
+	if(Success)
+	{
+		SpawnGuard();
+	}
+	GRI = TgRepInfo_Game(WorldInfo.GRI);
+	// End:0x98
+	if(__NFUN_119__(GRI, none))
+	{
+		// End:0x98
+		if(GRI.r_bShowHeadMesh)
+		{
+			ShowHeadMesh();
+		}
+	}
+	m_bPendingPawnModScan = true;
+	// End:0xD3
+	if(__NFUN_119__(s_pCaptureProxy, none))
+	{
+		s_pCaptureProxy.SetCaptureEnabled(true);
+	}
+	return Success;
+	//return ReturnValue;	
+}
+
+// Export UTgPawn_Character::execPostPawnSetupServer(FFrame&, void* const)
+native function PostPawnSetupServer();
+
+simulated function ShowHeadMesh()
+{
+	// End:0x2B
+	if(__NFUN_154__(int(WorldInfo.NetMode), int(NM_DedicatedServer)))
+	{
+		return;
+	}
+	// End:0x5F
+	if(__NFUN_130__(__NFUN_154__(c_nCurrentHeadMeshID, 0), __NFUN_154__(r_nHeadMeshOverride, 0)))
+	{
+		c_nCurrentHeadMeshID = GetDefaultHeadMeshId();
+	}
+	// End:0x2A1
+	if(__NFUN_132__(__NFUN_132__(__NFUN_132__(__NFUN_114__(m_HeadMesh, none), __NFUN_155__(c_nCurrentHeadMeshID, r_nHeadMeshOverride)), __NFUN_119__(m_HeadMesh.ParentAnimComponent, Mesh)), __NFUN_114__(m_HeadMesh.SkeletalMesh, none)))
+	{
+		// End:0x11D
+		if(__NFUN_119__(m_HeadMesh, none))
+		{
+			DetachComponent(m_HeadMesh);
+			m_HeadMesh.SetParentAnimComponent(none);
+		}
+		// End:0x13F
+		if(__NFUN_155__(r_nHeadMeshOverride, 0))
+		{
+			c_nCurrentHeadMeshID = r_nHeadMeshOverride;
+		}
+		// End:0x29E
+		if(__NFUN_151__(c_nCurrentHeadMeshID, 0))
+		{
+			m_HeadMesh = new (self) Class'TgGame.TgSkeletalMeshComponent';
+			m_HeadMesh.SetLightEnvironment(LightEnvironment);
+			CreateMeshComponent(c_nCurrentHeadMeshID, m_HeadMesh, false);
+			// End:0x200
+			if(__NFUN_114__(m_HeadMesh.SkeletalMesh, none))
+			{
+				c_nCurrentHeadMeshID = GetDefaultHeadMeshId();
+				CreateMeshComponent(c_nCurrentHeadMeshID, m_HeadMesh, false);
+			}
+			AttachComponent(m_HeadMesh);
+			m_HeadMesh.SetParentAnimComponent(Mesh);
+			m_HeadMesh.SetShadowParent(Mesh);
+			m_HeadSilhouetteIndex = InitializeSilhouetteComponent(m_HeadMesh);
+			m_HeadOverlayIndex = InitializeOverlayMeshComponent(m_HeadMesh, false);
+		}		
+	}
+	//return;	
+}
+
+simulated function HideHeadMesh()
+{
+	// End:0x2B
+	if(__NFUN_154__(int(WorldInfo.NetMode), int(NM_DedicatedServer)))
+	{
+		return;
+	}
+	// End:0xE0
+	if(__NFUN_119__(m_HeadMesh, none))
+	{
+		logr(__NFUN_168__(__NFUN_168__(__NFUN_168__("Hide Head Mesh ", string(m_HeadMesh.Name)), ", "), string(m_HeadMesh.bAttached)));
+		// End:0xD5
+		if(m_HeadMesh.bAttached)
+		{
+			DetachComponent(m_HeadMesh);
+		}
+		m_HeadMesh = none;
+	}
+	/* Statement decompilation error: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+		
+	*/
+
+	// End:0x280
+	/*@Error*/
+	logr(__NFUN_168__(__NFUN_168__(__NFUN_168__("Detaching Head Silouette ", string(m_HeadSilhouetteIndex)), ", Array Length: "), string(m_SilhouetteInfos.Length)));
+	/* Statement decompilation error: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+		
+	*/
+
+	/*@Error*/
+}
+
+simulated event ReceivedPropValues()
+{
+	// End:0x1B
+	if(__NFUN_119__(Controller, none))
+	{
+		c_bUpdatePlayerStatUI = true;
+	}
+	//return;	
+}
+
+simulated function bool IsViewPawn()
+{
+	local TgPlayerController PC;
+
+	PC = TgPlayerController(GetALocalPlayerController());
+	// End:0x55
+	if(__NFUN_130__(__NFUN_119__(PC, none), __NFUN_114__(self, PC.GetTgPawn())))
+	{
+		return true;
+	}
+	return false;
+	//return ReturnValue;	
+}
+
+simulated event ReplicatedEvent(name VarName)
+{
+	local TgPlayerController TgPC;
+
+	switch(VarName)
+	{
+		// End:0xC4
+		case 'r_eTweenState':
+			// End:0x73
+			if(__NFUN_154__(int(r_eTweenState), int(6)))
+			{
+				StartPullToGrabTransition(r_GrabSource, r_GrabAttachSocket, r_fPhysTweenSpeed, r_fGrabDuration,, false,, r_bCanShootWhileGrabbed);
+				return;				
+			}
+			else
+			{
+				// End:0xC4
+				if(__NFUN_154__(int(r_eTweenState), int(7)))
+				{
+					StartPullToGrabTransition(r_GrabSource, r_GrabAttachSocket, r_fPhysTweenSpeed, r_fGrabDuration,, true,, r_bCanShootWhileGrabbed);
+					return;
+				}
+			}
+		// End:0x144
+		case 'r_nCriticalHit':
+			// End:0x141
+			if(__NFUN_129__(__NFUN_132__(c_bJustStartedTimelapsePlayback, c_bJustEndedTimelapsePlayback)))
+			{
+				TgPC = TgPlayerController(GetALocalPlayerController());
+				// End:0x141
+				if(__NFUN_130__(__NFUN_119__(TgPC, none), __NFUN_114__(TgPC.GetTgPawn(), self)))
+				{
+				}
+			}
+			// End:0x2D7
+			break;
+		// End:0x166
+		case 'r_fZoomAmt':
+			SetWeaponZoom(r_fZoomAmt);
+			// End:0x2D7
+			break;
+		// End:0x17F
+		case 'Controller':
+			CharacterPawnControllerSet();
+			// End:0x2D7
+			break;
+		// End:0x198
+		case 'r_CurrentPropValues':
+			SyncMana();
+			// End:0x2D7
+			break;
+		// End:0x1B1
+		case 'r_nHeadMeshOverride':
+			ShowHeadMesh();
+			// End:0x2D7
+			break;
+		// End:0x1DE
+		case 'r_JoinTarget':
+			// End:0x1DB
+			if(__NFUN_150__(int(Role), int(ROLE_Authority)))
+			{
+				ClientJoinToTarget();
+			}
+			// End:0x2D7
+			break;
+		// End:0x20B
+		case 'r_JoinSource':
+			// End:0x208
+			if(__NFUN_150__(int(Role), int(ROLE_Authority)))
+			{
+				UpdateJoinSourceLocal();
+			}
+			// End:0x2D7
+			break;
+		// End:0x2BB
+		case 'r_nInHandCurrentAmmo':
+			TgPC = TgPlayerController(GetALocalPlayerController());
+			// End:0x2BB
+			if(__NFUN_130__(__NFUN_119__(TgPC, none), __NFUN_114__(TgPC.GetTgPawn(), self)))
+			{
+				TgPC.NotifyUpdatedInhandAmmoCount(r_nInHandCurrentAmmo, GetDeviceByEqPoint(1), r_EquipDeviceInfo[1].nDeviceId);
+			}
+		// End:0x2D4
+		case 'r_nInHandMaxAmmo':
+			OnInhandAmmoCountUpdated();
+			// End:0x2D7
+			break;
+		// End:0xFFFF
+		default:
+			break;
+	}
+	super(TgPawn).ReplicatedEvent(VarName);
+	//return;	
+}
+
+simulated function RescanPawnMods()
+{
+	m_bPendingPawnModScan = true;
+	//return;	
+}
+
+simulated function Tick(float DeltaSeconds)
+{
+	local TgRepInfo_Game chaosGRI;
+	local TgDevice inhandDevice, inhand;
+
+	super(TgPawn).Tick(DeltaSeconds);
+	// End:0x4E
+	if(__NFUN_130__(m_bPendingPawnModScan, AddRequiredPawnMods()))
+	{
+		m_bPendingPawnModScan = false;
+		__NFUN_280__(2.0000000, false, 'RescanPawnMods');
+	}
+	// End:0xDB
+	if(__NFUN_155__(int(WorldInfo.NetMode), int(NM_DedicatedServer)))
+	{
+		__NFUN_185__(c_fUpdateAltitudeRTPCDelay, DeltaSeconds);
+		// End:0xB8
+		if(__NFUN_178__(c_fUpdateAltitudeRTPCDelay, 0.0000000))
+		{
+			UpdateAltitudeRTPC();
+			__NFUN_184__(c_fUpdateAltitudeRTPCDelay, 0.5000000);
+		}
+		// End:0xDB
+		if(c_bUpdatePlayerStatUI)
+		{
+			UpdatePlayerStatUI();
+			c_bUpdatePlayerStatUI = false;
+		}
+	}
+	// End:0x327
+	if(__NFUN_154__(int(Role), int(ROLE_Authority)))
+	{
+		CheckWaitForTeam();
+		chaosGRI = TgRepInfo_Game(WorldInfo.GRI);
+		// End:0x290
+		if(__NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_119__(chaosGRI, none), __NFUN_119__(chaosGRI.r_LanePusher, none)), __NFUN_119__(chaosGRI.r_AttackingTaskForce, none)), chaosGRI.r_LanePusher.IsAliveAndWell()))
+		{
+			// End:0x28D
+			if(__NFUN_154__(int(chaosGRI.r_AttackingTaskForce.r_nTaskForce), int(GetTaskForceNumber())))
+			{
+				// End:0x274
+				if(__NFUN_178__(__NFUN_228__(__NFUN_216__(Location, chaosGRI.r_LanePusher.Location)), __NFUN_194__(__NFUN_171__(40.0000000, float(16)))))
+				{
+					// End:0x271
+					if(__NFUN_129__(r_bNearSiegeMonster))
+					{
+						r_bNearSiegeMonster = true;
+					}					
+				}
+				else
+				{
+					// End:0x28D
+					if(r_bNearSiegeMonster)
+					{
+						r_bNearSiegeMonster = false;
+					}
+				}
+			}			
+		}
+		else
+		{
+			// End:0x2A9
+			if(r_bNearSiegeMonster)
+			{
+				r_bNearSiegeMonster = false;
+			}
+		}
+		inhandDevice = GetDeviceByEqPoint(1);
+		// End:0x327
+		if(__NFUN_130__(__NFUN_119__(inhandDevice, none), inhandDevice.IsFiring()))
+		{
+			// End:0x327
+			if(r_bNearCapturePoint)
+			{
+				RequestEmote(39);
+				// End:0x327
+				if(__NFUN_154__(m_nArchetype, 0))
+				{
+					TankRequestsHelp();
+				}
+			}
+		}
+	}
+	// End:0x35D
+	if(__NFUN_154__(int(Physics), int(1)))
+	{
+		m_nAirJumps = 0;
+		// End:0x35D
+		if(m_bDelayingStopSpecialJumpFx)
+		{
+			StopSpecialJumpFx();
+		}
+	}
+	// End:0x473
+	if(__NFUN_130__(__NFUN_151__(int(Role), int(ROLE_SimulatedProxy)), s_bReplicateInhandAmmo))
+	{
+		inhand = self.GetDeviceByEqPoint(1);
+		// End:0x473
+		if(__NFUN_119__(inhand, none))
+		{
+			// End:0x473
+			if(__NFUN_132__(__NFUN_155__(r_nInHandCurrentAmmo, inhand.GetCurrentAmmoAmount()), __NFUN_155__(r_nInHandMaxAmmo, inhand.r_nMaxAmmoClipCount)))
+			{
+				r_nInHandCurrentAmmo = inhand.GetCurrentAmmoAmount();
+				r_nInHandMaxAmmo = inhand.r_nMaxAmmoClipCount;
+				bNetDirty = true;
+				OnInhandAmmoCountUpdated();
+			}
+		}
+	}
+	TickAchievements(DeltaSeconds);
+	//return;	
+}
+
+// Export UTgPawn_Character::execTickAchievements(FFrame&, void* const)
+native function TickAchievements(float fDelta);
+
+simulated function OnInhandAmmoCountUpdated()
+{
+	local TgDeviceForm_Inhand inhandDeviceForm;
+
+	inhandDeviceForm = TgDeviceForm_Inhand(c_EquipForm[1]);
+	// End:0x5E
+	if(__NFUN_119__(inhandDeviceForm, none))
+	{
+		inhandDeviceForm.OnAmmoCountUpdated(r_nInHandCurrentAmmo, r_nInHandMaxAmmo);
+	}
+	//return;	
+}
+
+function PossessedBy(Controller C, bool bVehicleTransition)
+{
+	super(TgPawn).PossessedBy(C, bVehicleTransition);
+	NotifyTeamChanged();
+	LoadDisconnectedPlayerState();
+	// End:0x88
+	if(__NFUN_130__(__NFUN_155__(int(WorldInfo.NetMode), int(NM_DedicatedServer)), C.IsLocalPlayerController()))
+	{
+		CharacterPawnControllerSet();
+	}
+	m_bPendingPawnModScan = true;
+	//return;	
+}
+
+event bool Died(Controller Killer, Class<DamageType> dmgType, Vector HitLocation)
+{
+	local int I, CapturePointTaskForce;
+	local TgRepInfo_Game GRI;
+	local TgCapturePoint CapturePoint;
+	local TgPawn_Character TgPCharacter;
+	local bool retValue;
+
+	GRI = TgRepInfo_Game(WorldInfo.GRI);
+	// End:0x221
+	if(__NFUN_130__(__NFUN_119__(GRI, none), __NFUN_151__(GRI.m_CPRIArray.Length, 0)))
+	{
+		I = 0;
+		J0x72:
+
+		// End:0x221 [Loop If]
+		if(__NFUN_150__(I, GRI.m_CPRIArray.Length))
+		{
+			CapturePoint = GRI.m_CPRIArray[I].r_OwningCapturePoint;
+			CapturePointTaskForce = GRI.m_CPRIArray[I].r_nControlledByTaskForce;
+			// End:0x213
+			if(__NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_119__(CapturePoint, none), __NFUN_151__(CapturePointTaskForce, 0)), __NFUN_155__(CapturePointTaskForce, int(GetTaskForceNumber()))), __NFUN_178__(VSizeSq2D(__NFUN_216__(CapturePoint.Location, Location)), 2560000.0000000)), __NFUN_151__(CapturePoint.m_CurrentBotSpawners[__NFUN_147__(CapturePointTaskForce, 1)].nCurrentCount, 0)))
+			{
+				CapturePoint.OnNearbyEnemyPlayerDied(self);
+				// [Explicit Break]
+				goto J0x221;
+			}
+			__NFUN_165__(I);
+			// [Loop Continue]
+			goto J0x72;
+		}
+	}
+	J0x221:
+
+	retValue = super(TgPawn).Died(Killer, dmgType, HitLocation);
+	// End:0x303
+	if(__NFUN_154__(int(Role), int(ROLE_Authority)))
+	{
+		// End:0x303
+		if(__NFUN_154__(r_nPhysicalType, 10034))
+		{
+			// End:0x302
+			foreach WorldInfo.AllPawns(Class'TgGame.TgPawn_Character', TgPCharacter)
+			{
+				// End:0x301
+				if(__NFUN_130__(__NFUN_119__(TgPCharacter, none), TgPCharacter.IsAliveAndWell()))
+				{
+					TgPCharacter.GlobalOnPlayerDied(self);
+				}				
+			}			
+		}
+	}
+	return retValue;
+	//return ReturnValue;	
+}
+
+simulated exec function ComposeCharacter(optional int Idx = -1, optional int MeshAsmId = -1)
+{
+	// End:0xBF
+	if(__NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_119__(m_CustomCharacterComponent, none), __NFUN_151__(Idx, -1)), __NFUN_151__(MeshAsmId, -1)), __NFUN_150__(Idx, m_CustomCharacterComponent.m_CompositeParts.Length)))
+	{
+		m_CustomCharacterComponent.m_CompositeParts[Idx].MeshAsmId = MeshAsmId;
+	}
+	m_CustomCharacterComponent.ComposeCharacter(Mesh);
+	//return;	
+}
+
+simulated event SetMountedCollision(bool IsActive)
+{
+	local int MeshId1P, MeshId3P;
+
+	// End:0xF4
+	if(__NFUN_119__(m_MountedCollisionComponent, none))
+	{
+		m_MountedCollisionComponent.SetTraceBlocking(IsActive, IsActive);
+		m_MountedCollisionComponent.SetActorCollision(IsActive, false);
+		m_bCanBeHeadShot = __NFUN_129__(IsActive);
+		// End:0xF4
+		if(IsActive)
+		{
+			Class'TgGame.TgWeaponMeshActor'.static.GetMeshAsmIds(r_EquipDeviceInfo[23].nDeviceId, MeshId1P, MeshId3P);
+			UpdateMountMeshCollision(MeshId3P);
+		}
+	}
+	//return;	
+}
+
+simulated function GetCameraZoomOverride(out float fZoom, out float fZoomDuration)
+{
+	super(TgPawn).GetCameraZoomOverride(fZoom, fZoomDuration);
+	fZoomDuration = m_fZoomDurationOverride;
+	// End:0x53
+	if(__NFUN_181__(m_fZoomDistOverride, float(0)))
+	{
+		fZoom = m_fZoomDistOverride;
+	}
+	// End:0x74
+	if(IsMounted())
+	{
+		__NFUN_182__(fZoom, m_fMountZoomOverride);
+	}
+	// End:0xCB
+	if(__NFUN_154__(int(r_eGrabState), int(4)))
+	{
+		// End:0xCB
+		if(__NFUN_130__(__NFUN_119__(r_GrabSource, none), r_GrabSource.__NFUN_197__('TgPawn_Yagorath')))
+		{
+			fZoomDuration = 0.2000000;
+		}
+	}
+	//return;	
+}
+
+simulated function bool AllowRagdoll()
+{
+	return __NFUN_129__(TgPlayerController(GetALocalPlayerController()).AllowRagdoll());
+	//return ReturnValue;	
+}
+
+event Touch(Actor Other, PrimitiveComponent OtherComp, Vector HitLocation, Vector HitNormal)
+{
+	local TgChaosCapturePoint CapturePoint;
+	local TgPlayerController TgPC;
+	local KActor TouchedKActor;
+	local TgPawn_Character TouchedCharacter;
+
+	super(TgPawn).Touch(Other, OtherComp, HitLocation, HitNormal);
+	// End:0xF1
+	if(__NFUN_130__(__NFUN_119__(r_EffectManager, none), __NFUN_151__(r_EffectManager.s_ActivePlayerKnockbackHits.Length, 0)))
+	{
+		TouchedCharacter = TgPawn_Character(Other);
+		// End:0xF1
+		if(__NFUN_130__(__NFUN_119__(TouchedCharacter, none), __NFUN_154__(m_nPendingPlayerKnockbackHitPawnIds.Find(TouchedCharacter.r_nPawnId), -1)))
+		{
+			m_nPendingPlayerKnockbackHitPawnIds.AddItem(TouchedCharacter.r_nPawnId);
+		}
+	}
+	TouchedKActor = KActor(Other);
+	// End:0x13B
+	if(__NFUN_119__(TouchedKActor, none))
+	{
+		TouchedKActor.ClientTouchEffects();
+	}
+	CapturePoint = TgChaosCapturePoint(Other);
+	// End:0x213
+	if(__NFUN_130__(__NFUN_119__(CapturePoint, none), __NFUN_154__(int(CapturePoint.r_eStatus), int(1))))
+	{
+		TgPC = TgPlayerController(Controller);
+		// End:0x213
+		if(__NFUN_130__(__NFUN_119__(TgPC, none), TgPC.IsTimerActive('SpawnPathfinder')))
+		{
+			TgPC.ClearTimer('SpawnPathfinder');
+		}
+	}
+	//return;	
+}
+
+simulated event ForceUpdateAmmoAnim()
+{
+	local int I;
+	local TgRepInfo_Player PRI;
+
+	PRI = GetPRI();
+	// End:0x25
+	if(__NFUN_114__(PRI, none))
+	{
+		return;
+	}
+	// End:0x7A
+	if(__NFUN_154__(int(Role), int(ROLE_Authority)))
+	{
+		__NFUN_139__(PRI.r_nFlashUpdateAmmo);
+		PRI.bNetDirty = true;
+	}
+	I = 0;
+	J0x85:
+
+	// End:0x10E [Loop If]
+	if(__NFUN_150__(I, 49))
+	{
+		// End:0x100
+		if(__NFUN_119__(c_EquipForm[I], none))
+		{
+			c_EquipForm[I].SetAmmoBlendNodesAmount(PRI.r_PlayerDeviceAmmo[I]);
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x85;
+	}
+	//return;	
+}
+
+simulated function SetWeaponZoom(optional float fZoomAmt = 0.0000000)
+{
+	r_fZoomAmt = fZoomAmt;
+	bNetDirty = true;
+	UpdateWeaponZoomEffects(r_fZoomAmt);
+	//return;	
+}
+
+simulated function UpdateWeaponZoomEffects(optional float fZoomAmt = 0.0000000)
+{
+	local TgPlayerController TgPC;
+
+	TgPC = TgPlayerController(GetALocalPlayerController());
+	// End:0xED
+	if(__NFUN_130__(__NFUN_119__(TgPC, none), __NFUN_114__(TgPC.GetViewTarget(), self)))
+	{
+		// End:0xB4
+		if(__NFUN_177__(fZoomAmt, 0.0000000))
+		{
+			SetFOV(fZoomAmt);
+			// End:0xB1
+			if(__NFUN_119__(m_WeaponMesh, none))
+			{
+				m_WeaponMesh.SetFOVZoomed(true);
+			}			
+		}
+		else
+		{
+			ResetFOV();
+			// End:0xED
+			if(__NFUN_119__(m_WeaponMesh, none))
+			{
+				m_WeaponMesh.SetFOVZoomed(false);
+			}
+		}
+	}
+	//return;	
+}
+
+simulated function OnStartTimelapseNewDeviceState()
+{
+	local int I;
+
+	super(TgPawn).OnStartTimelapseNewDeviceState();
+	I = 1;
+	J0x15:
+
+	// End:0x10C [Loop If]
+	if(__NFUN_150__(I, 49))
+	{
+		// End:0xFE
+		if(__NFUN_119__(c_EquipForm[I], none))
+		{
+			// End:0xFE
+			if(c_EquipForm[I].__NFUN_197__('TgDeviceForm_ToggleWithLockout'))
+			{
+				// End:0xB6
+				if(__NFUN_154__(int(r_ReplicatedDeviceState[I]), int(1)))
+				{
+					c_EquipForm[I].Generic2();					
+				}
+				else
+				{
+					// End:0xFE
+					if(__NFUN_154__(int(r_ReplicatedDeviceState[I]), int(0)))
+					{
+						c_EquipForm[I].Generic1();
+					}
+				}
+			}
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x15;
+	}
+	//return;	
+}
+
+simulated event PreTimeLapse(bool bPlayOfTheGame)
+{
+	super(TgPawn).PreTimeLapse(bPlayOfTheGame);
+	SetWeaponZoom(r_fZoomAmt);
+	OnStartTimelapseNewDeviceState();
+	//return;	
+}
+
+simulated event OnBecameSpectatorViewTarget()
+{
+	super(TgPawn).OnBecameSpectatorViewTarget();
+	UpdateWeaponZoomEffects(r_fZoomAmt);
+	OnStartTimelapseNewDeviceState();
+	//return;	
+}
+
+simulated event OnCeaseSpectatorViewTarget()
+{
+	super(TgPawn).OnCeaseSpectatorViewTarget();
+	UpdateWeaponZoomEffects(0.0000000);
+	//return;	
+}
+
+event RemoveStickyBombs()
+{
+	local int X;
+
+	// End:0x7F
+	if(__NFUN_154__(int(Role), int(ROLE_Authority)))
+	{
+		X = 0;
+		J0x1F:
+
+		// End:0x7F [Loop If]
+		if(__NFUN_150__(X, 6))
+		{
+			// End:0x71
+			if(__NFUN_119__(r_StuckBombs[X], none))
+			{
+				r_StuckBombs[X].DetachFromPlayer();
+			}
+			__NFUN_165__(X);
+			// [Loop Continue]
+			goto J0x1F;
+		}
+	}
+	//return;	
+}
+
+event StartAutomountProtectionTimer()
+{
+	local bool bInItemShop;
+	local TgItemShopVolume ItemShop;
+
+	bInItemShop = false;
+	// End:0x58
+	foreach __NFUN_304__(Class'TgGame.TgItemShopVolume', ItemShop)
+	{
+		// End:0x57
+		if(ItemShop.Encompasses(self))
+		{
+			bInItemShop = true;
+			// End:0x58
+			break;
+		}		
+	}	
+	// End:0x87
+	if(__NFUN_129__(bInItemShop))
+	{
+		s_bAutomountProtection = true;
+		__NFUN_280__(5.0000000, false, 'AutomountProtectionTimer');
+	}
+	//return;	
+}
+
+function AutomountProtectionTimer()
+{
+	s_bAutomountProtection = false;
+	//return;	
+}
+
+function bool CannotJumpNow()
+{
+	local bool oldIgnorePhysCheck, bCannotJump;
+
+	oldIgnorePhysCheck = m_bIgnorePhysCheckForJump;
+	m_bIgnorePhysCheckForJump = CanAirJump();
+	bCannotJump = super(TgPawn).CannotJumpNow();
+	m_bIgnorePhysCheckForJump = oldIgnorePhysCheck;
+	return bCannotJump;
+	//return ReturnValue;	
+}
+
+function bool CheckPhysicsStateForJumping()
+{
+	return __NFUN_132__(super(TgPawn).CheckPhysicsStateForJumping(), CanAirJump());
+	//return ReturnValue;	
+}
+
+function bool CanAirJump()
+{
+	return __NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_154__(int(Physics), int(2)), __NFUN_150__(m_nAirJumps, GetNumAirJumps())), __NFUN_129__(IsMounted())), __NFUN_154__(int(r_CurrentPolymorph), int(0)));
+	//return ReturnValue;	
+}
+
+function bool DoJump(bool bUpdating, optional float JumpZSpeed = 0.0000000)
+{
+	local TgRepInfo_Game GRI;
+	local bool bJumpSuccessful, oldAllowHigherWallJumping, oldIgnorePhysCheckForJump;
+	local float fJumpSpeed;
+
+	fJumpSpeed = JumpZSpeed;
+	oldAllowHigherWallJumping = m_bAllowHigherWallJumping;
+	oldIgnorePhysCheckForJump = m_bIgnorePhysCheckForJump;
+	// End:0xA9
+	if(CanAirJump())
+	{
+		// End:0x77
+		if(__NFUN_177__(m_fAirJumpZSpeed, float(0)))
+		{
+			fJumpSpeed = m_fAirJumpZSpeed;
+		}
+		m_bAllowHigherWallJumping = false;
+		m_bIgnorePhysCheckForJump = true;
+		m_bAttemptingAirJump = true;
+		InterruptLift();		
+	}
+	else
+	{
+		m_bAttemptingAirJump = false;
+	}
+	GRI = TgRepInfo_Game(WorldInfo.GRI);
+	// End:0x11B
+	if(__NFUN_130__(__NFUN_119__(GRI, none), GRI.r_bDisablePlayerMovement))
+	{
+		return false;
+	}
+	bJumpSuccessful = super(TgPawn).DoJump(bUpdating, fJumpSpeed);
+	// End:0x180
+	if(bJumpSuccessful)
+	{
+		r_bIsJumping = true;
+		m_bIgnorePhysCheckForJump = false;
+		// End:0x180
+		if(m_bAttemptingAirJump)
+		{
+			__NFUN_165__(m_nAirJumps);
+		}
+	}
+	m_bAllowHigherWallJumping = oldAllowHigherWallJumping;
+	m_bIgnorePhysCheckForJump = oldIgnorePhysCheckForJump;
+	return bJumpSuccessful;
+	//return ReturnValue;	
+}
+
+simulated function FlashJumpEffects()
+{
+	// End:0x20
+	if(m_bAttemptingAirJump)
+	{
+		FlashPlaySpecialEffect(7);		
+	}
+	else
+	{
+		super(TgPawn).FlashJumpEffects();
+	}
+	//return;	
+}
+
+simulated event StopSpecialJumpFx()
+{
+	// End:0x2D
+	if(__NFUN_154__(int(Physics), int(1)))
+	{
+		m_bDelayingStopSpecialJumpFx = false;
+		super(TgPawn).StopSpecialJumpFx();		
+	}
+	else
+	{
+		m_bDelayingStopSpecialJumpFx = true;
+	}
+	//return;	
+}
+
+simulated event int GetNumAirJumps()
+{
+	return 0;
+	//return ReturnValue;	
+}
+
+simulated function bool CanAddForcedViewTarget()
+{
+	return __NFUN_119__(Controller, none);
+	//return ReturnValue;	
+}
+
+reliable client simulated function ClientAddForcedViewTarget(Actor TargetActor, float InterpTime, float Duration, Object ForceRotationInstigator, optional float HeightOffset = 0.0000000, optional name nmSocketName, optional TgPawn_Character.ForceFaceActorReason eReason = 0)
+{
+	// End:0x82
+	if(__NFUN_154__(int(WorldInfo.NetMode), int(NM_Client)))
+	{
+		AddForcedViewTarget(TargetActor, InterpTime, Duration, ForceRotationInstigator, HeightOffset, nmSocketName, eReason);
+	}
+	//return;	
+}
+
+simulated event AddForcedViewTarget(Actor TargetActor, float InterpTime, float Duration, Object ForceRotationInstigator, optional float HeightOffset = 0.0000000, optional name nmSocketName, optional TgPawn_Character.ForceFaceActorReason eReason = 0)
+{
+	local ForceFaceTargetActor newForcedTarget;
+
+	// End:0x82
+	if(__NFUN_154__(int(WorldInfo.NetMode), int(NM_DedicatedServer)))
+	{
+		ClientAddForcedViewTarget(TargetActor, InterpTime, Duration, ForceRotationInstigator, HeightOffset, nmSocketName, eReason);
+	}
+	// End:0x93
+	if(__NFUN_129__(CanAddForcedViewTarget()))
+	{
+		return;
+	}
+	ClearOldForcedViewTargets();
+	// End:0x2C7
+	if(__NFUN_130__(__NFUN_119__(TargetActor, none), __NFUN_119__(Controller, none)))
+	{
+		newForcedTarget.TargetActor = TargetActor;
+		newForcedTarget.HeightOffset = HeightOffset;
+		newForcedTarget.InitialQuat = QuatFromRotator(Controller.Rotation);
+		newForcedTarget.rLastForcedViewRot = Controller.Rotation;
+		newForcedTarget.InterpTime = InterpTime;
+		newForcedTarget.StartTime = Controller.WorldInfo.TimeSeconds;
+		Duration = __NFUN_245__(0.0000000, Duration);
+		newForcedTarget.Duration = Duration;
+		newForcedTarget.ForceRotationInstigator = ForceRotationInstigator;
+		newForcedTarget.ViewSocketName = nmSocketName;
+		newForcedTarget.eReason = eReason;
+		m_ForceFaceActors.AddItem(newForcedTarget);
+	}
+	//return;	
+}
+
+reliable client simulated function ClientRemoveForcedViewTarget(Object ForceRotationInstigator)
+{
+	// End:0x3C
+	if(__NFUN_154__(int(WorldInfo.NetMode), int(NM_Client)))
+	{
+		RemoveForcedViewTarget(ForceRotationInstigator);
+	}
+	//return;	
+}
+
+reliable client simulated function ClientRemoveForcedViewTargetsByReason(TgPawn_Character.ForceFaceActorReason eReason)
+{
+	// End:0x3C
+	if(__NFUN_154__(int(WorldInfo.NetMode), int(NM_Client)))
+	{
+		RemoveForcedViewTargetsByReason(eReason);
+	}
+	//return;	
+}
+
+simulated event RemoveForcedViewTargetsByReason(TgPawn_Character.ForceFaceActorReason eReason)
+{
+	local int I;
+
+	// End:0x3C
+	if(__NFUN_154__(int(WorldInfo.NetMode), int(NM_DedicatedServer)))
+	{
+		ClientRemoveForcedViewTargetsByReason(eReason);
+	}
+	I = __NFUN_147__(m_ForceFaceActors.Length, 1);
+	J0x53:
+
+	// End:0xD3 [Loop If]
+	if(__NFUN_153__(I, 0))
+	{
+		// End:0xC5
+		if(__NFUN_132__(__NFUN_154__(int(eReason), int(4)), __NFUN_154__(int(m_ForceFaceActors[I].eReason), int(eReason))))
+		{
+			m_ForceFaceActors.Remove(I, 1);
+		}
+		__NFUN_164__(I);
+		// [Loop Continue]
+		goto J0x53;
+	}
+	//return;	
+}
+
+simulated event RemoveForcedViewTarget(Object ForceRotationInstigator)
+{
+	local int I;
+
+	// End:0x3C
+	if(__NFUN_154__(int(WorldInfo.NetMode), int(NM_DedicatedServer)))
+	{
+		ClientRemoveForcedViewTarget(ForceRotationInstigator);
+	}
+	I = __NFUN_147__(m_ForceFaceActors.Length, 1);
+	J0x53:
+
+	// End:0xB9 [Loop If]
+	if(__NFUN_153__(I, 0))
+	{
+		// End:0xAB
+		if(__NFUN_114__(m_ForceFaceActors[I].ForceRotationInstigator, ForceRotationInstigator))
+		{
+			m_ForceFaceActors.Remove(I, 1);
+		}
+		__NFUN_164__(I);
+		// [Loop Continue]
+		goto J0x53;
+	}
+	//return;	
+}
+
+simulated function ClearOldForcedViewTargets()
+{
+	local int I;
+
+	I = __NFUN_147__(m_ForceFaceActors.Length, 1);
+	J0x17:
+
+	// End:0xCF [Loop If]
+	if(__NFUN_153__(I, 0))
+	{
+		// End:0xC1
+		if(__NFUN_176__(__NFUN_174__(m_ForceFaceActors[I].StartTime, m_ForceFaceActors[I].Duration), Controller.WorldInfo.TimeSeconds))
+		{
+			m_ForceFaceActors.Remove(I, 1);
+		}
+		__NFUN_164__(I);
+		// [Loop Continue]
+		goto J0x17;
+	}
+	//return;	
+}
+
+simulated event AddForcedViewRotation(Rotator rTargetRotation, float fTime, float fRate)
+{
+	m_fForceFaceRotationTime = fTime;
+	m_rForcedRotation = rTargetRotation;
+	m_fForceFaceRotationRate = fRate;
+	//return;	
+}
+
+simulated event UpdateForcedRotation(float DeltaTime, optional TgPawn_Character.ForceFaceActorReason eReason = 4)
+{
+	local TgPlayerController TgPC;
+	local TgPawn TargetPawn;
+	local Rotator ForcedCameraRotation;
+	local Vector Target, toTarget;
+	local float toTargetDist2D;
+	local Rotator toTargetRot;
+	local Quat targetQuat, newQuat;
+	local float fProgress, fPitchControl;
+	local int nNdx;
+
+	ClearOldForcedViewTargets();
+	nNdx = 0;
+	J0x1B:
+
+	// End:0x92 [Loop If]
+	if(__NFUN_150__(nNdx, m_ForceFaceActors.Length))
+	{
+		// End:0x84
+		if(__NFUN_132__(__NFUN_154__(int(eReason), int(4)), __NFUN_154__(int(m_ForceFaceActors[nNdx].eReason), int(eReason))))
+		{
+			// [Explicit Break]
+			goto J0x92;
+		}
+		__NFUN_163__(nNdx);
+		// [Loop Continue]
+		goto J0x1B;
+	}
+	J0x92:
+
+	// End:0xB9
+	if(__NFUN_153__(nNdx, m_ForceFaceActors.Length))
+	{
+		nNdx = -1;
+	}
+	// End:0x44A
+	if(__NFUN_177__(m_fForceFaceRotationTime, float(0)))
+	{
+		__NFUN_185__(m_fForceFaceRotationTime, DeltaTime);
+		TgPC = TgPlayerController(Controller);
+		// End:0x447
+		if(__NFUN_130__(__NFUN_119__(TgPC, none), __NFUN_119__(TgPC.PlayerCamera, none)))
+		{
+			ForcedCameraRotation = TgPC.PlayerCamera.CameraCache.POV.Rotation;
+			// End:0x240
+			if(__NFUN_177__(__NFUN_186__(float(__NFUN_147__(m_rForcedRotation.Yaw, ForcedCameraRotation.Yaw))), __NFUN_186__(float(__NFUN_147__(m_rForcedRotation.Yaw, __NFUN_146__(ForcedCameraRotation.Yaw, 65536))))))
+			{
+				__NFUN_161__(ForcedCameraRotation.Yaw, 65536);				
+			}
+			else
+			{
+				// End:0x2EB
+				if(__NFUN_177__(__NFUN_186__(float(__NFUN_147__(m_rForcedRotation.Yaw, ForcedCameraRotation.Yaw))), __NFUN_186__(float(__NFUN_147__(m_rForcedRotation.Yaw, __NFUN_147__(ForcedCameraRotation.Yaw, 65536))))))
+				{
+					__NFUN_162__(ForcedCameraRotation.Yaw, 65536);
+				}
+			}
+			ForcedCameraRotation.Pitch = int(FInterpTo(float(ForcedCameraRotation.Pitch), float(m_rForcedRotation.Pitch), DeltaTime, m_fForceFaceRotationRate));
+			ForcedCameraRotation.Yaw = int(FInterpTo(float(ForcedCameraRotation.Yaw), float(m_rForcedRotation.Yaw), DeltaTime, m_fForceFaceRotationRate));
+			ForcedCameraRotation.Roll = 0;
+			SetDesiredRotation(ForcedCameraRotation);
+			FaceRotation(ForcedCameraRotation, 0.0000000);
+			Controller.__NFUN_299__(ForcedCameraRotation);
+		}		
+	}
+	else
+	{
+		// End:0xADE
+		if(__NFUN_153__(nNdx, 0))
+		{
+			// End:0xADE
+			if(__NFUN_119__(Controller, none))
+			{
+				TargetPawn = TgPawn(m_ForceFaceActors[nNdx].TargetActor);
+				// End:0x5A4
+				if(__NFUN_130__(__NFUN_130__(__NFUN_119__(TargetPawn, none), __NFUN_119__(TargetPawn.Mesh, none)), __NFUN_155__(TargetPawn.Mesh.MatchRefBone(m_ForceFaceActors[nNdx].ViewSocketName), -1)))
+				{
+					Target = TargetPawn.Mesh.GetBoneLocation(m_ForceFaceActors[nNdx].ViewSocketName);					
+				}
+				else
+				{
+					Target = m_ForceFaceActors[nNdx].TargetActor.Location;
+					__NFUN_184__(Target.Z, m_ForceFaceActors[nNdx].HeightOffset);
+				}
+				toTarget = __NFUN_216__(Target, self.Location);
+				TgPC = TgPlayerController(Controller);
+				// End:0x717
+				if(__NFUN_130__(__NFUN_119__(TgPC, none), __NFUN_119__(TgPC.PlayerCamera, none)))
+				{
+					toTarget = __NFUN_216__(Target, TgPC.PlayerCamera.CameraCache.POV.Location);
+				}
+				toTargetRot = Rotator(toTarget);
+				// End:0x869
+				if(__NFUN_130__(__NFUN_119__(TargetPawn, none), TargetPawn.c_bHideMeshFromCameraPenetration))
+				{
+					toTargetDist2D = VSize2D(toTarget);
+					// End:0x7E4
+					if(__NFUN_176__(toTargetDist2D, float(32)))
+					{
+						toTargetRot.Yaw = m_ForceFaceActors[nNdx].rLastForcedViewRot.Yaw;
+					}
+					fPitchControl = __NFUN_172__(__NFUN_175__(toTargetDist2D, float(32)), 32.0000000);
+					// End:0x869
+					if(__NFUN_176__(fPitchControl, float(1)))
+					{
+						toTargetRot.Pitch = int(__NFUN_247__(0.0000000, float(toTargetRot.Pitch), __NFUN_245__(0.0000000, fPitchControl)));
+					}
+				}
+				m_ForceFaceActors[nNdx].rLastForcedViewRot = toTargetRot;
+				targetQuat = QuatFromRotator(toTargetRot);
+				// End:0x9DD
+				if(__NFUN_177__(m_ForceFaceActors[nNdx].InterpTime, 0.0000000))
+				{
+					fProgress = __NFUN_172__(__NFUN_175__(Controller.WorldInfo.TimeSeconds, m_ForceFaceActors[nNdx].StartTime), m_ForceFaceActors[nNdx].InterpTime);
+					fProgress = __NFUN_246__(fProgress, 0.0000000, 1.0000000);
+					fProgress = __NFUN_175__(1.0000000, fProgress);
+					__NFUN_182__(fProgress, fProgress);
+					fProgress = __NFUN_175__(1.0000000, fProgress);					
+				}
+				else
+				{
+					fProgress = 1.0000000;
+				}
+				newQuat = QuatSlerp(m_ForceFaceActors[nNdx].InitialQuat, targetQuat, fProgress, true);
+				ForcedCameraRotation = QuatToRotator(newQuat);
+				ForcedCameraRotation.Roll = 0;
+				self.SetDesiredRotation(ForcedCameraRotation);
+				self.FaceRotation(ForcedCameraRotation, 0.0000000);
+				Controller.__NFUN_299__(ForcedCameraRotation);
+			}
+		}
+	}
+	//return;	
+}
+
+function AbortJoin()
+{
+	// End:0x54
+	if(__NFUN_130__(__NFUN_119__(r_JoinSource, none), __NFUN_129__(r_JoinSource.s_bInitiatingJoin)))
+	{
+		r_JoinSource.UnjoinFromTarget();
+	}
+	// End:0x7E
+	if(__NFUN_130__(__NFUN_119__(r_JoinTarget, none), __NFUN_129__(s_bInitiatingJoin)))
+	{
+		UnjoinFromTarget();
+	}
+	//return;	
+}
+
+simulated event StartPhysTween(Vector Target, float fTime, TgPawn.ETweenState tweenState, optional bool bCollideWithWorld = false, optional bool bRotateTowardsTarget = false, optional float fTweenSpeed = 0.0000000, optional bool bKeepPitch = false)
+{
+	// End:0x45
+	if(__NFUN_130__(__NFUN_154__(int(Role), int(ROLE_Authority)), IsJoined()))
+	{
+		AbortJoin();
+	}
+	super(TgPawn).StartPhysTween(Target, fTime, tweenState, bCollideWithWorld, bRotateTowardsTarget, fTweenSpeed, bKeepPitch);
+	//return;	
+}
+
+event JoinToTarget(TgPawn_Character Target, Vector SourceLocation, Vector TargetLocation, float TweenDuration, optional bool bForceView = true)
+{
+	// End:0x117
+	if(__NFUN_154__(int(Role), int(ROLE_Authority)))
+	{
+		s_bInitiatingJoin = true;
+		r_JoinTarget = Target;
+		r_vJoinSourceLocation = SourceLocation;
+		r_vJoinTargetLocation = TargetLocation;
+		r_fJoinTweenDuration = TweenDuration;
+		r_bJoinForceView = bForceView;
+		// End:0xF5
+		if(__NFUN_119__(r_JoinTarget, none))
+		{
+			r_JoinTarget.r_JoinSource = self;
+			r_JoinTarget.bNetDirty = true;
+			r_JoinTarget.UpdateJoinSourceLocal();
+		}
+		bNetDirty = true;
+		ClientJoinToTarget();
+		s_bInitiatingJoin = false;
+	}
+	//return;	
+}
+
+event UnjoinFromTarget()
+{
+	// End:0x83
+	if(__NFUN_154__(int(Role), int(ROLE_Authority)))
+	{
+		// End:0x62
+		if(__NFUN_119__(r_JoinTarget, none))
+		{
+			r_JoinTarget.r_JoinSource = none;
+			r_JoinTarget.UpdateJoinSourceLocal();
+		}
+		r_JoinTarget = none;
+		bNetDirty = true;
+		ClientUnjoinFromTarget();
+	}
+	//return;	
+}
+
+simulated function ClientJoinToTarget()
+{
+	ClientUnjoinFromTarget();
+	// End:0x64
+	if(__NFUN_119__(r_JoinTarget, none))
+	{
+		m_JoinTargetLocal = r_JoinTarget;
+		// End:0x5A
+		if(IsViewPawn())
+		{
+			m_JoinTargetLocal.m_eForcedSilhouetteVisibility = 2;
+		}
+		TweenForJoin();
+	}
+	//return;	
+}
+
+simulated function ClientUnjoinFromTarget()
+{
+	// End:0x188
+	if(__NFUN_119__(m_JoinTargetLocal, none))
+	{
+		// End:0x3D
+		if(IsViewPawn())
+		{
+			m_JoinTargetLocal.m_eForcedSilhouetteVisibility = 0;
+		}
+		RemoveJoinForcedView(m_JoinTargetLocal, self);
+		RemoveJoinForcedView(self, m_JoinTargetLocal);
+		// End:0xF7
+		if(__NFUN_130__(m_JoinTargetLocal.IsAliveAndWell(), __NFUN_132__(__NFUN_154__(int(m_JoinTargetLocal.Physics), int(15)), __NFUN_154__(int(m_JoinTargetLocal.Physics), int(13)))))
+		{
+			m_JoinTargetLocal.__NFUN_3970__(2);
+		}
+		// End:0x169
+		if(__NFUN_130__(self.IsAliveAndWell(), __NFUN_132__(__NFUN_154__(int(self.Physics), int(15)), __NFUN_154__(int(self.Physics), int(13)))))
+		{
+			self.__NFUN_3970__(2);
+		}
+		m_JoinTargetLocal = none;
+		ClearTimer('TweenForJoinFinished');
+	}
+	//return;	
+}
+
+simulated function TweenForJoin()
+{
+	// End:0xC8
+	if(__NFUN_119__(m_JoinTargetLocal, none))
+	{
+		m_JoinTargetLocal.StartPhysTween(r_vJoinTargetLocation, r_fJoinTweenDuration, 4, true, false);
+		self.StartPhysTween(r_vJoinSourceLocation, r_fJoinTweenDuration, 4, true, false);
+		__NFUN_280__(__NFUN_174__(r_fJoinTweenDuration, 0.0100000), false, 'TweenForJoinFinished');
+		// End:0xC8
+		if(r_bJoinForceView)
+		{
+			AddJoinForcedView(m_JoinTargetLocal, self);
+			AddJoinForcedView(self, m_JoinTargetLocal);
+		}
+	}
+	//return;	
+}
+
+simulated function TweenForJoinFinished()
+{
+	// End:0x81
+	if(__NFUN_119__(m_JoinTargetLocal, none))
+	{
+		m_JoinTargetLocal.Velocity = vect(0.0000000, 0.0000000, 0.0000000);
+		m_JoinTargetLocal.Acceleration = vect(0.0000000, 0.0000000, 0.0000000);
+		m_JoinTargetLocal.__NFUN_3970__(13);
+	}
+	self.Velocity = vect(0.0000000, 0.0000000, 0.0000000);
+	self.Acceleration = vect(0.0000000, 0.0000000, 0.0000000);
+	self.__NFUN_3970__(13);
+	//return;	
+}
+
+simulated function AddJoinForcedView(TgPawn_Character Source, TgPawn_Character Target)
+{
+	// End:0x5F
+	if(__NFUN_130__(__NFUN_119__(Source, none), __NFUN_119__(Target, none)))
+	{
+		Source.AddForcedViewTarget(Target, r_fJoinTweenDuration, 100.0000000, self, 0.0000000,, 2);
+	}
+	//return;	
+}
+
+simulated function RemoveJoinForcedView(TgPawn_Character Source, TgPawn_Character Target)
+{
+	// End:0x40
+	if(__NFUN_130__(__NFUN_119__(Source, none), __NFUN_119__(Target, none)))
+	{
+		Source.RemoveForcedViewTarget(self);
+	}
+	//return;	
+}
+
+simulated function UpdateJoinSourceLocal()
+{
+	// End:0x80
+	if(IsViewPawn())
+	{
+		// End:0x3D
+		if(__NFUN_119__(m_JoinSourceLocal, none))
+		{
+			m_JoinSourceLocal.m_eForcedSilhouetteVisibility = 0;
+		}
+		m_JoinSourceLocal = r_JoinSource;
+		// End:0x80
+		if(__NFUN_119__(m_JoinSourceLocal, none))
+		{
+			m_JoinSourceLocal.m_eForcedSilhouetteVisibility = 2;
+		}
+	}
+	//return;	
+}
+
+simulated event bool AdvancedTeleport(const out TeleportParams Params, optional out Vector vTeleportLocation, optional bool bFakeTeleport = false)
+{
+	local Vector vTargetLocation, vGroundLocation, vGroundNormal, vLosSourceLocation, vTemp;
+
+	local float fBackTraceCurrentDist, fTemp;
+	local bool bValidLocation;
+
+	fBackTraceCurrentDist = 0.0000000;
+	J0x15:
+
+	bValidLocation = true;
+	// End:0x93
+	if(Params.bDoBackTrace)
+	{
+		vTargetLocation = __NFUN_215__(Params.vTargetLocation, __NFUN_212__(Params.vBackTraceDir, fBackTraceCurrentDist));		
+	}
+	else
+	{
+		vTargetLocation = Params.vTargetLocation;
+	}
+	// End:0x18D
+	if(Params.bLookForGround)
+	{
+		vTemp = __NFUN_215__(vTargetLocation, __NFUN_212__(vect(0.0000000, 0.0000000, 1.0000000), Params.fGroundSearchHeight));
+		// End:0x18D
+		if(FindGround(vTemp, vGroundLocation, vGroundNormal, Params.fGroundSearchHeight, Params.fGroundSearchRayRadius))
+		{
+			vTargetLocation = vGroundLocation;
+		}
+	}
+	// End:0x27A
+	if(Params.bCheckLineOfSight)
+	{
+		vTemp = __NFUN_216__(self.Location, vTargetLocation);
+		vTemp.Z = 0.0000000;
+		fTemp = __NFUN_225__(vTemp);
+		vTemp = __NFUN_226__(vTemp);
+		vLosSourceLocation = __NFUN_215__(vTargetLocation, __NFUN_212__(vTemp, fTemp));
+		// End:0x27A
+		if(__NFUN_129__(TeleportTraceCheck(vTargetLocation, vLosSourceLocation)))
+		{
+			bValidLocation = false;
+		}
+	}
+	// End:0x383
+	if(__NFUN_130__(bValidLocation, Teleport(vTargetLocation, Params.rTargetRotation, Params.bPlayFx, Params.nTeleportEnterState, Params.nTeleportExitState, true, vTeleportLocation, bFakeTeleport)))
+	{
+		// End:0x381
+		if(__NFUN_130__(__NFUN_129__(bFakeTeleport), __NFUN_177__(Params.fMovementCorrectionDisableTime, 0.0000000)))
+		{
+			DisableMovementCorrection(Params.fMovementCorrectionDisableTime);
+		}
+		return true;
+	}
+	__NFUN_184__(fBackTraceCurrentDist, Params.fBackTraceIncrement);
+	// End:0x15
+	if(!(__NFUN_132__(__NFUN_129__(Params.bDoBackTrace), __NFUN_179__(fBackTraceCurrentDist, Params.fBackTraceMaxDist))))
+		goto J0x15;
+	return false;
+	//return ReturnValue;	
+}
+
+function SetCanChangeLoadout(bool bCanChangeLoadout)
+{
+	r_bCanChangeLoadout = bCanChangeLoadout;
+	//return;	
+}
+
+simulated event StartPullToGrabTransition(Actor Source, name nmSourceSocket, float fPullSpeed, float fGrabTime, optional Vector vServerGrabOffset, optional bool bEnableCollision, optional bool bFreeRotation, optional bool bEnableShooting)
+{
+	local TgPawn.ETweenState pTweenState;
+
+	// End:0x1A
+	if(__NFUN_178__(GetHealth(), 0.0000000))
+	{
+		return;
+	}
+	// End:0x39
+	if(__NFUN_155__(int(m_eLocalTweenState), int(0)))
+	{
+		EndPhysTween(true);
+	}
+	// End:0x58
+	if(__NFUN_155__(int(m_eLocalGrabState), int(0)))
+	{
+		EndPhysGrab(true);
+	}
+	r_GrabAttachSocket = nmSourceSocket;
+	r_fPhysTweenSpeed = fPullSpeed;
+	r_fGrabDuration = fGrabTime;
+	r_GrabSource = Source;
+	r_fGrabInitialYaw = float(Rotation.Yaw);
+	r_bCanShootWhileGrabbed = bEnableShooting;
+	s_vGrabOffsetDedicatedServer = vServerGrabOffset;
+	pTweenState = ((bEnableCollision) ? 7 : 6);
+	BeginTween(pTweenState, bEnableCollision);
+	m_eLocalTweenState = pTweenState;
+	// End:0x184
+	if(__NFUN_154__(int(Role), int(ROLE_Authority)))
+	{
+		r_eTweenState = pTweenState;
+		r_nPhysTweenFlags = ((bFreeRotation) ? 0 : 2);
+	}
+	//return;	
+}
+
+simulated function RestartMovementReplication()
+{
+	ClearTimer('RestartMovementReplication');
+	bUpdateSimulatedPosition = true;
+	//return;	
+}
+
+protected simulated function BeginTween(TgPawn.ETweenState newTweenState, optional bool bCollideWithWorld = false)
+{
+	// End:0x5D
+	if(__NFUN_154__(int(newTweenState), int(6)))
+	{
+		bUpdateSimulatedPosition = false;
+		__NFUN_280__(10.0000000, false, 'RestartMovementReplication');
+		DisableMovementCorrection(10.0000000);
+		DefaultTweenStart(true, true, bCollideWithWorld);
+	}
+	super(TgPawn).BeginTween(newTweenState, bCollideWithWorld);
+	//return;	
+}
+
+protected simulated function EndTween(TgPawn.ETweenState endingTweenState, bool bInterrupted)
+{
+	// End:0x3E
+	if(__NFUN_132__(__NFUN_154__(int(endingTweenState), int(6)), __NFUN_154__(int(endingTweenState), int(7))))
+	{
+		StartGrabFromPull(bInterrupted);
+	}
+	// End:0x7C
+	if(__NFUN_130__(__NFUN_155__(int(m_eLocalGrabState), int(3)), __NFUN_155__(int(m_eLocalGrabState), int(4))))
+	{
+		RestartMovementReplication();
+		EnableMovementCorrection();
+	}
+	super(TgPawn).EndTween(endingTweenState, bInterrupted);
+	//return;	
+}
+
+final simulated function StartGrabFromPull(bool bInterrupted)
+{
+	local bool bCollideWorldWasEnabled;
+	local Vector vVictimOffset;
+	local Rotator rVictimRot;
+	local TgGrabSource GrabSource;
+
+	// End:0x24
+	if(bInterrupted)
+	{
+		DisableShootingDuringGrab();
+		DefaultTweenEnd(true);
+		return;
+	}
+	GrabSource = TgGrabSource(r_GrabSource);
+	// End:0x93
+	if(NotEqual_InterfaceInterface(GrabSource, TgGrabSource(none)))
+	{
+		GrabSource.GetPullGrabOffsetFromSource(self, vVictimOffset, rVictimRot);
+	}
+	bCollideWorldWasEnabled = bCollideWorld;
+	bCollideWorld = true;
+	Velocity = vect(0.0000000, 0.0000000, 0.0000000);
+	Acceleration = vect(0.0000000, 0.0000000, 0.0000000);
+	bIgnoreForces = default.bIgnoreForces;
+	// End:0x114
+	if(__NFUN_129__(bCollideWorldWasEnabled))
+	{
+		__NFUN_267__(GetPhysTweenTargetLocation(true));
+	}
+	// End:0x1C7
+	if(IsAliveAndWell())
+	{
+		SetCollisionType(CollisionType);
+		__NFUN_262__(bCollideActors, bBlockActors, false);
+		StartPhysGrab(r_GrabSource, r_fGrabDuration, ((__NFUN_130__(__NFUN_119__(r_GrabSource, none), r_GrabSource.__NFUN_197__('TgPawn_Vanguard'))) ? 3 : 4), r_GrabAttachSocket, vVictimOffset, rVictimRot, r_bCanShootWhileGrabbed);
+	}
+	//return;	
+}
+
+protected simulated function EndGrab(TgGrabSource.EGrabState endingGrabState, bool bInterrupted)
+{
+	RestartMovementReplication();
+	EnableMovementCorrection();
+	super(TgPawn).EndGrab(endingGrabState, bInterrupted);
+	//return;	
+}
+
+simulated event Vector GetPhysTweenTargetLocation(optional bool bFinalLocation)
+{
+	// End:0x36
+	if(__NFUN_132__(__NFUN_154__(int(m_eLocalTweenState), int(6)), __NFUN_154__(int(m_eLocalTweenState), int(7))))
+	{
+		return GetPullGrabLocation();
+	}
+	return super(TgPawn).GetPhysTweenTargetLocation();
+	//return ReturnValue;	
+}
+
+simulated function Vector GetPullGrabLocation()
+{
+	local Vector vVictimOffset;
+	local Rotator rVictimRot;
+	local Vector vSourceLoc;
+	local Rotator rSourceRot;
+	local editinline SkeletalMeshComponent GrabMesh;
+	local TgGrabSource GrabSource;
+
+	rSourceRot = Rotation;
+	GrabSource = TgGrabSource(r_GrabSource);
+	// End:0x152
+	if(NotEqual_InterfaceInterface(GrabSource, TgGrabSource(none)))
+	{
+		GrabSource.GetPullGrabOffsetFromSource(self, vVictimOffset, rVictimRot);
+		GrabMesh = GrabSource.GetGrabSourceSkeletalMesh();
+		// End:0x129
+		if(__NFUN_130__(__NFUN_119__(GrabMesh, none), __NFUN_119__(GrabMesh.GetSocketByName(r_GrabAttachSocket), none)))
+		{
+			GrabMesh.GetSocketWorldLocationAndRotation(r_GrabAttachSocket, vSourceLoc, rSourceRot);			
+		}
+		else
+		{
+			GrabSource.GetPullGrabSourceLocation(vSourceLoc);
+		}
+	}
+	return __NFUN_215__(vSourceLoc, vVictimOffset);
+	//return ReturnValue;	
+}
+
+simulated function TemporarilyDisableFallAccelLimit(float fTime)
+{
+	fTime = __NFUN_245__(0.0100000, fTime);
+	bLimitFallAccel = false;
+	__NFUN_280__(fTime, false, 'ReenableFallAccelLimit');
+	//return;	
+}
+
+simulated function ReenableFallAccelLimit()
+{
+	bLimitFallAccel = true;
+	//return;	
+}
+
+// Export UTgPawn_Character::execResetFOV(FFrame&, void* const)
+native simulated function ResetFOV();
+
+// Export UTgPawn_Character::execSetFOV(FFrame&, void* const)
+native simulated function SetFOV(float NewFOV);
+
+simulated function InterpolateFOV(float NewFOV, float InterpolationTime)
+{
+	local TgPlayerController TgPC;
+	local TgPlayerCamera Cam;
+
+	TgPC = TgPlayerController(GetALocalPlayerController());
+	// End:0x84
+	if(__NFUN_130__(__NFUN_119__(TgPC, none), __NFUN_114__(TgPC.GetTgPawn(), self)))
+	{
+		Cam = TgPlayerCamera(TgPC.PlayerCamera);
+	}
+	// End:0xBF
+	if(__NFUN_119__(Cam, none))
+	{
+		c_fFOVInterpStartValue = Cam.GetFOVAngle();		
+	}
+	else
+	{
+		c_fFOVInterpStartValue = c_fLastAppliedFOV;
+	}
+	m_fOverriddenFOV = NewFOV;
+	c_fFOVInterpStartTimestamp = WorldInfo.TimeSeconds;
+	c_fFOVInterpEndTimestamp = __NFUN_174__(c_fFOVInterpStartTimestamp, InterpolationTime);
+	c_bInterpolatingFOV = true;
+	//return;	
+}
+
+simulated function float GetFOVInterpZoomPct()
+{
+	local float Pct;
+
+	// End:0x21
+	if(__NFUN_129__(c_bInterpolatingFOV))
+	{
+		Pct = 0.0000000;		
+	}
+	else
+	{
+		// End:0x7F
+		if(__NFUN_177__(c_fFOVInterpEndTimestamp, c_fFOVInterpStartTimestamp))
+		{
+			Pct = FPctByRange(WorldInfo.TimeSeconds, c_fFOVInterpStartTimestamp, c_fFOVInterpEndTimestamp);			
+		}
+		else
+		{
+			Pct = 1.0000000;
+		}
+	}
+	return Pct;
+	//return ReturnValue;	
+}
+
+// Export UTgPawn_Character::execApplyFOVModification(FFrame&, void* const)
+native simulated function ApplyFOVModification(out float FOV);
+
+event int GetAICard(int WhichStore, int WhichSlot)
+{
+	// End:0xEB
+	if(__NFUN_154__(WhichStore, 0))
+	{
+		// End:0x32
+		if(__NFUN_132__(__NFUN_150__(WhichSlot, 0), __NFUN_151__(WhichSlot, 3)))
+		{
+			return 0;
+		}
+		// End:0x5F
+		if(__NFUN_155__(m_OverrideItemStore1Items[WhichSlot], 0))
+		{
+			return m_OverrideItemStore1Items[WhichSlot];
+		}
+		switch(GetRole())
+		{
+			// End:0x8F
+			case 10541:
+				return m_DefaultFlankItemStore1Items[WhichSlot];
+			// End:0xAB
+			case 10542:
+				return m_DefaultTankItemStore1Items[WhichSlot];
+			// End:0xC7
+			case 10601:
+				return m_DefaultDamageItemStore1Items[WhichSlot];
+			// End:0xE3
+			case 15060:
+				return m_DefaultSupportItemStore1Items[WhichSlot];
+			// End:0xFFFF
+			default:
+				return 0;
+				break;
+		}		
+	}
+	else
+	{
+		// End:0x10E
+		if(__NFUN_132__(__NFUN_150__(WhichSlot, 0), __NFUN_151__(WhichSlot, 11)))
+		{
+			return 0;
+		}
+		// End:0x13B
+		if(__NFUN_155__(m_OverrideItemStore2Items[WhichSlot], 0))
+		{
+			return m_OverrideItemStore2Items[WhichSlot];
+		}
+		switch(GetRole())
+		{
+			// End:0x16B
+			case 10541:
+				return m_DefaultFlankItemStore2Items[WhichSlot];
+			// End:0x187
+			case 10542:
+				return m_DefaultTankItemStore2Items[WhichSlot];
+			// End:0x1A3
+			case 10601:
+				return m_DefaultDamageItemStore2Items[WhichSlot];
+			// End:0x1BF
+			case 15060:
+				return m_DefaultSupportItemStore2Items[WhichSlot];
+			// End:0xFFFF
+			default:
+				return 0;
+				break;
+		}
+	}
+	return 0;
+	//return ReturnValue;	
+}
+
+simulated event Destroyed()
+{
+	super(TgPawn).Destroyed();
+	// End:0x5C
+	if(__NFUN_119__(s_pCaptureProxy, none))
+	{
+		s_pCaptureProxy.SetCaptureEnabled(false);
+		s_pCaptureProxy.__NFUN_279__();
+		s_pCaptureProxy = none;
+	}
+	//return;	
+}
+
+event bool ShouldCreateCaptureProxy()
+{
+	local TgGame_Paladins ChaosGame;
+
+	// End:0x74
+	if(__NFUN_154__(int(Role), int(ROLE_Authority)))
+	{
+		ChaosGame = TgGame_Paladins(WorldInfo.Game);
+		// End:0x74
+		if(__NFUN_119__(ChaosGame, none))
+		{
+			return ChaosGame.HasCaptureObjectives();
+		}
+	}
+	return false;
+	//return ReturnValue;	
+}
+
+event CreateCaptureProxy()
+{
+	local editinline CylinderComponent CylComp;
+
+	// End:0x127
+	if(__NFUN_114__(s_pCaptureProxy, none))
+	{
+		// End:0x127
+		if(ShouldCreateCaptureProxy())
+		{
+			s_pCaptureProxy = Spawn(Class'TgGame.TgCollisionProxy_Capture', self,, self.Location, self.Rotation,, true);
+			s_pCaptureProxy.__NFUN_298__(self);
+			s_pCaptureProxy.SetCaptureEnabled(false);
+			CylComp = CylinderComponent(CollisionComponent);
+			// End:0x124
+			if(__NFUN_119__(CylComp, none))
+			{
+				s_pCaptureProxy.__NFUN_283__(CylComp.CollisionRadius, CylComp.CollisionHeight);
+			}			
+		}
+	}
+	//return;	
+}
+
+event CollisionChanged()
+{
+	local editinline CylinderComponent CylComp;
+
+	super(TgPawn).CollisionChanged();
+	// End:0x9B
+	if(__NFUN_119__(s_pCaptureProxy, none))
+	{
+		CylComp = CylinderComponent(CollisionComponent);
+		// End:0x98
+		if(__NFUN_119__(CylComp, none))
+		{
+			s_pCaptureProxy.__NFUN_283__(CylComp.CollisionRadius, CylComp.CollisionHeight);
+		}		
+	}
+	//return;	
+}
+
+simulated state Dying
+{
+	simulated function BeginState(name PreviousStateName)
+	{
+		// End:0x2F
+		if(__NFUN_119__(s_pCaptureProxy, none))
+		{
+			s_pCaptureProxy.SetCaptureEnabled(false);
+		}
+		super.BeginState(PreviousStateName);
+		//return;		
+	}
+	stop;	
+}
+
+defaultproperties
+{
+	r_bCanChangeLoadout=true
+	m_fMinReclaimPointTime=10.0000000
+	m_fMountZoomOverride=1.0000000
+	// Reference: TgCustomCharacterComponent'TgGame.Default__TgPawn_Character.CustomCharacterInfo'
+	// TemplateOwnerClass: none
+	// TemplateOwnerName: 'CustomCharacterInfo'
+	begin object name="CustomCharacterInfo" class=TgGame.TgCustomCharacterComponent
+	end object
+	m_CustomCharacterComponent=CustomCharacterInfo
+	// Reference: CylinderComponent'TgGame.Default__TgPawn_Character.MountedCollision'
+	// TemplateOwnerClass: none
+	// TemplateOwnerName: 'MountedCollision'
+	begin object name="MountedCollision" class=Engine.CylinderComponent
+		CollisionHeight=70.0000000
+		CollisionRadius=35.0000000
+		ReplacementPrimitive=none
+		BlockZeroExtent=false
+		BlockNonZeroExtent=false
+		Translation=(X=0.0000000,Y=0.0000000,Z=24.0000000)
+	end object
+	m_MountedCollisionComponent=MountedCollision
+	m_fAirJumpZSpeed=600.0000000
+	m_DefaultFlankItemStore1Items[0]=11826
+	m_DefaultFlankItemStore1Items[1]=12010
+	m_DefaultFlankItemStore1Items[2]=13235
+	m_DefaultFlankItemStore1Items[3]=13229
+	m_DefaultFlankItemStore2Items[0]=29443
+	m_DefaultFlankItemStore2Items[1]=29455
+	m_DefaultFlankItemStore2Items[2]=29477
+	m_DefaultFlankItemStore2Items[3]=29451
+	m_DefaultFlankItemStore2Items[4]=29449
+	m_DefaultFlankItemStore2Items[5]=29460
+	m_DefaultFlankItemStore2Items[6]=29457
+	m_DefaultFlankItemStore2Items[7]=29453
+	m_DefaultFlankItemStore2Items[8]=29459
+	m_DefaultFlankItemStore2Items[9]=29461
+	m_DefaultFlankItemStore2Items[10]=29454
+	m_DefaultFlankItemStore2Items[11]=29462
+	m_DefaultTankItemStore1Items[0]=13229
+	m_DefaultTankItemStore1Items[1]=11683
+	m_DefaultTankItemStore1Items[2]=14633
+	m_DefaultTankItemStore1Items[3]=11723
+	m_DefaultTankItemStore2Items[0]=29446
+	m_DefaultTankItemStore2Items[1]=29444
+	m_DefaultTankItemStore2Items[2]=29438
+	m_DefaultTankItemStore2Items[3]=29451
+	m_DefaultTankItemStore2Items[4]=29439
+	m_DefaultTankItemStore2Items[5]=29448
+	m_DefaultTankItemStore2Items[6]=29441
+	m_DefaultTankItemStore2Items[7]=29437
+	m_DefaultTankItemStore2Items[8]=29445
+	m_DefaultTankItemStore2Items[9]=29436
+	m_DefaultTankItemStore2Items[10]=29452
+	m_DefaultTankItemStore2Items[11]=29442
+	m_DefaultDamageItemStore1Items[0]=12010
+	m_DefaultDamageItemStore1Items[1]=29974
+	m_DefaultDamageItemStore1Items[2]=13229
+	m_DefaultDamageItemStore1Items[3]=11723
+	m_DefaultDamageItemStore2Items[0]=29443
+	m_DefaultDamageItemStore2Items[1]=29455
+	m_DefaultDamageItemStore2Items[2]=29477
+	m_DefaultDamageItemStore2Items[3]=29451
+	m_DefaultDamageItemStore2Items[4]=29449
+	m_DefaultDamageItemStore2Items[5]=29460
+	m_DefaultDamageItemStore2Items[6]=29457
+	m_DefaultDamageItemStore2Items[7]=29437
+	m_DefaultDamageItemStore2Items[8]=29459
+	m_DefaultDamageItemStore2Items[9]=29461
+	m_DefaultDamageItemStore2Items[10]=29454
+	m_DefaultDamageItemStore2Items[11]=29462
+	m_DefaultSupportItemStore1Items[0]=11723
+	m_DefaultSupportItemStore1Items[1]=11826
+	m_DefaultSupportItemStore1Items[2]=11683
+	m_DefaultSupportItemStore1Items[3]=13165
+	m_DefaultSupportItemStore2Items[0]=29446
+	m_DefaultSupportItemStore2Items[1]=29427
+	m_DefaultSupportItemStore2Items[2]=29432
+	m_DefaultSupportItemStore2Items[3]=29451
+	m_DefaultSupportItemStore2Items[4]=29449
+	m_DefaultSupportItemStore2Items[5]=29448
+	m_DefaultSupportItemStore2Items[6]=29429
+	m_DefaultSupportItemStore2Items[7]=29437
+	m_DefaultSupportItemStore2Items[8]=29428
+	m_DefaultSupportItemStore2Items[9]=29436
+	m_DefaultSupportItemStore2Items[10]=29431
+	m_DefaultSupportItemStore2Items[11]=29434
+	m_CurrentDOFSettings=(IsActive=false,DOFType=EDOFType.DOFType_SimpleDOF,Falloff=1.0000000,BlurKernelSize=3.0000000,FocusType=EFocusType.FOCUS_Distance,FocusInnerRadius=15.0000000,FocusDistance=60.0000000,MaxNearBlurAmount=1.0000000,MinBlurAmount=1.0000000,MaxFarBlurAmount=0.3300000)
+	fMatchPrepareAnnouncer=25.0000000
+	fMatchPrepareAnnouncerTDM=10.0000000
+	c_bUpdatesWeaponMesh=true
+	c_bUpdateSkelMeshWhenNotRendered=true
+	m_bOverlaysEnabled=true
+	m_bUseSilhouettes=true
+	s_bAlwaysRelevantExceptRoyale=true
+	m_bUpdateEyeHeight=true
+	// Reference: DynamicLightEnvironmentComponent'TgGame.Default__TgPawn_Character.MyLightEnvironment'
+	// TemplateOwnerClass: none
+	// TemplateOwnerName: 'MyLightEnvironment'
+	// Archetype: DynamicLightEnvironmentComponent'TgGame.Default__TgPawn_Biped.MyLightEnvironment'
+	begin object name="MyLightEnvironment"
+	end object
+	LightEnvironment=MyLightEnvironment
+	FireLocationOffsets[1]=(X=0.0000000,Y=0.0000000,Z=55.0000000)
+	// Reference: TgDropShadowDecalComponent'TgGame.Default__TgPawn_Character.ShadowDecal'
+	// TemplateOwnerClass: none
+	// TemplateOwnerName: 'ShadowDecal'
+	// Archetype: TgDropShadowDecalComponent'TgGame.Default__TgPawn_Biped.ShadowDecal'
+	begin object name="ShadowDecal"
+		ReplacementPrimitive=none
+	end object
+	c_PlayerDropShadow=ShadowDecal
+	// Reference: TgManifestGroup'TgGame.Default__TgPawn_Character.TgManifestGroup0'
+	// Archetype: TgManifestGroup'TgGame.Default__TgPawn_Biped.TgManifestGroup0'
+	begin object name="TgManifestGroup0"
+	end object
+	c_AssetManifestGroup=TgManifestGroup0
+	s_fMaxRelevancyDistanceSquared=256000000.0000000
+	// Reference: AudioComponent'TgGame.Default__TgPawn_Character.TakeHitAC'
+	// TemplateOwnerClass: none
+	// TemplateOwnerName: 'TakeHitAC'
+	// Archetype: AudioComponent'TgGame.Default__TgPawn_Biped.TakeHitAC'
+	begin object name="TakeHitAC"
+	end object
+	m_TakeHitAudioComponent=TakeHitAC
+	// Reference: AudioComponent'TgGame.Default__TgPawn_Character.PainAC'
+	// TemplateOwnerClass: none
+	// TemplateOwnerName: 'PainAC'
+	// Archetype: AudioComponent'TgGame.Default__TgPawn_Biped.PainAC'
+	begin object name="PainAC"
+	end object
+	m_PainAudioComponent=PainAC
+	m_fHUDOverlayMorphMountedZOffset=25.0000000
+	bDirectHitWall=true
+	PeripheralVision=0.5000000
+	MaxFallSpeed=1650.0000000
+	// Reference: CylinderComponent'TgGame.Default__TgPawn_Character.CollisionCylinder'
+	// TemplateOwnerClass: none
+	// TemplateOwnerName: 'CollisionCylinder'
+	// Archetype: CylinderComponent'TgGame.Default__TgPawn_Biped.CollisionCylinder'
+	begin object name="CollisionCylinder"
+		ReplacementPrimitive=none
+	end object
+	CylinderComponent=CollisionCylinder
+	AlwaysRelevantDistanceSquared=64000000.0000000
+	InventoryManagerClass=Class'TgGame.TgInventoryManager_Player'
+	Components=/* Array type was not detected. */
+	bIgnoreBaseRotation=true
+	CollisionComponent=CollisionCylinder
+	RotationRate=(Pitch=0,Yaw=80000,Roll=2048)
+}

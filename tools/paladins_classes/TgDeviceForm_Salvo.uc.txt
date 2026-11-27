@@ -1,0 +1,199 @@
+class TgDeviceForm_Salvo extends TgDeviceForm
+	native(ChampDrogoz);
+
+var array<TgAnimNodeBlendList> m_SalvoBlendList1P;
+var array<TgAnimNodeBlendList> m_SalvoBlendList3P;
+var bool m_bSalvoLightShouldBlink;
+var bool m_bSalvoLightIsOn;
+var float m_fLastLightChangeTime;
+var float m_fMinLightChangeTime;
+
+function ClearAnimNodes(bool bIs3p)
+{
+	super.ClearAnimNodes(bIs3p);
+	((bIs3p) ? m_SalvoBlendList3P : m_SalvoBlendList1P).Length = 0;
+	//return;	
+}
+
+function CacheAnimNode(AnimNode Node, bool bIs3p)
+{
+	local TgAnimNodeBlendList sAnimNode;
+
+	sAnimNode = TgAnimNodeBlendList(Node);
+	// End:0x95
+	if(__NFUN_130__(__NFUN_119__(sAnimNode, none), __NFUN_254__(sAnimNode.NodeName, 'SalvoNeedle')))
+	{
+		// End:0x7F
+		if(bIs3p)
+		{
+			m_SalvoBlendList3P.AddItem(sAnimNode);			
+		}
+		else
+		{
+			m_SalvoBlendList1P.AddItem(sAnimNode);
+		}
+	}
+	super.CacheAnimNode(Node, bIs3p);
+	//return;	
+}
+
+event StartFire(int nFireMode, optional float fRefireTime, optional Actor Target, optional int nAmmoRemaining)
+{
+	local TgDeviceForm inhandDeviceForm;
+	local int I;
+
+	// End:0x74
+	if(__NFUN_119__(PawnOwner, none))
+	{
+		inhandDeviceForm = PawnOwner.c_EquipForm[1];
+		// End:0x74
+		if(__NFUN_119__(inhandDeviceForm, none))
+		{
+			inhandDeviceForm.SetAmmoBlendNodesAmount(nAmmoRemaining);
+		}
+	}
+	super.StartFire(nFireMode, fRefireTime, Target, nAmmoRemaining);
+	I = 0;
+	J0xAD:
+
+	// End:0x140 [Loop If]
+	if(__NFUN_150__(I, m_SalvoBlendList1P.Length))
+	{
+		// End:0x132
+		if(__NFUN_119__(m_SalvoBlendList1P[I], none))
+		{
+			m_SalvoBlendList1P[I].SetActiveChild(1, m_SalvoBlendList1P[I].GetBlendTime(1));
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0xAD;
+	}
+	I = 0;
+	J0x14B:
+
+	// End:0x1DE [Loop If]
+	if(__NFUN_150__(I, m_SalvoBlendList3P.Length))
+	{
+		// End:0x1D0
+		if(__NFUN_119__(m_SalvoBlendList3P[I], none))
+		{
+			m_SalvoBlendList3P[I].SetActiveChild(1, m_SalvoBlendList3P[I].GetBlendTime(1));
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x14B;
+	}
+	//return;	
+}
+
+event Fire(Vector HitLocation, int nFireMode, optional int nEquipSlot = 0, optional int nSocketIndex = 0, optional bool bSuccessfulHit = false, optional float fRefireTime)
+{
+	local MaterialInstanceConstant MIC;
+	local int I;
+
+	super.Fire(HitLocation, nFireMode, nEquipSlot, nSocketIndex, bSuccessfulHit, fRefireTime);
+	// End:0x2D7
+	if(__NFUN_130__(__NFUN_130__(__NFUN_119__(PawnOwner, none), __NFUN_119__(PawnOwner.m_WeaponMesh, none)), __NFUN_119__(PawnOwner.m_WeaponMesh.m_WeaponMesh1P, none)))
+	{
+		PawnOwner.m_WeaponMesh.m_WeaponMesh1P.FxActivateGroup('Drogoz_SalvoSteam', 0);
+		PawnOwner.m_WeaponMesh.m_WeaponMesh1P.FxActivateGroup('Drogoz_SalvoBeep', 0);
+		I = 0;
+		J0x17C:
+
+		// End:0x282 [Loop If]
+		if(__NFUN_150__(I, PawnOwner.m_WeaponMesh.m_WeaponMesh1P.Materials.Length))
+		{
+			MIC = MaterialInstanceConstant(PawnOwner.m_WeaponMesh.m_WeaponMesh1P.Materials[I]);
+			// End:0x274
+			if(__NFUN_119__(MIC, none))
+			{
+				MIC.SetScalarParameterValue('Ultimate', 1.0000000);
+			}
+			__NFUN_165__(I);
+			// [Loop Continue]
+			goto J0x17C;
+		}
+		m_bSalvoLightShouldBlink = true;
+		m_bSalvoLightIsOn = true;
+		m_fLastLightChangeTime = PawnOwner.WorldInfo.TimeSeconds;
+	}
+	// End:0x39F
+	if(__NFUN_130__(__NFUN_130__(__NFUN_119__(PawnOwner, none), __NFUN_119__(PawnOwner.m_WeaponMesh, none)), __NFUN_119__(PawnOwner.m_WeaponMesh.m_WeaponMesh3P, none)))
+	{
+		PawnOwner.m_WeaponMesh.m_WeaponMesh3P.FxActivateGroup('Drogoz_SalvoSteam', 0);
+	}
+	//return;	
+}
+
+event StopFire(int nFireModeNum)
+{
+	local MaterialInstanceConstant MIC;
+	local int I;
+
+	super.StopFire(nFireModeNum);
+	I = 0;
+	J0x1E:
+
+	// End:0xB1 [Loop If]
+	if(__NFUN_150__(I, m_SalvoBlendList1P.Length))
+	{
+		// End:0xA3
+		if(__NFUN_119__(m_SalvoBlendList1P[I], none))
+		{
+			m_SalvoBlendList1P[I].SetActiveChild(0, m_SalvoBlendList1P[I].GetBlendTime(0));
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x1E;
+	}
+	I = 0;
+	J0xBC:
+
+	// End:0x14F [Loop If]
+	if(__NFUN_150__(I, m_SalvoBlendList3P.Length))
+	{
+		// End:0x141
+		if(__NFUN_119__(m_SalvoBlendList3P[I], none))
+		{
+			m_SalvoBlendList3P[I].SetActiveChild(0, m_SalvoBlendList3P[I].GetBlendTime(0));
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0xBC;
+	}
+	// End:0x37A
+	if(__NFUN_130__(__NFUN_130__(__NFUN_119__(PawnOwner, none), __NFUN_119__(PawnOwner.m_WeaponMesh, none)), __NFUN_119__(PawnOwner.m_WeaponMesh.m_WeaponMesh1P, none)))
+	{
+		PawnOwner.m_WeaponMesh.m_WeaponMesh1P.FxDeactivateGroup('Drogoz_SalvoSteam', 0);
+		PawnOwner.m_WeaponMesh.m_WeaponMesh1P.FxDeactivateGroup('Drogoz_SalvoBeep', 0);
+		I = 0;
+		J0x274:
+
+		// End:0x37A [Loop If]
+		if(__NFUN_150__(I, PawnOwner.m_WeaponMesh.m_WeaponMesh1P.Materials.Length))
+		{
+			MIC = MaterialInstanceConstant(PawnOwner.m_WeaponMesh.m_WeaponMesh1P.Materials[I]);
+			// End:0x36C
+			if(__NFUN_119__(MIC, none))
+			{
+				MIC.SetScalarParameterValue('Ultimate', 0.0000000);
+			}
+			__NFUN_165__(I);
+			// [Loop Continue]
+			goto J0x274;
+		}
+	}
+	// End:0x43F
+	if(__NFUN_130__(__NFUN_130__(__NFUN_119__(PawnOwner, none), __NFUN_119__(PawnOwner.m_WeaponMesh, none)), __NFUN_119__(PawnOwner.m_WeaponMesh.m_WeaponMesh3P, none)))
+	{
+		PawnOwner.m_WeaponMesh.m_WeaponMesh3P.FxDeactivateGroup('Drogoz_SalvoSteam', 0);
+	}
+	m_bSalvoLightShouldBlink = false;
+	m_bSalvoLightIsOn = false;
+	//return;	
+}
+
+defaultproperties
+{
+	m_fMinLightChangeTime=0.3000000
+}

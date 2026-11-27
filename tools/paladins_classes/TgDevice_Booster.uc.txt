@@ -1,0 +1,32 @@
+class TgDevice_Booster extends TgDevice
+	native(ChampDrogoz)
+	hidecategories(Navigation);
+
+// Export UTgDevice_Booster::execCanBeCrippled(FFrame&, void* const)
+native function bool CanBeCrippled();
+
+// Export UTgDevice_Booster::execIsToggleDevice(FFrame&, void* const)
+native function bool IsToggleDevice();
+
+simulated event bool CanBeCanceled()
+{
+	return true;
+	//return ReturnValue;	
+}
+
+simulated event bool CanBeInterrupted()
+{
+	return false;
+	//return ReturnValue;	
+}
+
+simulated state DeviceFiring
+{
+	simulated function FirePreHitDelay()
+	{
+		super.FirePreHitDelay();
+		ClearTimer('FirePostHitDelay');
+		//return;		
+	}
+	stop;	
+}

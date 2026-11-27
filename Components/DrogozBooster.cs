@@ -1,0 +1,212 @@
+using DrogozSurvivor.Modules;
+using RoR2;
+using UnityEngine;
+
+namespace DrogozSurvivor.Components
+{
+    public class DrogozBooster : MonoBehaviour
+    {
+        public float Fuel { get; private set; }
+        public float FuelCapacity { get; private set; }
+        public float FuelPercent => FuelCapacity > 0f ? Mathf.Clamp01(Fuel / FuelCapacity) : 0f;
+        public bool IsBoosting { get; private set; }
+
+        CharacterBody body;
+        CharacterMotor motor;
+        Animator animator;
+        DrogozBoosterAudio boosterAudio;
+        float lastFuelUseTime = float.NegativeInfinity;
+        bool jumpReleaseRequired;
+        float originalAirControl;
+        bool momentumMode;
+
+        void Awake()
+        {
+            body = GetComponent<CharacterBody>();
+            FuelCapacity = Mathf.Max(1f, DrogozConfig.BoosterFuelCapacity.Value);
+            Fuel = FuelCapacity;
+        }
+
+        void Start()
+        {
+            if (!body)
+                return;
+            motor = body.characterMotor;
+            boosterAudio = GetComponent<DrogozBoosterAudio>();
+            animator = body.modelLocator ? body.modelLocator.modelTransform ?
+                body.modelLocator.modelTransform.GetComponentInChildren<Animator>() : null : null;
+        }
+
+        void FixedUpdate()
+        {
+            if (!body || !motor)
+                return;
+
+            float deltaTime = Time.fixedDeltaTime;
+            bool grounded = motor.isGrounded;
+            bool alive = body.healthComponent && body.healthComponent.alive;
+            bool canControl = alive && body.isPlayerControlled && body.hasEffectiveAuthority && body.inputBank;
+            bool jumpDown = canControl && body.inputBank.jump.down;
+
+            if (!jumpDown)
+                jumpReleaseRequired = false;
+
+            bool canBoost = canControl && jumpDown && !jumpReleaseRequired &&
+                !grounded && Fuel > 0.001f;
+            SetMomentumMode(canBoost);
+
+            if (canBoost)
+            {
+                IsBoosting = true;
+                Fuel = Mathf.Max(0f, Fuel - Mathf.Max(0f, DrogozConfig.BoosterFuelDrainRate.Value) * deltaTime);
+                lastFuelUseTime = Time.time;
+
+                DrogozMiscComponent misc = GetComponent<DrogozMiscComponent>();
+                bool wyrmJets = misc && misc.HasWyrmJets;
+                float verticalSpeedMultiplier = wyrmJets ?
+                    Mathf.Max(1f, DrogozConfig.WyrmJetsVerticalSpeedMultiplier.Value) : 1f;
+                float verticalAccelerationMultiplier = wyrmJets ?
+                    Mathf.Max(1f, DrogozConfig.WyrmJetsVerticalAccelerationMultiplier.Value) : 1f;
+
+                float maxLiftSpeed = Mathf.Max(0f,
+                    DrogozConfig.BoosterMaxLiftSpeed.Value * verticalSpeedMultiplier);
+                float currentLiftSpeed = motor.velocity.y;
+                if (currentLiftSpeed < maxLiftSpeed)
+                {
+                    float liftDelta = Mathf.Min(
+                        Mathf.Max(0f, DrogozConfig.BoosterLiftAcceleration.Value * verticalAccelerationMultiplier) * deltaTime,
+                        maxLiftSpeed - currentLiftSpeed);
+                    motor.ApplyForce(Vector3.up * liftDelta * Mathf.Max(0.01f, motor.mass),
+                        true, false);
+                    Vector3 correctedLiftVelocity = motor.velocity;
+                    if (currentLiftSpeed <= maxLiftSpeed && correctedLiftVelocity.y > maxLiftSpeed)
+                    {
+                        correctedLiftVelocity.y = maxLiftSpeed;
+                        motor.velocity = correctedLiftVelocity;
+                    }
+                }
+
+                Vector3 moveDirection = body.inputBank.moveVector;
+                moveDirection.y = 0f;
+                float horizontalSpeed = new Vector2(motor.velocity.x, motor.velocity.z).magnitude;
+                float maxHorizontalSpeed = Mathf.Max(body.moveSpeed,
+                    DrogozConfig.BoosterMaxHorizontalSpeed.Value);
+                if (moveDirection.sqrMagnitude > 0.0001f && horizontalSpeed < maxHorizontalSpeed)
+                {
+                    moveDirection.Normalize();
+                    float horizontalDelta = Mathf.Min(
+                        Mathf.Max(0f, DrogozConfig.BoosterHorizontalAcceleration.Value) * deltaTime,
+                        maxHorizontalSpeed - horizontalSpeed);
+                    motor.ApplyForce(moveDirection * horizontalDelta * Mathf.Max(0.01f, motor.mass),
+                        true, false);
+                    Vector3 correctedHorizontalVelocity = motor.velocity;
+                    float correctedVerticalSpeed = correctedHorizontalVelocity.y;
+                    correctedHorizontalVelocity.y = 0f;
+                    float correctedHorizontalSpeed = correctedHorizontalVelocity.magnitude;
+                    if (horizontalSpeed <= maxHorizontalSpeed && correctedHorizontalSpeed > maxHorizontalSpeed)
+                    {
+                        correctedHorizontalVelocity = correctedHorizontalVelocity.normalized * maxHorizontalSpeed;
+                        correctedHorizontalVelocity.y = correctedVerticalSpeed;
+                        motor.velocity = correctedHorizontalVelocity;
+                    }
+                }
+
+                if (Fuel <= 0.001f)
+                {
+                    Fuel = 0f;
+                    IsBoosting = false;
+                    jumpReleaseRequired = true;
+                    SetMomentumMode(false);
+                }
+            }
+            else
+            {
+                IsBoosting = false;
+            }
+
+            float refillDelay = Mathf.Max(0f, DrogozConfig.BoosterFuelRefillDelay.Value);
+            if (!IsBoosting && Time.time - lastFuelUseTime >= refillDelay)
+            {
+                float multiplier = grounded ?
+                    Mathf.Max(0f, DrogozConfig.BoosterGroundRefillMultiplier.Value) :
+                    Mathf.Max(0f, DrogozConfig.BoosterAirRefillMultiplier.Value);
+                float refillRate = Mathf.Max(0f, DrogozConfig.BoosterFuelRefillRate.Value) * multiplier;
+                Fuel = Mathf.Min(FuelCapacity, Fuel + refillRate * deltaTime);
+            }
+
+            UpdateAnimation();
+            if (boosterAudio)
+                boosterAudio.SetBoosting(IsBoosting);
+        }
+
+        void SetMomentumMode(bool active)
+        {
+            if (!motor)
+                return;
+            if (active && !momentumMode)
+            {
+                originalAirControl = motor.airControl;
+                motor.airControl = 0f;
+                momentumMode = true;
+            }
+            else if (!active && momentumMode)
+            {
+                motor.airControl = originalAirControl;
+                momentumMode = false;
+            }
+        }
+
+        void OnDisable()
+        {
+            SetMomentumMode(false);
+        }
+
+        void UpdateAnimation()
+        {
+            if (animator)
+                animator.SetBool("Boosting", IsBoosting);
+        }
+
+        public void SetFuel(float fuel)
+        {
+            Fuel = Mathf.Clamp(fuel, 0f, FuelCapacity);
+            if (Fuel <= 0.001f)
+                jumpReleaseRequired = true;
+        }
+
+        public void RefillFuel()
+        {
+            SetFuel(FuelCapacity);
+            jumpReleaseRequired = false;
+        }
+
+        void OnGUI()
+        {
+            if (!DrogozConfig.BoosterShowFuelHud.Value || !body || !body.isPlayerControlled ||
+                !body.hasEffectiveAuthority || PauseManager.isPaused)
+                return;
+            if (!body.healthComponent || !body.healthComponent.alive)
+                return;
+
+            const float width = 260f;
+            const float height = 12f;
+            float x = (Screen.width - width) * 0.5f;
+            float y = Screen.height - 92f;
+
+            Color oldColor = GUI.color;
+            GUI.color = new Color(0f, 0f, 0f, 0.7f);
+            GUI.DrawTexture(new Rect(x - 2f, y - 2f, width + 4f, height + 4f), Texture2D.whiteTexture);
+            GUI.color = new Color(0.18f, 0.75f, 1f, 1f);
+            GUI.DrawTexture(new Rect(x, y, width * FuelPercent, height), Texture2D.whiteTexture);
+            GUI.color = oldColor;
+
+            GUIStyle style = new GUIStyle(GUI.skin.label)
+            {
+                alignment = TextAnchor.MiddleCenter,
+                fontStyle = FontStyle.Bold
+            };
+            GUI.Label(new Rect(x, y - 22f, width, 20f),
+                "Booster " + Mathf.RoundToInt(FuelPercent * 100f) + "%", style);
+        }
+    }
+}

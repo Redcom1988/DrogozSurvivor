@@ -1,0 +1,1618 @@
+class TgDeviceForm extends Object
+	native(Devices);
+
+const DEFAULT_FX_RADIUS = 240.0f;
+
+struct native transient ModeData
+{
+	var init float c_fBuildupTime;
+	var init bool c_bContinuousFire;
+	var init bool c_FxInstantFire;
+	var init name c_nmOffhandAnimationType;
+	var init bool c_bScaleFireAnimsWithRefire;
+	var init bool c_bInterruptAnimOnRefire;
+	var init float c_fEffectRadius;
+	var init float c_fMaxRange;
+	var init int c_nDamageOverrideDeviceId;
+	var init CameraAnim c_WhileFiringCameraAnim;
+
+	structdefaultproperties
+	{
+		c_fBuildupTime=0.0000000
+		c_bContinuousFire=false
+		c_FxInstantFire=false
+		c_nmOffhandAnimationType="None"
+		c_bScaleFireAnimsWithRefire=false
+		c_bInterruptAnimOnRefire=false
+		c_fEffectRadius=0.0000000
+		c_fMaxRange=0.0000000
+		c_nDamageOverrideDeviceId=0
+		c_WhileFiringCameraAnim=none
+	}
+};
+
+struct native SyntheticImpactEffectArgs
+{
+	var Vector vHitLocation;
+	var int nEquipSlot;
+	var int nSocketIndex;
+	var bool bSuccessfulHit;
+
+	structdefaultproperties
+	{
+		vHitLocation=(X=0.0000000,Y=0.0000000,Z=0.0000000)
+		nEquipSlot=0
+		nSocketIndex=0
+		bSuccessfulHit=false
+	}
+};
+
+var private native const noexport Pointer VfTable_FCallbackEventDevice;
+var TgPawn PawnOwner;
+var EquipDeviceInfo c_EquipDeviceInfo;
+var int m_nDeviceType;
+var TgObject.DeviceTargetMode m_eTargetingMode;
+var TgDevice.ETargetingModeStatus c_eTargetingModeStatus;
+var bool c_bDeployed;
+var bool c_bHandDevice;
+var bool c_bDisableDefaultTimelapseRecovery;
+var bool c_bIsTransitioningToNewMode;
+var bool c_bTargetingModeEnabled;
+var bool c_bTargeterInitializedThisTick;
+var bool c_bTargeterIsInWorldDPG;
+var bool c_bUseInstigatorMesh;
+var bool c_bIsInHand;
+var bool m_bInitializingAssets;
+var bool m_bLoopWhileFiringCameraAnim;
+var bool m_bUseImpactFXOverride;
+var bool m_bRecoilTimerActive;
+var transient bool m_bForce1pViewWhileFiring;
+var transient bool m_bForce3PViewWhileFiring;
+var transient bool m_bForce3PViewInBuildup;
+var array<AnimSet> c_PawnAnimSetOverrideList;
+var array<ModeData> ModeDatas;
+var native Pointer m_pAmSetup;
+var export editinline MeshComponent c_Mesh;
+var export editinline MeshComponent c_AttachedMesh;
+var protected export editinline MeshComponent c_ThirdPersonMesh;
+var protected export editinline TgSkeletalMeshComponent c_FirstPersonMesh;
+var name c_nmMountPoint;
+var name FormState;
+var int c_nFireMode;
+var int c_nEquipSlot;
+var float c_fLastReceivedRefireTime;
+var float c_fLastFireTimestamp;
+var int c_nLastFxMode;
+var TgSkeletalMeshActor c_TargetingModeMeshIndicator;
+var TgSpecialFx c_TargetingModeFx;
+var AimData c_TargetingAim;
+var int c_nTargetingModeFxId;
+var float c_fRemainingTransitionTime;
+var float c_fTotalTransitionTime;
+var Actor m_LockedTarget;
+var ObjectReferencer m_AssetReference;
+var Actor m_OwnerActor;
+var array<TgAnimNodeBlendByAbilitySimple> m_AbilityBlendList1P;
+var array<TgAnimNodeBlendByAbilitySimple> m_AbilityBlendList3P;
+var array<TgAnimNodeChannelFire> m_ChannelFireBlendList1P;
+var array<TgAnimNodeChannelFire> m_ChannelFireBlendList3P;
+var array<TgAnimNodeTargeting> m_TargetingBlendList1P;
+var array<TgAnimNodeTargeting> m_TargetingBlendList3P;
+var array<TgAnimNodeToggleWithTransition> m_ToggleTransitionNodes1P;
+var array<TgAnimNodeToggleWithTransition> m_ToggleTransitionNodes3P;
+var array<TgAnimBlendByAmmo> m_AmmoBlendList1P;
+var array<TgAnimBlendByAmmo> m_AmmoBlendList3P;
+var array<TgAnimNodeSequence_SyncToCooldown> m_CooldownSyncNode1P;
+var array<TgAnimNodeSequence_SyncToCooldown> m_CooldownSyncNode3P;
+var array<TgAnimNodeBlendByDeviceEquipped> m_DeviceEquippedNode1P;
+var array<TgAnimNodeBlendByDeviceEquipped> m_DeviceEquippedNode3P;
+var array<TgAnimNodeBlendByTargetValid> m_TargetValidNodes1P;
+var array<TgAnimNodeBlendByTargetValid> m_TargetValidNodes3P;
+var CameraAnimInst m_WhileFiringCameraAnimInst;
+var float m_fWhileFiringCameraAnimBlendInTime;
+var float m_fWhileFiringCameraAnimBlendOutTime;
+var native const transient Pointer m_RandomShotSpreadStream;
+var int m_nLastSetShotSpreadSeed;
+var int m_nSyntheticVisualBurstRate;
+var transient int m_nSyntheticShotsRemaining;
+var transient float m_fSyntheticShotRefireRate;
+var transient float m_fSyntheticShotTimer;
+var SyntheticImpactEffectArgs m_SyntheticImpactArgs;
+var TgGameplayCurves m_GameplayCurves;
+var float m_fRecoilTimer;
+
+// Export UTgDeviceForm::execSetFireMode(FFrame&, void* const)
+native function SetFireMode(int nMode);
+
+// Export UTgDeviceForm::execAttachDevice_DA(FFrame&, void* const)
+native function AttachDevice_DA(SkeletalMeshComponent ParentMesh, MeshComponent AttachedMesh, optional name nmSocket);
+
+// Export UTgDeviceForm::execAttachInHandDevice_DA(FFrame&, void* const)
+native function bool AttachInHandDevice_DA(bool bFirstPerson);
+
+// Export UTgDeviceForm::execDetachDevice_DA(FFrame&, void* const)
+native function DetachDevice_DA(SkeletalMeshComponent ParentMesh, MeshComponent AttachedMesh);
+
+// Export UTgDeviceForm::execDetachInHandDevice_DA(FFrame&, void* const)
+native function DetachInHandDevice_DA();
+
+// Export UTgDeviceForm::execInitCameraViewpoint(FFrame&, void* const)
+native function InitCameraViewpoint();
+
+// Export UTgDeviceForm::execLogDebugInfo(FFrame&, void* const)
+native function bool LogDebugInfo();
+
+// Export UTgDeviceForm::execActivateFxGroup(FFrame&, void* const)
+native function ActivateFxGroup(name nmGroup);
+
+// Export UTgDeviceForm::execActivateFxIndependent(FFrame&, void* const)
+native function TgSpecialFx ActivateFxIndependent(name nmGroup, optional bool bSkipActivate, optional ParticleChannelContainer PSysChannels);
+
+// Export UTgDeviceForm::execDeactivateFxGroup(FFrame&, void* const)
+native function DeactivateFxGroup(name nmGroup);
+
+// Export UTgDeviceForm::execGetFormIndex(FFrame&, void* const)
+native function int GetFormIndex();
+
+// Export UTgDeviceForm::execDestruct(FFrame&, void* const)
+native function Destruct(Vector vLocation);
+
+// Export UTgDeviceForm::execResetAfterRagDoll(FFrame&, void* const)
+native function ResetAfterRagDoll();
+
+// Export UTgDeviceForm::execSpawnSpecialFxIndependent(FFrame&, void* const)
+native static function TgSpecialFx SpawnSpecialFxIndependent(int nSpecialFxId, optional ParticleChannelContainer PSysChannels);
+
+// Export UTgDeviceForm::execUpdateTargetingModeStatus(FFrame&, void* const)
+native function UpdateTargetingModeStatus(TgDevice.ETargetingModeStatus Status, const out AimData Aim);
+
+// Export UTgDeviceForm::execUpdateTargetingModeStatusForFX(FFrame&, void* const)
+native function UpdateTargetingModeStatusForFX(TgSpecialFx Fx, TgDevice.ETargetingModeStatus Status, const out AimData Aim);
+
+// Export UTgDeviceForm::execUpdateTargetingModeLocation(FFrame&, void* const)
+native function UpdateTargetingModeLocation(Vector NewLocation, Rotator NewRotation, optional float DistanceScale = 1.0000000);
+
+// Export UTgDeviceForm::execRecalculateMaterial(FFrame&, void* const)
+native function RecalculateMaterial();
+
+// Export UTgDeviceForm::execUpdateFirstPersonWeaponFOV(FFrame&, void* const)
+native function UpdateFirstPersonWeaponFOV(optional Vector2D Resolution);
+
+// Export UTgDeviceForm::execUsesTargetingMode(FFrame&, void* const)
+native function bool UsesTargetingMode();
+
+// Export UTgDeviceForm::execCanPlayBasicHitFx(FFrame&, void* const)
+native function bool CanPlayBasicHitFx(const TgPawn Target);
+
+// Export UTgDeviceForm::execShouldForce1P(FFrame&, void* const)
+native function bool ShouldForce1P();
+
+// Export UTgDeviceForm::execShouldForce3P(FFrame&, void* const)
+native function bool ShouldForce3P();
+
+// Export UTgDeviceForm::execGetAccuracy(FFrame&, void* const)
+native function float GetAccuracy();
+
+// Export UTgDeviceForm::execGetAdjustedAim(FFrame&, void* const)
+native function GetAdjustedAim(out AimData Aim);
+
+// Export UTgDeviceForm::execGetPawnById(FFrame&, void* const)
+native function TgPawn GetPawnById(int nPawnId);
+
+// Export UTgDeviceForm::execGetAssemblyIdFromFiremode(FFrame&, void* const)
+native function int GetAssemblyIdFromFiremode(int nFireMode, optional bool bFromProj = true);
+
+function ClearAnimNodes(bool bIs3p)
+{
+	local int I;
+
+	((bIs3p) ? m_AbilityBlendList3P : m_AbilityBlendList1P).Length = 0;
+	((bIs3p) ? m_ChannelFireBlendList3P : m_ChannelFireBlendList1P).Length = 0;
+	((bIs3p) ? m_TargetingBlendList3P : m_TargetingBlendList1P).Length = 0;
+	((bIs3p) ? m_ToggleTransitionNodes3P : m_ToggleTransitionNodes1P).Length = 0;
+	((bIs3p) ? m_AmmoBlendList3P : m_AmmoBlendList1P).Length = 0;
+	((bIs3p) ? m_CooldownSyncNode3P : m_CooldownSyncNode1P).Length = 0;
+	((bIs3p) ? m_TargetValidNodes3P : m_TargetValidNodes1P).Length = 0;
+	// End:0x18C
+	if(bIs3p)
+	{
+		I = 0;
+		J0x114:
+
+		// End:0x17D [Loop If]
+		if(__NFUN_150__(I, m_DeviceEquippedNode3P.Length))
+		{
+			// End:0x16F
+			if(__NFUN_119__(m_DeviceEquippedNode3P[I], none))
+			{
+				m_DeviceEquippedNode3P[I].SetDeviceEquipped(false);
+			}
+			__NFUN_165__(I);
+			// [Loop Continue]
+			goto J0x114;
+		}
+		m_DeviceEquippedNode3P.Length = 0;		
+	}
+	else
+	{
+		I = 0;
+		J0x197:
+
+		// End:0x200 [Loop If]
+		if(__NFUN_150__(I, m_DeviceEquippedNode1P.Length))
+		{
+			// End:0x1F2
+			if(__NFUN_119__(m_DeviceEquippedNode1P[I], none))
+			{
+				m_DeviceEquippedNode1P[I].SetDeviceEquipped(false);
+			}
+			__NFUN_165__(I);
+			// [Loop Continue]
+			goto J0x197;
+		}
+		m_DeviceEquippedNode1P.Length = 0;
+	}
+	//return;	
+}
+
+function CacheAnimNode(AnimNode Node, bool bIs3p)
+{
+	local TgAnimNodeBlendByAbilitySimple asAnimNode;
+	local TgAnimNodeChannelFire cfAnimNode;
+	local TgAnimNodeTargeting tAnimNode;
+	local TgAnimNodeToggleWithTransition twtAnimNode;
+	local TgAnimBlendByAmmo bbaAnimNode;
+	local TgAnimNodeSequence_SyncToCooldown stcAnimNode;
+	local TgAnimNodeBlendByDeviceEquipped deAnimNode;
+	local TgAnimNodeBlendByTargetValid tvAnimNode;
+
+	asAnimNode = TgAnimNodeBlendByAbilitySimple(Node);
+	// End:0x99
+	if(__NFUN_130__(__NFUN_119__(asAnimNode, none), __NFUN_154__(c_nEquipSlot, int(asAnimNode.m_EqpPoint))))
+	{
+		// End:0x81
+		if(bIs3p)
+		{
+			m_AbilityBlendList3P.AddItem(asAnimNode);			
+		}
+		else
+		{
+			m_AbilityBlendList1P.AddItem(asAnimNode);
+		}
+		return;
+	}
+	cfAnimNode = TgAnimNodeChannelFire(Node);
+	// End:0x132
+	if(__NFUN_130__(__NFUN_119__(cfAnimNode, none), __NFUN_154__(int(cfAnimNode.m_EquipPoint), c_nEquipSlot)))
+	{
+		// End:0x11A
+		if(bIs3p)
+		{
+			m_ChannelFireBlendList3P.AddItem(cfAnimNode);			
+		}
+		else
+		{
+			m_ChannelFireBlendList1P.AddItem(cfAnimNode);
+		}
+		return;
+	}
+	tAnimNode = TgAnimNodeTargeting(Node);
+	// End:0x1CB
+	if(__NFUN_130__(__NFUN_119__(tAnimNode, none), __NFUN_154__(int(tAnimNode.m_EquipPoint), c_nEquipSlot)))
+	{
+		// End:0x1B3
+		if(bIs3p)
+		{
+			m_TargetingBlendList3P.AddItem(tAnimNode);			
+		}
+		else
+		{
+			m_TargetingBlendList1P.AddItem(tAnimNode);
+		}
+		return;
+	}
+	twtAnimNode = TgAnimNodeToggleWithTransition(Node);
+	// End:0x234
+	if(__NFUN_119__(twtAnimNode, none))
+	{
+		// End:0x21C
+		if(bIs3p)
+		{
+			m_ToggleTransitionNodes3P.AddItem(twtAnimNode);			
+		}
+		else
+		{
+			m_ToggleTransitionNodes1P.AddItem(twtAnimNode);
+		}
+		return;
+	}
+	bbaAnimNode = TgAnimBlendByAmmo(Node);
+	// End:0x2CD
+	if(__NFUN_130__(__NFUN_119__(bbaAnimNode, none), __NFUN_154__(int(bbaAnimNode.m_EquipPoint), c_nEquipSlot)))
+	{
+		// End:0x2B5
+		if(bIs3p)
+		{
+			m_AmmoBlendList3P.AddItem(bbaAnimNode);			
+		}
+		else
+		{
+			m_AmmoBlendList1P.AddItem(bbaAnimNode);
+		}
+		return;
+	}
+	stcAnimNode = TgAnimNodeSequence_SyncToCooldown(Node);
+	// End:0x366
+	if(__NFUN_130__(__NFUN_119__(stcAnimNode, none), __NFUN_154__(int(stcAnimNode.m_EqpPoint), c_nEquipSlot)))
+	{
+		// End:0x34E
+		if(bIs3p)
+		{
+			m_CooldownSyncNode3P.AddItem(stcAnimNode);			
+		}
+		else
+		{
+			m_CooldownSyncNode1P.AddItem(stcAnimNode);
+		}
+		return;
+	}
+	deAnimNode = TgAnimNodeBlendByDeviceEquipped(Node);
+	// End:0x430
+	if(__NFUN_130__(__NFUN_119__(deAnimNode, none), __NFUN_154__(deAnimNode.m_DeviceId, c_EquipDeviceInfo.nDeviceId)))
+	{
+		// End:0x3F8
+		if(bIs3p)
+		{
+			m_DeviceEquippedNode3P.AddItem(deAnimNode);			
+		}
+		else
+		{
+			m_DeviceEquippedNode1P.AddItem(deAnimNode);
+		}
+		deAnimNode.SetDeviceEquipped(true);
+		return;
+	}
+	tvAnimNode = TgAnimNodeBlendByTargetValid(Node);
+	// End:0x4C9
+	if(__NFUN_130__(__NFUN_119__(tvAnimNode, none), __NFUN_154__(int(tvAnimNode.m_EquipPoint), c_nEquipSlot)))
+	{
+		// End:0x4B1
+		if(bIs3p)
+		{
+			m_TargetValidNodes3P.AddItem(tvAnimNode);			
+		}
+		else
+		{
+			m_TargetValidNodes1P.AddItem(tvAnimNode);
+		}
+		return;
+	}
+	//return;	
+}
+
+event Cache3PAnimNodes(TgSkeletalMeshComponent SkelComp)
+{
+	local AnimNode AnimNode;
+
+	ClearAnimNodes(true);
+	// End:0x42
+	if(__NFUN_132__(__NFUN_114__(SkelComp, none), __NFUN_114__(SkelComp.Animations, none)))
+	{
+		return;
+	}
+	// End:0x8B
+	foreach SkelComp.AllAnimNodes(Class'Engine.AnimNode', AnimNode)
+	{
+		CacheAnimNode(AnimNode, true);		
+	}	
+	//return;	
+}
+
+event Cache1PAnimNodes(TgSkeletalMeshComponent SkelComp)
+{
+	local AnimNode Node;
+
+	ClearAnimNodes(false);
+	// End:0x42
+	if(__NFUN_132__(__NFUN_114__(SkelComp, none), __NFUN_114__(SkelComp.Animations, none)))
+	{
+		return;
+	}
+	// End:0x8B
+	foreach SkelComp.AllAnimNodes(Class'Engine.AnimNode', Node)
+	{
+		CacheAnimNode(Node, false);		
+	}	
+	//return;	
+}
+
+simulated function OnReload(float fReloadTime)
+{
+	//return;	
+}
+
+event SetAmmoBlendNodesAmount(int nAmmoAmt, optional bool bTickOnly = false)
+{
+	local int I;
+
+	I = 0;
+	J0x10:
+
+	// End:0xBE [Loop If]
+	if(__NFUN_150__(I, m_AmmoBlendList1P.Length))
+	{
+		// End:0xB0
+		if(__NFUN_119__(m_AmmoBlendList1P[I], none))
+		{
+			// End:0xB0
+			if(__NFUN_132__(__NFUN_129__(bTickOnly), m_AmmoBlendList1P[I].m_bCheckAmmoPerTick))
+			{
+				m_AmmoBlendList1P[I].SetAmmoAmt(nAmmoAmt);
+			}
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x10;
+	}
+	I = 0;
+	J0xC9:
+
+	// End:0x177 [Loop If]
+	if(__NFUN_150__(I, m_AmmoBlendList3P.Length))
+	{
+		// End:0x169
+		if(__NFUN_119__(m_AmmoBlendList3P[I], none))
+		{
+			// End:0x169
+			if(__NFUN_132__(__NFUN_129__(bTickOnly), m_AmmoBlendList1P[I].m_bCheckAmmoPerTick))
+			{
+				m_AmmoBlendList3P[I].SetAmmoAmt(nAmmoAmt);
+			}
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0xC9;
+	}
+	//return;	
+}
+
+event SetTargetValidNodesState(bool bTargetValid)
+{
+	local int I;
+
+	I = 0;
+	J0x0B:
+
+	// End:0x7D [Loop If]
+	if(__NFUN_150__(I, m_TargetValidNodes1P.Length))
+	{
+		// End:0x6F
+		if(__NFUN_119__(m_TargetValidNodes1P[I], none))
+		{
+			m_TargetValidNodes1P[I].SetDeviceHasValidTarget(bTargetValid);
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x0B;
+	}
+	I = 0;
+	J0x88:
+
+	// End:0xFA [Loop If]
+	if(__NFUN_150__(I, m_TargetValidNodes3P.Length))
+	{
+		// End:0xEC
+		if(__NFUN_119__(m_TargetValidNodes3P[I], none))
+		{
+			m_TargetValidNodes3P[I].SetDeviceHasValidTarget(bTargetValid);
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x88;
+	}
+	//return;	
+}
+
+function SetAbilityBlendNodesActive(bool bActive, bool bOnFire, optional bool bIsInterrupted = false)
+{
+	local int I;
+
+	I = 0;
+	J0x10:
+
+	// End:0x96 [Loop If]
+	if(__NFUN_150__(I, m_AbilityBlendList1P.Length))
+	{
+		// End:0x88
+		if(__NFUN_119__(m_AbilityBlendList1P[I], none))
+		{
+			m_AbilityBlendList1P[I].SetAbilityFiring(bActive, bOnFire, bIsInterrupted);
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x10;
+	}
+	I = 0;
+	J0xA1:
+
+	// End:0x127 [Loop If]
+	if(__NFUN_150__(I, m_AbilityBlendList3P.Length))
+	{
+		// End:0x119
+		if(__NFUN_119__(m_AbilityBlendList3P[I], none))
+		{
+			m_AbilityBlendList3P[I].SetAbilityFiring(bActive, bOnFire, bIsInterrupted);
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0xA1;
+	}
+	//return;	
+}
+
+function DisableChannelFireBlendNodes(optional bool bIsCooldownEnd = false)
+{
+	local int I;
+
+	I = 0;
+	J0x10:
+
+	// End:0xB4 [Loop If]
+	if(__NFUN_150__(I, m_ChannelFireBlendList1P.Length))
+	{
+		// End:0xA6
+		if(__NFUN_130__(__NFUN_119__(m_ChannelFireBlendList1P[I], none), __NFUN_131__(bIsCooldownEnd, __NFUN_129__(m_ChannelFireBlendList1P[I].m_bUseCooldownForEndChannel))))
+		{
+			m_ChannelFireBlendList1P[I].EndChannel();
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x10;
+	}
+	I = 0;
+	J0xBF:
+
+	// End:0x163 [Loop If]
+	if(__NFUN_150__(I, m_ChannelFireBlendList3P.Length))
+	{
+		// End:0x155
+		if(__NFUN_130__(__NFUN_119__(m_ChannelFireBlendList3P[I], none), __NFUN_131__(bIsCooldownEnd, __NFUN_129__(m_ChannelFireBlendList3P[I].m_bUseCooldownForEndChannel))))
+		{
+			m_ChannelFireBlendList3P[I].EndChannel();
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0xBF;
+	}
+	//return;	
+}
+
+event Generic1(optional byte byExtraData)
+{
+	//return;	
+}
+
+event Generic2(optional byte byExtraData)
+{
+	//return;	
+}
+
+event Generic3(optional byte byExtraData)
+{
+	//return;	
+}
+
+event Generic4(optional byte byExtraData)
+{
+	//return;	
+}
+
+event Generic5(optional byte byExtraData)
+{
+	//return;	
+}
+
+event OnCreated()
+{
+	//return;	
+}
+
+event SetSourceArcingBeamEffect(Actor Source)
+{
+	//return;	
+}
+
+event SetTargetArcingBeamEffect(Actor Target)
+{
+	//return;	
+}
+
+simulated function int GetFakedBurstRate()
+{
+	return m_nSyntheticVisualBurstRate;
+	//return ReturnValue;	
+}
+
+event PlayImpactEffects(Vector HitLocation, optional int nEquipSlot = 0, optional int nSocketIndex = 0, optional bool bSuccessfulHit = false, optional Vector FireOrigin, optional float fHitTraceDistOverride = -1.0000000, optional bool bGenerateUpdatedHitLocation = false, optional bool bSyntheticFireEvent)
+{
+	local Vector NewHitLoc, HitNormal;
+	local Actor HitActor;
+	local TraceHitInfo HitInfo;
+	local AkEvent HitAkEvent;
+	local SoundCue HitSoundCue;
+	local KActor HitKActor;
+	local Rotator aimDirection, FireRot;
+
+	// End:0x30
+	if(__NFUN_114__(PawnOwner, none))
+	{
+		return;
+	}
+	// End:0xDD
+	if(__NFUN_217__(FireOrigin, vect(0.0000000, 0.0000000, 0.0000000)))
+	{
+		FireOrigin = PawnOwner.Location;
+		// End:0xDD
+		if(__NFUN_119__(PawnOwner.m_WeaponMesh, none))
+		{
+			PawnOwner.m_WeaponMesh.GetFiringSocketTransform(FireOrigin, FireRot);
+		}
+	}
+	HitNormal = __NFUN_226__(__NFUN_216__(FireOrigin, HitLocation));
+	// End:0x19C
+	if(__NFUN_176__(fHitTraceDistOverride, 0.0000000))
+	{
+		HitActor = PawnOwner.__NFUN_277__(NewHitLoc, HitNormal, __NFUN_216__(HitLocation, __NFUN_212__(HitNormal, float(32))), __NFUN_215__(HitLocation, __NFUN_212__(HitNormal, float(32))), true,, HitInfo, PawnOwner.1);		
+	}
+	else
+	{
+		HitActor = PawnOwner.__NFUN_277__(NewHitLoc, HitNormal, __NFUN_216__(HitLocation, __NFUN_212__(__NFUN_212__(__NFUN_212__(HitNormal, fHitTraceDistOverride), float(16)), float(2))), HitLocation, true,, HitInfo, PawnOwner.1);
+	}
+	// End:0x2B5
+	if(bGenerateUpdatedHitLocation)
+	{
+		// End:0x254
+		if(__NFUN_119__(HitActor, none))
+		{
+			HitLocation = NewHitLoc;
+		}
+		bSuccessfulHit = __NFUN_130__(__NFUN_119__(HitActor, none), __NFUN_132__(HitActor.__NFUN_197__('TgPawn'), HitActor.__NFUN_197__('TgDeployable')));
+	}
+	aimDirection = PawnOwner.Rotation;
+	aimDirection.Pitch = PawnOwner.m_nSmoothedRemoteViewPitch;
+	// End:0x47F
+	if(__NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_132__(__NFUN_132__(__NFUN_154__(nEquipSlot, 1), m_bUseImpactFXOverride), c_bHandDevice), ModeDatas[c_nFireMode].c_FxInstantFire), __NFUN_119__(PawnOwner.m_WeaponMesh, none)), __NFUN_177__(__NFUN_219__(__NFUN_216__(HitLocation, FireOrigin), Vector(aimDirection)), 0.0000000)))
+	{
+		PawnOwner.m_WeaponMesh.PlayTracerEffects(HitLocation, nEquipSlot, bSyntheticFireEvent);
+		PawnOwner.m_WeaponMesh.QueueInstantHitImpactEffects(HitLocation, bSuccessfulHit, HitActor, HitNormal, FireOrigin, nEquipSlot);
+	}
+	// End:0x7B9
+	if(__NFUN_119__(HitInfo.PhysMaterial, none))
+	{
+		// End:0x68F
+		if(__NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_119__(HitActor, none), __NFUN_114__(TgPawn(HitActor), none)), __NFUN_114__(TgDeployable(HitActor), none)), __NFUN_114__(TgProjectile(HitActor), none)))
+		{
+			// End:0x633
+			if(__NFUN_119__(HitInfo.PhysMaterial.DeviceImpactSound, none))
+			{
+				HitAkEvent = AkEvent(HitInfo.PhysMaterial.DeviceImpactSound);
+				HitSoundCue = SoundCue(HitInfo.PhysMaterial.DeviceImpactSound);
+				// End:0x5F7
+				if(__NFUN_119__(HitAkEvent, none))
+				{
+					HitActor.PostAkEvent(HitAkEvent);					
+				}
+				else
+				{
+					// End:0x633
+					if(__NFUN_119__(HitSoundCue, none))
+					{
+						HitActor.PlaySound(HitSoundCue);
+					}
+				}
+			}
+			HitKActor = KActor(HitActor);
+			// End:0x68F
+			if(__NFUN_119__(HitKActor, none))
+			{
+				HitKActor.ClientWeaponHitEffects(NewHitLoc, HitNormal);
+			}
+		}
+		// End:0x7B9
+		if(__NFUN_119__(HitInfo.PhysMaterial.ImpactEffect, none))
+		{
+			// End:0x7B9
+			if(__NFUN_130__(__NFUN_119__(PawnOwner.WorldInfo, none), __NFUN_119__(PawnOwner.WorldInfo.MyEmitterPool, none)))
+			{
+				PawnOwner.WorldInfo.MyEmitterPool.SpawnEmitter(HitInfo.PhysMaterial.ImpactEffect, NewHitLoc, Rotator(HitNormal));
+			}
+		}
+	}
+	//return;	
+}
+
+simulated function PlayTracerEffects(Vector endLocation, optional name nmFxName = 'TracerBeam', optional int nEquipSlot = 0, optional int nFireMode = 0)
+{
+	local TgSpecialFx TracerFX;
+	local Vector FireLoc, FireLocToHitLoc;
+	local Rotator FireRot;
+	local int I;
+	local Emitter TracerBeamEmitter;
+
+	TracerFX = GetWeaponSpecialFx(nmFxName, nEquipSlot, nFireMode);
+	// End:0x2CE
+	if(__NFUN_119__(TracerFX, none))
+	{
+		// End:0xF0
+		if(__NFUN_119__(SkeletalMeshComponent(TracerFX.c_OwnerMesh), none))
+		{
+			SkeletalMeshComponent(TracerFX.c_OwnerMesh).GetSocketWorldLocationAndRotation(TracerFX.c_nmSocket, FireLoc, FireRot);
+		}
+		I = 0;
+		J0xFB:
+
+		// End:0x2CE [Loop If]
+		if(__NFUN_150__(I, TracerFX.c_PSCList.Length))
+		{
+			FireLocToHitLoc = __NFUN_216__(endLocation, FireLoc);
+			TracerBeamEmitter = PawnOwner.Spawn(Class'TgGame.TgEmitter', PawnOwner,, FireLoc, Rotator(FireLocToHitLoc),, true);
+			TracerFX.SetPSCChannels(TracerBeamEmitter.ParticleSystemComponent);
+			TracerBeamEmitter.LifeSpan = 0.5000000;
+			TracerBeamEmitter.SetTemplate(TracerFX.c_PSCList[I].c_PSCTemplate, true);
+			// End:0x2C0
+			if(__NFUN_119__(TracerBeamEmitter.ParticleSystemComponent, none))
+			{
+				TracerBeamEmitter.ParticleSystemComponent.SetVectorParameter('beamEnd', endLocation);
+			}
+			__NFUN_165__(I);
+			// [Loop Continue]
+			goto J0xFB;
+		}
+	}
+	//return;	
+}
+
+simulated function TgSpecialFx GetWeaponSpecialFx(name nmFxName, optional int nEquipSlot = 0, optional int nFireMode = 0)
+{
+	// End:0x144
+	if(__NFUN_130__(__NFUN_119__(PawnOwner, none), __NFUN_119__(PawnOwner.m_WeaponMesh, none)))
+	{
+		// End:0xD4
+		if(PawnOwner.IsFirstPerson())
+		{
+			return TgSpecialFx(PawnOwner.m_WeaponMesh.m_WeaponMesh1P.FxGet(nmFxName, nFireMode,,, nEquipSlot));			
+		}
+		else
+		{
+			return TgSpecialFx(PawnOwner.m_WeaponMesh.m_WeaponMesh3P.FxGet(nmFxName, nFireMode,,, nEquipSlot));
+		}
+	}
+	return none;
+	//return ReturnValue;	
+}
+
+simulated function ParticleSystemDone(ParticleSystemComponent PSC)
+{
+	//return;	
+}
+
+event BeginActive()
+{
+	// End:0x11
+	if(__NFUN_114__(PawnOwner, none))
+	{
+		return;
+	}
+	GotoFormState('Active');
+	PawnOwner.BlendToAnimTreeDeviceType();
+	//return;	
+}
+
+event BeginDeviceTakingOut(optional bool PlayEquipAnim = true)
+{
+	// End:0x3D
+	if(__NFUN_119__(PawnOwner, none))
+	{
+		PawnOwner.AddRemoveAnimSetList(c_PawnAnimSetOverrideList, true);
+	}
+	DeactivateFxGroup('Activation');
+	ActivateFxGroup('Activation');
+	AttachAndDeploy_DA();
+	c_bIsInHand = true;
+	BeginActive();
+	//return;	
+}
+
+function EndDevicePuttingDown()
+{
+	GotoFormState('DeviceOutOfHand');
+	DeactivateFxGroup('Activation');
+	DetachInHandDevice_DA();
+	c_bIsInHand = false;
+	//return;	
+}
+
+// Export UTgDeviceForm::execInitializeTargetingModeFX(FFrame&, void* const)
+native function InitializeTargetingModeFX();
+
+simulated event EnterTargetingMode()
+{
+	// End:0x19
+	if(__NFUN_129__(c_bTargetingModeEnabled))
+	{
+		NotifyEnterTargetingMode();
+	}
+	c_bTargetingModeEnabled = true;
+	c_bDeployed = false;
+	// End:0xA6
+	if(__NFUN_119__(c_Mesh, none))
+	{
+		// End:0x6A
+		if(__NFUN_132__(__NFUN_114__(c_TargetingModeFx, none), __NFUN_114__(c_TargetingModeMeshIndicator, none)))
+		{
+			InitializeTargetingModeFX();
+		}
+		// End:0xA6
+		if(__NFUN_130__(__NFUN_119__(c_TargetingModeFx, none), __NFUN_119__(c_TargetingModeMeshIndicator, none)))
+		{
+			UpdateTargetingModeStatus(c_eTargetingModeStatus, c_TargetingAim);
+		}
+	}
+	// End:0xD5
+	if(__NFUN_119__(PawnOwner, none))
+	{
+		PawnOwner.OnDeviceFormEnteredTargetingMode(self);
+	}
+	//return;	
+}
+
+simulated event NotifyExitTargetingMode(bool bDeployed)
+{
+	//return;	
+}
+
+simulated event NotifyEnterTargetingMode()
+{
+	//return;	
+}
+
+simulated event NotifyTargetingModeStatusChange()
+{
+	//return;	
+}
+
+simulated event ExitTargetingMode()
+{
+	// End:0x21
+	if(c_bTargetingModeEnabled)
+	{
+		NotifyExitTargetingMode(c_bDeployed);
+	}
+	c_bTargetingModeEnabled = false;
+	c_bDeployed = false;
+	c_eTargetingModeStatus = 0;
+	// End:0x9E
+	if(__NFUN_119__(c_TargetingModeFx, none))
+	{
+		c_TargetingModeFx.Deactivate(true);
+		c_TargetingModeFx.Detach();
+		c_TargetingModeFx = none;
+	}
+	// End:0xD0
+	if(__NFUN_119__(c_TargetingModeMeshIndicator, none))
+	{
+		c_TargetingModeMeshIndicator.__NFUN_279__();
+		c_TargetingModeMeshIndicator = none;
+	}
+	// End:0xFF
+	if(__NFUN_119__(PawnOwner, none))
+	{
+		PawnOwner.OnDeviceFormExitedTargetingMode(self);
+	}
+	//return;	
+}
+
+event EnterTargeting()
+{
+	// End:0x72
+	if(__NFUN_130__(__NFUN_119__(PawnOwner, none), __NFUN_119__(PawnOwner.m_WeaponMesh, none)))
+	{
+		PawnOwner.m_WeaponMesh.PlayTargetingEffects(c_nEquipSlot);
+	}
+	//return;	
+}
+
+event InterruptTargeting()
+{
+	local int I;
+
+	I = 0;
+	J0x0B:
+
+	// End:0xAD [Loop If]
+	if(__NFUN_150__(I, m_TargetingBlendList1P.Length))
+	{
+		// End:0x9F
+		if(__NFUN_130__(__NFUN_119__(m_TargetingBlendList1P[I], none), __NFUN_154__(int(m_TargetingBlendList1P[I].m_EquipPoint), c_nEquipSlot)))
+		{
+			m_TargetingBlendList1P[I].InterruptTargeting();
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x0B;
+	}
+	I = 0;
+	J0xB8:
+
+	// End:0x15A [Loop If]
+	if(__NFUN_150__(I, m_TargetingBlendList3P.Length))
+	{
+		// End:0x14C
+		if(__NFUN_130__(__NFUN_119__(m_TargetingBlendList3P[I], none), __NFUN_154__(int(m_TargetingBlendList3P[I].m_EquipPoint), c_nEquipSlot)))
+		{
+			m_TargetingBlendList3P[I].InterruptTargeting();
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0xB8;
+	}
+	//return;	
+}
+
+event FireHoldFull(bool bIsFull)
+{
+	// End:0x12D
+	if(__NFUN_130__(__NFUN_130__(__NFUN_119__(PawnOwner, none), __NFUN_119__(PawnOwner.m_WeaponMesh, none)), __NFUN_119__(PawnOwner.m_WeaponMesh.m_WeaponMesh1P, none)))
+	{
+		// End:0xD8
+		if(bIsFull)
+		{
+			PawnOwner.m_WeaponMesh.m_WeaponMesh1P.FxActivateGroup('FireHoldFull', 0);			
+		}
+		else
+		{
+			PawnOwner.m_WeaponMesh.m_WeaponMesh1P.FxDeactivateGroup('FireHoldFull', 0);
+		}
+	}
+	//return;	
+}
+
+event BuildUp(int nFireMode, optional int nEquipSlot = 0, optional int nSocketIndex = 0, optional float fBuildupTime = 0.0000000)
+{
+	local AnimSequence FullBodyAnimSeq;
+
+	GotoFormState('DeviceBuildup');
+	// End:0x8F
+	if(__NFUN_119__(PawnOwner, none))
+	{
+		PawnOwner.OnDeviceFormBuildup(c_nEquipSlot, fBuildupTime);
+		PawnOwner.AddRemoveAnimSetList(c_PawnAnimSetOverrideList, true);
+	}
+	ActivateFxGroup('BuildUp');
+	c_nLastFxMode = c_nFireMode;
+	// End:0x1C3
+	if(__NFUN_119__(PawnOwner, none))
+	{
+		// End:0x1C3
+		if(__NFUN_255__(ModeDatas[c_nFireMode].c_nmOffhandAnimationType, 'None'))
+		{
+			FullBodyAnimSeq = PawnOwner.Mesh.FindAnimSequence(ModeDatas[c_nFireMode].c_nmOffhandAnimationType);
+			// End:0x1C3
+			if(__NFUN_119__(FullBodyAnimSeq, none))
+			{
+				PawnOwner.PlayFullBodyAnim(ModeDatas[c_nFireMode].c_nmOffhandAnimationType, 1.0000000, 0.2000000, 0.2000000, false, true);
+			}
+		}
+	}
+	//return;	
+}
+
+simulated function TgDeviceForm InHandWeaponForm()
+{
+	// End:0x7A
+	if(__NFUN_130__(__NFUN_119__(PawnOwner, none), __NFUN_155__(int(PawnOwner.m_eEquippedInHand), int(0))))
+	{
+		return PawnOwner.c_EquipForm[int(PawnOwner.m_eEquippedInHand)];
+	}
+	return none;
+	//return ReturnValue;	
+}
+
+simulated event bool IsCurrentInHandWeapon()
+{
+	// End:0x83
+	if(__NFUN_130__(__NFUN_130__(__NFUN_119__(PawnOwner, none), __NFUN_155__(int(PawnOwner.m_eEquippedInHand), int(0))), __NFUN_114__(PawnOwner.c_EquipForm[int(PawnOwner.m_eEquippedInHand)], self)))
+	{
+		return true;
+	}
+	return false;
+	//return ReturnValue;	
+}
+
+simulated function bool SetAmmoNodesOnStartFire()
+{
+	return true;
+	//return ReturnValue;	
+}
+
+event StartFire(int nFireMode, optional float fRefireTime, optional Actor Target, optional int nAmmoRemaining)
+{
+	local PlayerController PC;
+	local int I;
+
+	SetAbilityBlendNodesActive(true, false);
+	// End:0x31
+	if(SetAmmoNodesOnStartFire())
+	{
+		SetAmmoBlendNodesAmount(nAmmoRemaining);
+	}
+	DeactivateFxGroup('StartFire');
+	ActivateFxGroup('StartFire');
+	m_LockedTarget = Target;
+	// End:0x83
+	if(UsesTargetingMode())
+	{
+		c_bDeployed = true;
+	}
+	GotoFormState('DeviceFiring');
+	// End:0x21D
+	if(__NFUN_119__(PawnOwner, none))
+	{
+		// End:0x116
+		if(__NFUN_129__(ModeDatas[c_nFireMode].c_bContinuousFire))
+		{
+			PawnOwner.FxDeactivateGroupAllMesh('WhileFiring', c_nFireMode, GetFormIndex(), c_nEquipSlot, false);
+		}
+		PawnOwner.FxActivateGroupAllMesh('WhileFiring', c_nFireMode, GetFormIndex(), c_nEquipSlot, false);
+		PawnOwner.OnDeviceFormStartFire(c_nEquipSlot, fRefireTime, nFireMode, nAmmoRemaining);
+		// End:0x1D8
+		if(__NFUN_129__(c_bHandDevice))
+		{
+			PawnOwner.AddRemoveAnimSetList(c_PawnAnimSetOverrideList, true);
+		}
+		PC = PawnOwner.GetALocalPlayerController();
+		StartWhileFiringCameraAnim(PC, nFireMode);
+	}
+	c_nLastFxMode = c_nFireMode;
+	c_fLastReceivedRefireTime = fRefireTime;
+	c_fLastFireTimestamp = ((__NFUN_119__(PawnOwner, none)) ? PawnOwner.WorldInfo.TimeSeconds : 0.0000000);
+	I = 0;
+	J0x2A1:
+
+	// End:0x343 [Loop If]
+	if(__NFUN_150__(I, m_TargetingBlendList1P.Length))
+	{
+		// End:0x335
+		if(__NFUN_130__(__NFUN_119__(m_TargetingBlendList1P[I], none), __NFUN_154__(int(m_TargetingBlendList1P[I].m_EquipPoint), c_nEquipSlot)))
+		{
+			m_TargetingBlendList1P[I].EndTargeting();
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x2A1;
+	}
+	I = 0;
+	J0x34E:
+
+	// End:0x3F0 [Loop If]
+	if(__NFUN_150__(I, m_TargetingBlendList3P.Length))
+	{
+		// End:0x3E2
+		if(__NFUN_130__(__NFUN_119__(m_TargetingBlendList3P[I], none), __NFUN_154__(int(m_TargetingBlendList3P[I].m_EquipPoint), c_nEquipSlot)))
+		{
+			m_TargetingBlendList3P[I].EndTargeting();
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x34E;
+	}
+	m_bRecoilTimerActive = true;
+	//return;	
+}
+
+function StartWhileFiringCameraAnim(PlayerController PC, optional int nFireMode = 0)
+{
+	local TgPlayerController TgPC;
+
+	TgPC = TgPlayerController(PC);
+	// End:0x1C7
+	if(__NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_119__(PC, none), __NFUN_129__(PC.IsSpectating())), __NFUN_119__(PawnOwner, none)), __NFUN_132__(__NFUN_130__(__NFUN_114__(TgPC, none), __NFUN_114__(PC.Pawn, PawnOwner)), __NFUN_130__(__NFUN_119__(TgPC, none), __NFUN_114__(TgPC.GetTgPawn(), PawnOwner)))), __NFUN_119__(PC.PlayerCamera, none)), __NFUN_119__(ModeDatas[nFireMode].c_WhileFiringCameraAnim, none)))
+	{
+		m_WhileFiringCameraAnimInst = PC.PlayerCamera.PlayCameraAnim(ModeDatas[nFireMode].c_WhileFiringCameraAnim, 1.0000000, 1.0000000, m_fWhileFiringCameraAnimBlendInTime, m_fWhileFiringCameraAnimBlendOutTime, m_bLoopWhileFiringCameraAnim);
+	}
+	//return;	
+}
+
+event StopWhileFiringCameraAnim(PlayerController PC, bool bImmediate)
+{
+	// End:0x8D
+	if(__NFUN_130__(__NFUN_130__(__NFUN_119__(m_WhileFiringCameraAnimInst, none), __NFUN_119__(PC, none)), __NFUN_119__(PC.PlayerCamera, none)))
+	{
+		PC.PlayerCamera.StopCameraAnim(m_WhileFiringCameraAnimInst, bImmediate);
+	}
+	//return;	
+}
+
+function OnEndViewTarget(PlayerController PC)
+{
+	StopWhileFiringCameraAnim(PC, true);
+	//return;	
+}
+
+event StopFire(int nFireModeNum)
+{
+	SetAbilityBlendNodesActive(false, false);
+	DisableChannelFireBlendNodes();
+	// End:0x27
+	if(__NFUN_119__(c_Mesh, none))
+	{
+	}
+	DeactivateFxGroup('StopFire');
+	ActivateFxGroup('StopFire');
+	// End:0x126
+	if(__NFUN_119__(PawnOwner, none))
+	{
+		PawnOwner.FxDeactivateGroupAllMesh('WhileFiring', c_nFireMode, GetFormIndex(), c_nEquipSlot, false);
+		PawnOwner.OnDeviceFormStopFire(c_nEquipSlot, nFireModeNum);
+		// End:0xFC
+		if(__NFUN_254__(FormState, 'DeviceFiring'))
+		{
+			GotoFormState('Active');
+		}
+		StopWhileFiringCameraAnim(PawnOwner.GetALocalPlayerController(), false);
+	}
+	m_LockedTarget = none;
+	// End:0x159
+	if(m_bRecoilTimerActive)
+	{
+		m_fRecoilTimer = 0.0000000;
+		m_bRecoilTimerActive = false;
+	}
+	//return;	
+}
+
+event Fire(Vector HitLocation, int nFireMode, optional int nEquipSlot = 0, optional int nSocketIndex = 0, optional bool bSuccessfulHit = false, optional float fRefireTime)
+{
+	local int nFakedBurstRate;
+
+	// End:0x1A5
+	if(__NFUN_130__(__NFUN_218__(HitLocation, vect(0.0000000, 0.0000000, 0.0000000)), ModeDatas[c_nFireMode].c_FxInstantFire))
+	{
+		PlayImpactEffects(HitLocation, nEquipSlot, nSocketIndex, bSuccessfulHit);
+		nFakedBurstRate = GetFakedBurstRate();
+		// End:0x1A5
+		if(__NFUN_130__(__NFUN_177__(fRefireTime, 0.0000000), __NFUN_151__(nFakedBurstRate, 1)))
+		{
+			m_nSyntheticShotsRemaining = __NFUN_147__(nFakedBurstRate, 1);
+			m_fSyntheticShotRefireRate = __NFUN_172__(fRefireTime, float(m_nSyntheticShotsRemaining));
+			m_fSyntheticShotTimer = m_fSyntheticShotRefireRate;
+			m_SyntheticImpactArgs.vHitLocation = HitLocation;
+			m_SyntheticImpactArgs.nEquipSlot = nEquipSlot;
+			m_SyntheticImpactArgs.nSocketIndex = nSocketIndex;
+			m_SyntheticImpactArgs.bSuccessfulHit = bSuccessfulHit;
+		}
+	}
+	SetAbilityBlendNodesActive(true, true, true);
+	// End:0x242
+	if(__NFUN_119__(PawnOwner, none))
+	{
+		PawnOwner.OnDeviceFormFire(c_nEquipSlot, fRefireTime, nFireMode);
+		PawnOwner.FxActivateGroupAllMesh('Fire', c_nFireMode, GetFormIndex(), c_nEquipSlot, false, false, true);
+	}
+	//return;	
+}
+
+event FireMulti(Vector vAimStart, Vector vAimDir, int nFireMode, const out byte hitRanges[20], float fMaxRange, int nSeed, float fSpreadAngle, int nNumShots, optional int nEquipSlot = 0, optional int nSocketIndex = 0, optional bool bSuccessfulHit = false, optional float fRefireTime)
+{
+	local array<Vector> vHitLocations;
+	local float fDistUnit;
+
+	fDistUnit = __NFUN_172__(fMaxRange, 255.0000000);
+	RecoverFireMultiHitLocations(vHitLocations, vAimStart, vAimDir, hitRanges, fDistUnit, nSeed, fSpreadAngle, nNumShots);
+	FireMultiUnpacked(vHitLocations, nFireMode, nEquipSlot, nSocketIndex, bSuccessfulHit, fRefireTime, fDistUnit);
+	//return;	
+}
+
+event FireMultiUnpacked(array<Vector> vHitLocations, int nFireMode, optional int nEquipSlot = 0, optional int nSocketIndex = 0, optional bool bSuccessfulHit = false, optional float fRefireTime, optional float fPackedDistanceUnit = 0.0000000)
+{
+	local int I;
+
+	// End:0xA3
+	if(__NFUN_177__(fPackedDistanceUnit, 0.0000000))
+	{
+		I = 0;
+		J0x37:
+
+		// End:0xA0 [Loop If]
+		if(__NFUN_150__(I, vHitLocations.Length))
+		{
+			PlayImpactEffects(vHitLocations[I], nEquipSlot, nSocketIndex,,, __NFUN_171__(fPackedDistanceUnit, 2.0000000), true);
+			__NFUN_165__(I);
+			// [Loop Continue]
+			goto J0x37;
+		}		
+	}
+	else
+	{
+		I = 0;
+		J0xAE:
+
+		// End:0x111 [Loop If]
+		if(__NFUN_150__(I, vHitLocations.Length))
+		{
+			PlayImpactEffects(vHitLocations[I], nEquipSlot, nSocketIndex, bSuccessfulHit);
+			__NFUN_165__(I);
+			// [Loop Continue]
+			goto J0xAE;
+		}
+	}
+	// End:0x15A
+	if(__NFUN_119__(PawnOwner, none))
+	{
+		PawnOwner.OnDeviceFormFire(c_nEquipSlot, fRefireTime, nFireMode);
+	}
+	//return;	
+}
+
+// Export UTgDeviceForm::execRecoverFireMultiHitLocations(FFrame&, void* const)
+native function RecoverFireMultiHitLocations(out array<Vector> vHitLocations, const out Vector vAimStart, const out Vector vAimDir, const out byte hitRanges[20], float fDistUnit, int nSeed, float fSpreadAngle, int nNumShots);
+
+event Hit(int nFireMode, Actor Target, float fDamageAmount, Vector HitLocation, Vector HitNormal, const out ExtraDamageInfo ExtraInfo)
+{
+	local TgSpectatorController Spectator;
+	local Actor ViewTarget;
+	local TgPlayerController PC;
+	local bool bOwnerLocalPlayer, bTargetLocalPlayer;
+	local TgPawn TargetPawn;
+	local TgDeployable TargetDeployable;
+	local int nDamageDeviceIdOverride;
+
+	// End:0x4B3
+	if(__NFUN_119__(PawnOwner, none))
+	{
+		PawnOwner.OnDeviceFormHit(c_nEquipSlot, Target, fDamageAmount, HitLocation, HitNormal, ExtraInfo);
+		PC = TgPlayerController(PawnOwner.GetALocalPlayerController());
+		// End:0x1A8
+		if(__NFUN_130__(__NFUN_119__(PC, none), __NFUN_114__(PC.GetTgPawn(), PawnOwner)))
+		{
+			nDamageDeviceIdOverride = 0;
+			// End:0x138
+			if(__NFUN_130__(__NFUN_153__(nFireMode, 0), __NFUN_151__(ModeDatas.Length, nFireMode)))
+			{
+				nDamageDeviceIdOverride = ModeDatas[nFireMode].c_nDamageOverrideDeviceId;
+			}
+			PC.ShowHit(Target, ((__NFUN_151__(nDamageDeviceIdOverride, 0)) ? nDamageDeviceIdOverride : c_EquipDeviceInfo.nDeviceId), fDamageAmount, ExtraInfo);
+		}
+		TargetPawn = TgPawn(Target);
+		// End:0x44E
+		if(__NFUN_130__(__NFUN_119__(TargetPawn, none), CanPlayBasicHitFx(TargetPawn)))
+		{
+			Spectator = none;
+			// End:0x25F
+			if(PawnOwner.WorldInfo.IsPlayingDemo())
+			{
+				Spectator = TgSpectatorController(PawnOwner.GetALocalPlayerController());
+			}
+			// End:0x2FA
+			if(__NFUN_119__(Spectator, none))
+			{
+				ViewTarget = Spectator.GetViewTarget();
+				// End:0x2F7
+				if(__NFUN_130__(__NFUN_119__(ViewTarget, none), __NFUN_132__(__NFUN_114__(ViewTarget, PawnOwner), __NFUN_114__(ViewTarget, TargetPawn))))
+				{
+					TargetPawn.PlayHitReactionMaterialPulse();
+				}				
+			}
+			else
+			{
+				bOwnerLocalPlayer = __NFUN_130__(__NFUN_119__(PawnOwner.Controller, none), PawnOwner.Controller.IsLocalPlayerController());
+				bTargetLocalPlayer = __NFUN_130__(__NFUN_119__(TargetPawn.Controller, none), TargetPawn.Controller.IsLocalPlayerController());
+				// End:0x3FF
+				if(__NFUN_132__(bOwnerLocalPlayer, bTargetLocalPlayer))
+				{
+					TargetPawn.PlayHitReactionMaterialPulse();
+				}
+				TargetPawn.PlayGenericTakeHit(HitLocation, HitNormal, PawnOwner, fDamageAmount, ExtraInfo);
+			}			
+		}
+		else
+		{
+			TargetDeployable = TgDeployable(Target);
+			// End:0x4B3
+			if(__NFUN_119__(TargetDeployable, none))
+			{
+				TargetDeployable.PlayGenericTakeHit(HitLocation, HitNormal, ExtraInfo);
+			}
+		}
+	}
+	//return;	
+}
+
+event Cooldown(int nFireModeNum, optional float fCooldownTime = 0.0000000)
+{
+	local int I;
+
+	GotoFormState('DeviceCoolDown');
+	ActivateFxGroup('Cooldown');
+	c_nLastFxMode = c_nFireMode;
+	I = 0;
+	J0x4D:
+
+	// End:0xA5 [Loop If]
+	if(__NFUN_150__(I, m_CooldownSyncNode1P.Length))
+	{
+		m_CooldownSyncNode1P[I].StartCooldownTimer(fCooldownTime);
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x4D;
+	}
+	I = 0;
+	J0xB0:
+
+	// End:0x108 [Loop If]
+	if(__NFUN_150__(I, m_CooldownSyncNode3P.Length))
+	{
+		m_CooldownSyncNode3P[I].StartCooldownTimer(fCooldownTime);
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0xB0;
+	}
+	I = 0;
+	J0x113:
+
+	// End:0x1B2 [Loop If]
+	if(__NFUN_150__(I, m_ChannelFireBlendList1P.Length))
+	{
+		// End:0x1A4
+		if(__NFUN_130__(__NFUN_119__(m_ChannelFireBlendList1P[I], none), m_ChannelFireBlendList1P[I].m_bUseCooldownForEndChannel))
+		{
+			m_ChannelFireBlendList1P[I].StartCooldownTimer(fCooldownTime);
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x113;
+	}
+	I = 0;
+	J0x1BD:
+
+	// End:0x25C [Loop If]
+	if(__NFUN_150__(I, m_ChannelFireBlendList3P.Length))
+	{
+		// End:0x24E
+		if(__NFUN_130__(__NFUN_119__(m_ChannelFireBlendList3P[I], none), m_ChannelFireBlendList3P[I].m_bUseCooldownForEndChannel))
+		{
+			m_ChannelFireBlendList3P[I].StartCooldownTimer(fCooldownTime);
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x1BD;
+	}
+	//return;	
+}
+
+event CooldownComplete()
+{
+	local int I;
+
+	// End:0x24
+	if(__NFUN_130__(__NFUN_242__(c_bHandDevice, true), __NFUN_242__(IsCurrentInHandWeapon(), false)))
+	{
+		return;
+	}
+	BeginActive();
+	I = 0;
+	J0x39:
+
+	// End:0x88 [Loop If]
+	if(__NFUN_150__(I, m_CooldownSyncNode1P.Length))
+	{
+		m_CooldownSyncNode1P[I].EndCooldown();
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x39;
+	}
+	I = 0;
+	J0x93:
+
+	// End:0xE2 [Loop If]
+	if(__NFUN_150__(I, m_CooldownSyncNode3P.Length))
+	{
+		m_CooldownSyncNode3P[I].EndCooldown();
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x93;
+	}
+	DisableChannelFireBlendNodes(true);
+	//return;	
+}
+
+event DoInterrupt()
+{
+	BeginActive();
+	// End:0x41
+	if(__NFUN_119__(PawnOwner, none))
+	{
+		PawnOwner.OnDeviceFormInterruptFire(c_nEquipSlot);
+	}
+	SetAbilityBlendNodesActive(false, false, true);
+	//return;	
+}
+
+event DeviceAnimNotify()
+{
+	// End:0x21
+	if(__NFUN_254__(FormState, 'DeviceTakingOut'))
+	{
+		AttachAndDeploy_DA();
+	}
+	//return;	
+}
+
+simulated event AttachAndDeploy_DA()
+{
+	// End:0x38
+	if(__NFUN_119__(PawnOwner, none))
+	{
+		AttachInHandDevice_DA(PawnOwner.IsFirstPerson());
+	}
+	//return;	
+}
+
+simulated function EndCurrentState()
+{
+	// End:0x2D
+	if(__NFUN_254__(FormState, 'DeviceCoolDown'))
+	{
+		DeactivateFxGroup('Cooldown');		
+	}
+	else
+	{
+		// End:0x5A
+		if(__NFUN_254__(FormState, 'DeviceModeEquipping'))
+		{
+			DeactivateFxGroup('EquipMode');			
+		}
+		else
+		{
+			// End:0x84
+			if(__NFUN_254__(FormState, 'DeviceBuildup'))
+			{
+				DeactivateFxGroup('BuildUp');
+			}
+		}
+	}
+	//return;	
+}
+
+simulated event GotoFormState(name NewState)
+{
+	// End:0x98
+	if(__NFUN_255__(NewState, FormState))
+	{
+		EndCurrentState();
+		FormState = NewState;
+		// End:0x98
+		if(__NFUN_130__(__NFUN_130__(__NFUN_119__(PawnOwner, none), __NFUN_151__(c_nEquipSlot, 0)), __NFUN_150__(c_nEquipSlot, 49)))
+		{
+			PawnOwner.c_EquipFormState[c_nEquipSlot] = NewState;
+		}
+	}
+	//return;	
+}
+
+simulated event PlayToggleTransitionAnimations(float transitionPercent, float totalTransitionTime, bool transitionToActive)
+{
+	local int I;
+
+	I = 0;
+	J0x0B:
+
+	// End:0x8F [Loop If]
+	if(__NFUN_150__(I, m_ToggleTransitionNodes1P.Length))
+	{
+		// End:0x81
+		if(__NFUN_119__(m_ToggleTransitionNodes1P[I], none))
+		{
+			m_ToggleTransitionNodes1P[I].StartTransition(transitionPercent, totalTransitionTime, transitionToActive);
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x0B;
+	}
+	I = 0;
+	J0x9A:
+
+	// End:0x11E [Loop If]
+	if(__NFUN_150__(I, m_ToggleTransitionNodes3P.Length))
+	{
+		// End:0x110
+		if(__NFUN_119__(m_ToggleTransitionNodes3P[I], none))
+		{
+			m_ToggleTransitionNodes3P[I].StartTransition(transitionPercent, totalTransitionTime, transitionToActive);
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x9A;
+	}
+	//return;	
+}
+
+simulated event SetToggleState(bool IsActive)
+{
+	local int I;
+
+	I = 0;
+	J0x0B:
+
+	// End:0x7D [Loop If]
+	if(__NFUN_150__(I, m_ToggleTransitionNodes1P.Length))
+	{
+		// End:0x6F
+		if(__NFUN_119__(m_ToggleTransitionNodes1P[I], none))
+		{
+			m_ToggleTransitionNodes1P[I].SetToggleState(IsActive);
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x0B;
+	}
+	I = 0;
+	J0x88:
+
+	// End:0xFA [Loop If]
+	if(__NFUN_150__(I, m_ToggleTransitionNodes3P.Length))
+	{
+		// End:0xEC
+		if(__NFUN_119__(m_ToggleTransitionNodes3P[I], none))
+		{
+			m_ToggleTransitionNodes3P[I].SetToggleState(IsActive);
+		}
+		__NFUN_165__(I);
+		// [Loop Continue]
+		goto J0x88;
+	}
+	//return;	
+}
+
+simulated function RecoverDeviceState(TgPawn.TG_REP_DEVICE_STATE DesiredState)
+{
+	// End:0x0F
+	if(c_bDisableDefaultTimelapseRecovery)
+	{
+		return;
+	}
+	// End:0x5D
+	if(__NFUN_130__(__NFUN_154__(int(DesiredState), int(1)), __NFUN_255__(FormState, 'DeviceFiring')))
+	{
+		StartFire(c_nLastFxMode, c_fLastReceivedRefireTime);		
+	}
+	else
+	{
+		// End:0xA7
+		if(__NFUN_130__(__NFUN_154__(int(DesiredState), int(0)), __NFUN_254__(FormState, 'DeviceFiring')))
+		{
+			DoInterrupt();
+			StopFire(c_nLastFxMode);
+		}
+	}
+	//return;	
+}
+
+simulated event OnRetrieveAnimDone()
+{
+	//return;	
+}
+
+simulated event OnDestroyed()
+{
+	//return;	
+}
+
+defaultproperties
+{
+	c_fLastFireTimestamp=-1024.0000000
+	c_fTotalTransitionTime=0.5000000
+	m_fWhileFiringCameraAnimBlendInTime=0.2000000
+	m_fWhileFiringCameraAnimBlendOutTime=0.2000000
+	m_nSyntheticVisualBurstRate=1
+}

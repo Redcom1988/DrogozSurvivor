@@ -1,0 +1,77 @@
+using DrogozSurvivor.Components;
+using DrogozSurvivor.Modules;
+using EntityStates;
+using R2API;
+using RoR2;
+using RoR2.Projectile;
+using UnityEngine;
+
+namespace DrogozSurvivor.SkillStates
+{
+    public class SalvoBarrage : BaseSkillState
+    {
+        DrogozSalvoModeComponent mode;
+        float nextShotTime;
+
+        public override void OnEnter()
+        {
+            base.OnEnter();
+            StartAimMode(GetAimRay(), 1f);
+            PlayAnimation("Gesture, Override", "Shoot");
+            mode = GetComponent<DrogozSalvoModeComponent>();
+            if (!mode)
+                mode = gameObject.AddComponent<DrogozSalvoModeComponent>();
+            nextShotTime = 0f;
+        }
+
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+            if (!isAuthority)
+                return;
+            if (!skillLocator || !skillLocator.primary || skillLocator.primary.stock <= 0)
+            {
+                outer.SetNextStateToMain();
+                return;
+            }
+            if (fixedAge < nextShotTime)
+                return;
+
+            FireRocket();
+            skillLocator.primary.stock--;
+            nextShotTime = fixedAge + Mathf.Max(0.02f, DrogozConfig.SalvoShotInterval.Value);
+        }
+
+        void FireRocket()
+        {
+            Ray aim = GetAimRay();
+            DrogozSounds.Play(DrogozSounds.RocketShoot, aim.origin);
+            DamageTypeCombo damageType = DamageTypeCombo.GenericPrimary;
+            DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.SalvoRocket);
+            ProjectileManager.instance.FireProjectile(
+                Projectiles.RocketPrefab,
+                aim.origin,
+                Util.QuaternionSafeLookRotation(aim.direction),
+                gameObject,
+                damageStat * Mathf.Max(0f, DrogozConfig.SalvoDamage.Value),
+                Mathf.Max(0f, DrogozConfig.RocketForce.Value),
+                RollCrit(),
+                DamageColorIndex.Default,
+                null,
+                -1f,
+                damageType);
+        }
+
+        public override void OnExit()
+        {
+            base.OnExit();
+            if (mode)
+                mode.End();
+        }
+
+        public override InterruptPriority GetMinimumInterruptPriority()
+        {
+            return InterruptPriority.PrioritySkill;
+        }
+    }
+}

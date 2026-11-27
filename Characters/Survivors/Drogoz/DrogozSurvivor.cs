@@ -1,0 +1,522 @@
+using DrogozSurvivor.Modules;
+using DrogozSurvivor.Modules.Characters;
+using DrogozSurvivor.SkillStates;
+using EntityStates;
+using R2API;
+using RoR2;
+using RoR2.Skills;
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+
+namespace DrogozSurvivor.Survivors.Drogoz
+{
+    public class DrogozSurvivor
+    {
+        public const string BodyName = "DrogozBody";
+        public const string DisplayName = "DrogozDisplay";
+        public const string TokenPrefix = DrogozSurvivorPlugin.DEVELOPER_PREFIX + "_DROGOZ_";
+
+        public static DrogozSurvivor instance;
+
+        public GameObject bodyPrefab;
+        public GameObject displayPrefab;
+        public SurvivorDef survivorDef;
+        public CharacterBody prefabCharacterBody;
+        public CharacterModel prefabCharacterModel;
+        public AssetBundle assetBundle;
+        public GameObject modelPrefab;
+        GameObject displayModelRoot;
+
+        public SkillDef RocketLauncherDef;
+        public SkillDef FireSpitDef;
+        public SkillDef ThrustDef;
+        public SkillDef SalvoDef;
+        public SkillDef SalvoBarrageDef;
+        public SkillDef CombustibleDef;
+        public SkillDef FusilladeDef;
+        public SkillDef WyrmJetsDef;
+        public SkillDef ReignOfTerrorDef;
+
+        public void Initialize()
+        {
+            instance = this;
+            RegisterLanguage();
+            RegisterStates();
+
+            assetBundle = Modules.Asset.LoadAssetBundle("drogozassetbundle");
+            modelPrefab = assetBundle ? assetBundle.LoadAsset<GameObject>("mdlDrogoz") : null;
+            if (modelPrefab)
+                CreateModelBody();
+            else
+                CreatePlaceholderBody();
+
+            SetupBooster();
+            InitializeEntityStateMachines();
+            InitializeSkills();
+            SetupSkillTransformation();
+            CreateDisplay();
+            InitializeCharacterMaster();
+            RegisterSurvivor();
+        }
+
+        void RegisterLanguage()
+        {
+            Modules.Language.Add(TokenPrefix + "NAME", "Drogoz");
+            Modules.Language.Add(TokenPrefix + "SUBTITLE", "Dragon Rocketman");
+            Modules.Language.Add(TokenPrefix + "DESCRIPTION", "A flying rocket soldier.");
+            Modules.Language.Add(TokenPrefix + "OUTRO_FLAVOR", "The dragon takes flight.");
+            Modules.Language.Add(TokenPrefix + "OUTRO_FAILURE", "The dragon falls.");
+            Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Booster");
+            Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
+                "Hold jump in the air to fly. Booster uses fuel. Fuel refills after a short delay from the last use.");
+            Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Rocket Launcher");
+            Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
+                "Fire a rocket for <style=cIsDamage>340% damage</style>. Hold up to 6.");
+            Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Fire Spit");
+            Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
+                "Spit a flaming glob for <style=cIsDamage>60% damage</style> and Mark the target. " +
+                "Shoot the glob to detonate it for <style=cIsDamage>360% damage</style>.");
+            Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Thrust");
+            Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
+                "Launch into the air. Reduce this cooldown by 1.5s for each enemy hit by Fire Spit.");
+            Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Salvo");
+            Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
+                "Arm all loaded rockets. Press Primary to fire them in a rapid barrage for <style=cIsDamage>100% damage</style> each.");
+            Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
+            Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_NAME", "Combustible");
+            Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_DESCRIPTION",
+                "Fire Spit detonations knock enemies up and apply Burn.");
+            Modules.Language.Add(TokenPrefix + "TALENT_FUSILLADE_NAME", "Fusillade");
+            Modules.Language.Add(TokenPrefix + "TALENT_FUSILLADE_DESCRIPTION",
+                "Direct hits with Rocket Launcher and Salvo deal 25% more damage.");
+            Modules.Language.Add(TokenPrefix + "SALVO_BARRAGE_DESCRIPTION",
+                "Fire the armed Salvo barrage. Reload starts after the barrage.");
+            Modules.Language.Add(TokenPrefix + "MISC_WYRM_JETS_NAME", "Wyrm Jets");
+            Modules.Language.Add(TokenPrefix + "MISC_WYRM_JETS_DESCRIPTION",
+                "Booster maximum vertical speed is doubled. Vertical acceleration is increased by 57%. Fuel use is unchanged.");
+            Modules.Language.Add(TokenPrefix + "MISC_REIGN_OF_TERROR_NAME", "Reign of Terror");
+            Modules.Language.Add(TokenPrefix + "MISC_REIGN_OF_TERROR_DESCRIPTION",
+                "Salvo activates instantly, refills 6 rockets, turns Primary into a six-rocket barrage, and reduces Salvo cooldown by 5 seconds. Reload starts after the barrage.");
+        }
+
+        void RegisterStates()
+        {
+            Modules.Content.AddEntityState(typeof(DrogozMainState));
+            Modules.Content.AddEntityState(typeof(RocketLauncher));
+            Modules.Content.AddEntityState(typeof(EnterReload));
+            Modules.Content.AddEntityState(typeof(Reload));
+            Modules.Content.AddEntityState(typeof(FireSpit));
+            Modules.Content.AddEntityState(typeof(Thrust));
+            Modules.Content.AddEntityState(typeof(Salvo));
+            Modules.Content.AddEntityState(typeof(SalvoBarrage));
+            Modules.Content.AddEntityState(typeof(TalentState));
+        }
+
+        BodyInfo CreateBodyInfo()
+        {
+            CharacterBody commando = LegacyResourcesAPI.Load<GameObject>(
+                "Prefabs/CharacterBodies/CommandoBody").GetComponent<CharacterBody>();
+            return new BodyInfo
+            {
+                bodyName = BodyName,
+                bodyNameToken = TokenPrefix + "NAME",
+                subtitleNameToken = TokenPrefix + "SUBTITLE",
+                characterPortrait = LoadBundleSprite("drogoz_portrait")?.texture ?? commando.portraitIcon,
+                bodyColor = new Color(1f, 0.45f, 0.1f),
+                sortPosition = 100f,
+                crosshair = Modules.Asset.LoadCrosshair("Standard"),
+                podPrefab = LegacyResourcesAPI.Load<GameObject>("Prefabs/NetworkedObjects/SurvivorPod"),
+                maxHealth = 110f,
+                healthRegen = 1f,
+                armor = 0f,
+                damage = 12f,
+                attackSpeed = 1f,
+                crit = 1f,
+                moveSpeed = 7f,
+                acceleration = 80f,
+                jumpPower = 15f,
+                jumpCount = 1
+            };
+        }
+
+        void CreateModelBody()
+        {
+            bodyPrefab = Modules.Prefabs.CreateBodyPrefab(modelPrefab, CreateBodyInfo());
+            prefabCharacterBody = bodyPrefab.GetComponent<CharacterBody>();
+            Transform modelTransform = bodyPrefab.GetComponent<ModelLocator>().modelTransform;
+            modelTransform.localScale *= Mathf.Max(0.1f, Modules.DrogozConfig.ModelScale.Value);
+            GroundScaledModel(modelTransform);
+            SetupModelAttachments();
+            prefabCharacterModel = Modules.Prefabs.SetupCharacterModel(bodyPrefab,
+                CreateRendererInfos());
+            for (int i = 0; i < prefabCharacterModel.baseRendererInfos.Length; i++)
+            {
+                Material material = prefabCharacterModel.baseRendererInfos[i].defaultMaterial;
+                if (material)
+                {
+                    material.SetSpecular(0.08f, 12f);
+                    material.SetNormal(0.55f);
+                    Log.Message("Drogoz material shader: " + material.shader.name);
+                }
+            }
+            SetupBodySkin();
+            Log.Message("Created the Drogoz body from the asset bundle.");
+        }
+
+        void GroundScaledModel(Transform modelTransform)
+        {
+            ModelLocator locator = bodyPrefab.GetComponent<ModelLocator>();
+            Transform modelBase = locator ? locator.modelBaseTransform : modelTransform.parent;
+            if (!modelBase)
+                return;
+
+            SkinnedMeshRenderer[] renderers = modelTransform.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            if (renderers.Length == 0)
+                return;
+            Bounds bounds = renderers[0].bounds;
+            for (int i = 1; i < renderers.Length; i++)
+                bounds.Encapsulate(renderers[i].bounds);
+
+            // Scale around the feet, not around an offset FBX root.
+            Vector3 position = modelTransform.localPosition;
+            position.y += (modelBase.position.y - bounds.min.y) /
+                Mathf.Max(0.01f, modelBase.lossyScale.y);
+            modelTransform.localPosition = position;
+            Log.Message($"Grounded Drogoz model at scale {modelTransform.localScale.y:0.###}.");
+        }
+
+        Modules.CustomRendererInfo[] CreateRendererInfos()
+        {
+            GameObject modelRoot = bodyPrefab.GetComponent<ModelLocator>().modelTransform.gameObject;
+            SkinnedMeshRenderer[] renderers = modelRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            Modules.CustomRendererInfo[] infos = new Modules.CustomRendererInfo[renderers.Length];
+            for (int i = 0; i < renderers.Length; i++)
+                infos[i] = new Modules.CustomRendererInfo { childName = renderers[i].gameObject.name };
+            return infos;
+        }
+
+        void SetupBodySkin()
+        {
+            Animator animator = prefabCharacterModel.GetComponentInChildren<Animator>();
+            ModelSkinController skinController = prefabCharacterModel.GetComponent<ModelSkinController>();
+            if (!skinController)
+                skinController = prefabCharacterModel.gameObject.AddComponent<ModelSkinController>();
+            SkinDef defaultSkin = Modules.Skins.CreateSkinDef("DrogozDefault", null,
+                prefabCharacterModel.baseRendererInfos, prefabCharacterModel.gameObject);
+            defaultSkin.skinDefParams = SkinDefParams.FromSkinDef(defaultSkin);
+            skinController.skins = new[] { defaultSkin };
+            if (animator)
+            {
+                skinController._animatorController = animator.runtimeAnimatorController;
+                skinController._avatar = animator.avatar;
+            }
+        }
+
+        void SetupBooster()
+        {
+            if (!bodyPrefab.GetComponent<Components.DrogozBooster>())
+                bodyPrefab.AddComponent<Components.DrogozBooster>();
+            Components.DrogozBoosterAudio boosterAudio =
+                bodyPrefab.GetComponent<Components.DrogozBoosterAudio>();
+            if (!boosterAudio)
+                boosterAudio = bodyPrefab.AddComponent<Components.DrogozBoosterAudio>();
+            boosterAudio.clips = Modules.DrogozSounds.BoosterLoopClips;
+            if (!bodyPrefab.GetComponent<Components.DrogozMiscComponent>())
+                bodyPrefab.AddComponent<Components.DrogozMiscComponent>();
+        }
+
+        void SetupModelAttachments()
+        {
+            GameObject modelRoot = bodyPrefab.GetComponent<ModelLocator>().modelTransform.gameObject;
+            ChildLocator locator = modelRoot.GetComponent<ChildLocator>();
+            if (!locator)
+                locator = modelRoot.AddComponent<ChildLocator>();
+
+            SkinnedMeshRenderer[] renderers = modelRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            if (renderers.Length == 0)
+                throw new InvalidOperationException("Drogoz model has no SkinnedMeshRenderer.");
+            Bounds bounds = renderers[0].bounds;
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                locator.AddChild(renderers[i].gameObject.name, renderers[i].transform);
+                if (i > 0)
+                    bounds.Encapsulate(renderers[i].bounds);
+            }
+
+            GameObject hurtboxObject = new GameObject("MainHurtbox");
+            hurtboxObject.transform.SetParent(modelRoot.transform, false);
+            hurtboxObject.transform.position = bounds.center;
+            CapsuleCollider capsule = hurtboxObject.AddComponent<CapsuleCollider>();
+            capsule.height = Mathf.Max(0.2f, bounds.size.y);
+            capsule.radius = Mathf.Max(0.1f, Mathf.Min(bounds.size.x, bounds.size.z) * 0.3f);
+            capsule.isTrigger = true;
+            locator.AddChild("MainHurtbox", hurtboxObject.transform);
+        }
+
+        void CreatePlaceholderBody()
+        {
+            GameObject commandoBody = LegacyResourcesAPI.Load<GameObject>(
+                "Prefabs/CharacterBodies/CommandoBody");
+            if (!commandoBody)
+                throw new InvalidOperationException("Could not load the Commando body.");
+
+            bodyPrefab = PrefabAPI.InstantiateClone(commandoBody, BodyName);
+            prefabCharacterBody = bodyPrefab.GetComponent<CharacterBody>();
+            prefabCharacterBody.baseNameToken = TokenPrefix + "NAME";
+            prefabCharacterBody.subtitleNameToken = TokenPrefix + "SUBTITLE";
+            prefabCharacterBody.bodyColor = new Color(1f, 0.45f, 0.1f);
+            prefabCharacterModel = bodyPrefab.GetComponentInChildren<CharacterModel>();
+            Modules.Content.AddCharacterBodyPrefab(bodyPrefab);
+            Log.Message("Created the Drogoz Commando placeholder body.");
+        }
+
+        void InitializeEntityStateMachines()
+        {
+            Modules.Prefabs.ClearEntityStateMachines(bodyPrefab);
+            Modules.Prefabs.AddMainEntityStateMachine(bodyPrefab, "Body",
+                typeof(DrogozMainState), typeof(SpawnTeleporterState));
+            Modules.Prefabs.AddEntityStateMachine(bodyPrefab, "Weapon");
+        }
+
+        void InitializeSkills()
+        {
+            Modules.Skills.ClearGenericSkills(bodyPrefab);
+            GenericSkill talent = Modules.Skills.CreateGenericSkillWithSkillFamily(
+                bodyPrefab, "Talent", false);
+            talent.loadoutTitleToken = TokenPrefix + "TALENT";
+            Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, SkillSlot.Primary);
+            Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, SkillSlot.Secondary);
+            Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, SkillSlot.Utility);
+            Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, SkillSlot.Special);
+
+            RocketLauncherDef = CreateSkill("DrogozRocketLauncher",
+                TokenPrefix + "PRIMARY_NAME", TokenPrefix + "PRIMARY_DESCRIPTION",
+                typeof(RocketLauncher), Mathf.Max(1, Modules.DrogozConfig.RocketMaxStock.Value), 0f, 1, 1, true);
+            FireSpitDef = CreateSkill("DrogozFireSpit",
+                TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
+                typeof(FireSpit), 1, Modules.DrogozConfig.FireSpitCooldown.Value, 1, 1, true);
+            ThrustDef = CreateSkill("DrogozThrust",
+                TokenPrefix + "UTILITY_NAME", TokenPrefix + "UTILITY_DESCRIPTION",
+                typeof(Thrust), 1, Modules.DrogozConfig.ThrustCooldown.Value, 1, 1, false);
+            SalvoDef = CreateSkill("DrogozSalvo",
+                TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
+                typeof(Salvo), 1, Modules.DrogozConfig.SalvoCooldown.Value, 1, 1, true, true);
+            SalvoBarrageDef = CreateSkill("DrogozSalvoBarrage",
+                TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SALVO_BARRAGE_DESCRIPTION",
+                typeof(SalvoBarrage), Mathf.Max(1, Modules.DrogozConfig.ReignOfTerrorAmmo.Value),
+                0f, 0, 0, true, false, true);
+            SalvoBarrageDef.rechargeStock = 0;
+            RocketLauncherDef.icon = LoadBundleSprite("skill_rocketlauncher");
+            FireSpitDef.icon = LoadBundleSprite("skill_firespit");
+            ThrustDef.icon = LoadBundleSprite("skill_thrust");
+            SalvoDef.icon = LoadBundleSprite("skill_salvo");
+            SalvoBarrageDef.icon = LoadBundleSprite("skill_salvo");
+
+            RocketLauncherDef.rechargeStock = 0;
+            Modules.Skills.AddPrimarySkills(bodyPrefab, RocketLauncherDef);
+            Modules.Skills.AddSecondarySkills(bodyPrefab, FireSpitDef);
+            Modules.Skills.AddUtilitySkills(bodyPrefab, ThrustDef);
+            Modules.Skills.AddSpecialSkills(bodyPrefab, SalvoDef);
+
+            CombustibleDef = CreateSkill("DrogozCombustible",
+                TokenPrefix + "TALENT_COMBUSTIBLE_NAME",
+                TokenPrefix + "TALENT_COMBUSTIBLE_DESCRIPTION",
+                typeof(TalentState), 0, 0f, 0, 0, false);
+            FusilladeDef = CreateSkill("DrogozFusillade",
+                TokenPrefix + "TALENT_FUSILLADE_NAME",
+                TokenPrefix + "TALENT_FUSILLADE_DESCRIPTION",
+                typeof(TalentState), 0, 0f, 0, 0, false);
+            CombustibleDef.icon = LoadBundleSprite("talent_combustible");
+            FusilladeDef.icon = LoadBundleSprite("talent_fusillade");
+            WyrmJetsDef = CreateSkill("DrogozWyrmJets",
+                TokenPrefix + "MISC_WYRM_JETS_NAME",
+                TokenPrefix + "MISC_WYRM_JETS_DESCRIPTION",
+                typeof(TalentState), 0, 0f, 0, 0, false);
+            ReignOfTerrorDef = CreateSkill("DrogozReignOfTerror",
+                TokenPrefix + "MISC_REIGN_OF_TERROR_NAME",
+                TokenPrefix + "MISC_REIGN_OF_TERROR_DESCRIPTION",
+                typeof(TalentState), 0, 0f, 0, 0, false);
+            WyrmJetsDef.icon = LoadBundleSprite("talent_wyrmjets");
+            ReignOfTerrorDef.icon = LoadBundleSprite("talent_reign_of_terror");
+            Modules.Skills.AddSkillsToFamily(talent.skillFamily,
+                CombustibleDef, FusilladeDef, WyrmJetsDef, ReignOfTerrorDef);
+
+            bodyPrefab.GetComponent<SkillLocator>().passiveSkill = new SkillLocator.PassiveSkill
+            {
+                enabled = true,
+                skillNameToken = TokenPrefix + "PASSIVE_NAME",
+                skillDescriptionToken = TokenPrefix + "PASSIVE_DESCRIPTION",
+                icon = LoadBundleSprite("skill_thrust")
+            };
+        }
+
+        Sprite LoadBundleSprite(string textureName)
+        {
+            Texture2D texture = assetBundle ? assetBundle.LoadAsset<Texture2D>(textureName) : null;
+            if (!texture)
+                return null;
+            return Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height),
+                new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        SkillDef CreateSkill(string name, string nameToken, string descriptionToken,
+            Type stateType, int maxStock, float cooldown, int requiredStock,
+            int stockToConsume, bool combatSkill, bool requirePrimaryStock = false,
+            bool salvoBarrage = false)
+        {
+            Modules.SkillDefInfo info = new Modules.SkillDefInfo
+            {
+                skillName = name,
+                skillNameToken = nameToken,
+                skillDescriptionToken = descriptionToken,
+                activationState = new SerializableEntityStateType(stateType),
+                activationStateMachineName = "Weapon",
+                interruptPriority = InterruptPriority.Skill,
+                baseMaxStock = maxStock,
+                baseRechargeInterval = cooldown,
+                rechargeStock = 1,
+                requiredStock = requiredStock,
+                stockToConsume = stockToConsume,
+                resetCooldownTimerOnUse = true,
+                fullRestockOnAssign = true,
+                dontAllowPastMaxStocks = true,
+                mustKeyPress = false,
+                beginSkillCooldownOnSkillEnd = false,
+                isCombatSkill = combatSkill,
+                canceledFromSprinting = false,
+                cancelSprintingOnActivation = true,
+                forceSprintDuringState = false
+            };
+            if (requirePrimaryStock)
+                return Modules.Skills.CreateSkillDef<SalvoSkillDef>(info);
+            if (salvoBarrage)
+                return Modules.Skills.CreateSkillDef<SalvoBarrageSkillDef>(info);
+            return Modules.Skills.CreateSkillDef(info);
+        }
+
+        void SetupSkillTransformation()
+        {
+            SkillTransformationController controller = bodyPrefab.GetComponent<SkillTransformationController>();
+            if (!controller)
+                controller = bodyPrefab.AddComponent<SkillTransformationController>();
+            controller.customName = "Salvo";
+            controller.skillLocator = bodyPrefab.GetComponent<SkillLocator>();
+            controller.transformationSkillDefs = new List<SkillTransformationController.SkillDefRelationship>
+            {
+                new SkillTransformationController.SkillDefRelationship
+                {
+                    skillDef = RocketLauncherDef,
+                    overrideSkillDef = SalvoBarrageDef,
+                    priority = GenericSkill.SkillOverridePriority.Upgrade
+                }
+            };
+        }
+
+        void CreateDisplay()
+        {
+            if (modelPrefab)
+            {
+                displayPrefab = new GameObject(DisplayName);
+                displayModelRoot = PrefabAPI.InstantiateClone(modelPrefab, "DrogozDisplayModel", false);
+                displayModelRoot.transform.SetParent(displayPrefab.transform, false);
+                CharacterSelectSurvivorPreviewDisplayController displayPreview =
+                    displayPrefab.AddComponent<CharacterSelectSurvivorPreviewDisplayController>();
+                displayPreview.bodyPrefab = bodyPrefab;
+                SetupDisplayModel();
+                return;
+            }
+
+            GameObject commandoDisplay = Addressables.LoadAssetAsync<GameObject>(
+                "RoR2/Base/Commando/CommandoDisplay.prefab").WaitForCompletion();
+            if (!commandoDisplay)
+                throw new InvalidOperationException("Could not load the Commando display.");
+
+            displayPrefab = PrefabAPI.InstantiateClone(commandoDisplay, DisplayName, false);
+            CharacterSelectSurvivorPreviewDisplayController preview =
+                displayPrefab.GetComponent<CharacterSelectSurvivorPreviewDisplayController>();
+            if (preview)
+                preview.bodyPrefab = bodyPrefab;
+        }
+
+        void SetupDisplayModel()
+        {
+            GameObject modelRoot = displayModelRoot ? displayModelRoot : displayPrefab;
+            CharacterModel characterModel = modelRoot.GetComponentInChildren<CharacterModel>();
+            if (!characterModel)
+                characterModel = modelRoot.AddComponent<CharacterModel>();
+            characterModel.body = null;
+            characterModel.visibility = VisibilityLevel.Visible;
+            characterModel.temporaryOverlays.Clear();
+            SkinnedMeshRenderer[] renderers = modelRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            if (renderers.Length == 0)
+                throw new InvalidOperationException("Drogoz display has no SkinnedMeshRenderer.");
+
+            CharacterModel.RendererInfo[] rendererInfos = new CharacterModel.RendererInfo[renderers.Length];
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                rendererInfos[i] = new CharacterModel.RendererInfo
+                {
+                    renderer = renderers[i],
+                    defaultMaterial = renderers[i].sharedMaterial,
+                    ignoreOverlays = false
+                };
+            }
+            characterModel.baseRendererInfos = rendererInfos;
+            characterModel.autoPopulateLightInfos = true;
+
+            Animator animator = displayPrefab.GetComponentInChildren<Animator>();
+            ModelSkinController skinController = characterModel.GetComponent<ModelSkinController>();
+            if (!skinController)
+                skinController = characterModel.gameObject.AddComponent<ModelSkinController>();
+            SkinDef displaySkin = Modules.Skins.CreateSkinDef("DrogozDisplayDefault", null,
+                characterModel.baseRendererInfos, characterModel.gameObject);
+            displaySkin.skinDefParams = SkinDefParams.FromSkinDef(displaySkin);
+            skinController.skins = new[] { displaySkin };
+            if (animator)
+            {
+                skinController._animatorController = animator.runtimeAnimatorController;
+                skinController._avatar = animator.avatar;
+                animator.Rebind();
+                animator.Play("Idle", 0, 0f);
+                animator.Update(0f);
+                animator.enabled = false;
+            }
+
+            Bounds displayBounds = renderers[0].bounds;
+            for (int i = 1; i < renderers.Length; i++)
+                displayBounds.Encapsulate(renderers[i].bounds);
+            Vector3 modelPosition = modelRoot.transform.localPosition;
+            modelPosition.y -= displayBounds.min.y / Mathf.Max(0.01f, displayPrefab.transform.lossyScale.y);
+            modelRoot.transform.localPosition = modelPosition;
+        }
+
+        void InitializeCharacterMaster()
+        {
+            Modules.Prefabs.CloneDopplegangerMaster(bodyPrefab, "DrogozMonsterMaster", "Commando");
+        }
+
+        public bool ReduceThrustCooldown(CharacterBody body, float seconds)
+        {
+            return SkillStates.Thrust.ReduceCooldown(body, seconds);
+        }
+
+        void RegisterSurvivor()
+        {
+            survivorDef = ScriptableObject.CreateInstance<SurvivorDef>();
+            survivorDef.bodyPrefab = bodyPrefab;
+            survivorDef.displayPrefab = displayPrefab;
+            survivorDef.primaryColor = new Color(1f, 0.45f, 0.1f);
+            survivorDef.cachedName = "Drogoz";
+            survivorDef.displayNameToken = TokenPrefix + "NAME";
+            survivorDef.descriptionToken = TokenPrefix + "DESCRIPTION";
+            survivorDef.outroFlavorToken = TokenPrefix + "OUTRO_FLAVOR";
+            survivorDef.mainEndingEscapeFailureFlavorToken = TokenPrefix + "OUTRO_FAILURE";
+            survivorDef.desiredSortPosition = 100f;
+            survivorDef.unlockableDef = null;
+            Modules.Content.AddSurvivorDef(survivorDef);
+            Log.Message("Registered the Drogoz survivor and skill loadout.");
+        }
+    }
+}

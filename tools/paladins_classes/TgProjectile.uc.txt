@@ -1,0 +1,2080 @@
+class TgProjectile extends Projectile
+	native(Projectiles)
+	nativereplication
+	hidecategories(Navigation)
+	implements(TgSkinnableInterface,TgObserver_ViewTargetChanged,TgSoundNotifyActorInterface,TgGrabSource);
+
+const PROJECTILE_LINE_TRACE_DISTANCE = 32;
+
+enum SpawnDeployableOrientation
+{
+	SDO_AlignUpToNormal,            // 0
+	SDO_FaceRotation,               // 1
+	SDO_MAX                         // 2
+};
+
+struct native CollisionSettingsProjectile
+{
+	var bool bPassThroughFriends;
+	var bool bPassThroughEnemies;
+	var bool bPassThroughShieldsEnemies;
+	var bool bPassThroughShieldsFriends;
+	var bool bPassThroughBlocker;
+	var bool bExplodeOnShields;
+	var bool bExplodeOnBlockers;
+	var bool bHitAndPassThrough;
+	var bool bHitOnTick;
+	var bool bOnlyHitOnceOnPassThrough;
+
+	structdefaultproperties
+	{
+		bPassThroughFriends=false
+		bPassThroughEnemies=false
+		bPassThroughShieldsEnemies=false
+		bPassThroughShieldsFriends=false
+		bPassThroughBlocker=false
+		bExplodeOnShields=false
+		bExplodeOnBlockers=false
+		bHitAndPassThrough=false
+		bHitOnTick=false
+		bOnlyHitOnceOnPassThrough=false
+	}
+};
+
+struct native TrackingSettings
+{
+	var const bool bUsesTracking;
+	var Actor mTarget;
+	var float fTurnStrength;
+	var float fVertTurnStrength;
+	var float fTrackingProximityDistance;
+	var bool bIgnoreNonTargets;
+	var bool bIgnoreWorldIfSeeking;
+	var bool bIgnoreWorldIfNotSeeking;
+	var bool bInfiniteRangeWhileTracking;
+	var bool bDestroyIfTargetDied;
+
+	structdefaultproperties
+	{
+		bUsesTracking=false
+		mTarget=none
+		fTurnStrength=0.0000000
+		fVertTurnStrength=0.0000000
+		fTrackingProximityDistance=0.0000000
+		bIgnoreNonTargets=false
+		bIgnoreWorldIfSeeking=false
+		bIgnoreWorldIfNotSeeking=false
+		bInfiniteRangeWhileTracking=false
+		bDestroyIfTargetDied=false
+	}
+};
+
+var private native const noexport Pointer VfTable_ITgSkinnableInterface;
+var private native const noexport Pointer VfTable_ITgObserver_ViewTargetChanged;
+var private native const noexport Pointer VfTable_ITgSoundNotifyActorInterface;
+var private native const noexport Pointer VfTable_ITgGrabSource;
+var TgDeviceFire s_LastDefaultMode;
+var repnotify int r_nProjectileId;
+var repnotify float r_fDuration;
+var float m_fPostLandDuration;
+var float m_fLandZThreshold;
+var float m_fPersistTime;
+var float m_fPersistHitPulse;
+var int m_nTargetPhysicalType;
+var export editinline MeshComponent c_Mesh;
+var TgSpecialFx c_ExplosionFx;
+var TgImpactFx c_ImpactFx;
+var bool c_bRotationFollowsVelocity;
+var bool m_bExplodeAtMaxRange;
+var bool m_bDeployOnCharacter;
+var bool m_bDeployOnTarget;
+var bool m_bDeployOnGround;
+var bool m_bAlwaysDeployUpwards;
+var bool m_bStickToWalls;
+var bool c_bIsAOE;
+var bool m_bCountDirectHitForAOE;
+var bool m_bUseAOEDirectHit;
+var bool m_bHasExploded;
+var bool m_bHitValidTarget;
+var bool m_bIngoreBehindProjCollisions;
+var bool m_bIsInitialized;
+var bool m_bIsShutDown;
+var bool m_bPIEInitialized;
+var bool m_bHasPlayedFizzleFX;
+var bool m_bHasPlayedHitWallFX;
+var bool m_bHasPlayedHitTargetFX;
+var bool m_bSuppressDeployableSpawn;
+var bool m_bAltFireHit;
+var bool m_bInvertTeam;
+var bool m_bFirstShotAfterMovementAbility;
+var bool m_bCanSpawnOnClientFirst;
+var bool m_bIsNonThreatening;
+var bool m_bShutdownOnNonThreatening;
+var bool m_bTrackToWorldLocation;
+var float r_fAccelRate;
+var float m_fTossZ;
+var float m_fFireAngle;
+var Actor r_Owner;
+var repnotify int r_nOwnerFireModeId;
+var TgDeviceFire m_OwnerFireMode;
+var array<TgDeviceFire> m_ExtraFireModes;
+var float r_fRange;
+var float m_fProximityDistance;
+var TgCollisionProxy m_CollisionProxy;
+var int s_nSpawnBotId;
+var int s_nSpawnDeployableId;
+var TgProjectile.SpawnDeployableOrientation m_DeployableSpawnOrientation;
+var TgObject.TG_EQUIP_POINT r_eEquippedAt;
+var TgObject.DeployableOverlayIcon m_eOverlayIcon;
+var array<TgPawn> s_GrabbedTargets;
+var float m_fDamageRadius;
+var Vector r_vSpawnLocation;
+var Vector m_vSpawnRotation;
+var Vector m_vLocationLastTick;
+var float m_fMinTravelRange;
+var float s_fSpawnTime;
+var int m_nPostRenderIcon;
+var int m_nUniqueId;
+var float m_fBaseDamageMultiplier;
+var Vector c_vHitWallVelocity;
+var() const editconst export editinline DynamicLightEnvironmentComponent LightEnvironment;
+var Vector m_vSpawnPosition;
+var export editinline ParticleSystemComponent m_DebugProximityDistancePSC;
+var float m_fStandingStillPercent;
+var int m_nTargetsHitCount;
+var ParticleSystem m_DebugCollisionSphere;
+var CollisionSettingsProjectile m_CollisionSettings;
+var array<Actor> m_PassThroughTargets;
+var TrackingSettings m_TrackingSettings;
+var float m_fDelayTrackSeconds;
+var float m_fExplosionOffsetDistance;
+var float s_fAoeRewindTime;
+var TgAkActorUnoccluded m_AkActorUnoccluded;
+
+replication
+{
+	// Pos:0x000
+	if(__NFUN_130__(__NFUN_154__(int(Role), int(ROLE_Authority)), bNetInitial))
+		r_Owner, r_eEquippedAt, 
+		r_fAccelRate, r_fDuration, 
+		r_fRange, r_nOwnerFireModeId, 
+		r_nProjectileId, r_vSpawnLocation;
+}
+
+// Export UTgProjectile::execGetBuffedRange(FFrame&, void* const)
+native function float GetBuffedRange();
+
+// Export UTgProjectile::execCheckPhysicality(FFrame&, void* const)
+native function bool CheckPhysicality(int nPawnType);
+
+// Export UTgProjectile::execCompleteInitialization(FFrame&, void* const)
+native function CompleteInitialization(optional byte ExtraInfo);
+
+// Export UTgProjectile::execNativePostRenderFor(FFrame&, void* const)
+native simulated function NativePostRenderFor(PlayerController PC, Canvas Canvas, Vector CameraPosition, Vector CameraDir);
+
+// Export UTgProjectile::execSpawnBot(FFrame&, void* const)
+native function TgPawn SpawnBot(Vector vLocation, bool bPet);
+
+// Export UTgProjectile::execGetBotSpawnLocationAndRotation(FFrame&, void* const)
+native function bool GetBotSpawnLocationAndRotation(out Vector OutLocation, out Rotator OutRotation, Vector vLocation, Pointer botSetup);
+
+// Export UTgProjectile::execSpawnDeployable(FFrame&, void* const)
+native function TgDeployable SpawnDeployable(Vector vLocation, optional Actor TargetActor, optional Vector vNormal);
+
+// Export UTgProjectile::execGetDeployLocationAndRotation(FFrame&, void* const)
+native function bool GetDeployLocationAndRotation(out Vector OutLocation, out Rotator OutRotation, Vector vLocation, optional Actor TargetActor, optional Vector vNormal);
+
+// Export UTgProjectile::execOnViewTargetChanged(FFrame&, void* const)
+native function OnViewTargetChanged(optional Actor aNewViewTarget);
+
+// Export UTgProjectile::execPlayMessageAkEvent(FFrame&, void* const)
+native simulated function PlayMessageAkEvent(dword dwMsgId);
+
+// Export UTgProjectile::execPlayNotifySound_Internal(FFrame&, void* const)
+native simulated function PlayNotifySound_Internal(TgSoundNotifyActorInterface.ENotifySound eSound);
+
+reliable client simulated event PlayNotifySound(TgSoundNotifyActorInterface.ENotifySound eSound)
+{
+	PlayNotifySound_Internal(eSound);
+	//return;	
+}
+
+// Export UTgProjectile::execPostAkEvent(FFrame&, void* const)
+native function PostAkEvent(AkEvent InAkEvent);
+
+// Export UTgProjectile::execGetTerminalVelocity(FFrame&, void* const)
+native function float GetTerminalVelocity();
+
+// Export UTgProjectile::execSpawnDebugProximityDistancePSC(FFrame&, void* const)
+native function ParticleSystemComponent SpawnDebugProximityDistancePSC();
+
+// Export UTgProjectile::execGetGrabSourceSkeletalMesh(FFrame&, void* const)
+native function SkeletalMeshComponent GetGrabSourceSkeletalMesh();
+
+// Export UTgProjectile::execAddGrabbedPawn(FFrame&, void* const)
+native function AddGrabbedPawn(TgPawn pTarget);
+
+// Export UTgProjectile::execRemoveGrabbedPawn(FFrame&, void* const)
+native function RemoveGrabbedPawn(TgPawn pTarget);
+
+// Export UTgProjectile::execGetGrabSourceAsActor(FFrame&, void* const)
+native function Actor GetGrabSourceAsActor();
+
+// Export UTgProjectile::execForceAllGrabTargetsDetach(FFrame&, void* const)
+native function ForceAllGrabTargetsDetach(optional TgGrabSource.EGrabState eState);
+
+simulated function OnGrabTargetAttach(TgGrabSource.EGrabState newGrabState, TgPawn Target)
+{
+	//return;	
+}
+
+simulated function OnGrabTargetDetach(TgGrabSource.EGrabState endingGrabState, TgPawn Target, bool bInterrupted)
+{
+	//return;	
+}
+
+simulated function GetPullGrabOffsetFromSource(TgPawn pGrabbedPawn, out Vector vOffset, out Rotator rRotation)
+{
+	//return;	
+}
+
+simulated function GetPullGrabSourceLocation(out Vector vSourceLoc)
+{
+	vSourceLoc = Location;
+	//return;	
+}
+
+event bool UseAOE()
+{
+	return __NFUN_130__(__NFUN_119__(m_OwnerFireMode, none), m_OwnerFireMode.m_bIsAOE);
+	//return ReturnValue;	
+}
+
+simulated function PostBeginPlay()
+{
+	super.PostBeginPlay();
+	// End:0x50
+	if(__NFUN_119__(GetALocalPlayerController(), none))
+	{
+		GetALocalPlayerController().myHUD.AddPostRenderedActor(self);
+	}
+	m_vSpawnPosition = Location;
+	// End:0x83
+	if(__NFUN_150__(int(Role), int(ROLE_Authority)))
+	{
+		m_bIsInitialized = true;
+	}
+	//return;	
+}
+
+event PostProjectileInitialize()
+{
+	// End:0x66
+	if(__NFUN_154__(int(Role), int(ROLE_Authority)))
+	{
+		s_fSpawnTime = WorldInfo.TimeSeconds;
+		// End:0x66
+		if(__NFUN_177__(r_fDuration, 0.0000000))
+		{
+			__NFUN_280__(r_fDuration, false, 'TimerExplode');
+		}
+	}
+	//return;	
+}
+
+simulated function StartPulse()
+{
+	// End:0x15
+	if(__NFUN_180__(m_fPersistHitPulse, 0.0000000))
+	{
+		return;
+	}
+	TimerPulse();
+	__NFUN_280__(m_fPersistHitPulse, true, 'TimerPulse');
+	__NFUN_3970__(0);
+	HideProjectile();
+	__NFUN_262__(false, false);
+	Acceleration = vect(0.0000000, 0.0000000, 0.0000000);
+	Velocity = vect(0.0000000, 0.0000000, 0.0000000);
+	__NFUN_280__(m_fPersistTime, false, 'ShutDown');
+	//return;	
+}
+
+simulated function TimerPulse()
+{
+	ApplyHit(none, Location, vect(0.0000000, 0.0000000, 0.0000000));
+	//return;	
+}
+
+simulated function TimerExplode()
+{
+	local Vector HitNormal;
+
+	ImpactedActor = self;
+	Explode(Location, HitNormal);
+	//return;	
+}
+
+simulated event Landed(Vector HitNormal, Actor FloorActor)
+{
+	super(Actor).Landed(HitNormal, FloorActor);
+	Explode(Location, HitNormal);
+	//return;	
+}
+
+event Init(Vector Direction)
+{
+	local TgPawn TgP;
+	local bool bPlayerControlled;
+
+	__NFUN_299__(Rotator(Direction));
+	TgP = TgPawn(r_Owner);
+	// End:0xA3
+	if(__NFUN_119__(TgP, none))
+	{
+		// End:0xA3
+		if(__NFUN_130__(__NFUN_119__(TgP.Controller, none), TgP.Controller.__NFUN_197__('PlayerController')))
+		{
+			bPlayerControlled = true;
+		}
+	}
+	Velocity = CalculateInitialVelocity(Direction, bPlayerControlled);
+	SetAcceleration();
+	//return;	
+}
+
+// Export UTgProjectile::execCalculateInitialVelocity(FFrame&, void* const)
+native function Vector CalculateInitialVelocity(Vector vAimDirection, bool bPlayerControlled);
+
+// Export UTgProjectile::execQueueSoundShutdown(FFrame&, void* const)
+native function QueueSoundShutdown();
+
+simulated function bool CheckProjectileRange(optional Vector vLocOverride)
+{
+	local Vector vActualLocation;
+
+	// End:0x6C
+	if(__NFUN_130__(__NFUN_130__(m_TrackingSettings.bUsesTracking, __NFUN_119__(m_TrackingSettings.mTarget, none)), m_TrackingSettings.bInfiniteRangeWhileTracking))
+	{
+		return true;		
+	}
+	else
+	{
+		// End:0x7F
+		if(__NFUN_180__(r_fRange, float(0)))
+		{
+			return true;
+		}
+	}
+	vActualLocation = ((__NFUN_177__(__NFUN_228__(vLocOverride), float(0))) ? vLocOverride : Location);
+	// End:0xE1
+	if(__NFUN_177__(__NFUN_228__(__NFUN_216__(vActualLocation, r_vSpawnLocation)), __NFUN_171__(r_fRange, r_fRange)))
+	{
+		return false;
+	}
+	return true;
+	//return ReturnValue;	
+}
+
+simulated function bool ShouldExplodeAtMaxRange()
+{
+	return m_bExplodeAtMaxRange;
+	//return ReturnValue;	
+}
+
+function RangeReached()
+{
+	// End:0x1A
+	if(ShouldExplodeAtMaxRange())
+	{
+		ServerDetonate();		
+	}
+	else
+	{
+		ServerFizzle();
+	}
+	//return;	
+}
+
+simulated function UpdateSeekingDirection(float fDeltaTime)
+{
+	local Vector moveVector, TargetLocation;
+	local float fDist, vertTurnStrength, turnStrength, Pitch;
+	local Rotator Rot, targetRot;
+
+	Rot = Rotation;
+	Acceleration = vect(0.0000000, 0.0000000, 0.0000000);
+	// End:0x2DC
+	if(__NFUN_119__(m_TrackingSettings.mTarget, none))
+	{
+		TargetLocation = GetSeekLocation();
+		moveVector = __NFUN_216__(TargetLocation, Location);
+		fDist = __NFUN_225__(moveVector);
+		// End:0x144
+		if(__NFUN_176__(fDist, m_TrackingSettings.fTrackingProximityDistance))
+		{
+			__NFUN_266__(moveVector);
+			Velocity = vect(0.0000000, 0.0000000, 0.0000000);
+			ExplodeOnTarget(m_TrackingSettings.mTarget, m_TrackingSettings.mTarget.Location, __NFUN_226__(moveVector));
+			return;
+		}
+		targetRot = Rotator(__NFUN_226__(__NFUN_216__(TargetLocation, Location)));
+		turnStrength = m_TrackingSettings.fTurnStrength;
+		vertTurnStrength = m_TrackingSettings.fVertTurnStrength;
+		// End:0x1ED
+		if(__NFUN_130__(__NFUN_177__(fDist, float(1)), __NFUN_176__(fDist, float(100))))
+		{
+			Rot = targetRot;			
+		}
+		else
+		{
+			Pitch = FInterpTo(float(Rot.Pitch), float(targetRot.Pitch), fDeltaTime, vertTurnStrength);
+			Rot = RInterpTo(Rot, targetRot, fDeltaTime, turnStrength);
+			Rot.Pitch = int(Pitch);
+		}
+		__NFUN_299__(Rot);
+		Velocity = __NFUN_212__(Vector(Rot), Speed);
+	}
+	//return;	
+}
+
+simulated event Vector GetSeekLocation()
+{
+	local float fDist, fSpeed;
+	local Vector TargetLocation;
+
+	// End:0x39
+	if(__NFUN_114__(m_TrackingSettings.mTarget, none))
+	{
+		return __NFUN_215__(Location, Vector(Rotation));
+	}
+	TargetLocation = m_TrackingSettings.mTarget.Location;
+	// End:0x10E
+	if(__NFUN_119__(m_TrackingSettings.mTarget.CollisionComponent, none))
+	{
+		TargetLocation = m_TrackingSettings.mTarget.CollisionComponent.Bounds.Origin;
+	}
+	fDist = __NFUN_225__(__NFUN_216__(TargetLocation, Location));
+	fSpeed = __NFUN_225__(Velocity);
+	// End:0x1E3
+	if(__NFUN_130__(__NFUN_177__(fSpeed, float(0)), __NFUN_177__(__NFUN_228__(m_TrackingSettings.mTarget.Velocity), float(0))))
+	{
+		__NFUN_223__(TargetLocation, __NFUN_212__(m_TrackingSettings.mTarget.Velocity, __NFUN_172__(fDist, fSpeed)));
+	}
+	return TargetLocation;
+	//return ReturnValue;	
+}
+
+event SetTarget(Actor TargetActor, optional Vector TargetLocation)
+{
+	// End:0xAD
+	if(m_TrackingSettings.bUsesTracking)
+	{
+		m_TrackingSettings.mTarget = TargetActor;
+		// End:0x83
+		if(__NFUN_119__(TargetActor, none))
+		{
+			bCollideWorld = __NFUN_129__(m_TrackingSettings.bIgnoreWorldIfSeeking);			
+		}
+		else
+		{
+			bCollideWorld = __NFUN_129__(m_TrackingSettings.bIgnoreWorldIfNotSeeking);
+		}
+	}
+	//return;	
+}
+
+simulated function bool IsValidTarget(Actor A)
+{
+	local bool bValidTarget;
+	local TgPawn pawnTarget;
+	local TgDeployable deployTarget;
+	local TgDestructible destTarget;
+	local int nPhysicality;
+
+	bValidTarget = false;
+	// End:0x5D
+	if(__NFUN_119__(m_OwnerFireMode, none))
+	{
+		bValidTarget = m_OwnerFireMode.IsValidTarget(A,,, m_bInvertTeam);		
+	}
+	else
+	{
+		pawnTarget = TgPawn(A);
+		deployTarget = TgDeployable(A);
+		destTarget = TgDestructible(A);
+		// End:0x303
+		if(__NFUN_132__(__NFUN_132__(__NFUN_119__(pawnTarget, none), __NFUN_119__(deployTarget, none)), __NFUN_119__(destTarget, none)))
+		{
+			nPhysicality = 0;
+			// End:0x187
+			if(__NFUN_119__(pawnTarget, none))
+			{
+				nPhysicality = pawnTarget.r_nPhysicalType;
+				// End:0x184
+				if(__NFUN_130__(__NFUN_130__(__NFUN_129__(pawnTarget.IsNonCombat()), IsEnemy(A)), CheckPhysicality(nPhysicality)))
+				{
+					bValidTarget = true;
+				}				
+			}
+			else
+			{
+				// End:0x248
+				if(__NFUN_130__(__NFUN_119__(deployTarget, none), deployTarget.bProjTarget))
+				{
+					nPhysicality = deployTarget.r_nPhysicalType;
+					// End:0x245
+					if(__NFUN_130__(__NFUN_130__(IsEnemy(A), CheckPhysicality(nPhysicality)), __NFUN_177__(deployTarget.GetMaxHealth(), float(0))))
+					{
+						bValidTarget = true;
+					}					
+				}
+				else
+				{
+					// End:0x303
+					if(__NFUN_130__(__NFUN_119__(destTarget, none), destTarget.bProjTarget))
+					{
+						nPhysicality = destTarget.m_nPhysicalType;
+						// End:0x303
+						if(__NFUN_130__(__NFUN_130__(IsEnemy(A), CheckPhysicality(nPhysicality)), __NFUN_151__(destTarget.r_nMaxHealth, 0)))
+						{
+							bValidTarget = true;
+						}
+					}
+				}
+			}
+		}
+	}
+	return bValidTarget;
+	//return ReturnValue;	
+}
+
+simulated function GetHitLocationForProximityTouch(Actor Target, out Vector HitLocation, out Vector HitNormal)
+{
+	local Vector accHitLocation, accHitNormal, StartTrace, EndTrace;
+
+	StartTrace = __NFUN_216__(HitLocation, __NFUN_212__(__NFUN_226__(Velocity), 100.0000000));
+	EndTrace = __NFUN_215__(HitLocation, __NFUN_212__(__NFUN_226__(Velocity), 100.0000000));
+	// End:0x106
+	if(TraceComponent(accHitLocation, accHitNormal, Target.CollisionComponent, EndTrace, StartTrace, vect(0.0000000, 0.0000000, 0.0000000),, Target.bCollideComplex))
+	{
+		HitLocation = __NFUN_216__(accHitLocation, __NFUN_212__(__NFUN_226__(Velocity), 2.0000000));
+		HitNormal = accHitNormal;
+		return;
+	}
+	// End:0x257
+	if(__NFUN_119__(CylinderComponent(Target.CollisionComponent), none))
+	{
+		StartTrace = HitLocation;
+		EndTrace = Target.CollisionComponent.Bounds.Origin;
+		// End:0x257
+		if(TraceComponent(accHitLocation, accHitNormal, Target.CollisionComponent, EndTrace, StartTrace, vect(0.0000000, 0.0000000, 0.0000000),, Target.bCollideComplex))
+		{
+			HitLocation = __NFUN_216__(accHitLocation, __NFUN_212__(__NFUN_226__(__NFUN_216__(EndTrace, StartTrace)), 2.0000000));
+			HitNormal = accHitNormal;
+		}
+	}
+	//return;	
+}
+
+simulated function bool ProximityReached(Actor A, Vector HitLocation, Vector HitNormal)
+{
+	local bool bValidTarget;
+	local Vector ReferencePoint, AccurateHitLocation, MovementDirection;
+	local TgDeployable deployTarget;
+
+	bValidTarget = __NFUN_130__(IsValidTarget(A), __NFUN_129__(CheckTeamPassThrough(A)));
+	// End:0x4B
+	if(__NFUN_178__(m_fProximityDistance, float(0)))
+	{
+		return false;
+	}
+	deployTarget = TgDeployable(A);
+	// End:0x123
+	if(__NFUN_132__(__NFUN_130__(__NFUN_119__(deployTarget, none), __NFUN_132__(__NFUN_154__(int(deployTarget.m_CollisionSettings.mCollisionMode), int(2)), __NFUN_154__(int(deployTarget.m_CollisionSettings.mCollisionMode), int(1)))), A.__NFUN_197__('TgDestructible')))
+	{
+		bValidTarget = false;
+	}
+	MovementDirection = __NFUN_226__(Velocity);
+	// End:0x2C7
+	if(bValidTarget)
+	{
+		ReferencePoint = m_vLocationLastTick;
+		// End:0x17A
+		if(__NFUN_1501__(ReferencePoint))
+		{
+			ReferencePoint = r_vSpawnLocation;
+		}
+		AccurateHitLocation = HitLocation;
+		GetHitLocationForProximityTouch(A, AccurateHitLocation, HitNormal);
+		// End:0x203
+		if(__NFUN_130__(__NFUN_177__(__NFUN_228__(r_vSpawnLocation), 0.0000000), m_bIngoreBehindProjCollisions))
+		{
+			// End:0x203
+			if(__NFUN_176__(__NFUN_219__(__NFUN_226__(__NFUN_216__(AccurateHitLocation, ReferencePoint)), MovementDirection), -0.2000000))
+			{
+				return false;
+			}
+		}
+		// End:0x257
+		if(__NFUN_130__(__NFUN_119__(m_OwnerFireMode, none), __NFUN_119__(m_OwnerFireMode.IsBlockedByBlocker(self, A, ReferencePoint, AccurateHitLocation), none)))
+		{
+			return false;
+		}
+		// End:0x2A0
+		if(__NFUN_177__(__NFUN_186__(__NFUN_175__(1.0000000, __NFUN_186__(__NFUN_219__(__NFUN_226__(__NFUN_216__(AccurateHitLocation, Location)), MovementDirection)))), 0.0010000))
+		{
+			AccurateHitLocation = Location;
+		}
+		ProcessTouch(A, AccurateHitLocation, HitNormal);
+		return true;
+	}
+	return false;
+	//return ReturnValue;	
+}
+
+simulated function SetAcceleration()
+{
+	Acceleration = __NFUN_212__(__NFUN_226__(Velocity), r_fAccelRate);
+	//return;	
+}
+
+simulated function bool IsOutsideMinRange(Vector HitLocation)
+{
+	local float fDistanceTraveled;
+
+	// End:0x22
+	if(m_TrackingSettings.bUsesTracking)
+	{
+		return true;
+	}
+	fDistanceTraveled = VSize2D(__NFUN_216__(r_vSpawnLocation, HitLocation));
+	return __NFUN_179__(fDistanceTraveled, m_fMinTravelRange);
+	//return ReturnValue;	
+}
+
+simulated event HitWall(Vector HitNormal, Actor Wall, PrimitiveComponent WallComp)
+{
+	local KActorFromStatic NewKActor;
+	local editinline StaticMeshComponent HitStaticMesh;
+	local TgDeployable hitDeployable;
+
+	// End:0x30
+	if(__NFUN_129__(IsOutsideMinRange(Location)))
+	{
+		bHurtEntry = true;
+		ShutDown();
+		return;
+	}
+	hitDeployable = TgDeployable(Wall);
+	// End:0xB3
+	if(__NFUN_130__(__NFUN_130__(__NFUN_119__(hitDeployable, none), __NFUN_155__(int(hitDeployable.m_CollisionSettings.mCollisionMode), int(0))), CheckTeamPassThrough(hitDeployable)))
+	{
+		return;
+	}
+	// End:0x108
+	if(Wall.__NFUN_197__('TgFracturedStaticMeshActor'))
+	{
+		// End:0x108
+		if(m_bIsInitialized)
+		{
+			ExplodeOnTarget(Wall, Location, HitNormal);
+		}
+	}
+	TriggerEventClass(Class'Engine.SeqEvent_HitWall', Wall);
+	// End:0x1EC
+	if(Wall.bWorldGeometry)
+	{
+		HitStaticMesh = StaticMeshComponent(WallComp);
+		// End:0x1EC
+		if(__NFUN_130__(__NFUN_119__(HitStaticMesh, none), HitStaticMesh.CanBecomeDynamic()))
+		{
+			NewKActor = Class'Engine.KActorFromStatic'.static.MakeDynamic(HitStaticMesh);
+			// End:0x1EC
+			if(__NFUN_119__(NewKActor, none))
+			{
+				Wall = NewKActor;
+			}
+		}
+	}
+	ImpactedActor = Wall;
+	PlayHitWallExplosionFX(HitNormal, Location);
+	ExplodeOnTarget(((Wall.bStatic) ? none : Wall), Location, HitNormal);
+	ImpactedActor = none;
+	//return;	
+}
+
+simulated event FellOutOfWorld(Class<DamageType> dmgType)
+{
+	Explode(Location, vect(0.0000000, 0.0000000, 1.0000000));
+	//return;	
+}
+
+simulated event ProcessTouchAsEvent(Actor Other, Vector HitLocation, Vector HitNormal)
+{
+	ProcessTouch(Other, HitLocation, HitNormal);
+	//return;	
+}
+
+function ShutdownAndNotifyClient()
+{
+	bHurtEntry = true;
+	ShutDown();
+	//return;	
+}
+
+simulated function bool HandleOnProjectileHitTarget(Actor Other, Vector HitLocation, Vector HitNormal)
+{
+	local TgPawn HitPawn;
+	local byte bDestroyProjectile;
+
+	HitPawn = TgPawn(Other);
+	// End:0x9C
+	if(__NFUN_119__(HitPawn, none))
+	{
+		bDestroyProjectile = 0;
+		HitPawn.OnProjectileHitTarget(self, HitLocation, HitNormal, bDestroyProjectile);
+		// End:0x9C
+		if(__NFUN_155__(int(bDestroyProjectile), int(0)))
+		{
+			Fizzle();
+			ShutdownAndNotifyClient();
+			return true;
+		}
+	}
+	return false;
+	//return ReturnValue;	
+}
+
+simulated function bool CanHitInstigator()
+{
+	return false;
+	//return ReturnValue;	
+}
+
+simulated function bool HitAllTaskforces()
+{
+	return __NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_129__(m_CollisionSettings.bPassThroughFriends), __NFUN_129__(m_CollisionSettings.bPassThroughEnemies)), __NFUN_129__(m_CollisionSettings.bPassThroughShieldsFriends)), __NFUN_129__(m_CollisionSettings.bPassThroughShieldsEnemies));
+	//return ReturnValue;	
+}
+
+simulated function bool CanHitTarget(Actor Other)
+{
+	return __NFUN_129__(m_bIsNonThreatening);
+	//return ReturnValue;	
+}
+
+simulated event bool IsValidTouchTarget(Actor Other)
+{
+	// End:0x25
+	if(__NFUN_130__(__NFUN_114__(Instigator, none), __NFUN_129__(HitAllTaskforces())))
+	{
+		return false;		
+	}
+	else
+	{
+		// End:0x4F
+		if(__NFUN_130__(__NFUN_129__(CanHitInstigator()), __NFUN_114__(Other, Instigator)))
+		{
+			return false;
+		}
+	}
+	// End:0x69
+	if(__NFUN_129__(CanHitTarget(Other)))
+	{
+		return false;
+	}
+	// End:0x81
+	if(CheckTeamPassThrough(Other))
+	{
+		return false;
+	}
+	// End:0xBD
+	if(__NFUN_119__(m_OwnerFireMode, none))
+	{
+		// End:0xBD
+		if(m_OwnerFireMode.IgnoreTargetForBlocking(Other))
+		{
+			return false;
+		}
+	}
+	return true;
+	//return ReturnValue;	
+}
+
+simulated event bool WouldStopOnTouch(Actor Other)
+{
+	return __NFUN_130__(IsValidTouchTarget(Other), __NFUN_132__(__NFUN_129__(m_CollisionSettings.bHitAndPassThrough), ShouldExplodeOnTouching(Other)));
+	//return ReturnValue;	
+}
+
+simulated function ProcessTouch(Actor Other, Vector HitLocation, Vector HitNormal)
+{
+	// End:0x2CE
+	if(m_bIsInitialized)
+	{
+		// End:0x32
+		if(__NFUN_130__(__NFUN_114__(Instigator, none), __NFUN_129__(HitAllTaskforces())))
+		{
+			return;			
+		}
+		else
+		{
+			// End:0x5C
+			if(__NFUN_130__(__NFUN_129__(CanHitInstigator()), __NFUN_114__(Other, Instigator)))
+			{
+				return;
+			}
+		}
+		// End:0x76
+		if(__NFUN_129__(CanHitTarget(Other)))
+		{
+			return;
+		}
+		// End:0x8E
+		if(CheckTeamPassThrough(Other))
+		{
+			return;
+		}
+		// End:0xBE
+		if(__NFUN_129__(IsOutsideMinRange(HitLocation)))
+		{
+			bHurtEntry = true;
+			ShutDown();
+			return;
+		}
+		// End:0xD8
+		if(__NFUN_129__(CheckProjectileRange(HitLocation)))
+		{
+			return;
+		}
+		// End:0xF0
+		if(ForcefieldExclusionCheck(Other))
+		{
+			return;
+		}
+		// End:0x11A
+		if(HandleOnProjectileHitTarget(Other, HitLocation, HitNormal))
+		{
+			return;
+		}
+		// End:0x157
+		if(ShouldExplodeOnTouching(Other))
+		{
+			ForceExplodeOnTarget(Other, HitLocation, HitNormal);
+			return;
+		}
+		// End:0x193
+		if(__NFUN_119__(m_OwnerFireMode, none))
+		{
+			// End:0x193
+			if(m_OwnerFireMode.IgnoreTargetForBlocking(Other))
+			{
+				return;
+			}
+		}
+		// End:0x244
+		if(IsValidTarget(Other))
+		{
+			// End:0x21C
+			if(__NFUN_130__(__NFUN_130__(__NFUN_129__(bHurtEntry), m_CollisionSettings.bHitAndPassThrough), __NFUN_114__(TgPawn_SiegeBeyond_Payload(Other), none)))
+			{
+				HitPassThroughTarget(Other, HitLocation, HitNormal);				
+			}
+			else
+			{
+				ExplodeOnTarget(Other, HitLocation, HitNormal);
+			}			
+		}
+		else
+		{
+			// End:0x283
+			if(__NFUN_130__(__NFUN_119__(m_OwnerFireMode, none), __NFUN_129__(m_bHitValidTarget)))
+			{
+				m_OwnerFireMode.HandleMiss();
+			}
+			// End:0x2CE
+			if(__NFUN_129__(m_CollisionSettings.bHitAndPassThrough))
+			{
+				ExplodeOnTarget(Other, HitLocation, __NFUN_211__(__NFUN_226__(Velocity)));
+			}
+		}
+	}
+	//return;	
+}
+
+simulated function bool ForcefieldExclusionCheck(Actor Other)
+{
+	local TgDeployable deployable;
+
+	deployable = TgDeployable(Other);
+	// End:0x13A
+	if(__NFUN_130__(__NFUN_130__(__NFUN_119__(deployable, none), __NFUN_155__(int(deployable.m_CollisionSettings.mCollisionMode), int(0))), __NFUN_177__(deployable.m_CollisionSettings.fProjectileAllowanceRadius, float(0))))
+	{
+		// End:0x13A
+		if(__NFUN_178__(__NFUN_228__(__NFUN_216__(deployable.Location, m_vSpawnPosition)), __NFUN_171__(deployable.m_CollisionSettings.fProjectileAllowanceRadius, deployable.m_CollisionSettings.fProjectileAllowanceRadius)))
+		{
+			return true;
+		}
+	}
+	return false;
+	//return ReturnValue;	
+}
+
+simulated function bool ShouldExplodeOnTouching(Actor Other)
+{
+	local TgDeployable deployable;
+
+	// End:0x11
+	if(__NFUN_114__(Other, none))
+	{
+		return false;
+	}
+	deployable = TgDeployable(Other);
+	// End:0x9E
+	if(__NFUN_130__(__NFUN_130__(__NFUN_119__(deployable, none), m_CollisionSettings.bExplodeOnShields), __NFUN_154__(int(deployable.m_CollisionSettings.mCollisionMode), int(1))))
+	{
+		return true;
+	}
+	// End:0x10F
+	if(__NFUN_130__(__NFUN_130__(__NFUN_119__(deployable, none), m_CollisionSettings.bExplodeOnBlockers), __NFUN_154__(int(deployable.m_CollisionSettings.mCollisionMode), int(2))))
+	{
+		return true;
+	}
+	return false;
+	//return ReturnValue;	
+}
+
+simulated function HitPassThroughTarget(Actor Target, Vector HitLocation, Vector HitNormal)
+{
+	// End:0x24
+	if(__NFUN_129__(m_CollisionSettings.bHitAndPassThrough))
+	{
+		return;
+	}
+	// End:0x69
+	if(__NFUN_154__(m_PassThroughTargets.Find(Target), -1))
+	{
+		m_bHitValidTarget = true;
+		m_PassThroughTargets.AddItem(Target);		
+	}
+	else
+	{
+		// End:0x8B
+		if(m_CollisionSettings.bOnlyHitOnceOnPassThrough)
+		{
+			return;
+		}
+	}
+	// End:0xF5
+	if(__NFUN_130__(__NFUN_129__(m_CollisionSettings.bHitOnTick), __NFUN_155__(m_PassThroughTargets.Find(Target), -1)))
+	{
+		ApplyHit(Target, HitLocation, HitNormal);
+	}
+	//return;	
+}
+
+simulated event ProxyTouch(Actor Other, PrimitiveComponent OtherComp, Vector HitLocation, Vector HitNormal)
+{
+	// End:0x4C
+	if(Other.bProjTarget)
+	{
+		// End:0x4C
+		if(ProximityReached(Other, HitLocation, HitNormal))
+		{
+			return;
+		}
+	}
+	// End:0x105
+	if(__NFUN_130__(m_CollisionSettings.bHitAndPassThrough, m_CollisionSettings.bHitOnTick))
+	{
+		// End:0x105
+		if(__NFUN_130__(__NFUN_130__(__NFUN_154__(m_PassThroughTargets.Find(Other), -1), __NFUN_119__(m_OwnerFireMode, none)), m_OwnerFireMode.IsValidTarget(Other)))
+		{
+			m_PassThroughTargets.AddItem(Other);
+		}
+	}
+	//return;	
+}
+
+simulated event ProxyUnTouch(Actor Other)
+{
+	// End:0x78
+	if(__NFUN_130__(m_CollisionSettings.bHitAndPassThrough, m_CollisionSettings.bHitOnTick))
+	{
+		// End:0x78
+		if(__NFUN_155__(m_PassThroughTargets.Find(Other), -1))
+		{
+			m_PassThroughTargets.RemoveItem(Other);
+		}
+	}
+	//return;	
+}
+
+simulated function Tick(float DeltaSeconds)
+{
+	// End:0x185
+	if(__NFUN_130__(m_TrackingSettings.bUsesTracking, __NFUN_119__(m_TrackingSettings.mTarget, none)))
+	{
+		// End:0xD8
+		if(__NFUN_130__(__NFUN_130__(m_TrackingSettings.bDestroyIfTargetDied, __NFUN_119__(TgPawn(m_TrackingSettings.mTarget), none)), m_TrackingSettings.mTarget.__NFUN_281__('Dying')))
+		{
+			ShutDown();			
+		}
+		else
+		{
+			// End:0x172
+			if(__NFUN_130__(__NFUN_130__(m_TrackingSettings.bDestroyIfTargetDied, __NFUN_119__(TgDeployable(m_TrackingSettings.mTarget), none)), TgDeployable(m_TrackingSettings.mTarget).m_bInDestroyedState))
+			{
+				ShutDown();				
+			}
+			else
+			{
+				UpdateSeekingDirection(DeltaSeconds);
+			}
+		}
+	}
+	//return;	
+}
+
+simulated event bool CheckTeamPassThrough(Actor Other)
+{
+	local TgTeamBlocker blocker;
+	local TgKAsset_ClientSideSim ClientSideKAsset;
+	local TraceHitInfo HitInfo;
+	local Vector HitLocation, HitNormal;
+	local TgPawn TargetPawn;
+	local TgDeployable TargetDeployable;
+	local TgPawn OwningPawn;
+	local TgDeploy_BombKingStickyBomb BKStickyBomb;
+
+	// End:0x11
+	if(__NFUN_114__(Other, none))
+	{
+		return true;
+	}
+	// End:0x20
+	if(HitAllTaskforces())
+	{
+		return false;
+	}
+	// End:0xCE
+	if(m_TrackingSettings.bUsesTracking)
+	{
+		// End:0xCE
+		if(__NFUN_130__(m_TrackingSettings.bIgnoreNonTargets, __NFUN_119__(m_TrackingSettings.mTarget, none)))
+		{
+			// End:0xCC
+			if(__NFUN_119__(Other, m_TrackingSettings.mTarget))
+			{
+				return m_TrackingSettings.bIgnoreNonTargets;
+			}
+			return false;
+		}
+	}
+	ClientSideKAsset = TgKAsset_ClientSideSim(Other);
+	// End:0x191
+	if(__NFUN_119__(ClientSideKAsset, none))
+	{
+		__NFUN_277__(HitLocation, HitNormal, Location, __NFUN_215__(Location, __NFUN_212__(__NFUN_226__(Velocity), float(32))), true, vect(0.0000000, 0.0000000, 0.0000000), HitInfo, 1);
+		ClientSideKAsset.OnHit(Location, __NFUN_212__(__NFUN_226__(Velocity), -1.0000000), self, HitInfo);
+		return true;
+	}
+	BKStickyBomb = TgDeploy_BombKingStickyBomb(Other);
+	// End:0x1EA
+	if(__NFUN_119__(BKStickyBomb, none))
+	{
+		// End:0x1EA
+		if(__NFUN_114__(BKStickyBomb.r_StuckPlayer, Instigator))
+		{
+			return true;
+		}
+	}
+	// End:0x255
+	if(__NFUN_130__(m_CollisionSettings.bPassThroughBlocker, __NFUN_132__(Other.bWorldGeometry, Other.__NFUN_197__('BlockingVolume'))))
+	{
+		return true;
+	}
+	blocker = TgTeamBlocker(Other);
+	// End:0x2BC
+	if(__NFUN_119__(blocker, none))
+	{
+		return __NFUN_130__(__NFUN_129__(blocker.m_bBlockFriendlyFire), __NFUN_129__(IsEnemy(blocker)));
+	}
+	OwningPawn = TgPawn(Instigator);
+	TargetPawn = TgPawn(Other);
+	TargetDeployable = TgDeployable(Other);
+	// End:0x45F
+	if(__NFUN_119__(TargetPawn, none))
+	{
+		// End:0x360
+		if(TargetPawn.__NFUN_197__('TgPawn_SiegeWall'))
+		{
+			return m_CollisionSettings.bPassThroughBlocker;
+		}
+		// End:0x38D
+		if(__NFUN_177__(TargetPawn.GetPropCurrentValue(130), 0.0000000))
+		{
+			return true;
+		}
+		switch(TargetPawn.r_nPhysicalType)
+		{
+			// End:0x3BD
+			case 10035:
+			// End:0x406
+			case 15046:
+				// End:0x403
+				if(__NFUN_130__(__NFUN_119__(OwningPawn, none), OwningPawn.IsMyPet(Other)))
+				{
+					return false;
+				}
+				// End:0x409
+				break;
+			// End:0xFFFF
+			default:
+				break;
+		}
+		return ((IsEnemy(Other)) ? m_CollisionSettings.bPassThroughEnemies : m_CollisionSettings.bPassThroughFriends);		
+	}
+	else
+	{
+		// End:0x7F9
+		if(__NFUN_119__(TargetDeployable, none))
+		{
+			// End:0x4A5
+			if(TargetDeployable.m_CollisionSettings.bProjectilesPassThrough)
+			{
+				return true;
+			}
+			// End:0x4E1
+			if(TargetDeployable.__NFUN_197__('TgDeploy_Transporter'))
+			{
+				return __NFUN_129__(IsEnemy(Other));				
+			}
+			else
+			{
+				// End:0x72A
+				if(__NFUN_155__(int(TargetDeployable.m_CollisionSettings.mCollisionMode), int(0)))
+				{
+					return __NFUN_132__(__NFUN_132__(__NFUN_132__(__NFUN_132__(__NFUN_130__(__NFUN_130__(m_CollisionSettings.bPassThroughShieldsEnemies, __NFUN_154__(int(TargetDeployable.m_CollisionSettings.mCollisionMode), int(1))), IsEnemy(TargetDeployable)), __NFUN_130__(__NFUN_130__(m_CollisionSettings.bPassThroughShieldsFriends, __NFUN_154__(int(TargetDeployable.m_CollisionSettings.mCollisionMode), int(1))), __NFUN_129__(IsEnemy(TargetDeployable)))), __NFUN_130__(m_CollisionSettings.bPassThroughBlocker, __NFUN_154__(int(TargetDeployable.m_CollisionSettings.mCollisionMode), int(2)))), __NFUN_130__(__NFUN_129__(TargetDeployable.m_CollisionSettings.bBlockFriendlyFire), __NFUN_129__(IsEnemy(TargetDeployable)))), __NFUN_130__(TargetDeployable.m_CollisionSettings.bOnlyBlockShotsFromFront, __NFUN_177__(__NFUN_219__(Vector(TargetDeployable.Rotation), Velocity), float(0))));
+				}
+			}
+			switch(TargetDeployable.r_nPhysicalType)
+			{
+				// End:0x75A
+				case 10035:
+				// End:0x7A3
+				case 15046:
+					// End:0x7A0
+					if(__NFUN_130__(__NFUN_119__(OwningPawn, none), OwningPawn.IsMyPet(Other)))
+					{
+						return false;
+					}
+					// End:0x7A6
+					break;
+				// End:0xFFFF
+				default:
+					break;
+			}
+			return ((IsEnemy(Other)) ? m_CollisionSettings.bPassThroughEnemies : m_CollisionSettings.bPassThroughFriends);
+		}
+	}
+	return false;
+	//return ReturnValue;	
+}
+
+function bool ApplyTheHit(TgDeviceFire FireMode, ImpactInfo Impact, Actor DamageInstigator)
+{
+	return FireMode.ApplyHit(Impact, DamageInstigator);
+	//return ReturnValue;	
+}
+
+function bool ApplyHit(Actor Target, Vector HitLocation, Vector HitNormal, optional int HitItem)
+{
+	local TgDevice DeviceOwner;
+	local ImpactInfo DirectImpact;
+	local TraceHitInfo HitInfo;
+	local array<ImpactInfo> ImpactInfoList;
+	local int I, J;
+	local AimData Aim;
+	local bool bRet;
+
+	// End:0x2C
+	if(__NFUN_154__(int(WorldInfo.NetMode), int(NM_Client)))
+	{
+		return false;
+	}
+	// End:0x4C
+	if(__NFUN_132__(__NFUN_114__(m_OwnerFireMode, none), m_bIsNonThreatening))
+	{
+		return false;
+	}
+	// End:0x215
+	if(__NFUN_130__(__NFUN_119__(Target, none), m_OwnerFireMode.IsValidTarget(Target,,, m_bInvertTeam)))
+	{
+		DirectImpact.StartTrace = r_vSpawnLocation;
+		DirectImpact.HitActor = Target;
+		DirectImpact.HitLocation = HitLocation;
+		DirectImpact.HitNormal = __NFUN_226__(__NFUN_211__(Velocity));
+		DirectImpact.RayDir = __NFUN_213__(float(-1), HitNormal);
+		DirectImpact.HitInfo = HitInfo;
+		DirectImpact.HitInfo.Item = HitItem;
+		DirectImpact.bDirectHit = __NFUN_132__(__NFUN_129__(UseAOE()), m_bCountDirectHitForAOE);
+		DirectImpact.Projectile = self;
+	}
+	// End:0x3C8
+	if(__NFUN_129__(UseAOE()))
+	{
+		// End:0x3C8
+		if(__NFUN_119__(DirectImpact.HitActor, none))
+		{
+			m_OwnerFireMode.AddEffectiveRangeReduction(DirectImpact, self, r_vSpawnLocation);
+			// End:0x2BA
+			if(m_bAltFireHit)
+			{
+				m_OwnerFireMode.ApplyHitSpecial(Target, DirectImpact);
+			}
+			bRet = ApplyTheHit(m_OwnerFireMode, DirectImpact, self);
+			I = 0;
+			J0x2ED:
+
+			// End:0x3BD [Loop If]
+			if(__NFUN_150__(I, m_ExtraFireModes.Length))
+			{
+				// End:0x3AF
+				if(m_ExtraFireModes[I].IsValidTarget(Target))
+				{
+					// End:0x388
+					if(m_bAltFireHit)
+					{
+						m_ExtraFireModes[I].ApplyHitSpecial(Target, DirectImpact);
+					}
+					ApplyTheHit(m_ExtraFireModes[I], DirectImpact, self);
+				}
+				__NFUN_165__(I);
+				// [Loop Continue]
+				goto J0x2ED;
+			}
+			return bRet;
+		}
+	}
+	// End:0x9A4
+	if(UseAOE())
+	{
+		__NFUN_267__(HitLocation);
+		Aim.StartTrace = HitLocation;
+		Aim.EndTrace = HitLocation;
+		Aim.AimVector = Vector(Rotation);		
+		m_OwnerFireMode.CalcWeaponModeFire(self, Aim, ImpactInfoList, false, false, s_fAoeRewindTime);
+		// End:0x503
+		if(m_bCountDirectHitForAOE)
+		{
+			I = 0;
+			J0x4B4:
+
+			// End:0x503 [Loop If]
+			if(__NFUN_150__(I, ImpactInfoList.Length))
+			{
+				ImpactInfoList[I].bDirectHit = true;
+				__NFUN_163__(I);
+				// [Loop Continue]
+				goto J0x4B4;
+			}
+		}
+		// End:0x584
+		if(__NFUN_130__(__NFUN_119__(DirectImpact.HitActor, none), m_OwnerFireMode.ShouldAddToImpactList(DirectImpact.HitActor, ImpactInfoList)))
+		{
+			ImpactInfoList.AddItem(DirectImpact);
+		}
+		bRet = ((__NFUN_151__(ImpactInfoList.Length, 0)) ? true : false);
+		// End:0x5D3
+		if(__NFUN_151__(ImpactInfoList.Length, 0))
+		{
+			m_bHitValidTarget = true;
+			m_nTargetsHitCount = ImpactInfoList.Length;
+		}
+		DeviceOwner = TgDevice(m_OwnerFireMode.m_Owner);
+		// End:0x69A
+		if(__NFUN_119__(DeviceOwner, none))
+		{
+			DeviceOwner.PendingImpactList.Length = 0;
+			I = 0;
+			J0x63F:
+
+			// End:0x69A [Loop If]
+			if(__NFUN_150__(I, ImpactInfoList.Length))
+			{
+				DeviceOwner.PendingImpactList.AddItem(ImpactInfoList[I]);
+				__NFUN_165__(I);
+				// [Loop Continue]
+				goto J0x63F;
+			}
+		}
+		I = 0;
+		J0x6A5:
+
+		// End:0x974 [Loop If]
+		if(__NFUN_150__(I, ImpactInfoList.Length))
+		{
+			// End:0x729
+			if(__NFUN_130__(m_bUseAOEDirectHit, __NFUN_114__(ImpactInfoList[I].HitActor, Target)))
+			{
+				ImpactInfoList[I].bDirectHit = true;
+			}
+			ImpactInfoList[I].Projectile = self;
+			ImpactInfoList[I].HitInfo.Item = HitItem;
+			// End:0x7FC
+			if(m_bAltFireHit)
+			{
+				m_OwnerFireMode.ApplyHitSpecial(ImpactInfoList[I].HitActor, ImpactInfoList[I]);
+			}
+			bRet = __NFUN_132__(ApplyTheHit(m_OwnerFireMode, ImpactInfoList[I], self), bRet);
+			J = 0;
+			J0x848:
+
+			// End:0x966 [Loop If]
+			if(__NFUN_150__(J, m_ExtraFireModes.Length))
+			{
+				// End:0x958
+				if(m_ExtraFireModes[J].IsValidTarget(ImpactInfoList[I].HitActor))
+				{
+					// End:0x927
+					if(m_bAltFireHit)
+					{
+						m_ExtraFireModes[J].ApplyHitSpecial(ImpactInfoList[I].HitActor, ImpactInfoList[I]);
+					}
+					ApplyTheHit(m_ExtraFireModes[J], ImpactInfoList[I], self);
+				}
+				__NFUN_165__(J);
+				// [Loop Continue]
+				goto J0x848;
+			}
+			__NFUN_165__(I);
+			// [Loop Continue]
+			goto J0x6A5;
+		}
+		// End:0x9A4
+		if(__NFUN_119__(DeviceOwner, none))
+		{
+			DeviceOwner.PendingImpactList.Length = 0;
+		}
+	}
+	return bRet;
+	//return ReturnValue;	
+}
+
+simulated function Actor CalculateHitActor(Actor Target, Vector HitLocation, Vector HitNormal, out TraceHitInfo HitInfo)
+{
+	local Vector velocityDirection, offsetLocation, TraceEnd, TraceStart, HitLocationAfter;
+
+	local Actor HitActor;
+
+	velocityDirection = __NFUN_226__(Velocity);
+	offsetLocation = __NFUN_215__(HitLocation, __NFUN_212__(HitNormal, __NFUN_171__(m_fExplosionOffsetDistance, float(16))));
+	TraceEnd = __NFUN_215__(offsetLocation, __NFUN_212__(velocityDirection, float(32)));
+	TraceStart = __NFUN_216__(offsetLocation, __NFUN_212__(velocityDirection, float(32)));
+	HitActor = __NFUN_277__(HitLocationAfter, velocityDirection, TraceEnd, TraceStart, true, vect(0.0000000, 0.0000000, 0.0000000), HitInfo, 1);
+	// End:0x13B
+	if(__NFUN_119__(Pawn(HitActor), none))
+	{
+		CheckHitInfo(HitInfo, Pawn(HitActor).Mesh, __NFUN_211__(velocityDirection), HitLocationAfter);
+	}
+	// End:0x154
+	if(__NFUN_114__(HitActor, none))
+	{
+		return Target;
+	}
+	return HitActor;
+	//return ReturnValue;	
+}
+
+simulated event Explode(Vector HitLocation, Vector HitNormal)
+{
+	bForceNetUpdate = true;
+	ExplodeOnTarget(none, HitLocation, HitNormal);
+	//return;	
+}
+
+simulated event ForceExplodeOnTarget(Actor Target, Vector HitLocation, Vector HitNormal)
+{
+	ExplodeOnTarget(Target, HitLocation, HitNormal);
+	//return;	
+}
+
+function bool ShouldExplode()
+{
+	// End:0x1E
+	if(__NFUN_132__(bHurtEntry, m_bIsNonThreatening))
+	{
+		return false;
+	}
+	// End:0x58
+	if(__NFUN_130__(bTearOff, __NFUN_154__(int(WorldInfo.NetMode), int(NM_DedicatedServer))))
+	{
+		return false;
+	}
+	return true;
+	//return ReturnValue;	
+}
+
+simulated event ExplodeOnTarget(Actor Target, Vector HitLocation, Vector HitNormal)
+{
+	local TraceHitInfo HitInfo;
+	local IMPACT_FX ImpactFx;
+	local Actor HitActor;
+	local TgPawn InstigatorPawn;
+	local TgDevice parentDevice;
+
+	// End:0x11
+	if(__NFUN_129__(ShouldExplode()))
+	{
+		return;
+	}
+	// End:0x60
+	if(__NFUN_130__(IsValidTarget(Target), Class'TgGame.TgDevice'.static.IsSuccessfulHitImpact(Target)))
+	{
+		m_bHitValidTarget = true;
+	}
+	bHurtEntry = true;
+	// End:0x25A
+	if(__NFUN_129__(m_bHasExploded))
+	{
+		HitActor = CalculateHitActor(Target, HitLocation, HitNormal, HitInfo);
+		m_bHasExploded = true;
+		// End:0x12E
+		if(__NFUN_119__(m_OwnerFireMode, none))
+		{
+			parentDevice = TgDevice(m_OwnerFireMode.m_Owner);
+			// End:0x12E
+			if(__NFUN_119__(parentDevice, none))
+			{
+				parentDevice.UpdateActiveProjectiles(self);
+			}
+		}
+		InstigatorPawn = TgPawn(Instigator);
+		// End:0x194
+		if(__NFUN_119__(InstigatorPawn, none))
+		{
+			InstigatorPawn.OnProjectileExploded(self, HitActor, HitLocation, HitNormal);
+		}
+		// End:0x201
+		if(__NFUN_151__(s_nSpawnDeployableId, 0))
+		{
+			// End:0x1FE
+			if(__NFUN_130__(__NFUN_130__(__NFUN_154__(int(Role), int(ROLE_Authority)), __NFUN_129__(bTearOff)), __NFUN_129__(m_bSuppressDeployableSpawn)))
+			{
+				SpawnDeployable(HitLocation, HitActor, HitNormal);
+			}			
+		}
+		else
+		{
+			// End:0x25A
+			if(__NFUN_151__(s_nSpawnBotId, 0))
+			{
+				// End:0x25A
+				if(__NFUN_130__(__NFUN_130__(__NFUN_154__(int(Role), int(ROLE_Authority)), __NFUN_129__(bTearOff)), __NFUN_129__(m_bSuppressDeployableSpawn)))
+				{
+					SpawnBot(HitLocation, true);
+				}
+			}
+		}
+	}
+	ApplyHit(Target, HitLocation, HitNormal, HitInfo.Item);
+	// End:0x2EF
+	if(__NFUN_119__(c_ImpactFx, none))
+	{
+		ImpactFx = c_ImpactFx.GetImpactFx(HitInfo.PhysMaterial);
+	}
+	// End:0x33E
+	if(__NFUN_155__(int(WorldInfo.NetMode), int(NM_DedicatedServer)))
+	{
+		PlayHitTargetFX(Target, HitLocation, HitNormal, true);
+	}
+	// End:0x375
+	if(__NFUN_119__(ImpactedActor, none))
+	{
+		SpawnExplosionEffects(HitLocation, HitNormal, ImpactFx);		
+	}
+	else
+	{
+		// End:0x3EA
+		if(__NFUN_130__(__NFUN_114__(ImpactedActor, none), __NFUN_155__(int(WorldInfo.NetMode), int(NM_DedicatedServer))))
+		{
+			ImpactedActor = self;
+			SpawnExplosionEffects(HitLocation, HitNormal, ImpactFx);
+			ImpactedActor = none;
+		}
+	}
+	// End:0x407
+	if(__NFUN_154__(int(Role), int(ROLE_Authority)))
+	{
+		__NFUN_512__(1.0000000);
+	}
+	CleanUpExploded();
+	//return;	
+}
+
+simulated event CleanUpExploded()
+{
+	// End:0x20
+	if(__NFUN_180__(m_fPersistTime, 0.0000000))
+	{
+		ShutDown();		
+	}
+	else
+	{
+		// End:0x5E
+		if(__NFUN_154__(int(Role), int(ROLE_Authority)))
+		{
+			// End:0x54
+			if(__NFUN_180__(m_fPersistHitPulse, 0.0000000))
+			{
+				ShutDown();				
+			}
+			else
+			{
+				StartPulse();
+			}
+		}
+		__NFUN_3970__(0);
+		HideProjectile();
+		__NFUN_262__(false, false);
+		Acceleration = vect(0.0000000, 0.0000000, 0.0000000);
+		Velocity = vect(0.0000000, 0.0000000, 0.0000000);
+	}
+	//return;	
+}
+
+simulated event Fizzle()
+{
+	PlayFizzleFX(vect(0.0000000, 0.0000000, 1.0000000), false);
+	// End:0x38
+	if(__NFUN_180__(m_fPersistTime, 0.0000000))
+	{
+		ShutDown();		
+	}
+	else
+	{
+		// End:0x76
+		if(__NFUN_154__(int(Role), int(ROLE_Authority)))
+		{
+			// End:0x6C
+			if(__NFUN_180__(m_fPersistHitPulse, 0.0000000))
+			{
+				ShutDown();				
+			}
+			else
+			{
+				StartPulse();
+			}
+		}
+		__NFUN_3970__(0);
+		HideProjectile();
+		__NFUN_262__(false, false);
+		Acceleration = vect(0.0000000, 0.0000000, 0.0000000);
+		Velocity = vect(0.0000000, 0.0000000, 0.0000000);
+	}
+	//return;	
+}
+
+simulated event Halt()
+{
+	Acceleration = vect(0.0000000, 0.0000000, 0.0000000);
+	Velocity = vect(0.0000000, 0.0000000, 0.0000000);
+	//return;	
+}
+
+simulated function SpawnExplosionEffects(Vector HitLocation, Vector HitNormal, optional IMPACT_FX ImpactFx)
+{
+	// End:0xD1
+	if(__NFUN_155__(int(WorldInfo.NetMode), int(NM_DedicatedServer)))
+	{
+		// End:0xBD
+		if(__NFUN_119__(c_ExplosionFx, none))
+		{
+			c_ExplosionFx.SpawnEmitter(HitLocation, HitNormal);
+			c_ExplosionFx.SpawnSound(HitLocation);
+			c_ExplosionFx.PlayCameraShake(HitLocation);
+		}
+		PlayFizzleFX(HitNormal, true);
+	}
+	// End:0x135
+	if(__NFUN_130__(__NFUN_119__(c_ImpactFx, none), __NFUN_119__(ImpactedActor, none)))
+	{
+		c_ImpactFx.ApplyImpact(self, ImpactedActor, HitLocation, HitNormal, ImpactFx);
+	}
+	//return;	
+}
+
+simulated function ShutDown()
+{
+	local TgDevice Dev;
+
+	// End:0x0F
+	if(m_bIsShutDown)
+	{
+		return;
+	}
+	// End:0x55
+	if(__NFUN_155__(int(WorldInfo.NetMode), int(NM_DedicatedServer)))
+	{
+		PlayFizzleFX(__NFUN_212__(__NFUN_226__(Velocity), -1.0000000), false);
+	}
+	__NFUN_3970__(0);
+	HideProjectile();
+	__NFUN_262__(false, false);
+	ClearAllTimers();
+	// End:0xA7
+	if(__NFUN_119__(m_CollisionProxy, none))
+	{
+		m_CollisionProxy.__NFUN_279__();
+		m_CollisionProxy = none;
+	}
+	bHurtEntry = true;
+	m_bIsShutDown = true;
+	// End:0x15C
+	if(__NFUN_119__(m_OwnerFireMode, none))
+	{
+		// End:0xFC
+		if(__NFUN_129__(m_bHitValidTarget))
+		{
+			m_OwnerFireMode.HandleMiss();
+		}
+		Dev = TgDevice(m_OwnerFireMode.m_Owner);
+		// End:0x15C
+		if(__NFUN_119__(Dev, none))
+		{
+			Dev.OnProjectileShutdown(self);
+		}
+	}
+	LifeSpan = 3.0000000;
+	QueueSoundShutdown();
+	//return;	
+}
+
+event TornOff()
+{
+	ShutDown();
+	super(Actor).TornOff();
+	//return;	
+}
+
+simulated function HideProjectile()
+{
+	local editinline MeshComponent ComponentIt;
+
+	// End:0x82
+	foreach ComponentList(Class'Engine.MeshComponent', ComponentIt)
+	{
+		ComponentIt.SetHidden(true);
+		// End:0x81
+		if(__NFUN_119__(SkeletalMeshComponent(ComponentIt), none))
+		{
+			SkeletalMeshComponent(ComponentIt).bPauseAnims = true;
+		}		
+	}	
+	// End:0x12C
+	if(__NFUN_119__(c_Mesh, none))
+	{
+		c_Mesh.FxDeactivateGroup('AlwaysOn', 0);
+		c_Mesh.FxActivateIndependant('Destroyed', 0, Location, Vector(Rotation));
+		// End:0x12C
+		if(__NFUN_119__(m_DebugProximityDistancePSC, none))
+		{
+			m_DebugProximityDistancePSC.DeactivateSystem();
+		}
+	}
+	//return;	
+}
+
+simulated function Destroyed()
+{
+	local TgDevice Dev;
+	local Vector HitNormal;
+
+	// End:0x2F
+	if(__NFUN_180__(m_fPersistTime, 0.0000000))
+	{
+		Explode(Location, HitNormal);
+	}
+	// End:0xAF
+	if(__NFUN_130__(__NFUN_119__(m_OwnerFireMode, none), __NFUN_129__(m_bIsShutDown)))
+	{
+		Dev = TgDevice(m_OwnerFireMode.m_Owner);
+		// End:0xAF
+		if(__NFUN_119__(Dev, none))
+		{
+			Dev.OnProjectileShutdown(self);
+		}
+	}
+	// End:0xE1
+	if(__NFUN_119__(m_CollisionProxy, none))
+	{
+		m_CollisionProxy.__NFUN_279__();
+		m_CollisionProxy = none;
+	}
+	super(Actor).Destroyed();
+	// End:0x11E
+	if(__NFUN_119__(m_AkActorUnoccluded, none))
+	{
+		m_AkActorUnoccluded.LifeSpan = 2.0000000;
+	}
+	//return;	
+}
+
+simulated function MyOnParticleSystemFinished(ParticleSystemComponent PSC)
+{
+	//return;	
+}
+
+simulated function bool ProjectileCalcCamera(float fDeltaTime, out Vector out_CamLoc, out Rotator out_CamRot, out float out_FOV)
+{
+	local float CollisionHeight;
+
+	CollisionHeight = ((__NFUN_119__(CylinderComponent(CollisionComponent), none)) ? CylinderComponent(CollisionComponent).CollisionHeight : 0.0000000);
+	out_CamLoc = __NFUN_215__(Location, __NFUN_213__(CollisionHeight, vect(0.0000000, 0.0000000, 1.0000000)));
+	return true;
+	//return ReturnValue;	
+}
+
+event ServerDetonate()
+{
+	ImpactedActor = self;
+	Explode(Location, vect(0.0000000, 0.0000000, 0.0000000));
+	ImpactedActor = none;
+	//return;	
+}
+
+event ServerFizzle()
+{
+	Fizzle();
+	//return;	
+}
+
+simulated event ReplicatedEvent(name VarName)
+{
+	super(Actor).ReplicatedEvent(VarName);
+	//return;	
+}
+
+simulated function PlayFizzleFX(Vector HitNormal, bool bIsExplosionFizzle)
+{
+	local Vector ProjDir;
+
+	// End:0xE4
+	if(__NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_129__(m_bHasPlayedFizzleFX), __NFUN_129__(m_bHasPlayedHitWallFX)), __NFUN_129__(m_bHasPlayedHitTargetFX)), __NFUN_119__(c_Mesh, none)))
+	{
+		ProjDir = __NFUN_226__(Velocity);
+		// End:0x86
+		if(__NFUN_1501__(ProjDir))
+		{
+			ProjDir = __NFUN_226__(__NFUN_216__(Location, r_vSpawnLocation));
+		}
+		c_Mesh.FxActivateIndependant(((bIsExplosionFizzle) ? 'ProjectileExplosionFizzle' : 'ProjectileFizzle'), 0, Location, __NFUN_212__(ProjDir, -1.0000000));
+	}
+	m_bHasPlayedFizzleFX = true;
+	//return;	
+}
+
+// Export UTgProjectile::execTraceWorldPhysicalGeometry(FFrame&, void* const)
+native simulated function PhysicalMaterial TraceWorldPhysicalGeometry(Vector StartLoc, Vector EndLoc, out Vector TraceHitLocation);
+
+simulated event PlayHitWallExplosionFX(Vector HitNormal, Vector HitLocation)
+{
+	local bool bCachedHitTargetFX, bCachedHitValidTarget;
+	local Vector ProjDir;
+	local TgSpecialFx HitWallFx;
+	local array<ParticleSysParam> ExplosionParams;
+	local Vector NewHitLoc, NewHitNormal;
+	local Actor HitActor;
+	local TraceHitInfo HitInfo;
+	local AkEvent HitAkEvent;
+	local SoundCue HitSoundCue;
+	local KActor HitKActor;
+
+	// End:0x62
+	if(m_CollisionSettings.bHitAndPassThrough)
+	{
+		bCachedHitTargetFX = m_bHasPlayedHitTargetFX;
+		bCachedHitValidTarget = m_bHitValidTarget;
+		m_bHasPlayedHitTargetFX = false;
+		m_bHitValidTarget = false;
+	}
+	// End:0x5C0
+	if(__NFUN_130__(__NFUN_130__(__NFUN_129__(m_bHitValidTarget), __NFUN_130__(__NFUN_129__(m_bHasPlayedHitWallFX), __NFUN_129__(m_bHasPlayedHitTargetFX))), __NFUN_119__(c_Mesh, none)))
+	{
+		// End:0xFA
+		if(__NFUN_1501__(c_vHitWallVelocity))
+		{
+			ProjDir = __NFUN_226__(Velocity);
+			// End:0xF7
+			if(__NFUN_1501__(ProjDir))
+			{
+				ProjDir = __NFUN_226__(__NFUN_216__(HitLocation, r_vSpawnLocation));
+			}			
+		}
+		else
+		{
+			ProjDir = __NFUN_226__(c_vHitWallVelocity);
+		}
+		GetExplosionFXParams(ExplosionParams);
+		c_Mesh.FxActivateIndependant(GetHitWallFxGroup(), 0, HitLocation, __NFUN_212__(ProjDir, -1.0000000),,,, ExplosionParams);
+		PlayAdditionalHitFX(none, HitLocation, HitNormal, __NFUN_212__(ProjDir, -1.0000000), ExplosionParams);
+		HitWallFx = TgSpecialFx(c_Mesh.FxGet(GetHitWallFxGroup(), 0));
+		// End:0x22B
+		if(__NFUN_119__(HitWallFx, none))
+		{
+			HitWallFx.SpawnDecalAt(HitLocation, __NFUN_211__(HitNormal));
+		}
+		// End:0x2A3
+		if(__NFUN_119__(Instigator, none))
+		{
+			HitActor = Instigator.__NFUN_277__(NewHitLoc, NewHitNormal, __NFUN_215__(HitLocation, __NFUN_212__(ProjDir, float(256))), HitLocation, true,, HitInfo);			
+		}
+		else
+		{
+			HitActor = __NFUN_277__(NewHitLoc, NewHitNormal, __NFUN_215__(HitLocation, __NFUN_212__(ProjDir, float(256))), HitLocation, true,, HitInfo);
+		}
+		// End:0x5B4
+		if(__NFUN_129__(__NFUN_1501__(NewHitLoc)))
+		{
+			// End:0x5B4
+			if(__NFUN_119__(HitInfo.PhysMaterial, none))
+			{
+				// End:0x4C7
+				if(__NFUN_119__(HitActor, none))
+				{
+					// End:0x46B
+					if(__NFUN_119__(HitInfo.PhysMaterial.DeviceImpactSound, none))
+					{
+						HitAkEvent = AkEvent(HitInfo.PhysMaterial.DeviceImpactSound);
+						HitSoundCue = SoundCue(HitInfo.PhysMaterial.DeviceImpactSound);
+						// End:0x42F
+						if(__NFUN_119__(HitAkEvent, none))
+						{
+							HitActor.PostAkEvent(HitAkEvent);							
+						}
+						else
+						{
+							// End:0x46B
+							if(__NFUN_119__(HitSoundCue, none))
+							{
+								HitActor.PlaySound(HitSoundCue);
+							}
+						}
+					}
+					HitKActor = KActor(HitActor);
+					// End:0x4C7
+					if(__NFUN_119__(HitKActor, none))
+					{
+						HitKActor.ClientWeaponHitEffects(NewHitLoc, NewHitNormal);
+					}
+				}
+				// End:0x5B4
+				if(__NFUN_130__(__NFUN_119__(HitInfo.PhysMaterial.ImpactEffect, none), __NFUN_119__(WorldInfo.MyEmitterPool, none)))
+				{
+					WorldInfo.MyEmitterPool.SpawnEmitter(HitInfo.PhysMaterial.ImpactEffect, NewHitLoc, Rotator(NewHitNormal),, TgPawn(r_Owner));
+				}
+			}
+		}
+		m_bHasPlayedHitWallFX = true;
+	}
+	// End:0x60A
+	if(m_CollisionSettings.bHitAndPassThrough)
+	{
+		m_bHasPlayedHitTargetFX = bCachedHitTargetFX;
+		m_bHitValidTarget = bCachedHitValidTarget;
+	}
+	//return;	
+}
+
+simulated function name GetHitTargetFxGroup()
+{
+	return 'ProjectileExplosionHitTarget';
+	//return ReturnValue;	
+}
+
+simulated function name GetHitWallFxGroup()
+{
+	return 'ProjectileExplosionHitWall';
+	//return ReturnValue;	
+}
+
+simulated function name GetExplodeInAirFxGroup()
+{
+	return 'ProjectileExplosionInAir';
+	//return ReturnValue;	
+}
+
+simulated function PlayHitTargetFX(Actor Target, Vector HitLocation, Vector HitNormal, bool bExploded)
+{
+	local Vector ProjDir, FXLocation;
+	local array<ParticleSysParam> ExplosionParams;
+
+	// End:0x17A
+	if(__NFUN_130__(__NFUN_130__(m_bHitValidTarget, __NFUN_132__(__NFUN_129__(bExploded), __NFUN_130__(__NFUN_129__(m_bHasPlayedHitWallFX), __NFUN_129__(m_bHasPlayedHitTargetFX)))), __NFUN_119__(c_Mesh, none)))
+	{
+		// End:0x16E
+		if(__NFUN_129__(SuppressHitTargetFX(Target, HitLocation, HitNormal, bExploded)))
+		{
+			ProjDir = __NFUN_226__(Velocity);
+			// End:0xC9
+			if(__NFUN_1501__(ProjDir))
+			{
+				ProjDir = __NFUN_226__(__NFUN_216__(HitLocation, r_vSpawnLocation));
+			}
+			FXLocation = HitLocation;
+			GetExplosionFXParams(ExplosionParams);
+			c_Mesh.FxActivateIndependant(GetHitTargetFxGroup(), 0, FXLocation, ProjDir,,,, ExplosionParams);
+			PlayAdditionalHitFX(Target, FXLocation, HitNormal, ProjDir, ExplosionParams);
+		}
+		m_bHasPlayedHitTargetFX = true;
+	}
+	// End:0x201
+	if(__NFUN_130__(ShouldExplodeAtMaxRange(), __NFUN_1501__(HitNormal)))
+	{
+		// End:0x1FE
+		if(__NFUN_119__(c_Mesh, none))
+		{
+			GetExplosionFXParams(ExplosionParams);
+			c_Mesh.FxActivateIndependant(GetExplodeInAirFxGroup(), 0, HitLocation, vect(0.0000000, 0.0000000, 0.0000000));
+		}		
+	}
+	else
+	{
+		// End:0x23D
+		if(__NFUN_130__(__NFUN_129__(m_bHasPlayedHitWallFX), __NFUN_129__(m_bHasPlayedHitTargetFX)))
+		{
+			PlayHitWallExplosionFX(HitNormal, HitLocation);
+		}
+	}
+	//return;	
+}
+
+simulated function bool SuppressHitTargetFX(Actor Target, Vector HitLocation, Vector HitNormal, bool bExploded)
+{
+	local PlayerController PC;
+	local TgPawn TargetPawn;
+	local TgRepInfo_Player localpri;
+
+	// End:0x2B
+	if(__NFUN_154__(int(WorldInfo.NetMode), int(NM_DedicatedServer)))
+	{
+		return true;
+	}
+	// End:0x3A
+	if(c_bIsAOE)
+	{
+		return false;
+	}
+	TargetPawn = TgPawn(Target);
+	// End:0x123
+	if(__NFUN_119__(TargetPawn, none))
+	{
+		PC = GetALocalPlayerController();
+		localpri = ((__NFUN_119__(PC, none)) ? TgRepInfo_Player(PC.PlayerReplicationInfo) : none);
+		return __NFUN_130__(__NFUN_130__(__NFUN_119__(localpri, none), TargetPawn.IsEnemy(localpri)), TargetPawn.IsStealthed(localpri));
+	}
+	return false;
+	//return ReturnValue;	
+}
+
+simulated function PlayAdditionalHitFX(Actor HitActor, Vector FXLocation, Vector HitNormal, Vector ProjDir, out array<ParticleSysParam> ExplosionParams)
+{
+	//return;	
+}
+
+// Export UTgProjectile::execGetExplosionFXParams(FFrame&, void* const)
+native function GetExplosionFXParams(out array<ParticleSysParam> Params);
+
+simulated function AltFireDetonate()
+{
+	m_bAltFireHit = true;
+	Explode(Location, __NFUN_211__(__NFUN_226__(Velocity)));
+	//return;	
+}
+
+simulated event Rotator AlignDeployableByMyRotation(Vector HitNormal)
+{
+	local Vector X, Y, Z, newY, newZ;
+
+	__NFUN_229__(Rotation, X, Y, Z);
+	newZ = __NFUN_220__(HitNormal, __NFUN_220__(Z, HitNormal));
+	newZ = __NFUN_226__(newZ);
+	newY = __NFUN_220__(newZ, HitNormal);
+	newY = __NFUN_226__(newY);
+	return OrthoRotation(HitNormal, newY, newZ);
+	//return ReturnValue;	
+}
+
+// Export UTgProjectile::execCheckOcclusion(FFrame&, void* const)
+native function float CheckOcclusion();
+
+simulated event SetNonThreatening()
+{
+	local TgDevice parentDevice;
+
+	m_bIsNonThreatening = true;
+	// End:0x3E
+	if(__NFUN_119__(m_CollisionProxy, none))
+	{
+		m_CollisionProxy.__NFUN_279__();
+		m_CollisionProxy = none;
+	}
+	__NFUN_262__(false, false);
+	// End:0x72
+	if(__NFUN_119__(c_Mesh, none))
+	{
+		c_Mesh.RecalculateFx();
+	}
+	bCollideWorld = false;
+	ClearAllTimers();
+	// End:0xA0
+	if(m_bShutdownOnNonThreatening)
+	{
+		ShutDown();
+	}
+	// End:0x10F
+	if(__NFUN_119__(m_OwnerFireMode, none))
+	{
+		parentDevice = TgDevice(m_OwnerFireMode.m_Owner);
+		// End:0x10F
+		if(__NFUN_119__(parentDevice, none))
+		{
+			parentDevice.UpdateActiveProjectiles(self);
+		}
+	}
+	//return;	
+}
+
+defaultproperties
+{
+	m_fLandZThreshold=0.7000000
+	c_bRotationFollowsVelocity=true
+	m_bIngoreBehindProjCollisions=true
+	m_fBaseDamageMultiplier=-1.0000000
+	// Reference: DynamicLightEnvironmentComponent'TgGame.Default__TgProjectile.MyLightEnvironment'
+	// TemplateOwnerClass: none
+	// TemplateOwnerName: 'MyLightEnvironment'
+	begin object name="MyLightEnvironment" class=Engine.DynamicLightEnvironmentComponent
+		bEnabled=false
+	end object
+	LightEnvironment=MyLightEnvironment
+	m_DebugCollisionSphere=ParticleSystem'fx_gen_particles.Particles.FX_Debug_Collision_Sphere'
+	m_CollisionSettings=(bPassThroughFriends=true,bPassThroughEnemies=false,bPassThroughShieldsEnemies=false,bPassThroughShieldsFriends=false,bPassThroughBlocker=false,bExplodeOnShields=false,bExplodeOnBlockers=false,bHitAndPassThrough=false,bHitOnTick=false,bOnlyHitOnceOnPassThrough=true)
+	m_TrackingSettings=(bUsesTracking=false,mTarget=none,fTurnStrength=20.0000000,fVertTurnStrength=20.0000000,fTrackingProximityDistance=32.0000000,bIgnoreNonTargets=false,bIgnoreWorldIfSeeking=false,bIgnoreWorldIfNotSeeking=false,bInfiniteRangeWhileTracking=true,bDestroyIfTargetDied=true)
+	// Reference: CylinderComponent'TgGame.Default__TgProjectile.CollisionCylinder'
+	// TemplateOwnerClass: none
+	// TemplateOwnerName: 'CollisionCylinder'
+	// Archetype: CylinderComponent'Engine.Default__Projectile.CollisionCylinder'
+	begin object name="CollisionCylinder"
+		ReplacementPrimitive=none
+	end object
+	CylinderComponent=CollisionCylinder
+	Components=/* Array type was not detected. */
+	bCollideComplex=true
+	m_bComplexOccluder=true
+	CollisionComponent=CollisionCylinder
+	m_fMaxDistForOcclusionPathfinding=1000.0000000
+}

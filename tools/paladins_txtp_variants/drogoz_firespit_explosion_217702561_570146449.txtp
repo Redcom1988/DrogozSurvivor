@@ -1,0 +1,11 @@
+../paladins_wem/00000000.bnk #s216 #i #v -8.0dB ##217702561.wem
+../paladins_wem/00000000.bnk #s496 #i #v -8.0dB ##721214926.wem
+../paladins_wem/00000000.bnk #s140 #i #v -8.0dB ##116501439.wem
+group = -R3>1
+../paladins_wem/00000000.bnk #s243 #i #v -8.0dB ##269102585.wem
+../paladins_wem/00000000.bnk #s172 #i #v -8.0dB ##167841832.wem
+../paladins_wem/00000000.bnk #s425 #i #v -8.0dB ##570146449.wem
+group = -R3>3
+group = -L2 #@layer-v
+../paladins_wem/00000000.bnk #s250 #i ##272656276.wem
+group = -L2 #@layer-v

@@ -1,0 +1,738 @@
+class TgDevice_Charge extends TgDevice
+	native(Devices)
+	hidecategories(Navigation);
+
+enum ChargeFiringType
+{
+	CFT_Fire,                       // 0
+	CFT_PreFire,                    // 1
+	CFT_PostFire,                   // 2
+	CFT_MAX                         // 3
+};
+
+enum ChargeStopOnHitType
+{
+	CSHT_None,                      // 0
+	CSHT_AnyValidTarget,            // 1
+	CSHT_GodOnly,                   // 2
+	CSHT_GodOrGodPossessed,         // 3
+	CSHT_NotGod,                    // 4
+	CSHT_MAX                        // 5
+};
+
+struct native TimestampedActor
+{
+	var float fTimestamp;
+	var Actor pActor;
+
+	structdefaultproperties
+	{
+		fTimestamp=0.0000000
+		pActor=none
+	}
+};
+
+var TgPawn.EChargeState m_eChargeState;
+var TgDevice_Charge.ChargeStopOnHitType m_bStopOnHitType;
+var TgDevice_Charge.ChargeFiringType m_ChargeTimingType;
+var bool m_bUsePhysFlying;
+var bool m_bUseReticleTargetAim;
+var bool m_bUseDamageRadiusForHitProxy;
+var bool m_bIgnoreHumanoids;
+var bool m_bHitOnce;
+var bool m_bApplyHitOnTouch;
+var bool m_bApplyHitSpecialOnTouch;
+var bool m_bCharging;
+var bool m_bInterruptDeviceIfChargeEnds;
+var bool m_bUseDirectHitSpecial;
+var bool m_bChargeBackward;
+var bool m_bCanLeftClickCancel;
+var bool m_bIgnoreMovementCorrection;
+var bool m_bAimTowardsAcceleration;
+var bool m_bAimUpIfAccelZero;
+var bool m_bPostChargeUseWalkSpeed;
+var bool m_bChargeRespectsMoveSpeedMultipliers;
+var bool s_bHasQueuedChargeDir;
+var bool s_bForcingStartCharge;
+var bool m_bEndChargeImmediately;
+var bool m_bHasQueuedCharge;
+var TgCollisionProxy_Cylinder m_HitProxy;
+var Vector m_vHitProxyRelativeLocation;
+var Vector m_vHitProxySizeOffset;
+var float s_fServerValidationSizeMultiplier;
+var float m_fPostChargeVelocityMult;
+var float m_fPostChargeVelocityCap;
+var float m_fWaitForClientStartChargeAimTime;
+var Rotator s_rQueuedChargeDir;
+var float m_fChargeQueueTime;
+var Rotator m_rLastChargeDirection;
+var array<Actor> s_AppliedList;
+var array<TimestampedActor> s_HitActors;
+
+// Export UTgDevice_Charge::execSetFireMode(FFrame&, void* const)
+native function SetFireMode(int nFireModeNum, optional bool ForceSet = false);
+
+// Export UTgDevice_Charge::execGetTargetingAim(FFrame&, void* const)
+native function GetTargetingAim(out AimData Aim);
+
+// Export UTgDevice_Charge::execServerValidateChargeHit(FFrame&, void* const)
+native function bool ServerValidateChargeHit(Actor Other);
+
+simulated event ChargeTouch(Actor Other, PrimitiveComponent OtherComp, Vector HitLocation, Vector HitNormal)
+{
+	//return;	
+}
+
+simulated event ChargeUnTouch(Actor Other)
+{
+	//return;	
+}
+
+simulated event StartCharge()
+{
+	//return;	
+}
+
+simulated event EndCharge()
+{
+	//return;	
+}
+
+simulated event bool Use()
+{
+	local TgDeviceFire FireMode;
+
+	// End:0x4E
+	if(IsFiring())
+	{
+		FireMode = GetCurrentFire();
+		// End:0x4E
+		if(__NFUN_119__(FireMode, none))
+		{
+			m_bHasQueuedCharge = ShouldQueuePendingFire(FireMode);
+		}
+	}
+	return super.Use();
+	//return ReturnValue;	
+}
+
+simulated function bool ShouldQueuePendingFire(TgDeviceFire FireMode)
+{
+	local TgPawn pPawn;
+	local float fRemainingTime;
+	local bool bQueueFire;
+
+	bQueueFire = false;
+	pPawn = TgPawn(Instigator);
+	// End:0xC8
+	if(__NFUN_119__(pPawn, none))
+	{
+		fRemainingTime = __NFUN_175__(pPawn.m_SavedChargeState.m_fChargeTime, pPawn.m_SavedChargeState.m_fCurrentTimeInCharge);
+		// End:0xC8
+		if(__NFUN_176__(fRemainingTime, m_fChargeQueueTime))
+		{
+			bQueueFire = true;
+		}
+	}
+	return bQueueFire;
+	//return ReturnValue;	
+}
+
+simulated event bool StartFire()
+{
+	// End:0x25
+	if(HasRemoteOwner())
+	{
+		s_bHasQueuedChargeDir = false;
+		s_bForcingStartCharge = false;
+	}
+	return super.StartFire();
+	//return ReturnValue;	
+}
+
+reliable server function ServerStartChargeNewAim(int nPitch, int nYaw)
+{
+	local float fTimeRemaining;
+
+	s_bHasQueuedChargeDir = true;
+	s_rQueuedChargeDir.Pitch = nPitch;
+	s_rQueuedChargeDir.Yaw = nYaw;
+	// End:0x7C
+	if(IsTimerActive('ForceStartChargeOnServer'))
+	{
+		StartCharge();		
+	}
+	else
+	{
+		fTimeRemaining = GetRemainingTimeForTimer('FirePreHitDelay');
+		// End:0xE0
+		if(__NFUN_130__(__NFUN_177__(fTimeRemaining, float(0)), __NFUN_176__(fTimeRemaining, 0.1000000)))
+		{
+			ClearTimer('FirePreHitDelay');
+			FirePreHitDelay();
+			return;
+		}
+		fTimeRemaining = GetRemainingTimeForTimer('DeviceBuildupTimer');
+		// End:0x144
+		if(__NFUN_130__(__NFUN_177__(fTimeRemaining, float(0)), __NFUN_176__(fTimeRemaining, 0.1000000)))
+		{
+			ClearTimer('DeviceBuildupTimer');
+			DeviceBuildupTimer();
+			return;
+		}
+	}
+	//return;	
+}
+
+function ForceStartChargeOnServer()
+{
+	s_bForcingStartCharge = true;
+	StartCharge();
+	//return;	
+}
+
+function AddActorToHitlist(Actor pActor)
+{
+	local int I;
+	local TimestampedActor ToAdd;
+
+	I = 0;
+	J0x0B:
+
+	// End:0xAC [Loop If]
+	if(__NFUN_150__(I, s_HitActors.Length))
+	{
+		// End:0x9E
+		if(__NFUN_114__(pActor, s_HitActors[I].pActor))
+		{
+			s_HitActors[I].fTimestamp = WorldInfo.TimeSeconds;
+			return;
+		}
+		__NFUN_163__(I);
+		// [Loop Continue]
+		goto J0x0B;
+	}
+	ToAdd.fTimestamp = WorldInfo.TimeSeconds;
+	ToAdd.pActor = pActor;
+	s_HitActors.AddItem(ToAdd);
+	//return;	
+}
+
+function float GetActorHitPeriod(Actor pQueryActor)
+{
+	return -1.0000000;
+	//return ReturnValue;	
+}
+
+function bool ShouldIgnoreActorHit(Actor pQueryActor)
+{
+	local TimestampedActor TimestampedActor_i;
+	local float fTimeLimit_i, fTimeNow;
+
+	fTimeNow = WorldInfo.TimeSeconds;
+	// End:0xE3
+	foreach s_HitActors(TimestampedActor_i)
+	{
+		// End:0xE2
+		if(__NFUN_114__(pQueryActor, TimestampedActor_i.pActor))
+		{
+			fTimeLimit_i = GetActorHitPeriod(TimestampedActor_i.pActor);			
+			return __NFUN_132__(__NFUN_176__(fTimeLimit_i, 0.0000000), __NFUN_176__(__NFUN_175__(fTimeNow, TimestampedActor_i.fTimestamp), fTimeLimit_i));
+		}		
+	}	
+	return false;
+	//return ReturnValue;	
+}
+
+simulated event bool CanBeCanceled()
+{
+	return false;
+	//return ReturnValue;	
+}
+
+simulated event bool CanBeInterrupted()
+{
+	return true;
+	//return ReturnValue;	
+}
+
+simulated event TgPawn.EChargeState GetChargeState()
+{
+	return m_eChargeState;
+	//return ReturnValue;	
+}
+
+simulated event float GetChargeRange()
+{
+	return GetRange();
+	//return ReturnValue;	
+}
+
+simulated event float GetChargeTime()
+{
+	local float fChargeTime;
+
+	fChargeTime = 0.0000000;
+	switch(m_ChargeTimingType)
+	{
+		// End:0x3F
+		case 0:
+			fChargeTime = GetRefireTime();
+			// End:0x7C
+			break;
+		// End:0x5C
+		case 1:
+			fChargeTime = GetFiringPreHitDelay();
+			// End:0x7C
+			break;
+		// End:0x79
+		case 2:
+			fChargeTime = GetFiringPostHitDelay();
+			// End:0x7C
+			break;
+		// End:0xFFFF
+		default:
+			break;
+	}
+	return fChargeTime;
+	//return ReturnValue;	
+}
+
+simulated function float GetChargeSpeed()
+{
+	local float fRange, fChargeTime;
+
+	fChargeTime = GetChargeTime();
+	// End:0x50
+	if(__NFUN_177__(fChargeTime, 0.0000000))
+	{
+		fRange = GetChargeRange();
+		return __NFUN_172__(fRange, fChargeTime);
+	}
+	return 500.0000000;
+	//return ReturnValue;	
+}
+
+simulated function bool ShouldStopOnThisHit(Actor Other)
+{
+	local TgPawn OtherPawn;
+
+	switch(m_bStopOnHitType)
+	{
+		// End:0x1D
+		case 1:
+			return true;
+			// End:0xF6
+			break;
+		// End:0x47
+		case 3:
+			// End:0x47
+			if(Other.__NFUN_197__('TgPawn_ImaniAvatar'))
+			{
+				return true;
+			}
+		// End:0x9C
+		case 2:
+			OtherPawn = TgPawn(Other);
+			return __NFUN_130__(__NFUN_119__(OtherPawn, none), OtherPawn.IsGod());
+			// End:0xF6
+			break;
+		// End:0xF3
+		case 4:
+			OtherPawn = TgPawn(Other);
+			return __NFUN_132__(__NFUN_114__(OtherPawn, none), __NFUN_129__(OtherPawn.IsGod()));
+			// End:0xF6
+			break;
+		// End:0xFFFF
+		default:
+			break;
+	}
+	return false;
+	//return ReturnValue;	
+}
+
+event ApplyDamageReduction(out ImpactInfo Impact)
+{
+	local TgDeviceFire FireMode;
+
+	FireMode = GetCurrentFire();
+	// End:0x84
+	if(__NFUN_130__(__NFUN_119__(FireMode, none), __NFUN_119__(Instigator, none)))
+	{
+		FireMode.AddEffectiveRangeReduction(Impact, Instigator, Instigator.Location);
+	}
+	//return;	
+}
+
+simulated function OnValidTargetTouched(Actor Other)
+{
+	//return;	
+}
+
+simulated event OnStoppedChargeOnHit(Actor Other)
+{
+	//return;	
+}
+
+simulated function Rotator GetChargeDirection()
+{
+	local AimData Aim;
+
+	// End:0x26
+	if(__NFUN_130__(HasRemoteOwner(), s_bHasQueuedChargeDir))
+	{
+		return s_rQueuedChargeDir;
+	}
+	GetCachedAim(Aim);
+	// End:0x6A
+	if(m_bChargeBackward)
+	{
+		return Rotator(__NFUN_211__(Aim.AimVector));		
+	}
+	else
+	{
+		return Rotator(Aim.AimVector);
+	}
+	//return ReturnValue;	
+}
+
+simulated function EnableCorrection()
+{
+	local TgPlayerController pController;
+
+	pController = TgPlayerController(Instigator.Controller);
+	// End:0x61
+	if(__NFUN_119__(pController, none))
+	{
+		pController.bAcceptSendCorrections = true;
+	}
+	//return;	
+}
+
+function ApplyTouchHit(TgPawn InstigatorPawn, Vector vHitLocation, Vector vHitNormal, Actor Target)
+{
+	local ImpactInfo Impact;
+	local TgDeviceFire FireMode;
+
+	// End:0x269
+	if(__NFUN_132__(m_bApplyHitSpecialOnTouch, m_bApplyHitOnTouch))
+	{
+		FireMode = GetCurrentFire();
+		Impact.bDirectHit = m_bUseDirectHitSpecial;
+		Impact.DeviceModeReference = FireMode;
+		Impact.HitActor = Target;
+		Impact.HitLocation = vHitLocation;
+		Impact.HitNormal = vHitNormal;
+		Impact.StartTrace = ((__NFUN_119__(Instigator, none)) ? Instigator.Location : vect(0.0000000, 0.0000000, 0.0000000));
+		Impact.RayDir = __NFUN_211__(Impact.HitNormal);
+		// End:0x1DB
+		if(m_bApplyHitSpecialOnTouch)
+		{
+			FireMode.ApplyHitSpecial(Target, Impact);
+			s_AppliedList.AddItem(Target);
+		}
+		// End:0x269
+		if(m_bApplyHitOnTouch)
+		{
+			// End:0x269
+			if(__NFUN_132__(__NFUN_129__(m_bHitOnce), __NFUN_129__(ShouldIgnoreActorHit(Target))))
+			{
+				Impact.bDirectHit = true;
+				ApplyDamageReduction(Impact);
+				DeliverHit(Impact);
+				AddActorToHitlist(Target);
+			}
+		}
+	}
+	//return;	
+}
+
+simulated event bool CanFiringBeCanceledByLeftMouse()
+{
+	return __NFUN_130__(m_bCanLeftClickCancel, CanBeCanceled());
+	//return ReturnValue;	
+}
+
+simulated state DeviceFiring
+{
+	ignores OnValidTargetTouched;
+
+	simulated function RestartFireLoop(bool bRefire)
+	{
+		super.RestartFireLoop(bRefire);
+		// End:0x79
+		if(__NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_129__(bRefire), IsFiring()), __NFUN_132__(__NFUN_154__(int(m_ChargeTimingType), int(0)), __NFUN_154__(int(m_ChargeTimingType), int(1)))), __NFUN_129__(IsFireHoldDevice())))
+		{
+			StartCharge();
+		}
+		//return;		
+	}
+
+	simulated function FirePreHitDelay()
+	{
+		super.FirePreHitDelay();
+		// End:0x19
+		if(IsFireHoldDevice())
+		{
+			return;
+		}
+		// End:0x3A
+		if(__NFUN_154__(int(m_ChargeTimingType), int(1)))
+		{
+			EndCharge();			
+		}
+		else
+		{
+			// End:0x58
+			if(__NFUN_154__(int(m_ChargeTimingType), int(2)))
+			{
+				StartCharge();
+			}
+		}
+		//return;		
+	}
+
+	simulated function bool ShouldRefire(TgDeviceFire FireMode, const out AimData Aim)
+	{
+		local bool bWantsRefire, bCanDeviceFire;
+		local TgObject.EDeviceFailType failType;
+
+		bWantsRefire = __NFUN_130__(__NFUN_132__(__NFUN_132__(bPendingFire, m_bHasQueuedCharge), __NFUN_151__(s_nNumClientRefires, s_nNumServerRefires)), FireMode.m_bContinuousFire);
+		bCanDeviceFire = CanDeviceFireNow(CurrentFireMode, Aim, LogDebugInfo(), failType);
+		bWantsRefire = __NFUN_130__(bWantsRefire, bCanDeviceFire);
+		return bWantsRefire;
+		//return ReturnValue;		
+	}
+
+	simulated function FirePostHitDelay()
+	{
+		super.FirePostHitDelay();
+		m_bHasQueuedCharge = false;
+		//return;		
+	}
+
+	simulated function StopFiringLogic()
+	{
+		EndCharge();
+		super.StopFiringLogic();
+		s_bHasQueuedChargeDir = false;
+		s_bForcingStartCharge = false;
+		ClearTimer('ForceStartChargeOnServer');
+		//return;		
+	}
+
+	simulated event StartCharge()
+	{
+		local TgPawn InstigatorPawn;
+		local float fSpeed, fChargeTime;
+
+		// End:0x5B
+		if(__NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_177__(m_fWaitForClientStartChargeAimTime, float(0)), HasRemoteOwner()), __NFUN_129__(s_bHasQueuedChargeDir)), __NFUN_129__(s_bForcingStartCharge)))
+		{
+			__NFUN_280__(m_fWaitForClientStartChargeAimTime, false, 'ForceStartChargeOnServer');
+			return;
+		}
+		m_bEndChargeImmediately = false;
+		s_bForcingStartCharge = false;
+		ClearTimer('ForceStartChargeOnServer');
+		s_AppliedList.Length = 0;
+		s_HitActors.Length = 0;
+		InstigatorPawn = TgPawn(Instigator);
+		fChargeTime = GetChargeTime();
+		// End:0x10B
+		if(ShouldInterruptLift())
+		{
+			// End:0x10B
+			if(__NFUN_119__(InstigatorPawn, none))
+			{
+				InstigatorPawn.InterruptLift();
+			}
+		}
+		// End:0x14D
+		if(__NFUN_130__(m_bIgnoreMovementCorrection, __NFUN_119__(InstigatorPawn, none)))
+		{
+			InstigatorPawn.DisableMovementCorrection(5.0000000);
+		}
+		// End:0x36E
+		if(__NFUN_130__(__NFUN_119__(InstigatorPawn, none), __NFUN_177__(fChargeTime, 0.0000000)))
+		{
+			m_bCharging = true;
+			m_rLastChargeDirection = GetChargeDirection();
+			fSpeed = GetChargeSpeed();
+			// End:0x20E
+			if(__NFUN_130__(__NFUN_150__(int(Role), int(ROLE_Authority)), __NFUN_177__(m_fWaitForClientStartChargeAimTime, float(0))))
+			{
+				ServerStartChargeNewAim(m_rLastChargeDirection.Pitch, m_rLastChargeDirection.Yaw);
+			}
+			InstigatorPawn.StartPhysCharge(GetChargeState(), m_rLastChargeDirection, fSpeed, fChargeTime, m_bIgnoreHumanoids, m_bUsePhysFlying, m_fPostChargeVelocityMult, m_fPostChargeVelocityCap, m_bPostChargeUseWalkSpeed, m_bChargeRespectsMoveSpeedMultipliers);
+			// End:0x36E
+			if(__NFUN_119__(m_HitProxy, none))
+			{
+				m_HitProxy.SetTickIsDisabled(false);
+				// End:0x353
+				if(__NFUN_119__(m_HitProxy.Base, InstigatorPawn))
+				{
+					m_HitProxy.__NFUN_298__(InstigatorPawn);
+					m_HitProxy.SetHardAttach(true);
+					m_HitProxy.SetRelativeLocation(m_vHitProxyRelativeLocation);
+				}
+				m_HitProxy.__NFUN_262__(true, false, false);
+			}
+		}
+		//return;		
+	}
+
+	simulated event EndCharge()
+	{
+		local TgPawn InstigatorPawn;
+		local TgDeviceFire FireMode;
+		local Actor IteratorA;
+
+		// End:0x11
+		if(__NFUN_129__(m_bCharging))
+		{
+			return;
+		}
+		InstigatorPawn = TgPawn(Instigator);
+		// End:0x6F
+		if(__NFUN_130__(m_bIgnoreMovementCorrection, __NFUN_119__(InstigatorPawn, none)))
+		{
+			InstigatorPawn.DisableMovementCorrection(0.1000000);
+		}
+		// End:0xDA
+		if(__NFUN_130__(__NFUN_119__(InstigatorPawn, none), InstigatorPawn.m_bWantsCharge))
+		{
+			InstigatorPawn.EndPhysCharge(__NFUN_132__(m_IsBeingInterrupted, m_bEndChargeImmediately));
+		}
+		// End:0x124
+		if(__NFUN_119__(m_HitProxy, none))
+		{
+			m_HitProxy.SetTickIsDisabled(true);
+			m_HitProxy.__NFUN_262__(false, false, false);
+		}
+		// End:0x1B8
+		if(__NFUN_154__(int(Role), int(ROLE_Authority)))
+		{
+			FireMode = GetCurrentFire();
+			// End:0x1A0
+			if(__NFUN_119__(FireMode, none))
+			{
+				// End:0x19F
+				foreach s_AppliedList(IteratorA)
+				{
+					FireMode.RemoveHitSpecial(IteratorA, true);					
+				}				
+			}
+			s_AppliedList.Length = 0;
+			s_HitActors.Length = 0;
+		}
+		m_bCharging = false;
+		//return;		
+	}
+
+	simulated function Tick(float DeltaSeconds)
+	{
+		local TgPawn InstigatorPawn;
+
+		super(Actor).Tick(DeltaSeconds);
+		InstigatorPawn = TgPawn(Instigator);
+		// End:0xBD
+		if(__NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_130__(__NFUN_154__(int(Role), int(ROLE_Authority)), m_bCharging), m_bInterruptDeviceIfChargeEnds), __NFUN_119__(InstigatorPawn, none)), __NFUN_155__(int(InstigatorPawn.r_eChargeState), int(GetChargeState()))))
+		{
+			// End:0xB2
+			if(LogDebugInfo())
+			{
+			}
+			InterruptFiring();
+		}
+		//return;		
+	}
+
+	simulated event ChargeTouch(Actor Other, PrimitiveComponent OtherComp, Vector HitLocation, Vector HitNormal)
+	{
+		local TgDeviceFire FireMode;
+		local TgPawn InstigatorPawn;
+		local bool bValidHitLocation;
+
+		FireMode = GetCurrentFire();
+		InstigatorPawn = TgPawn(Instigator);
+		// End:0x1CC
+		if(__NFUN_130__(__NFUN_130__(__NFUN_119__(InstigatorPawn, none), __NFUN_119__(FireMode, none)), FireMode.IsValidTarget(Other)))
+		{
+			bValidHitLocation = InstigatorPawn.VerifyChargeHit(HitLocation, HitNormal, Other.Location, Other);
+			// End:0x155
+			if(__NFUN_130__(bValidHitLocation, FireMode.m_bRequireLOS))
+			{
+				bValidHitLocation = __NFUN_114__(FireMode.IsBlockedByBlocker(InstigatorPawn, Other), none);
+			}
+			// End:0x1CC
+			if(bValidHitLocation)
+			{
+				ApplyTouchHit(InstigatorPawn, HitLocation, HitNormal, Other);
+				OnValidTargetTouched(Other);
+				// End:0x1CC
+				if(ShouldStopOnThisHit(Other))
+				{
+					OnStoppedChargeOnHit(Other);
+				}
+			}
+		}
+		//return;		
+	}
+
+	simulated event ChargeUnTouch(Actor Other)
+	{
+		local int nIndex;
+		local TgDeviceFire FireMode;
+
+		// End:0xBA
+		if(__NFUN_130__(__NFUN_154__(int(Role), int(ROLE_Authority)), m_bApplyHitSpecialOnTouch))
+		{
+			nIndex = s_AppliedList.Find(Other);
+			// End:0xBA
+			if(__NFUN_155__(nIndex, -1))
+			{
+				FireMode = GetCurrentFire();
+				// End:0xA5
+				if(__NFUN_119__(FireMode, none))
+				{
+					FireMode.RemoveHitSpecial(Other, true);
+				}
+				s_AppliedList.Remove(nIndex, 1);
+			}
+		}
+		//return;		
+	}
+
+	simulated event OnStoppedChargeOnHit(Actor Other)
+	{
+		// End:0x22
+		if(__NFUN_150__(int(Role), int(ROLE_Authority)))
+		{
+			ClientInterrupt();			
+		}
+		else
+		{
+			InterruptFiring();
+		}
+		//return;		
+	}
+	stop;	
+}
+
+defaultproperties
+{
+	m_eChargeState=EChargeState.CHARGE_NoTurn
+	m_bUseDamageRadiusForHitProxy=true
+	m_bIgnoreHumanoids=true
+	m_bHitOnce=true
+	m_bApplyHitOnTouch=true
+	m_bCanLeftClickCancel=true
+	s_fServerValidationSizeMultiplier=2.0000000
+	m_fPostChargeVelocityMult=1.0000000
+	m_fPostChargeVelocityCap=-1.0000000
+	m_fChargeQueueTime=0.2000000
+	m_bConsumePowerPoolOnStartFire=true
+	m_bAlwaysStartCooldown=true
+	m_bForce3PViewWhileFiring=true
+}

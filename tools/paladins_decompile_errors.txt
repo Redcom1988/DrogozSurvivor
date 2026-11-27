@@ -1,0 +1,153 @@
+UELib.DeserializationException: Couldn't load object ScriptStruct'TgGame.TgSilhouetteManager.TgSilhouetteInfo' as type UELib.Core.UScriptStruct due thrown exception System.InvalidCastException: Unable to cast object of type 'UELib.Core.UnknownObject' to type 'UELib.Core.UField'.
+   at UELib.UObjectStream.ReadObject[T]()
+   at UELib.Core.UStruct.Deserialize()
+   at UELib.Core.UScriptStruct.Deserialize()
+   at UELib.Core.UObject.Load(UObjectStream stream) ---> System.InvalidCastException: Unable to cast object of type 'UELib.Core.UnknownObject' to type 'UELib.Core.UField'.
+   at UELib.UObjectStream.ReadObject[T]()
+   at UELib.Core.UStruct.Deserialize()
+   at UELib.Core.UScriptStruct.Deserialize()
+   at UELib.Core.UObject.Load(UObjectStream stream)
+   --- End of inner exception stack trace ---
+   at UELib.Core.UObject.Load(UObjectStream stream)
+   at UELib.Core.UObject.Load[T]()
+UELib.DeserializationException: Couldn't load object ScriptStruct'TgGame.TgPawn.SilhouetteInfo' as type UELib.Core.UScriptStruct due thrown exception System.InvalidCastException: Unable to cast object of type 'UELib.Core.UnknownObject' to type 'UELib.Core.UField'.
+   at UELib.UObjectStream.ReadObject[T]()
+   at UELib.Core.UStruct.Deserialize()
+   at UELib.Core.UScriptStruct.Deserialize()
+   at UELib.Core.UObject.Load(UObjectStream stream) ---> System.InvalidCastException: Unable to cast object of type 'UELib.Core.UnknownObject' to type 'UELib.Core.UField'.
+   at UELib.UObjectStream.ReadObject[T]()
+   at UELib.Core.UStruct.Deserialize()
+   at UELib.Core.UScriptStruct.Deserialize()
+   at UELib.Core.UObject.Load(UObjectStream stream)
+   --- End of inner exception stack trace ---
+   at UELib.Core.UObject.Load(UObjectStream stream)
+   at UELib.Core.UObject.Load[T]()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DecompileNests(Boolean outputAllRemainingNests)
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+Trailing data for object TgDropShadowDecalComponent'TgGame.Default__TgPawn.ShadowDecal'
+Trailing data for object TgDropShadowDecalComponent'TgGame.Default__TgPawn.ShadowDecal'
+PropertyTag value size error for 'TgGame.TgPawn.Components: Expected: 28, Actual: 4
+System.InvalidCastException: Unable to cast object of type 'UELib.Core.UnknownObject' to type 'UELib.Core.UField'.
+   at UELib.UObjectStream.ReadObject[T]()
+   at UELib.Core.UStruct.UByteCodeDecompiler.StructMemberToken.Deserialize(IUnrealStream stream)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DeserializeNext()
+   at UELib.Core.UStruct.UByteCodeDecompiler.PrimitiveCastToken.Deserialize(IUnrealStream stream)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DeserializeNext()
+   at UELib.Core.UStruct.UByteCodeDecompiler.FunctionToken.DeserializeCall(IUnrealStream stream)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DeserializeNext()
+   at UELib.Core.UStruct.UByteCodeDecompiler.JumpIfNotToken.Deserialize(IUnrealStream stream)
+   at UELib.Core.UStruct.UByteCodeDecompiler.DeserializeNext()
+   at UELib.Core.UStruct.UByteCodeDecompiler.Deserialize()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.JumpIfNotToken.Decompile()
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
+   at UELib.Core.UStruct.UByteCodeDecompiler.get_NextToken()
+   at UELib.Core.UStruct.UByteCodeDecompiler.Token.DecompileNext()
+   at UELib.Core.UStruct.UByteCodeDecompiler.StructMemberToken.Decompile()
+   at UELib.Core.UStruct.UByteCodeDecompiler.PrimitiveCastToken.Decompile()
+   at UELib.Core.UStruct.UByteCodeDecompiler.FunctionToken.DecompileParms()
+   at UELib.Core.UStruct.UByteCodeDecompiler.FunctionToken.DecompileCall(String functionName)
+   at UELib.Core.UStruct.UByteCodeDecompiler.NativeFunctionToken.Decompile()
+   at UELib.Core.UStruct.UByteCodeDecompiler.JumpIfNotToken.Decompile()
+   at UELib.Core.UStruct.UByteCodeDecompiler.Decompile()
+Trailing data for object TgDropShadowDecalComponent'TgGame.Default__TgPawn_Character.ShadowDecal'
+Trailing data for object TgDropShadowDecalComponent'TgGame.Default__TgPawn_Character.ShadowDecal'
+PropertyTag value size error for 'TgGame.TgPawn_Character.Components: Expected: 36, Actual: 4
+Trailing data for object TgDropShadowDecalComponent'TgGame.Default__TgPawn_Biped.ShadowDecal'
+Trailing data for object TgDropShadowDecalComponent'TgGame.Default__TgPawn_Biped.ShadowDecal'
+PropertyTag value size error for 'TgGame.TgPawn_Biped.Components: Expected: 28, Actual: 4
+PropertyTag value size error for 'TgGame.TgProjectile.Components: Expected: 12, Actual: 4
+PropertyTag value size error for 'TgGame.TgProj_Simulated.Components: Expected: 12, Actual: 4
+PropertyTag value size error for 'TgGame.TgProj_DrogozRocket.Components: Expected: 12, Actual: 4
+PropertyTag value size error for 'TgGame.TgProj_Loogie.Components: Expected: 12, Actual: 4
+Trailing data for object TgDropShadowDecalComponent'TgGame.Default__TgPawn_Drogoz.ShadowDecal'
+Trailing data for object TgDropShadowDecalComponent'TgGame.Default__TgPawn_Drogoz.ShadowDecal'
+PropertyTag value size error for 'TgGame.TgPawn_Drogoz.Components: Expected: 36, Actual: 4

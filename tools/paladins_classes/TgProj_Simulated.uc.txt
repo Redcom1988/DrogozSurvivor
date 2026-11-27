@@ -1,0 +1,635 @@
+class TgProj_Simulated extends TgProjectile
+	native(Projectiles)
+	hidecategories(Navigation);
+
+const LERP_FROM_CLIENT_POSITION_DURATION = 0.2;
+
+enum eSimProjEvent
+{
+	Proj_Spawn,                     // 0
+	Proj_Exploded,                  // 1
+	Proj_ExplodedSpecial,           // 2
+	Proj_HitTimeWall,               // 3
+	Proj_Shutdown,                  // 4
+	Proj_Hit,                       // 5
+	Proj_Target,                    // 6
+	Proj_HitWall,                   // 7
+	Proj_HideProjectile,            // 8
+	Proj_Fizzle,                    // 9
+	Proj_Halt,                      // 10
+	Proj_Bounce,                    // 11
+	Proj_MAX                        // 12
+};
+
+var bool m_bHasFlashedShutdown;
+var bool m_bHasFlashExploded;
+var bool m_bIgnoreClientHits;
+var bool m_bShouldQueueServerHits;
+var bool m_bHasQueuedServerHit;
+var bool m_bQueuedExplodeDoesNotHideProjectile;
+var bool m_bQueuedExplodeTargetIsNonWorld;
+var bool m_bNeedsFrictionOverride;
+var bool m_bFlashSpecialExplosion;
+var bool m_bDynamicShadow;
+var bool m_bShadowDecalImportant;
+var bool m_bTrackProjectileForTimelapse;
+var bool s_bTrackingInitialized;
+var const bool m_bRequireAccurateTicksForPrediction;
+var bool m_bEventLoadPropsFromFiremode;
+var int m_nProjectileInstanceId;
+var int m_nClientFireRequestId;
+var int m_nFireLoopInstanceId;
+var Vector m_LerpFromClientOffset;
+var float m_LerpTimeRemaining;
+var Actor m_QueuedExplodeTarget;
+var float m_fQueuedExplodeTimeAliveAtHit;
+var Vector m_QueuedExplodeLocation;
+var Vector m_QueuedExplodeNormal;
+var Vector m_QueuedExplodeVelocity;
+var Vector m_vSpawnVelocity;
+var Vector m_vSpawnAcceleration;
+var Rotator m_rSpawnRotator;
+var float m_fAllowedClientMovementTime;
+var float m_fSpawnTimeStamp;
+var float m_fGravityScale;
+var float m_fFrictionOverride;
+var array<TgPlayerController> s_InterestedPlayers;
+var int m_nShadowFXID;
+var TgSpecialFx m_ShadowFX;
+var export editinline DecalComponent m_ShadowDecal;
+var float m_fShadowBaseWidth;
+var float m_fMaxDecalHeight;
+var Rotator m_CachedRotation;
+var float m_fTrackingUpdateRate;
+var float s_fTrackingUpdateTimer;
+var TgGameplayCurves m_GameplayCurves;
+var int m_nDeployableOverlayDisplayMask;
+var TgObject.DeployableOverlayIcon m_eDeployableOverlayIcon;
+var TgObject.DeployableOverlayState m_eDeployableOverlayState;
+var float m_fDeployableOverlayEnemyViewDist;
+var float m_fDeployableActiveLifeTime;
+
+// Export UTgProj_Simulated::execCompleteInitialization(FFrame&, void* const)
+native function CompleteInitialization(optional byte ExtraInfo);
+
+// Export UTgProj_Simulated::execFlashNotifySpawn(FFrame&, void* const)
+native function FlashNotifySpawn();
+
+// Export UTgProj_Simulated::execFlashNotifyShutdown(FFrame&, void* const)
+native function FlashNotifyShutdown();
+
+// Export UTgProj_Simulated::execFlashNotifyFizzle(FFrame&, void* const)
+native function FlashNotifyFizzle();
+
+// Export UTgProj_Simulated::execFlashNotifyHalt(FFrame&, void* const)
+native function FlashNotifyHalt();
+
+// Export UTgProj_Simulated::execFlashNotifyExploded(FFrame&, void* const)
+native function FlashNotifyExploded(Actor Target, Vector HitLocation, Vector HitNormal);
+
+// Export UTgProj_Simulated::execFlashNotifyExplodedSpecial(FFrame&, void* const)
+native function FlashNotifyExplodedSpecial(Actor Target, Vector HitLocation, Vector HitNormal);
+
+// Export UTgProj_Simulated::execFlashNotifyHit(FFrame&, void* const)
+native function FlashNotifyHit(Actor Target, Vector HitLocation, Vector HitNormal);
+
+// Export UTgProj_Simulated::execFlashNotifyHitWall(FFrame&, void* const)
+native function FlashNotifyHitWall(Actor Wall, Vector HitNormal, Vector HitLocation);
+
+// Export UTgProj_Simulated::execFlashNotifyHitTimeWall(FFrame&, void* const)
+native function FlashNotifyHitTimeWall(Actor TimeWall, Vector HitVelocity, Vector HitLocation);
+
+// Export UTgProj_Simulated::execFlashNotifyBounce(FFrame&, void* const)
+native function FlashNotifyBounce(Vector BounceLocation, Vector BounceVelocity);
+
+// Export UTgProj_Simulated::execFlashNotifyTarget(FFrame&, void* const)
+native function FlashNotifyTarget(Actor TargetActor, Vector TargetLocation);
+
+// Export UTgProj_Simulated::execSetLocationFromServer(FFrame&, void* const)
+native function SetLocationFromServer(Vector InLocation, bool bFarMove);
+
+// Export UTgProj_Simulated::execCheckFirstWorldExplosion(FFrame&, void* const)
+native function bool CheckFirstWorldExplosion(Vector StartPos, Vector EndPos, Vector projVelocity, out float fTimeHit);
+
+// Export UTgProj_Simulated::execGetGravityZ(FFrame&, void* const)
+native function float GetGravityZ();
+
+// Export UTgProj_Simulated::execPredictStartLocationBasedOnPing(FFrame&, void* const)
+native function PredictStartLocationBasedOnPing(float Ping);
+
+// Export UTgProj_Simulated::execGetIndexForTimelapseTracking(FFrame&, void* const)
+native function int GetIndexForTimelapseTracking();
+
+// Export UTgProj_Simulated::execInitTrackingForTimelapse(FFrame&, void* const)
+native function InitTrackingForTimelapse();
+
+// Export UTgProj_Simulated::execShutDownTrackingForTimelapse(FFrame&, void* const)
+native function ShutDownTrackingForTimelapse();
+
+// Export UTgProj_Simulated::execApplySpawnParams(FFrame&, void* const)
+native function ApplySpawnParams(float fDamageRadius, float fGeneric2);
+
+simulated event LoadFiremodeProp(int nPropId, float fValue)
+{
+	//return;	
+}
+
+simulated event HandleQueuedFirstWorldExplosion()
+{
+	HideProjectile();
+	//return;	
+}
+
+simulated function ProcessTouch(Actor Other, Vector HitLocation, Vector HitNormal)
+{
+	// End:0x0F
+	if(m_bIgnoreClientHits)
+	{
+		return;
+	}
+	super.ProcessTouch(Other, HitLocation, HitNormal);
+	//return;	
+}
+
+simulated function HitPassThroughTarget(Actor Target, Vector HitLocation, Vector HitNormal)
+{
+	// End:0x24
+	if(__NFUN_129__(m_CollisionSettings.bHitAndPassThrough))
+	{
+		return;
+	}
+	// End:0x69
+	if(__NFUN_154__(m_PassThroughTargets.Find(Target), -1))
+	{
+		m_bHitValidTarget = true;
+		m_PassThroughTargets.AddItem(Target);		
+	}
+	else
+	{
+		// End:0x8B
+		if(m_CollisionSettings.bOnlyHitOnceOnPassThrough)
+		{
+			return;
+		}
+	}
+	// End:0x146
+	if(__NFUN_130__(__NFUN_129__(m_CollisionSettings.bHitOnTick), __NFUN_155__(m_PassThroughTargets.Find(Target), -1)))
+	{
+		// End:0x120
+		if(__NFUN_154__(int(WorldInfo.NetMode), int(NM_Client)))
+		{
+			SendExplodeToServer(Target, HitLocation, HitNormal);			
+		}
+		else
+		{
+			ApplyHit(Target, HitLocation, HitNormal);
+		}
+	}
+	//return;	
+}
+
+simulated function SendExplodeToServer(Actor Other, Vector HitLocation, Vector HitNormal)
+{
+	local TgDevice OwningDevice;
+	local TgPawn HitPawn;
+	local float HitPawnServerTimeStamp, ProjectileAliveTime;
+
+	// End:0x26B
+	if(__NFUN_130__(__NFUN_130__(__NFUN_119__(r_Owner, none), __NFUN_150__(int(r_Owner.Role), int(ROLE_Authority))), __NFUN_154__(m_nProjectileInstanceId, 0)))
+	{
+		// End:0x26B
+		if(__NFUN_119__(m_OwnerFireMode, none))
+		{
+			OwningDevice = TgDevice(m_OwnerFireMode.m_Owner);
+			// End:0x26B
+			if(__NFUN_119__(OwningDevice, none))
+			{
+				HitPawn = TgPawn(Other);
+				// End:0xED
+				if(__NFUN_119__(HitPawn, none))
+				{
+					HitPawnServerTimeStamp = HitPawn.c_fServerTimeStamp;
+				}
+				ProjectileAliveTime = __NFUN_175__(WorldInfo.TimeSeconds, m_fSpawnTimeStamp);
+				// End:0x180
+				if(false)
+				{
+					m_fAllowedClientMovementTime = 3.0000000;
+					OwningDevice.ValidateClientProjectileImpact(self, ProjectileAliveTime, Other, HitPawnServerTimeStamp, HitLocation, HitNormal);
+				}
+				OwningDevice.ServerQueueProjectileExplode(m_nClientFireRequestId, ProjectileAliveTime, Other, HitPawnServerTimeStamp, HitLocation.X, HitLocation.Y, HitLocation.Z, HitNormal.X, HitNormal.Y, HitNormal.Z);
+			}
+		}
+	}
+	//return;	
+}
+
+simulated event SendSpawnAckToServer()
+{
+	local TgDevice OwningDevice;
+
+	// End:0xB3
+	if(__NFUN_130__(__NFUN_130__(__NFUN_119__(r_Owner, none), __NFUN_150__(int(r_Owner.Role), int(ROLE_Authority))), __NFUN_119__(m_OwnerFireMode, none)))
+	{
+		OwningDevice = TgDevice(m_OwnerFireMode.m_Owner);
+		// End:0xB3
+		if(__NFUN_119__(OwningDevice, none))
+		{
+			OwningDevice.ServerAckProjectileSpawn(m_nClientFireRequestId);
+		}
+	}
+	//return;	
+}
+
+simulated event Explode(Vector HitLocation, Vector HitNormal)
+{
+	ExplodeOnTarget(none, HitLocation, HitNormal);
+	//return;	
+}
+
+simulated event ClientExplode(Actor Target, Vector HitLocation, Vector HitNormal)
+{
+	ExplodeOnTarget(Target, HitLocation, HitNormal);
+	//return;	
+}
+
+simulated event ClientExplodeSpecial(Actor Target, Vector HitLocation, Vector HitNormal)
+{
+	ExplodeOnTarget(Target, HitLocation, HitNormal);
+	//return;	
+}
+
+simulated event ClientHitTimeWall(Actor Target, Vector HitLocation, Vector HitVelocity)
+{
+	local TgDeploy_AtlasQ TimeWall;
+
+	TimeWall = TgDeploy_AtlasQ(Target);
+	// End:0x37
+	if(__NFUN_114__(TimeWall, none))
+	{
+		HideProjectile();
+		return;
+	}
+	// End:0x5C
+	if(TimeWall.IsProjectileAlreadyHandled(self))
+	{
+		return;
+	}
+	Velocity = HitVelocity;
+	TimeWall.PerformTouch(self, CollisionComponent, HitLocation, __NFUN_211__(__NFUN_226__(HitVelocity)), true);
+	//return;	
+}
+
+simulated function bool HandleNonWorldQueuedExplodeTarget()
+{
+	local TgDeploy_AtlasQ TimeWall;
+
+	// End:0x11
+	if(__NFUN_114__(m_QueuedExplodeTarget, none))
+	{
+		return false;
+	}
+	TimeWall = TgDeploy_AtlasQ(m_QueuedExplodeTarget);
+	// End:0x88
+	if(__NFUN_119__(TimeWall, none))
+	{
+		TimeWall.PerformTouch(self, CollisionComponent, m_QueuedExplodeLocation, __NFUN_211__(__NFUN_226__(m_QueuedExplodeVelocity)), true);
+		ShutDown();
+		return true;
+	}
+	return false;
+	//return ReturnValue;	
+}
+
+simulated event SetShouldQueueServerHits(bool bShouldQueue)
+{
+	m_bShouldQueueServerHits = bShouldQueue;
+	// End:0xA9
+	if(__NFUN_130__(__NFUN_129__(m_bShouldQueueServerHits), m_bHasQueuedServerHit))
+	{
+		m_bHasQueuedServerHit = false;
+		// End:0xA9
+		if(__NFUN_132__(__NFUN_129__(m_bQueuedExplodeTargetIsNonWorld), __NFUN_129__(HandleNonWorldQueuedExplodeTarget())))
+		{
+			FudgeProjectileHitLocationForShields(m_QueuedExplodeTarget, m_QueuedExplodeLocation, m_QueuedExplodeNormal);
+			ExplodeOnTarget(m_QueuedExplodeTarget, m_QueuedExplodeLocation, m_QueuedExplodeNormal);
+		}
+	}
+	//return;	
+}
+
+simulated function FudgeProjectileHitLocationForShields(Actor Other, out Vector HitLocation, out Vector HitNormal)
+{
+	local Vector NewHitLoc, newHitNorm;
+	local TgDeployable shield;
+
+	// End:0x128
+	if(UseAOE())
+	{
+		shield = TgDeployable(Other);
+		// End:0x128
+		if(__NFUN_130__(__NFUN_130__(__NFUN_119__(shield, none), __NFUN_119__(shield.CollisionComponent, none)), __NFUN_155__(int(shield.m_CollisionSettings.mCollisionMode), int(0))))
+		{
+			// End:0x128
+			if(TraceComponent(NewHitLoc, newHitNorm, shield.CollisionComponent, HitLocation, __NFUN_216__(HitLocation, __NFUN_212__(__NFUN_226__(Velocity), 64.0000000))))
+			{
+				HitLocation = NewHitLoc;
+				HitNormal = newHitNorm;
+			}
+		}
+	}
+	//return;	
+}
+
+simulated event ForceExplodeOnTarget(Actor Target, Vector HitLocation, Vector HitNormal)
+{
+	// End:0x18
+	if(m_bShouldQueueServerHits)
+	{
+		SetShouldQueueServerHits(false);
+	}
+	ExplodeOnTarget(Target, HitLocation, HitNormal);
+	//return;	
+}
+
+simulated event ExplodeOnTarget(Actor Target, Vector HitLocation, Vector HitNormal)
+{
+	SendExplodeToServer(Target, HitLocation, HitNormal);
+	// End:0x95
+	if(m_bShouldQueueServerHits)
+	{
+		// End:0x92
+		if(__NFUN_129__(m_bHasQueuedServerHit))
+		{
+			m_bHasQueuedServerHit = true;
+			m_QueuedExplodeTarget = Target;
+			m_bQueuedExplodeTargetIsNonWorld = false;
+			m_QueuedExplodeLocation = HitLocation;
+			m_QueuedExplodeNormal = HitNormal;
+		}		
+	}
+	else
+	{
+		// End:0x100
+		if(__NFUN_129__(bHurtEntry))
+		{
+			// End:0xDB
+			if(__NFUN_129__(m_bFlashSpecialExplosion))
+			{
+				FlashNotifyExploded(Target, HitLocation, HitNormal);				
+			}
+			else
+			{
+				FlashNotifyExplodedSpecial(Target, HitLocation, HitNormal);
+			}
+		}
+		super.ExplodeOnTarget(Target, HitLocation, HitNormal);
+	}
+	// End:0x15F
+	if(__NFUN_119__(m_ShadowDecal, none))
+	{
+		m_ShadowDecal.SetHidden(true);
+		m_ShadowDecal = none;
+	}
+	//return;	
+}
+
+event ClientHitUpdate(Actor Target, Vector HitLocation, Vector HitNormal)
+{
+	// End:0x4F
+	if(__NFUN_155__(int(WorldInfo.NetMode), int(NM_DedicatedServer)))
+	{
+		PlayHitTargetFX(Target, HitLocation, HitNormal, false);
+	}
+	//return;	
+}
+
+simulated event ClientSyncServerBounce(Vector HitLocation, Vector BounceVelocity)
+{
+	// End:0x50
+	if(__NFUN_154__(int(WorldInfo.NetMode), int(NM_Client)))
+	{
+		SetLocationFromServer(HitLocation, false);
+		Velocity = BounceVelocity;
+	}
+	//return;	
+}
+
+simulated function ShutDown()
+{
+	// End:0x0F
+	if(m_bIsShutDown)
+	{
+		return;
+	}
+	ShutDownTrackingForTimelapse();
+	super.ShutDown();
+	//return;	
+}
+
+simulated event Fizzle()
+{
+	super.Fizzle();
+	FlashNotifyFizzle();
+	//return;	
+}
+
+simulated function Destroyed()
+{
+	local TgPlayerController TgPC;
+
+	// End:0x3A
+	if(__NFUN_119__(m_ShadowDecal, none))
+	{
+		m_ShadowDecal.SetHidden(true);
+		m_ShadowDecal = none;
+	}
+	// End:0x74
+	if(__NFUN_119__(m_ShadowFX, none))
+	{
+		m_ShadowFX.Deactivate(true);
+		m_ShadowFX = none;
+	}
+	// End:0x223
+	if(__NFUN_119__(Instigator, none))
+	{
+		TgPC = TgPlayerController(Instigator.Controller);
+		// End:0x223
+		if(__NFUN_130__(__NFUN_119__(TgPC, none), TgPC.bDebugProjectileLagCompensation))
+		{
+			// End:0x19B
+			if(__NFUN_154__(int(WorldInfo.NetMode), int(NM_DedicatedServer)))
+			{
+				TgPC.ClientDrawDebugBox(Location.X, Location.Y, Location.Z, 5.0000000, 5.0000000, 5.0000000, 0, 0, 255);				
+			}
+			else
+			{
+				TgPC.ClientDrawDebugBox(Location.X, Location.Y, Location.Z, 5.0000000, 5.0000000, 5.0000000, 255, 0, 0);
+			}
+		}
+	}
+	super.Destroyed();
+	//return;	
+}
+
+simulated function Tick(float DeltaSeconds)
+{
+	super.Tick(DeltaSeconds);
+	// End:0x55
+	if(__NFUN_130__(m_bIsInitialized, __NFUN_129__(m_bIsShutDown)))
+	{
+		// End:0x4B
+		if(__NFUN_129__(CheckProjectileRange()))
+		{
+			RangeReached();
+		}
+		CheckShieldPassthrough();
+	}
+	//return;	
+}
+
+simulated function CheckShieldPassthrough()
+{
+	local TgRepInfo_Game GRI;
+	local int I;
+	local Vector vShieldHitLocation, vShieldHitNormal, vStartTrace;
+
+	GRI = TgRepInfo_Game(WorldInfo.GRI);
+	// End:0x1BB
+	if(__NFUN_119__(GRI, none))
+	{
+		vStartTrace = __NFUN_216__(Location, __NFUN_212__(__NFUN_226__(Velocity), 32.0000000));
+		// End:0xAC
+		if(__NFUN_178__(__NFUN_219__(__NFUN_216__(r_vSpawnLocation, vStartTrace), __NFUN_216__(r_vSpawnLocation, Location)), float(0)))
+		{
+			vStartTrace = r_vSpawnLocation;
+		}
+		I = 0;
+		J0xB7:
+
+		// End:0x1BB [Loop If]
+		if(__NFUN_150__(I, GRI.m_MovableProjBlockers.Length))
+		{
+			// End:0x1AD
+			if(TraceComponent(vShieldHitLocation, vShieldHitNormal, GRI.m_MovableProjBlockers[I].CollisionComponent, Location, __NFUN_216__(Location, __NFUN_212__(__NFUN_226__(Velocity), 32.0000000))))
+			{
+				ProcessTouch(GRI.m_MovableProjBlockers[I], vShieldHitLocation, vShieldHitNormal);
+			}
+			__NFUN_165__(I);
+			// [Loop Continue]
+			goto J0xB7;
+		}
+	}
+	//return;	
+}
+
+simulated function bool CheckProjectileRange(optional Vector vLocOverride)
+{
+	// End:0x13
+	if(m_bShouldQueueServerHits)
+	{
+		return true;		
+	}
+	else
+	{
+		// End:0x34
+		if(m_bIsInitialized)
+		{
+			return super.CheckProjectileRange(vLocOverride);
+		}
+	}
+	return true;
+	//return ReturnValue;	
+}
+
+function bool ApplyHit(Actor Target, Vector HitLocation, Vector HitNormal, optional int HitItem)
+{
+	local bool bRet;
+
+	bRet = super.ApplyHit(Target, HitLocation, HitNormal, HitItem);
+	FlashNotifyHit(Target, HitLocation, HitNormal);
+	// End:0xAE
+	if(__NFUN_155__(int(WorldInfo.NetMode), int(NM_DedicatedServer)))
+	{
+		PlayHitTargetFX(Target, HitLocation, HitNormal, false);
+	}
+	return bRet;
+	//return ReturnValue;	
+}
+
+simulated event HitWall(Vector HitNormal, Actor Wall, PrimitiveComponent WallComp)
+{
+	local TgDeployable hitDeployable;
+
+	// End:0x36
+	if(m_bIgnoreClientHits)
+	{
+		// End:0x34
+		if(__NFUN_1501__(c_vHitWallVelocity))
+		{
+			c_vHitWallVelocity = Velocity;
+			__NFUN_3970__(0);
+		}
+		return;
+	}
+	hitDeployable = TgDeployable(Wall);
+	// End:0xB9
+	if(__NFUN_130__(__NFUN_130__(__NFUN_119__(hitDeployable, none), __NFUN_155__(int(hitDeployable.m_CollisionSettings.mCollisionMode), int(0))), CheckTeamPassThrough(hitDeployable)))
+	{
+		return;
+	}
+	super.HitWall(HitNormal, Wall, WallComp);
+	//return;	
+}
+
+event ClientTargetUpdate(Actor TargetActor, Vector TargetLocation)
+{
+	SetTarget(TargetActor, TargetLocation);
+	//return;	
+}
+
+event SetTarget(Actor TargetActor, optional Vector TargetLocation)
+{
+	super.SetTarget(TargetActor, TargetLocation);
+	FlashNotifyTarget(TargetActor, TargetLocation);
+	//return;	
+}
+
+// Export UTgProj_Simulated::execTickAhead(FFrame&, void* const)
+native simulated function TickAhead(float tickAmount);
+
+simulated function SetNonThreatening()
+{
+	super.SetNonThreatening();
+	m_LerpFromClientOffset = vect(0.0000000, 0.0000000, 0.0000000);
+	//return;	
+}
+
+defaultproperties
+{
+	m_bDynamicShadow=true
+	m_nClientFireRequestId=-1
+	m_fGravityScale=1.0000000
+	m_fMaxDecalHeight=4000.0000000
+	m_fDeployableOverlayEnemyViewDist=1600.0000000
+	m_fDeployableActiveLifeTime=1.5000000
+	m_bCanSpawnOnClientFirst=true
+	// Reference: DynamicLightEnvironmentComponent'TgGame.Default__TgProj_Simulated.MyLightEnvironment'
+	// TemplateOwnerClass: none
+	// TemplateOwnerName: 'MyLightEnvironment'
+	// Archetype: DynamicLightEnvironmentComponent'TgGame.Default__TgProjectile.MyLightEnvironment'
+	begin object name="MyLightEnvironment"
+	end object
+	LightEnvironment=MyLightEnvironment
+	// Reference: CylinderComponent'TgGame.Default__TgProj_Simulated.CollisionCylinder'
+	// TemplateOwnerClass: none
+	// TemplateOwnerName: 'CollisionCylinder'
+	// Archetype: CylinderComponent'TgGame.Default__TgProjectile.CollisionCylinder'
+	begin object name="CollisionCylinder"
+		ReplacementPrimitive=none
+	end object
+	CylinderComponent=CollisionCylinder
+	Components=/* Array type was not detected. */
+	RemoteRole=ENetRole.ROLE_None
+	CollisionComponent=CollisionCylinder
+}
