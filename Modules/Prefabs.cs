@@ -306,6 +306,7 @@ namespace DrogozSurvivor.Modules
             characterModel.body = bodyPrefab.GetComponent<CharacterBody>();
 
             characterModel.autoPopulateLightInfos = true;
+            characterModel.baseLightInfos = Array.Empty<CharacterModel.LightInfo>();
             characterModel.invisibilityCount = 0;
             characterModel.temporaryOverlays = new List<TemporaryOverlayInstance>();
 

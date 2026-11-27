@@ -465,6 +465,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
             }
             characterModel.baseRendererInfos = rendererInfos;
             characterModel.autoPopulateLightInfos = true;
+            characterModel.baseLightInfos = Array.Empty<CharacterModel.LightInfo>();
 
             Animator animator = displayPrefab.GetComponentInChildren<Animator>();
             ModelSkinController skinController = characterModel.GetComponent<ModelSkinController>();
