@@ -162,10 +162,6 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 }
             }
             SetupBodySkin();
-            if (!bodyPrefab.GetComponent<Components.DrogozCharacterModelEnabler>())
-                bodyPrefab.AddComponent<Components.DrogozCharacterModelEnabler>();
-            if (prefabCharacterModel)
-                prefabCharacterModel.enabled = false;
             Log.Message("Created the Drogoz body from the asset bundle.");
         }
 
@@ -451,7 +447,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
             CharacterModel characterModel = modelRoot.GetComponentInChildren<CharacterModel>();
             if (!characterModel)
                 characterModel = modelRoot.AddComponent<CharacterModel>();
-            characterModel.body = prefabCharacterBody;
+            characterModel.body = null;
             characterModel.visibility = VisibilityLevel.Visible;
             characterModel.temporaryOverlays.Clear();
             SkinnedMeshRenderer[] renderers = modelRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true);
@@ -496,7 +492,6 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Vector3 modelPosition = modelRoot.transform.localPosition;
             modelPosition.y -= displayBounds.min.y / Mathf.Max(0.01f, displayPrefab.transform.lossyScale.y);
             modelRoot.transform.localPosition = modelPosition;
-            characterModel.enabled = false;
         }
 
         void InitializeCharacterMaster()
