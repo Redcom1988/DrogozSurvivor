@@ -13,7 +13,12 @@ obj/
 /tools/umodel/
 /tools/ueexplorer*/
 /tools/vgmstream/
+tools/__pycache__/
+/tools/**/*.exe
+/tools/**/*.whl
+/tools/decompress/
 /tools/wwiser/
+/tools/psk_psa_py.whl
 /tools/rendered_wav*/
 /tools/paladins_*_wem*/
 /tools/paladins_additional_audio_*.txt
