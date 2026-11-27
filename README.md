@@ -38,7 +38,7 @@ All players in a network session must use the same mod version.
 - Rocket splash uses gradual falloff. Splash keeps 50% damage at the edge.
 - Direct rocket hits keep full damage.
 - Fire interval: 0.85 seconds.
-- Full reload: 1.8 seconds.
+- Full reload: 1.8 seconds. The six stocks refill together with the vanilla recharge bar only after the magazine is empty.
 - Rocket-jump self-knockback: 600 force.
 - Rockets deal 25% self damage by default.
 - Booster flight with a fuel meter.

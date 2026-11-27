@@ -222,7 +222,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 bodyPrefab.GetComponent<Components.DrogozBoosterAudio>();
             if (!boosterAudio)
                 boosterAudio = bodyPrefab.AddComponent<Components.DrogozBoosterAudio>();
-            boosterAudio.clips = Modules.DrogozSounds.BoosterLoopClips;
+            boosterAudio.clips = Modules.DrogozSounds.BoosterLoop;
             if (!bodyPrefab.GetComponent<Components.DrogozMiscComponent>())
                 bodyPrefab.AddComponent<Components.DrogozMiscComponent>();
         }
@@ -293,7 +293,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
 
             RocketLauncherDef = CreateSkill("DrogozRocketLauncher",
                 TokenPrefix + "PRIMARY_NAME", TokenPrefix + "PRIMARY_DESCRIPTION",
-                typeof(RocketLauncher), Mathf.Max(1, Modules.DrogozConfig.RocketMaxStock.Value), 0f, 1, 1, true);
+                typeof(RocketLauncher), Mathf.Max(1, Modules.DrogozConfig.RocketMaxStock.Value),
+                Modules.DrogozConfig.RocketReloadDuration.Value, 1, 1, true);
             FireSpitDef = CreateSkill("DrogozFireSpit",
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
                 typeof(FireSpit), 1, Modules.DrogozConfig.FireSpitCooldown.Value, 1, 1, true);
@@ -314,7 +315,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
             SalvoDef.icon = LoadBundleSprite("skill_salvo");
             SalvoBarrageDef.icon = LoadBundleSprite("skill_salvo");
 
-            RocketLauncherDef.rechargeStock = 0;
+            RocketLauncherDef.rechargeStock = Mathf.Max(1, Modules.DrogozConfig.RocketMaxStock.Value);
             Modules.Skills.AddPrimarySkills(bodyPrefab, RocketLauncherDef);
             Modules.Skills.AddSecondarySkills(bodyPrefab, FireSpitDef);
             Modules.Skills.AddUtilitySkills(bodyPrefab, ThrustDef);

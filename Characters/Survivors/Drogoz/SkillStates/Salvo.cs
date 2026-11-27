@@ -13,8 +13,7 @@ namespace DrogozSurvivor.SkillStates
             base.OnEnter();
             PlayAnimation("FullBody, Override", "SalvoArm");
             StartAimMode(GetAimRay(), 1f);
-            DrogozSounds.Play(DrogozSounds.SalvoArm,
-                characterBody ? characterBody.corePosition : transform.position);
+            DrogozSounds.PlaySalvoArm(characterBody ? characterBody.corePosition : transform.position);
 
             if (!isAuthority)
                 return;

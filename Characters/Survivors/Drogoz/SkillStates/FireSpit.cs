@@ -21,7 +21,7 @@ namespace DrogozSurvivor.SkillStates
             if (isAuthority)
             {
                 Ray aim = GetAimRay();
-                DrogozSounds.Play(DrogozSounds.FireSpitShoot, aim.origin);
+                DrogozSounds.PlayFireSpitShoot(aim.origin);
                 ProjectileManager.instance.FireProjectile(
                     Projectiles.FireSpitPrefab,
                     aim.origin,

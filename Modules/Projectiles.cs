@@ -139,17 +139,16 @@ namespace DrogozSurvivor.Modules
             simple.updateAfterFiring = false;
 
             DrogozFireSpitComponent spit = FireSpitPrefab.AddComponent<DrogozFireSpitComponent>();
+            spit.vanillaExplosionEffect = Addressables.LoadAssetAsync<GameObject>(
+                "RoR2/Base/Common/VFX/OmniExplosionVFXQuick.prefab").WaitForCompletion();
             GameObject explosion = bundle ?
                 bundle.LoadAsset<GameObject>("fxDrogozFireSpitExplosion") : null;
             if (explosion)
             {
-                AudioClip[] explosionClips = LoadFireSpitExplosionClips(bundle);
-                ConfigureFireSpitAudio(explosion, explosionClips, 1f);
-                DrogozAudioCue explosionAudio = explosion.GetComponent<DrogozAudioCue>();
                 if (!explosion.GetComponent<DestroyOnTimer>())
                 {
                     DestroyOnTimer timer = explosion.AddComponent<DestroyOnTimer>();
-                    timer.duration = Mathf.Max(1.5f, explosionAudio.ClipDuration + 0.2f);
+                    timer.duration = 1.5f;
                 }
                 if (!explosion.GetComponent<EffectComponent>())
                     explosion.AddComponent<EffectComponent>();
@@ -171,28 +170,16 @@ namespace DrogozSurvivor.Modules
                 spit.explosionEffect = Addressables.LoadAssetAsync<GameObject>(
                     "RoR2/Base/Common/VFX/OmniExplosionVFXQuick.prefab").WaitForCompletion();
             }
-
             GameObject impactEffect = bundle ?
                 bundle.LoadAsset<GameObject>("fxDrogozFireSpitImpact") : null;
             if (impactEffect)
             {
-                AudioClip impactClip = bundle.LoadAsset<AudioClip>("drogoz_firespit_impact");
-                ConfigureFireSpitAudio(impactEffect, new[] { impactClip }, 0.9f);
-                DrogozAudioCue impactAudio = impactEffect.GetComponent<DrogozAudioCue>();
                 if (!impactEffect.GetComponent<DestroyOnTimer>())
-                {
-                    DestroyOnTimer timer = impactEffect.AddComponent<DestroyOnTimer>();
-                    timer.duration = impactAudio.ClipDuration + 0.1f;
-                }
+                    impactEffect.AddComponent<DestroyOnTimer>().duration = 0.4f;
                 if (!impactEffect.GetComponent<EffectComponent>())
                     impactEffect.AddComponent<EffectComponent>();
                 if (!impactEffect.GetComponent<NetworkIdentity>())
                     impactEffect.AddComponent<NetworkIdentity>();
-                if (!impactEffect.GetComponent<VFXAttributes>())
-                {
-                    VFXAttributes attributes = impactEffect.AddComponent<VFXAttributes>();
-                    attributes.vfxPriority = VFXAttributes.VFXPriority.Always;
-                }
                 Content.CreateAndAddEffectDef(impactEffect);
                 spit.impactEffect = impactEffect;
             }
@@ -216,47 +203,6 @@ namespace DrogozSurvivor.Modules
 
             Content.AddProjectilePrefab(FireSpitPrefab);
             Log.Message("Created the Drogoz Fire Spit projectile.");
-        }
-
-        static AudioClip[] LoadFireSpitExplosionClips(AssetBundle bundle)
-        {
-            AudioClip[] clips = new AudioClip[FireSpitExplosionClipNames.Length];
-            for (int i = 0; i < FireSpitExplosionClipNames.Length; i++)
-                clips[i] = bundle.LoadAsset<AudioClip>(FireSpitExplosionClipNames[i]);
-            return clips;
-        }
-
-        static readonly string[] FireSpitExplosionClipNames =
-        {
-            "drogoz_firespit_explosion_01",
-            "drogoz_firespit_explosion_02",
-            "drogoz_firespit_explosion_03",
-            "drogoz_firespit_explosion_04",
-            "drogoz_firespit_explosion_05",
-            "drogoz_firespit_explosion_06",
-            "drogoz_firespit_explosion_07",
-            "drogoz_firespit_explosion_08",
-            "drogoz_firespit_explosion_09"
-        };
-
-        static void ConfigureFireSpitAudio(GameObject effect, AudioClip[] clips, float volume)
-        {
-            AudioSource source = effect.GetComponent<AudioSource>();
-            if (!source)
-                source = effect.AddComponent<AudioSource>();
-            source.playOnAwake = false;
-            source.spatialBlend = 1f;
-            source.minDistance = 2f;
-            source.maxDistance = 45f;
-            source.dopplerLevel = 0f;
-            source.rolloffMode = AudioRolloffMode.Linear;
-
-            DrogozAudioCue audio = effect.GetComponent<DrogozAudioCue>();
-            if (!audio)
-                audio = effect.AddComponent<DrogozAudioCue>();
-            audio.clips = clips;
-            audio.volume = Mathf.Max(0f, volume);
-            audio.armed = true;
         }
 
         static void ConfigureFireSpitVisual(GameObject visual)

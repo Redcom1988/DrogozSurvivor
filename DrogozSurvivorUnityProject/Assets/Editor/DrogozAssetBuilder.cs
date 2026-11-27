@@ -175,6 +175,7 @@ public static class DrogozAssetBuilder
         SetBundleName(FireSpitExplosionFlashMaterialPath, BundleName);
         SetBundleName(FireSpitExplosionPrefabPath, BundleName);
         SetBundleName(FireSpitImpactPrefabPath, BundleName);
+
         for (int i = 0; i < audioPaths.Length; i++)
             SetBundleName(audioPaths[i], BundleName);
         SetBundleName(RocketFbxPath, BundleName);
@@ -517,7 +518,8 @@ public static class DrogozAssetBuilder
         AnimatorState fall = baseMachine.AddState("Fall");
         fall.motion = FindClip(clips, "jump_com_downstate");
         AnimatorState fly = baseMachine.AddState("BoosterFlight");
-        fly.motion = FindClip(clips, "ability_03_loop");
+        fly.motion = CreateDirectionalBlendTree(controller, clips, "DrogozBoosterBlend",
+            "booster_run_", "booster_idle", 1.6f, 0.9f);
         baseMachine.defaultState = idle;
 
         AddBoolTransition(idle, run, "Moving", true);
@@ -594,32 +596,44 @@ public static class DrogozAssetBuilder
 
     static BlendTree CreateRunBlendTree(AnimatorController controller, AnimationClip[] clips)
     {
+        return CreateDirectionalBlendTree(controller, clips, "DrogozRunBlend",
+            "run_com_", "idle_com", 1.6f, 0.9f);
+    }
+
+    static BlendTree CreateDirectionalBlendTree(AnimatorController controller, AnimationClip[] clips,
+        string name, string prefix, string idleName, float forwardScale, float sideScale)
+    {
         BlendTree tree = new BlendTree();
-        tree.name = "DrogozRunBlend";
+        tree.name = name;
         tree.blendType = BlendTreeType.SimpleDirectional2D;
         tree.blendParameter = "MoveX";
         tree.blendParameterY = "MoveY";
         tree.useAutomaticThresholds = false;
         tree.minThreshold = 0.1f;
         tree.maxThreshold = 1f;
-        AddBlendMotion(tree, clips, "idle_com", 0f, 0f);
-        AddBlendMotion(tree, clips, "run_com_f", 0f, 1f);
-        AddBlendMotion(tree, clips, "run_com_b", 0f, -1f);
-        AddBlendMotion(tree, clips, "run_com_r", 1f, 0f);
-        AddBlendMotion(tree, clips, "run_com_l", -1f, 0f);
-        AddBlendMotion(tree, clips, "run_com_fr", 1f, 1f);
-        AddBlendMotion(tree, clips, "run_com_fl", -1f, 1f);
-        AddBlendMotion(tree, clips, "run_com_br", 1f, -1f);
-        AddBlendMotion(tree, clips, "run_com_bl", -1f, -1f);
+        AddBlendMotion(tree, clips, idleName, 0f, 0f, 1f);
+        AddBlendMotion(tree, clips, prefix + "f", 0f, 1f, forwardScale);
+        AddBlendMotion(tree, clips, prefix + "b", 0f, -1f, sideScale);
+        AddBlendMotion(tree, clips, prefix + "r", 1f, 0f, sideScale);
+        AddBlendMotion(tree, clips, prefix + "l", -1f, 0f, sideScale);
+        AddBlendMotion(tree, clips, prefix + "fr", 1f, 1f, forwardScale * 0.85f);
+        AddBlendMotion(tree, clips, prefix + "fl", -1f, 1f, forwardScale * 0.85f);
+        AddBlendMotion(tree, clips, prefix + "br", 1f, -1f, sideScale);
+        AddBlendMotion(tree, clips, prefix + "bl", -1f, -1f, sideScale);
         AssetDatabase.AddObjectToAsset(tree, controller);
         return tree;
     }
 
-    static void AddBlendMotion(BlendTree tree, AnimationClip[] clips, string clipName, float x, float y)
+    static void AddBlendMotion(BlendTree tree, AnimationClip[] clips, string clipName,
+        float x, float y, float timeScale)
     {
         AnimationClip clip = FindClip(clips, clipName);
-        if (clip != null)
-            tree.AddChild(clip, new Vector2(x, y));
+        if (clip == null)
+            return;
+        tree.AddChild(clip, new Vector2(x, y));
+        ChildMotion[] motions = tree.children;
+        motions[motions.Length - 1].timeScale = timeScale;
+        tree.children = motions;
     }
 
     static AnimationClip FindClip(AnimationClip[] clips, string simpleName)
@@ -767,7 +781,7 @@ public static class DrogozAssetBuilder
             weapon.name = "DrogozGun";
             weapon.transform.localPosition = Vector3.zero;
             weapon.transform.localRotation = Quaternion.identity;
-            weapon.transform.localScale = Vector3.one;
+            weapon.transform.localScale = Vector3.one * 4.5f;
         }
         else
         {

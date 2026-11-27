@@ -10,6 +10,7 @@ namespace DrogozSurvivor.SkillStates
         Animator animator;
         float lastRunRestartTime = float.NegativeInfinity;
         int lastFootstepStep = -1;
+        Vector2 smoothedMove;
 
         public override void OnEnter()
         {
@@ -34,8 +35,11 @@ namespace DrogozSurvivor.SkillStates
             if (localMove.sqrMagnitude > 0.0001f)
                 localMove.Normalize();
 
-            animator.SetFloat("MoveX", localMove.x * moveAmount);
-            animator.SetFloat("MoveY", localMove.z * moveAmount);
+            Vector2 targetMove = new Vector2(localMove.x, localMove.z) * moveAmount;
+            smoothedMove.x = Mathf.MoveTowards(smoothedMove.x, targetMove.x, Time.deltaTime * 8f);
+            smoothedMove.y = Mathf.MoveTowards(smoothedMove.y, targetMove.y, Time.deltaTime * 8f);
+            animator.SetFloat("MoveX", smoothedMove.x);
+            animator.SetFloat("MoveY", smoothedMove.y);
             animator.SetBool("Moving", moveAmount > 0.05f && characterBody.moveSpeed > 0.05f);
             animator.SetBool("Grounded", characterMotor && characterMotor.isGrounded);
             animator.SetFloat("VerticalSpeed", characterMotor ? characterMotor.velocity.y : 0f);
@@ -79,24 +83,8 @@ namespace DrogozSurvivor.SkillStates
             if (step == lastFootstepStep)
                 return;
             lastFootstepStep = step;
-            DrogozSounds.Play(DrogozSounds.Walk, transform.position);
+            DrogozSounds.PlayWalk(transform.position);
         }
 
-        public override void FixedUpdate()
-        {
-            base.FixedUpdate();
-            if (!isAuthority || !skillLocator || !skillLocator.primary)
-                return;
-
-            GenericSkill primary = skillLocator.primary;
-            if (primary.stock > 0 || Survivors.Drogoz.DrogozSurvivor.instance == null ||
-                primary.skillDef != Survivors.Drogoz.DrogozSurvivor.instance.RocketLauncherDef)
-                return;
-
-            EntityStateMachine weapon = EntityStateMachine.FindByCustomName(gameObject, "Weapon");
-            if (!weapon || weapon.HasPendingState() || weapon.state is BaseSkillState)
-                return;
-            weapon.SetNextState(new EnterReload());
-        }
     }
 }

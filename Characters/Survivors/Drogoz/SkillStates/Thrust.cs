@@ -14,8 +14,7 @@ namespace DrogozSurvivor.SkillStates
             base.OnEnter();
             duration = Mathf.Max(0.05f, DrogozConfig.ThrustDuration.Value);
             PlayAnimation("FullBody, Override", "Thrust");
-            DrogozSounds.Play(DrogozSounds.Thrust,
-                characterBody ? characterBody.corePosition : transform.position);
+            DrogozSounds.PlayThrust(characterBody ? characterBody.corePosition : transform.position);
 
             if (isAuthority && characterMotor)
             {

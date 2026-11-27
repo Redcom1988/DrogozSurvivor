@@ -12,7 +12,13 @@
 - Added nine extracted Paladins explosion variants and the Paladins impact sound.
 - Added extracted Paladins Rocket Launcher shoot, impact, and explosion audio.
 - Added extracted Paladins Thrust, Salvo arm, and Fire Spit shoot audio.
+- Rocket Launcher now uses vanilla stock recharge instead of a custom reload state.
+- Smoothed movement direction and corrected forward, side, and diagonal run speeds.
+- Booster flight now uses directional animations.
+- Added a guaranteed vanilla explosion effect to Fire Spit detonation.
+- Scaled and attached the weapon model to the hand bone.
 - Added extracted Paladins walking and third-person Booster flight audio.
+- Reworked audio to direct 3D one-shots, added load/play logs, and lowered volumes.
 - Added the missing rocket launcher model and attached it to the weapon bone.
 - Brightened the HGStandard character materials and reduced specular highlights.
 - Normal Salvo now arms the current magazine and waits for Primary.

@@ -14,7 +14,6 @@ namespace DrogozSurvivor.Components
         CharacterBody body;
         CharacterMotor motor;
         Animator animator;
-        DrogozBoosterAudio boosterAudio;
         float lastFuelUseTime = float.NegativeInfinity;
         bool jumpReleaseRequired;
         float originalAirControl;
@@ -32,7 +31,6 @@ namespace DrogozSurvivor.Components
             if (!body)
                 return;
             motor = body.characterMotor;
-            boosterAudio = GetComponent<DrogozBoosterAudio>();
             animator = body.modelLocator ? body.modelLocator.modelTransform ?
                 body.modelLocator.modelTransform.GetComponentInChildren<Animator>() : null : null;
         }
@@ -135,8 +133,6 @@ namespace DrogozSurvivor.Components
             }
 
             UpdateAnimation();
-            if (boosterAudio)
-                boosterAudio.SetBoosting(IsBoosting);
         }
 
         void SetMomentumMode(bool active)

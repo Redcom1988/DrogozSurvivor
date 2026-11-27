@@ -45,7 +45,7 @@ namespace DrogozSurvivor.SkillStates
         void FireRocket()
         {
             Ray aim = GetAimRay();
-            DrogozSounds.Play(DrogozSounds.RocketShoot, aim.origin);
+            DrogozSounds.PlayRocketShoot(aim.origin);
             DamageTypeCombo damageType = DamageTypeCombo.GenericPrimary;
             DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.SalvoRocket);
             ProjectileManager.instance.FireProjectile(

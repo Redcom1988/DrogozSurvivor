@@ -21,7 +21,7 @@ namespace DrogozSurvivor.SkillStates
 
             if (isAuthority)
             {
-                DrogozSounds.Play(DrogozSounds.RocketShoot, aim.origin);
+                DrogozSounds.PlayRocketShoot(aim.origin);
                 ProjectileManager.instance.FireProjectile(
                     Projectiles.RocketPrefab,
                     aim.origin,

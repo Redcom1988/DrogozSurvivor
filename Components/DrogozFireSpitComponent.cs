@@ -20,6 +20,7 @@ namespace DrogozSurvivor.Components
 
         public GameObject explosionEffect;
         public GameObject impactEffect;
+        public GameObject vanillaExplosionEffect;
         ProjectileController controller;
         ProjectileDamage damage;
         Rigidbody rigidbody;
@@ -208,14 +209,14 @@ namespace DrogozSurvivor.Components
                 return;
             detonated = true;
             liveSpits.Remove(this);
+            DrogozSounds.PlayFireSpitImpact(position);
             if (impactEffect)
             {
-                EffectData effectData = new EffectData
+                EffectManager.SpawnEffect(impactEffect, new EffectData
                 {
                     origin = position,
                     scale = 1f
-                };
-                EffectManager.SpawnEffect(impactEffect, effectData, true);
+                }, true);
             }
             if (NetworkServer.active)
                 NetworkServer.Destroy(gameObject);
@@ -229,13 +230,23 @@ namespace DrogozSurvivor.Components
             liveSpits.Remove(this);
 
             Vector3 position = transform.position;
+            DrogozSounds.PlayFireSpitExplosion(position);
             float radius = Mathf.Max(0.5f, DrogozConfig.FireSpitDetonationRadius.Value);
+            float effectScale = radius / 12f;
+            if (vanillaExplosionEffect)
+            {
+                EffectManager.SpawnEffect(vanillaExplosionEffect, new EffectData
+                {
+                    origin = position,
+                    scale = effectScale
+                }, true);
+            }
             if (explosionEffect)
             {
                 EffectData effectData = new EffectData
                 {
                     origin = position,
-                    scale = radius / 12f
+                    scale = effectScale
                 };
                 EffectManager.SpawnEffect(explosionEffect, effectData, true);
             }

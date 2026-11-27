@@ -35,12 +35,13 @@ namespace DrogozSurvivor.Components
 
         public void OnProjectileImpact(ProjectileImpactInfo impactInfo)
         {
+            if (impactInfo.collider)
+                DrogozSounds.PlayRocketImpact(impactInfo.estimatedPointOfImpact);
             if (!NetworkServer.active || !impactInfo.collider || !controller)
                 return;
             HurtBox hurtBox = impactInfo.collider.GetComponent<HurtBox>();
             if (hurtBox && hurtBox.healthComponent && hurtBox.healthComponent.gameObject != controller.owner)
                 directTarget = hurtBox.healthComponent;
-            DrogozSounds.Play(DrogozSounds.RocketImpact, impactInfo.estimatedPointOfImpact);
         }
 
         void ConfigureBlastDamage(BlastAttack attack)
@@ -74,10 +75,12 @@ namespace DrogozSurvivor.Components
 
         void HandleExplosion(BlastAttack attack, BlastAttack.Result result)
         {
-            if (handled || !NetworkServer.active || !controller || !controller.owner)
+            if (handled)
                 return;
             handled = true;
-            DrogozSounds.Play(DrogozSounds.RocketExplosion, transform.position);
+            DrogozSounds.PlayRocketExplosion(transform.position);
+            if (!NetworkServer.active || !controller || !controller.owner)
+                return;
 
             DrogozFireSpitComponent.DetonateSpitsInRadius(transform.position,
                 explosion ? explosion.blastRadius : 0f, controller.owner,
