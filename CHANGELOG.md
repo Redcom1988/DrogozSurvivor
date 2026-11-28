@@ -29,6 +29,7 @@
 - Air and ground refill multipliers now both default to 1.0.
 - Booster refill delay now defaults to 0. The config remains available.
 - Booster keeps 10% air control while active instead of conserving all momentum.
+- Booster horizontal acceleration now checks speed along the input direction. The player can steer or add force in a new direction even when total speed is above 24m/s.
 - After reaching zero fuel, Booster must recharge to 15% before it can restart.
 - Feather and Earthbound Vessel now add Booster fuel instead of extra jumps. Each converted jump adds 25 fuel.
 - Rocket Launcher, Fire Spit, Thrust, and the Salvo barrage are Agile. Normal Salvo is not.

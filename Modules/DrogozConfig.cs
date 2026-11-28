@@ -218,7 +218,7 @@ namespace DrogozSurvivor.Modules
             BoosterHorizontalAcceleration = Config.BindAndOptions("Booster", "HorizontalAcceleration", 20f,
                 "Horizontal acceleration while Booster is active. Speed is capped by MaxHorizontalSpeed.");
             BoosterMaxHorizontalSpeed = Config.BindAndOptions("Booster", "MaxHorizontalSpeed", 24f,
-                "Maximum horizontal speed Booster can add. Existing momentum above this value is kept.");
+                "Maximum speed Booster can add along one input direction. Total diagonal speed can be higher.");
             BoosterShowFuelHud = Config.BindAndOptions("Booster", "ShowFuelHud", true,
                 "Show the local player Booster fuel meter.");
         }

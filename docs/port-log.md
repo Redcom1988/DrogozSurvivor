@@ -1345,4 +1345,40 @@ Install the DLL and compare air and ground refill times.
 
 - No game was launched by the assistant.
 
+## Round 36 — Directional Booster speed cap
+
+### What I changed
+
+- Replaced total horizontal speed checks with velocity projection along the input direction.
+- Booster can add force in a new direction even when total speed is above 24m/s.
+- The 24m/s cap now applies only to speed along the current input direction.
+- Removed the global horizontal magnitude clamp.
+- Kept diagonal and redirected momentum.
+
+### Measurement
+
+The old code compared the full horizontal velocity magnitude with 24m/s. This blocked new-direction force at high total speed.
+
+The new code uses `Vector3.Dot(horizontalVelocity, moveDirection)`. Force is allowed while that directional speed is below 24m/s.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+4383df8445099744e1c5ec0c3843636fa636a33cbb9f5806da128895e2767108
+```
+
+### Conclusion
+
+The player can steer, brake, or add a new velocity direction during Booster. Only speed along the active input direction is capped.
+
+### Next step
+
+Install the DLL and test high-speed turns, opposite input, and diagonal flight.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

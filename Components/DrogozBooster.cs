@@ -124,26 +124,33 @@ namespace DrogozSurvivor.Components
 
                 Vector3 moveDirection = body.inputBank.moveVector;
                 moveDirection.y = 0f;
-                float horizontalSpeed = new Vector2(motor.velocity.x, motor.velocity.z).magnitude;
                 float maxHorizontalSpeed = Mathf.Max(body.moveSpeed,
                     DrogozConfig.BoosterMaxHorizontalSpeed.Value);
-                if (moveDirection.sqrMagnitude > 0.0001f && horizontalSpeed < maxHorizontalSpeed)
+                if (moveDirection.sqrMagnitude > 0.0001f)
                 {
                     moveDirection.Normalize();
-                    float horizontalDelta = Mathf.Min(
-                        Mathf.Max(0f, DrogozConfig.BoosterHorizontalAcceleration.Value) * deltaTime,
-                        maxHorizontalSpeed - horizontalSpeed);
-                    motor.ApplyForce(moveDirection * horizontalDelta * Mathf.Max(0.01f, motor.mass),
-                        true, false);
-                    Vector3 correctedHorizontalVelocity = motor.velocity;
-                    float correctedVerticalSpeed = correctedHorizontalVelocity.y;
-                    correctedHorizontalVelocity.y = 0f;
-                    float correctedHorizontalSpeed = correctedHorizontalVelocity.magnitude;
-                    if (horizontalSpeed <= maxHorizontalSpeed && correctedHorizontalSpeed > maxHorizontalSpeed)
+                    Vector3 horizontalVelocity = motor.velocity;
+                    horizontalVelocity.y = 0f;
+                    float directionalSpeed = Vector3.Dot(horizontalVelocity, moveDirection);
+                    if (directionalSpeed < maxHorizontalSpeed)
                     {
-                        correctedHorizontalVelocity = correctedHorizontalVelocity.normalized * maxHorizontalSpeed;
-                        correctedHorizontalVelocity.y = correctedVerticalSpeed;
-                        motor.velocity = correctedHorizontalVelocity;
+                        float horizontalDelta = Mathf.Min(
+                            Mathf.Max(0f, DrogozConfig.BoosterHorizontalAcceleration.Value) * deltaTime,
+                            maxHorizontalSpeed - directionalSpeed);
+                        motor.ApplyForce(moveDirection * horizontalDelta * Mathf.Max(0.01f, motor.mass),
+                            true, false);
+
+                        Vector3 correctedHorizontalVelocity = motor.velocity;
+                        float verticalSpeed = correctedHorizontalVelocity.y;
+                        correctedHorizontalVelocity.y = 0f;
+                        float correctedDirectionalSpeed = Vector3.Dot(correctedHorizontalVelocity, moveDirection);
+                        if (correctedDirectionalSpeed > maxHorizontalSpeed)
+                        {
+                            correctedHorizontalVelocity -= moveDirection *
+                                (correctedDirectionalSpeed - maxHorizontalSpeed);
+                            correctedHorizontalVelocity.y = verticalSpeed;
+                            motor.velocity = correctedHorizontalVelocity;
+                        }
                     }
                 }
 
