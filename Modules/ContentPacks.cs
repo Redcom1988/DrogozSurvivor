@@ -3,11 +3,14 @@ using RoR2.ContentManagement;
 using RoR2.Skills;
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using UnityEngine;
 
 namespace DrogozSurvivor.Modules {
     internal class ContentPacks : IContentPackProvider
     {
+        static readonly FieldInfo IdentifierField = typeof(ContentPack).GetField(
+            "_identifier", BindingFlags.Instance | BindingFlags.NonPublic);
         internal ContentPack contentPack = new ContentPack();
         public string identifier => DrogozSurvivorPlugin.MODUID;
 
@@ -39,7 +42,9 @@ namespace DrogozSurvivor.Modules {
 
         public System.Collections.IEnumerator LoadStaticContentAsync(LoadStaticContentAsyncArgs args)
         {
-            this.contentPack.identifier = this.identifier;
+            if (IdentifierField == null)
+                throw new InvalidOperationException("ContentPack._identifier was not found.");
+            IdentifierField.SetValue(this.contentPack, this.identifier);
 
             contentPack.bodyPrefabs.Add(bodyPrefabs.ToArray());
             contentPack.masterPrefabs.Add(masterPrefabs.ToArray());
