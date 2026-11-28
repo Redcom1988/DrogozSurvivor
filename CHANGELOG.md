@@ -25,7 +25,9 @@
 - Salvo now uses SkillTransformationController overrides like the EnforcerAlts pattern.
 - Combustible Burn and knockback now apply only to Fire Spit detonations.
 - Increased Fire Spit detonation force and Combustible upward knockback.
-- Kept CharacterModel rendering enabled and guarded vanilla affix updates when a body or inventory is missing.
+- Kept CharacterModel rendering enabled and moved the display prefab into the asset bundle so it does not run startup updates.
+- Held vanilla Rocket Launcher recharge until the six-round magazine is empty.
+- Removed the old custom reload-state path.
 
 ## 0.1.11
 

@@ -47,6 +47,7 @@ public static class DrogozAssetBuilder
     const string ReignOfTerrorIconPath = AssetsFolder + "/Textures/talent_reign_of_terror.png";
     const string PortraitTexturePath = AssetsFolder + "/Textures/drogoz_portrait.png";
     const string ModelPrefabPath = AssetsFolder + "/mdlDrogoz.prefab";
+    const string DisplayPrefabPath = AssetsFolder + "/DrogozDisplay.prefab";
     const string WeaponPrefabPath = AssetsFolder + "/mdlDrogozWeapon.prefab";
     const string BundleOutput = "AssetBundles";
     const string BundleName = "drogozassetbundle";
@@ -146,6 +147,7 @@ public static class DrogozAssetBuilder
         AnimatorController controller = CreateController(clips);
         GameObject weaponPrefab = CreateWeaponPrefab(weaponMaterial);
         GameObject modelPrefab = CreateModelPrefab(controller, bodyMaterial, headMaterial, weaponMaterial, weaponPrefab);
+        CreateDisplayPrefab(modelPrefab);
         GameObject fireSpitPrefab = CreateFireSpitPrefab(fireSpitMaterial);
         GameObject explosionPrefab = CreateFireSpitExplosionPrefab(explosionMaterial, explosionFlashMaterial);
         GameObject impactPrefab = CreateFireSpitImpactPrefab();
@@ -154,6 +156,7 @@ public static class DrogozAssetBuilder
         SetBundleName(FbxPath, BundleName);
         SetBundleName(WeaponFbxPath, BundleName);
         SetBundleName(ModelPrefabPath, BundleName);
+        SetBundleName(DisplayPrefabPath, BundleName);
         SetBundleName(WeaponPrefabPath, BundleName);
         SetBundleName(ControllerPath, BundleName);
         SetBundleName(MaterialPath, "");
@@ -790,6 +793,18 @@ public static class DrogozAssetBuilder
 
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(instance, ModelPrefabPath);
         UnityEngine.Object.DestroyImmediate(instance);
+        return prefab;
+    }
+
+    static GameObject CreateDisplayPrefab(GameObject modelPrefab)
+    {
+        // Keep the display as a bundle asset, not an active runtime GameObject.
+        // This matches vanilla/RocketSurvivor and prevents CharacterModel startup updates.
+        GameObject root = new GameObject("DrogozDisplay");
+        GameObject model = UnityEngine.Object.Instantiate(modelPrefab, root.transform, false);
+        model.name = "DrogozDisplayModel";
+        GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, DisplayPrefabPath);
+        UnityEngine.Object.DestroyImmediate(root);
         return prefab;
     }
 

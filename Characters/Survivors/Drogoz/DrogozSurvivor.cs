@@ -105,8 +105,6 @@ namespace DrogozSurvivor.Survivors.Drogoz
         {
             Modules.Content.AddEntityState(typeof(DrogozMainState));
             Modules.Content.AddEntityState(typeof(RocketLauncher));
-            Modules.Content.AddEntityState(typeof(EnterReload));
-            Modules.Content.AddEntityState(typeof(Reload));
             Modules.Content.AddEntityState(typeof(FireSpit));
             Modules.Content.AddEntityState(typeof(Thrust));
             Modules.Content.AddEntityState(typeof(Salvo));
@@ -344,6 +342,9 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Skills.AddSkillsToFamily(talent.skillFamily,
                 CombustibleDef, FusilladeDef, WyrmJetsDef, ReignOfTerrorDef);
 
+            if (!bodyPrefab.GetComponent<Components.DrogozMagazineRechargeComponent>())
+                bodyPrefab.AddComponent<Components.DrogozMagazineRechargeComponent>();
+
             bodyPrefab.GetComponent<SkillLocator>().passiveSkill = new SkillLocator.PassiveSkill
             {
                 enabled = true,
@@ -399,24 +400,50 @@ namespace DrogozSurvivor.Survivors.Drogoz
 
         void SetupSkillTransformation()
         {
-            SkillTransformationController controller = bodyPrefab.GetComponent<SkillTransformationController>();
-            if (!controller)
+            SkillTransformationController controller;
+            if (!SkillTransformationController.TryFindByCustomName(bodyPrefab, "Salvo", out controller) || !controller)
                 controller = bodyPrefab.AddComponent<SkillTransformationController>();
             controller.customName = "Salvo";
             controller.skillLocator = bodyPrefab.GetComponent<SkillLocator>();
-            controller.transformationSkillDefs = new List<SkillTransformationController.SkillDefRelationship>
+            if (controller.transformationSkillDefs == null)
+                controller.transformationSkillDefs = new List<SkillTransformationController.SkillDefRelationship>();
+
+            // Match EnforcerAlts: keep existing relationships and add or update ours.
+            foreach (SkillTransformationController.SkillDefRelationship relationship in controller.transformationSkillDefs)
             {
-                new SkillTransformationController.SkillDefRelationship
-                {
-                    skillDef = RocketLauncherDef,
-                    overrideSkillDef = SalvoBarrageDef,
-                    priority = GenericSkill.SkillOverridePriority.Upgrade
-                }
-            };
+                if (relationship.skillDef != RocketLauncherDef)
+                    continue;
+                relationship.overrideSkillDef = SalvoBarrageDef;
+                relationship.priority = GenericSkill.SkillOverridePriority.Upgrade;
+                return;
+            }
+
+            controller.transformationSkillDefs.Add(new SkillTransformationController.SkillDefRelationship
+            {
+                skillDef = RocketLauncherDef,
+                overrideSkillDef = SalvoBarrageDef,
+                priority = GenericSkill.SkillOverridePriority.Upgrade
+            });
         }
 
         void CreateDisplay()
         {
+            GameObject bundledDisplay = assetBundle ? assetBundle.LoadAsset<GameObject>(DisplayName) : null;
+            if (bundledDisplay)
+            {
+                // Load a real prefab asset. Do not create an active display GameObject at startup.
+                displayPrefab = bundledDisplay;
+                Transform modelTransform = displayPrefab.transform.Find("DrogozDisplayModel");
+                displayModelRoot = modelTransform ? modelTransform.gameObject : null;
+                CharacterSelectSurvivorPreviewDisplayController displayPreview =
+                    displayPrefab.GetComponent<CharacterSelectSurvivorPreviewDisplayController>();
+                if (!displayPreview)
+                    displayPreview = displayPrefab.AddComponent<CharacterSelectSurvivorPreviewDisplayController>();
+                displayPreview.bodyPrefab = bodyPrefab;
+                SetupDisplayModel();
+                return;
+            }
+
             if (modelPrefab)
             {
                 displayPrefab = new GameObject(DisplayName);
@@ -426,6 +453,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                     displayPrefab.AddComponent<CharacterSelectSurvivorPreviewDisplayController>();
                 displayPreview.bodyPrefab = bodyPrefab;
                 SetupDisplayModel();
+                displayPrefab.SetActive(false);
                 return;
             }
 

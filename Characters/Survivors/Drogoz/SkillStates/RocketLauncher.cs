@@ -43,11 +43,7 @@ namespace DrogozSurvivor.SkillStates
             if (!isAuthority || fixedAge < duration)
                 return;
 
-            GenericSkill primary = skillLocator ? skillLocator.primary : null;
-            if (primary && primary.stock <= 0)
-                outer.SetNextState(new EnterReload());
-            else
-                outer.SetNextStateToMain();
+            outer.SetNextStateToMain();
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

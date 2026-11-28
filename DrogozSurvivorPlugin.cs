@@ -45,7 +45,6 @@ namespace DrogozSurvivor
             Modules.DrogozDamageTypes.Init();
             Modules.DrogozMark.Init();
             Modules.DrogozTalents.Init();
-            Modules.DrogozHooks.Init();
             R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.SyncThrustRefund>();
             Modules.Projectiles.Init();
 
