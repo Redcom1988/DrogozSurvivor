@@ -162,10 +162,12 @@ namespace DrogozSurvivor.Components
             }
 
             float refillDelay = Mathf.Max(0f, DrogozConfig.BoosterFuelRefillDelay.Value);
-            if (!IsBoosting && grounded && Time.time - lastFuelUseTime >= refillDelay)
+            if (!IsBoosting && Time.time - lastFuelUseTime >= refillDelay)
             {
-                float refillRate = Mathf.Max(0f, DrogozConfig.BoosterFuelRefillRate.Value) *
-                    Mathf.Max(0f, DrogozConfig.BoosterGroundRefillMultiplier.Value);
+                float multiplier = grounded ?
+                    Mathf.Max(0f, DrogozConfig.BoosterGroundRefillMultiplier.Value) :
+                    Mathf.Max(0f, DrogozConfig.BoosterAirRefillMultiplier.Value);
+                float refillRate = Mathf.Max(0f, DrogozConfig.BoosterFuelRefillRate.Value) * multiplier;
                 Fuel = Mathf.Min(FuelCapacity, Fuel + refillRate * deltaTime);
             }
 
@@ -208,7 +210,8 @@ namespace DrogozSurvivor.Components
             if (active && !momentumMode)
             {
                 originalAirControl = motor.airControl;
-                motor.airControl = 0f;
+                motor.airControl = originalAirControl *
+                    Mathf.Clamp01(DrogozConfig.BoosterAirControlMultiplier.Value);
                 momentumMode = true;
             }
             else if (!active && momentumMode)

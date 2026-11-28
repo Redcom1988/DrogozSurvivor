@@ -69,8 +69,10 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> BoosterFuelDrainRate;
         internal static ConfigEntry<float> BoosterFuelRefillDelay;
         internal static ConfigEntry<float> BoosterFuelRefillRate;
+        internal static ConfigEntry<float> BoosterAirControlMultiplier;
         internal static ConfigEntry<float> BoosterReactivationPercent;
         internal static ConfigEntry<float> BoosterGroundRefillMultiplier;
+        internal static ConfigEntry<float> BoosterAirRefillMultiplier;
         internal static ConfigEntry<float> BoosterLiftAcceleration;
         internal static ConfigEntry<float> BoosterMaxLiftSpeed;
         internal static ConfigEntry<float> BoosterHorizontalAcceleration;
@@ -197,12 +199,16 @@ namespace DrogozSurvivor.Modules
                 "Maximum Booster fuel.");
             BoosterFuelDrainRate = Config.BindAndOptions("Booster", "FuelDrainRate", 31.25f,
                 "Fuel used per second while flying. 100 fuel lasts 3.2 seconds.");
-            BoosterFuelRefillDelay = Config.BindAndOptions("Booster", "FuelRefillDelay", 0.75f,
-                "Seconds after the last fuel use before fuel refills.");
+            BoosterFuelRefillDelay = Config.BindAndOptions("Booster", "FuelRefillDelay", 0f,
+                "Seconds after the last fuel use before fuel refills. Default 0 starts refill immediately on the ground.");
             BoosterFuelRefillRate = Config.BindAndOptions("Booster", "FuelRefillRate", 34.2f,
                 "Base fuel restored per second after the refill delay. With the 1.5 ground multiplier, max fuel takes 2.7 seconds including delay.");
-            BoosterGroundRefillMultiplier = Config.BindAndOptions("Booster", "GroundRefillMultiplier", 1.5f,
+            BoosterAirControlMultiplier = Config.BindAndOptions("Booster", "AirControlMultiplier", 0.1f,
+                "Fraction of normal air control kept while Booster is active. 0.1 gives a small momentum loss.");
+            BoosterGroundRefillMultiplier = Config.BindAndOptions("Booster", "GroundRefillMultiplier", 1f,
                 "Fuel refill speed multiplier while grounded.");
+            BoosterAirRefillMultiplier = Config.BindAndOptions("Booster", "AirRefillMultiplier", 1f,
+                "Fuel refill speed multiplier while in the air.");
             BoosterReactivationPercent = Config.BindAndOptions("Booster", "ReactivationPercent", 0.15f,
                 "Fuel percentage required to restart Booster after the tank reaches zero. 0.15 is 15%.");
             BoosterLiftAcceleration = Config.BindAndOptions("Booster", "LiftAcceleration", 58.5f,

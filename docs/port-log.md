@@ -1255,4 +1255,94 @@ Install the DLL and measure flight and ground recharge in game.
 
 - No game was launched by the assistant.
 
+## Round 34 — Small momentum loss and zero refill delay
+
+### What I changed
+
+- Added `Booster.AirControlMultiplier` with a default of 0.1.
+- Booster now keeps 10% of normal motor air control while active.
+- Booster still applies its own input-based horizontal acceleration.
+- Changed `Booster.FuelRefillDelay` default to 0.
+- Kept the refill delay config.
+- Updated the installed modtest config to use zero delay.
+
+### Measurement
+
+Booster still uses `inputBank.moveVector` to apply horizontal force at 20m/s², capped at 24m/s. The air-control multiplier only changes the motor's generic air steering.
+
+Base flight time stays:
+
+```text
+100 / 31.25 = 3.20 seconds
+```
+
+Base ground recharge time is now:
+
+```text
+100 / (34.2 x 1.5) = 1.95 seconds
+```
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+999c905a7c7b79cc62d0ddf6b8ddb57b50170c58894f37d470e0ad32f8b808c9
+```
+
+### Conclusion
+
+Booster keeps directional thrust, loses a small amount of extra momentum, and refills immediately on the ground. The delay remains configurable.
+
+### Next step
+
+Install the DLL and test steering, momentum loss, and immediate ground refill.
+
+### Doubts
+
+- No game was launched by the assistant.
+
+## Round 35 — Equal air and ground refill defaults
+
+### What I changed
+
+- Restored the air refill multiplier config.
+- Set both air and ground refill multipliers to 1.0 by default.
+- Kept the refill delay at 0 by default.
+- Updated the installed modtest config to use 1.0 for both multipliers.
+
+### Measurement
+
+Base flight time stays:
+
+```text
+100 / 31.25 = 3.20 seconds
+```
+
+Base refill time is now the same in air and on the ground:
+
+```text
+100 / (34.2 x 1.0) = 2.92 seconds
+```
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+17dc98b63221cb9d70bdb3ff1dfb0118d13b5835626011f9116168457e12ea65
+```
+
+### Conclusion
+
+Booster refills at the same default rate in the air and on the ground. Both multipliers remain configurable.
+
+### Next step
+
+Install the DLL and compare air and ground refill times.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 
