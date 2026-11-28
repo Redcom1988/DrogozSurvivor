@@ -120,6 +120,17 @@ Example:
 | --- | --- |
 | VolumeScale | 0.75 (25% quieter) |
 
+### ProcCoefficients
+
+| Setting | Default |
+| --- | --- |
+| RocketDirect | 1.0 |
+| RocketSplash | 0.5 |
+| SalvoDirect | 0.4 |
+| SalvoSplash | 0.4 |
+| FireSpitDirect | 1.0 |
+| FireSpitDetonation | 0.5 |
+
 ### Rocket Launcher
 
 | Setting | Default |
@@ -160,7 +171,7 @@ The body scale is fixed at `2.0`.
 | ReactivationPercent | 0.15 (15%) |
 | LiftAcceleration | 40m/s² |
 | MaxLiftSpeed | 7m/s |
-| HorizontalAcceleration | 17m/s² |
+| HorizontalAcceleration | 11.9m/s² |
 | MaxHorizontalSpeed | 24m/s |
 | ShowFuelHud | true |
 

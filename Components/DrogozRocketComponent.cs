@@ -14,6 +14,7 @@ namespace DrogozSurvivor.Components
         public float selfKnockbackRadius;
         public bool allowSelfDamage;
         public float selfDamageMultiplier = 0.25f;
+        public bool salvo;
 
         ProjectileImpactExplosion explosion;
         ProjectileController controller;
@@ -89,7 +90,11 @@ namespace DrogozSurvivor.Components
 
         void MarkBlastHit(ref BlastAttack.BlastAttackDamageInfo blastInfo, BlastAttack.HitPoint hitPoint)
         {
-            if (directTarget && blastInfo.hitHealthComponent == directTarget)
+            bool directHit = directTarget && blastInfo.hitHealthComponent == directTarget;
+            blastInfo.procCoefficient = Mathf.Clamp01(directHit ?
+                (salvo ? DrogozConfig.SalvoDirectProc.Value : DrogozConfig.RocketDirectProc.Value) :
+                (salvo ? DrogozConfig.SalvoSplashProc.Value : DrogozConfig.RocketSplashProc.Value));
+            if (directHit)
             {
                 DamageAPI.RemoveModdedDamageType(ref blastInfo.damageType,
                     Modules.DrogozDamageTypes.RocketSplash);

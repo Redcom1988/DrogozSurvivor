@@ -82,7 +82,10 @@ namespace DrogozSurvivor.Modules
             salvoExplosion.falloffModel = BlastAttack.FalloffModel.QuarterLinear;
             DrogozRocketComponent salvoRocket = SalvoRocketPrefab.GetComponent<DrogozRocketComponent>();
             if (salvoRocket)
+            {
                 salvoRocket.selfKnockbackRadius = salvoExplosion.blastRadius;
+                salvoRocket.salvo = true;
+            }
             Content.AddProjectilePrefab(SalvoRocketPrefab);
             Log.Message("Created the Drogoz Salvo rocket projectile.");
 

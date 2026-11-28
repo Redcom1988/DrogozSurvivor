@@ -10,6 +10,13 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<bool> AllowTwoTalents;
         internal static ConfigEntry<float> AudioVolumeScale;
 
+        internal static ConfigEntry<float> RocketDirectProc;
+        internal static ConfigEntry<float> RocketSplashProc;
+        internal static ConfigEntry<float> SalvoDirectProc;
+        internal static ConfigEntry<float> SalvoSplashProc;
+        internal static ConfigEntry<float> FireSpitDirectProc;
+        internal static ConfigEntry<float> FireSpitDetonationProc;
+
         internal static ConfigEntry<float> RocketDamage;
         internal static ConfigEntry<float> RocketRadius;
         internal static ConfigEntry<float> RocketSpeed;
@@ -100,6 +107,18 @@ namespace DrogozSurvivor.Modules
                 "Allow two talent rows so one talent from each pair can be active. Restart required.", true);
             AudioVolumeScale = Config.BindAndOptions("Audio", "VolumeScale", 0.75f,
                 "Multiplier for all Drogoz custom audio. 0.75 is 25% quieter.");
+            RocketDirectProc = Config.BindAndOptions("ProcCoefficients", "RocketDirect", 1f,
+                "Proc coefficient for a direct Rocket Launcher hit.");
+            RocketSplashProc = Config.BindAndOptions("ProcCoefficients", "RocketSplash", 0.5f,
+                "Proc coefficient for Rocket Launcher splash hits.");
+            SalvoDirectProc = Config.BindAndOptions("ProcCoefficients", "SalvoDirect", 0.4f,
+                "Proc coefficient for direct Salvo rocket hits.");
+            SalvoSplashProc = Config.BindAndOptions("ProcCoefficients", "SalvoSplash", 0.4f,
+                "Proc coefficient for Salvo rocket splash hits.");
+            FireSpitDirectProc = Config.BindAndOptions("ProcCoefficients", "FireSpitDirect", 1f,
+                "Proc coefficient for a direct Fire Spit hit.");
+            FireSpitDetonationProc = Config.BindAndOptions("ProcCoefficients", "FireSpitDetonation", 0.5f,
+                "Proc coefficient for Fire Spit detonation splash.");
             RocketDamage = Config.BindAndOptions("RocketLauncher", "Damage", 4.8f,
                 "Rocket damage coefficient. 4.8 is 480%.");
             RocketRadius = Config.BindAndOptions("RocketLauncher", "Radius", 8f,
@@ -240,7 +259,7 @@ namespace DrogozSurvivor.Modules
                 "Upward acceleration in meters per second squared.");
             BoosterMaxLiftSpeed = Config.BindAndOptions("Booster", "MaxLiftSpeed", 7f,
                 "Maximum upward speed added by Booster.");
-            BoosterHorizontalAcceleration = Config.BindAndOptions("Booster", "HorizontalAcceleration", 17f,
+            BoosterHorizontalAcceleration = Config.BindAndOptions("Booster", "HorizontalAcceleration", 11.9f,
                 "Horizontal acceleration while Booster is active. Speed is capped by MaxHorizontalSpeed.");
             BoosterSteeringSpeed = Config.BindAndOptions("Booster", "SteeringSpeed", 120f,
                 "Degrees per second Booster can turn horizontal velocity while at or above MaxHorizontalSpeed. Steering does not add speed.");

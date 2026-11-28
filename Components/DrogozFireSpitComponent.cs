@@ -104,7 +104,8 @@ namespace DrogozSurvivor.Components
                         inflictor = gameObject,
                         isCrit = damage.crit,
                         procChainMask = controller.procChainMask,
-                        procCoefficient = controller.procCoefficient,
+                        procCoefficient = Mathf.Clamp01(controller.procCoefficient *
+                            DrogozConfig.FireSpitDirectProc.Value),
                         teamIndex = controller.teamFilter.teamIndex,
                         attackOriginPreference = AttackOriginPreference.Attacker,
                         attackerFiltering = AttackerFiltering.CustomFilter,
@@ -270,7 +271,8 @@ namespace DrogozSurvivor.Components
                     inflictor = gameObject,
                     teamIndex = controller.teamFilter.teamIndex,
                     crit = damage.crit,
-                    procCoefficient = controller.procCoefficient,
+                    procCoefficient = Mathf.Clamp01(controller.procCoefficient *
+                        DrogozConfig.FireSpitDetonationProc.Value),
                     procChainMask = controller.procChainMask,
                     damageColorIndex = damage.damageColorIndex,
                     damageType = damage.damageType,

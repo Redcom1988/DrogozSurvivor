@@ -156,7 +156,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 damage = 12f,
                 attackSpeed = 1f,
                 crit = 1f,
-                moveSpeed = 7f,
+                moveSpeed = 3.5f,
                 acceleration = 80f,
                 jumpPower = 15f,
                 jumpCount = 1
@@ -734,6 +734,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
         void SetupDisplayModel()
         {
             GameObject modelRoot = displayModelRoot ? displayModelRoot : displayPrefab;
+            modelRoot.transform.localScale *= 1.2f;
             CharacterModel characterModel = modelRoot.GetComponentInChildren<CharacterModel>();
             if (!characterModel)
                 characterModel = modelRoot.AddComponent<CharacterModel>();
