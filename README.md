@@ -137,6 +137,9 @@ The body scale is fixed at `2.0`.
 | FuelRefillRate | 34.2/s |
 | GroundRefillMultiplier | 1.0 |
 | AirRefillMultiplier | 1.0 |
+| OverspeedDrag | 0.5m/s² |
+| OverspeedDragMax | 12m/s² |
+| OverspeedDragFullSpeed | 48m/s |
 | AirControlMultiplier | 0.1 |
 | ReactivationPercent | 0.15 (15%) |
 | LiftAcceleration | 58.5m/s² |

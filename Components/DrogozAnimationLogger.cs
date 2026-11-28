@@ -1,3 +1,4 @@
+using DrogozSurvivor.Modules;
 using System.Collections.Generic;
 using RoR2;
 using UnityEngine;
@@ -47,7 +48,7 @@ namespace DrogozSurvivor.Components
 
         void LateUpdate()
         {
-            if (!animator || !animator.enabled || lastStates == null)
+            if (!animator || !animator.enabled || lastStates == null || !DrogozConfig.DebugLogging.Value)
                 return;
             if (!input && body)
                 input = body.inputBank;

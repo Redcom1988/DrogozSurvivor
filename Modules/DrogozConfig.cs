@@ -4,6 +4,7 @@ namespace DrogozSurvivor.Modules
 {
     internal static class DrogozConfig
     {
+        internal static ConfigEntry<bool> DebugLogging;
         internal static ConfigEntry<float> AudioVolumeScale;
 
         internal static ConfigEntry<float> RocketDamage;
@@ -69,6 +70,9 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> BoosterFuelDrainRate;
         internal static ConfigEntry<float> BoosterFuelRefillDelay;
         internal static ConfigEntry<float> BoosterFuelRefillRate;
+        internal static ConfigEntry<float> BoosterOverspeedDrag;
+        internal static ConfigEntry<float> BoosterOverspeedDragMax;
+        internal static ConfigEntry<float> BoosterOverspeedDragFullSpeed;
         internal static ConfigEntry<float> BoosterAirControlMultiplier;
         internal static ConfigEntry<float> BoosterReactivationPercent;
         internal static ConfigEntry<float> BoosterGroundRefillMultiplier;
@@ -81,6 +85,8 @@ namespace DrogozSurvivor.Modules
 
         internal static void Init()
         {
+            DebugLogging = Config.BindAndOptions("General", "DebugLogging", false,
+                "Enable Drogoz animation debug logs.");
             AudioVolumeScale = Config.BindAndOptions("Audio", "VolumeScale", 0.75f,
                 "Multiplier for all Drogoz custom audio. 0.75 is 25% quieter.");
             RocketDamage = Config.BindAndOptions("RocketLauncher", "Damage", 4.8f,
@@ -203,6 +209,12 @@ namespace DrogozSurvivor.Modules
                 "Seconds after the last fuel use before fuel refills. Default 0 starts refill immediately on the ground.");
             BoosterFuelRefillRate = Config.BindAndOptions("Booster", "FuelRefillRate", 34.2f,
                 "Base fuel restored per second after the refill delay. With the 1.5 ground multiplier, max fuel takes 2.7 seconds including delay.");
+            BoosterOverspeedDrag = Config.BindAndOptions("Booster", "OverspeedDrag", 0.5f,
+                "Minimum speed reduction per second just above MaxHorizontalSpeed.");
+            BoosterOverspeedDragMax = Config.BindAndOptions("Booster", "OverspeedDragMax", 12f,
+                "Maximum speed reduction per second at OverspeedDragFullSpeed.");
+            BoosterOverspeedDragFullSpeed = Config.BindAndOptions("Booster", "OverspeedDragFullSpeed", 48f,
+                "Total horizontal speed where overspeed drag reaches its maximum.");
             BoosterAirControlMultiplier = Config.BindAndOptions("Booster", "AirControlMultiplier", 0.1f,
                 "Fraction of normal air control kept while Booster is active. 0.1 gives a small momentum loss.");
             BoosterGroundRefillMultiplier = Config.BindAndOptions("Booster", "GroundRefillMultiplier", 1f,

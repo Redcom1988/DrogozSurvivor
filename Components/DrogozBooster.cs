@@ -154,6 +154,23 @@ namespace DrogozSurvivor.Components
                     }
                 }
 
+                Vector3 overspeedVelocity = motor.velocity;
+                overspeedVelocity.y = 0f;
+                float horizontalSpeed = overspeedVelocity.magnitude;
+                if (horizontalSpeed > maxHorizontalSpeed)
+                {
+                    float fullDragSpeed = Mathf.Max(maxHorizontalSpeed + 0.01f,
+                        DrogozConfig.BoosterOverspeedDragFullSpeed.Value);
+                    float overspeedRatio = Mathf.Clamp01((horizontalSpeed - maxHorizontalSpeed) /
+                        (fullDragSpeed - maxHorizontalSpeed));
+                    float minDrag = Mathf.Max(0f, DrogozConfig.BoosterOverspeedDrag.Value);
+                    float maxDrag = Mathf.Max(minDrag, DrogozConfig.BoosterOverspeedDragMax.Value);
+                    float drag = Mathf.Lerp(minDrag, maxDrag, overspeedRatio * overspeedRatio) * deltaTime;
+                    float reducedSpeed = Mathf.MoveTowards(horizontalSpeed, maxHorizontalSpeed, drag);
+                    overspeedVelocity = overspeedVelocity.normalized * reducedSpeed;
+                    motor.velocity = new Vector3(overspeedVelocity.x, motor.velocity.y, overspeedVelocity.z);
+                }
+
                 if (Fuel <= 0.001f)
                 {
                     Fuel = 0f;

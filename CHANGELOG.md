@@ -19,7 +19,7 @@
 - Added an animation state logger for movement, look direction, Booster, and layer timers.
 - Added an explicit Shoot-to-empty reset when the rocket shot ends.
 - Fixed Fire Spit damage type access and added an explicit Fire Spit animation reset.
-- Animation logs now show state names, active Base clip names and weights, and attack timers without repeated idle logs.
+- Animation logs now show state names, active Base clip names and weights, and attack timers. The logger is controlled by `General -> DebugLogging`.
 - Added a silent Body compatibility layer for the game's main-state animation calls.
 - Override layers now drop to zero weight in BufferEmpty so attack poses cannot freeze.
 - Drogoz now faces the camera direction every frame. Side and back input drives the directional locomotion clips. The Aim layer controls vertical pitch with a 6 degree dead zone and a 70 degree full-blend range.
@@ -30,6 +30,7 @@
 - Booster refill delay now defaults to 0. The config remains available.
 - Normal mid-air movement now conserves momentum. Booster keeps 10% air control while active for a slight momentum loss. Ground movement restores normal air control.
 - Booster horizontal acceleration now checks speed along the input direction. The player can steer or add force in a new direction even when total speed is above 24m/s.
+- Booster now applies a gentle overspeed drag while active. It starts at 0.5m/s² near the cap and rises smoothly to 12m/s² at 48m/s.
 - After reaching zero fuel, Booster must recharge to 15% before it can restart.
 - Feather and Earthbound Vessel now add Booster fuel instead of extra jumps. Each converted jump adds 25 fuel.
 - Rocket Launcher, Fire Spit, Thrust, and the Salvo barrage are Agile. Normal Salvo is not.
@@ -46,6 +47,7 @@
 - Fire Spit now fires from the head bone and aims from that origin to the crosshair target.
 - Rocket Launcher waits 0.12s and Fire Spit waits 0.15s before reading the settled pose. Salvo delays its first rocket by 0.12s.
 - The Gesture mask lets the Aim layer control the spine and launcher during shots.
+- Shoot, reload, and Salvo now use upper-body masks. The Base walk or booster legs keep playing underneath.
 - Thrust now blends into booster flight over 0.18s. Fire Spit uses its measured 0.10s exit blend.
 - Close-range rocket and Fire Spit impact audio now has a hard Wwise volume cap and a stronger near-character fade.
 - Removed the body scale config. The scale is fixed at 2.0.

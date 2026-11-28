@@ -14,6 +14,7 @@ public static class DrogozAssetBuilder
     const string ControllerPath = AssetsFolder + "/animDrogoz.controller";
     const string UpperBodyMaskPath = AssetsFolder + "/DrogozUpperBody.mask";
     const string GestureMaskPath = AssetsFolder + "/DrogozGesture.mask";
+    const string UpperBodyActionMaskPath = AssetsFolder + "/DrogozUpperBodyAction.mask";
     const string MaterialPath = AssetsFolder + "/matDrogozPlaceholder.mat";
     const string BodyMaterialPath = AssetsFolder + "/matDrogozBody.mat";
     const string HeadMaterialPath = AssetsFolder + "/matDrogozHead.mat";
@@ -154,6 +155,7 @@ public static class DrogozAssetBuilder
         SetBundleName(ControllerPath, BundleName);
         SetBundleName(UpperBodyMaskPath, BundleName);
         SetBundleName(GestureMaskPath, BundleName);
+        SetBundleName(UpperBodyActionMaskPath, BundleName);
         SetBundleName(MaterialPath, "");
         SetBundleName(BodyMaterialPath, BundleName);
         SetBundleName(HeadMaterialPath, BundleName);
@@ -632,7 +634,7 @@ public static class DrogozAssetBuilder
             new ClipState("Death", "death"),
             new ClipState("Intro", "intro"),
             new ClipState("Stunned", "stunned")
-        }, clips);
+        }, clips, CreateUpperBodyActionMask());
 
         AddOverrideLayer(controller, "Gesture, Override", new[]
         {
@@ -849,8 +851,57 @@ public static class DrogozAssetBuilder
         return mask;
     }
 
+    static AvatarMask CreateUpperBodyActionMask()
+    {
+        if (AssetDatabase.LoadAssetAtPath<AvatarMask>(UpperBodyActionMaskPath) != null)
+            AssetDatabase.DeleteAsset(UpperBodyActionMaskPath);
+        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(FbxPath);
+        if (source == null)
+            throw new InvalidOperationException("Could not load Drogoz FBX for the upper-body action mask.");
+        Transform[] bones = source.GetComponentsInChildren<Transform>(true);
+
+        AvatarMask mask = new AvatarMask();
+        mask.name = "DrogozUpperBodyAction";
+        AssetDatabase.CreateAsset(mask, UpperBodyActionMaskPath);
+
+        SerializedObject serializedMask = new SerializedObject(mask);
+        SerializedProperty elements = serializedMask.FindProperty("m_Elements");
+        if (elements == null)
+            throw new InvalidOperationException("Could not open the Drogoz upper-body action mask data.");
+        elements.arraySize = bones.Length;
+        for (int i = 0; i < bones.Length; i++)
+        {
+            SerializedProperty entry = elements.GetArrayElementAtIndex(i);
+            entry.FindPropertyRelative("m_Path").stringValue = GetTransformPath(bones[i], source.transform);
+            entry.FindPropertyRelative("m_Weight").floatValue = IsUpperBodyActionBone(bones[i]) ? 1f : 0f;
+        }
+        serializedMask.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(mask);
+        AssetDatabase.SaveAssets();
+        Debug.Log("DROGOZ_UPPER_BODY_ACTION_BONES " + bones.Length);
+        return mask;
+    }
+
+    static bool IsUpperBodyActionBone(Transform bone)
+    {
+        string name = bone.name.ToLowerInvariant();
+        if (name == "root" || name == "pelvis" || name == "pelvisweighted")
+            return false;
+        for (Transform current = bone; current != null; current = current.parent)
+        {
+            name = current.name.ToLowerInvariant();
+            if (name == "spine")
+                return true;
+            if (name == "pelvisweighted" || name == "pelvis")
+                return false;
+        }
+        return false;
+    }
+
     static bool IsGestureBone(Transform bone)
     {
+        if (!IsUpperBodyActionBone(bone))
+            return false;
         string name = bone.name.ToLowerInvariant();
         if (name == "spine" || name == "spine1" || name == "spine2" ||
             name == "neck" || name == "neck1" || name == "head" ||

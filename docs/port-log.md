@@ -1519,4 +1519,155 @@ Install the DLL and test running, aerial, reload-to-fire, wall, and head-origin 
 
 - No game was launched by the assistant.
 
+## Round 41 — Upper-body action masks
+
+### What I changed
+
+- Added `DrogozUpperBodyAction.mask`.
+- Applied it to the FullBody override layer used by Thrust, SalvoArm, SalvoFull, and reload.
+- Changed the Gesture mask to exclude the pelvis and legs.
+- Shoot, Fire Spit, Salvo, and melee now leave the Base legs free to walk or fly.
+
+### Measurement
+
+The action mask includes the spine branch, arms, hands, head, wings, and launcher. It excludes the root, pelvis, legs, tail, and pouch branch.
+
+Unity rebuilt 78 clips and four renderers. Both masks contain 260 bone entries.
+
+The live Base-clip log contains `booster_run_bl` 41 times. `booster_run_b` has no sample.
+
+The C# build has zero warnings and zero errors.
+
+### Conclusion
+
+Weapon and reload actions no longer replace the walk or booster leg animation. Back-left booster flight is confirmed active. Pure back booster flight was not observed.
+
+### Next step
+
+Install the DLL and bundle, then test walking while shooting, reloading, and arming Salvo.
+
+### Doubts
+
+- No game was launched by the assistant.
+
+## Round 42 — Booster overspeed drag and configurable logger
+
+### What I changed
+
+- Added `Booster.OverspeedDrag` with a default of 10m/s².
+- Active Booster now gently reduces total horizontal speed toward 24m/s.
+- Directional acceleration remains available below the cap.
+- Added `General.DebugLogging`, default false, matching EnforcerAlts.
+- The animation logger now checks this config before writing logs.
+- Enabled the logger in the installed modtest config.
+
+### Measurement
+
+The live log showed Booster speeds up to about 48m/s after directional flight. The old cap blocked new acceleration but did not reduce existing speed.
+
+The new drag reduces overspeed by up to 10m/s each second while Booster is active. Setting it to zero restores pure momentum conservation.
+
+The C# build has zero warnings and zero errors.
+
+Installed SHA-256 values:
+
+```text
+DLL    fb20040754f36ecbdb46649ba8feaf19d45bec94b5b5074372183739cc69ea4c
+Bundle 969f5b56124f9f5e5affbd5325849affcd6307ea43097e26d56264132ef131ac
+Bank   397a830c7d6bd35b84eeeddf963310cf82c51090ab701828e6612b13b3b54df2
+```
+
+### Conclusion
+
+Holding Booster now settles high speed toward 24m/s instead of preserving all excess speed. Animation logging can be turned on or off without a code change.
+
+### Next step
+
+Install the DLL and bundle, then test Thrust into held Booster and toggle DebugLogging.
+
+### Doubts
+
+- No game was launched by the assistant.
+
+## Round 43 — Speed-scaled Booster drag
+
+### What I changed
+
+- Changed `Booster.OverspeedDrag` to a gentle 1.5m/s² minimum.
+- Added `Booster.OverspeedDragMax` with a 12m/s² maximum.
+- Drag now scales with the squared overspeed ratio.
+- Near 24m/s, drag stays close to the minimum.
+- Near 48m/s and above, drag approaches the maximum.
+
+### Measurement
+
+For a 24m/s cap:
+
+```text
+25m/s -> about 1.52m/s²
+30m/s -> about 1.88m/s²
+36m/s -> about 4.50m/s²
+48m/s -> 12.00m/s²
+```
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+20a1b18faacd407bd4eb5aae4f34de4e7142bc9339a37a8d8b297f5de664cfc8
+```
+
+### Conclusion
+
+Booster now removes very little speed just above the cap. The drag becomes stronger only at high overspeed.
+
+### Next step
+
+Install the DLL and test low overspeed and high-speed Booster flight.
+
+### Doubts
+
+- No game was launched by the assistant.
+
+## Round 44 — Gentler minimum drag and explicit high-speed threshold
+
+### What I changed
+
+- Lowered `Booster.OverspeedDrag` from 1.5 to 0.5m/s².
+- Added `Booster.OverspeedDragFullSpeed` with a 48m/s default.
+- Drag reaches its 12m/s² maximum at 48m/s.
+- The curve remains squared, so low overspeed changes very slowly.
+
+### Measurement
+
+For a 24m/s cap and 48m/s full-drag speed:
+
+```text
+25m/s -> about 0.51m/s²
+30m/s -> about 0.63m/s²
+36m/s -> about 2.00m/s²
+48m/s -> 12.00m/s²
+```
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+b7d04aecb6919d428c85b1b4ad46ea0b856b736a48a3629de8becd6e3d14f6ce
+```
+
+### Conclusion
+
+The drag is now very gentle near the cap. High speed is explicitly defined as 48m/s, twice the directional cap.
+
+### Next step
+
+Install the DLL and test low and high overspeed again.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

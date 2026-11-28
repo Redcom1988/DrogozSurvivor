@@ -1,0 +1,531 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: DrogozUpperBodyAction
+  m_Mask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+  m_Elements:
+  - m_Path: drogoz_paladins_master
+    m_Weight: 0
+  - m_Path: 7_MICGlass_1_0_0
+    m_Weight: 0
+  - m_Path: 40_MICWEPDrogozV2_1_0_0
+    m_Weight: 0
+  - m_Path: DrogozBody
+    m_Weight: 0
+  - m_Path: DrogozHead
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/buffbelt_sc
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/coinroot_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/coinroot_bn/coin_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/effectssocket
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/fx_cso_cog_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/l_footstrike_ex
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/hippad_01_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/l_thigh
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/l_thigh/l_calf
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/l_thigh/l_calf/l_horselink
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/l_thigh/l_calf/l_horselink/l_foot
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/l_thigh/l_calf/l_horselink/l_foot/l_toe0
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/l_thigh/l_calf/l_horselink/l_foot/l_toe0/l_toe01
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/l_thigh/l_calf/l_horselink/l_foot/l_toe1
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/l_thigh/l_calf/l_horselink/l_foot/l_toe1/l_toe11
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/l_thigh/l_calf/l_horselink/l_foot/l_toe2
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/l_thigh/l_calf/l_horselink/l_foot/l_toe2/l_toe21
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/l_thigh/l_thightwist_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/pouch_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/pouch_bn/pouch_bottom_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/r_thigh
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/r_thigh/r_calf
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/r_thigh/r_calf/r_horselink
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/r_thigh/r_calf/r_horselink/r_foot
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/r_thigh/r_calf/r_horselink/r_foot/r_toe0
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/r_thigh/r_calf/r_horselink/r_foot/r_toe0/r_toe01
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/r_thigh/r_calf/r_horselink/r_foot/r_toe1
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/r_thigh/r_calf/r_horselink/r_foot/r_toe1/r_toe11
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/r_thigh/r_calf/r_horselink/r_foot/r_toe2
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/r_thigh/r_calf/r_horselink/r_foot/r_toe2/r_toe21
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/r_thigh/r_thightwist_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/tabard_01_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/tabard_01_bn/tabard_02_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/tabard_01_bn/tabard_02_bn/tabard_03_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/tail_01_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/tail_01_bn/tail_02_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/tail_01_bn/tail_02_bn/tail_03_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/tail_01_bn/tail_02_bn/tail_03_bn/tail_04_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/tail_01_bn/tail_02_bn/tail_03_bn/tail_04_bn/tail_05_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/tail_01_bn/tail_02_bn/tail_03_bn/tail_04_bn/tail_05_bn/tail_06_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/tail_01_bn/tail_02_bn/tail_03_bn/tail_04_bn/tail_05_bn/tail_06_bn/tail_07_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/tail_01_bn/tail_02_bn/tail_03_bn/tail_04_bn/tail_05_bn/tail_06_bn/tail_07_bn/tail_08_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/pelvisweighted/tail_01_bn/tail_02_bn/tail_03_bn/tail_04_bn/tail_05_bn/tail_06_bn/tail_07_bn/tail_08_bn/tail_09_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/prop3
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/prop4_bn
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_01_bn/l_hydrolic_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_01_bn/l_wing_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_01_bn/l_wing_02_bn/l_hydrolic_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_01_bn/l_wing_02_bn/l_wing_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_01_bn/l_wing_02_bn/l_wing_03_bn/l_wing_04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_01_bn/l_wingfx_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_01_bn/l_wingfx_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_01_bn/l_wingfx_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger0_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger0_bn/l_wing_finger01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger1_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger1_bn/l_wing_finger11_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger1_bn/l_wing_finger11_bn/l_wing_finger12_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger1_bn/l_wing_finger11_bn/l_wingmembrane1_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger2_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger2_bn/l_wing_finger21_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger2_bn/l_wing_finger21_bn/l_wing_finger22_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger2_bn/l_wing_finger21_bn/l_wingmembrane2_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger2_bn/l_wing_finger21_bn/l_wingmembrane3_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger3_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger3_bn/l_wing_finger31_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger3_bn/l_wing_finger31_bn/l_wing_finger32_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger3_bn/l_wing_finger31_bn/l_wingmembrane4_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_finger3_bn/l_wing_finger31_bn/l_wingmembrane5_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_lowerarm_bn/l_wing_hand_bn/l_wing_radius2_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/l_wing_clavicle_bn/l_wing_upperarm_bn/l_wing_radius1_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_shoulderdefcounter
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01/l_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11/l_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21/l_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31/l_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/prop2
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_shoulderpad_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/acc_head_scale_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/acc_head_scale_bn/l_eye_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/acc_head_scale_bn/r_eye_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/acc_head_scale_bn/tongue_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/acc_head_scale_bn/tongue_01_bn/tongue_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/acc_head_scale_bn/tongue_01_bn/tongue_02_bn/tongue_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/b_mouth_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/beard_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/jaw_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/jaw_bn/acc_jaw_scale_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/jaw_bn/l_b_mouth_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/jaw_bn/l_b_mouth_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/jaw_bn/l_b_mouth_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/jaw_bn/r_b_mouth_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/jaw_bn/r_b_mouth_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/jaw_bn/r_b_mouth_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_brow_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_brow_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_brow_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_cheek_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_lid_lower_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_lid_upper_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_mouthcorner_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_nostril_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_nostril_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_nostril_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_nostril_04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_nostril_05_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_nostril_06_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_t_mouth_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_t_mouth_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/l_t_mouth_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/nose_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_brow_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_brow_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_brow_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_cheek_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_lid_lower_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_lid_upper_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_mouthcorner_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_nostril_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_nostril_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_nostril_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_nostril_04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_nostril_05_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_nostril_06_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_t_mouth_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_t_mouth_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/r_t_mouth_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/neck1/head/t_mouth_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_shoulderdefcounter
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/magazine_sc
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/ammochain_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/breechgearmain_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/breechgearsec_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn/ammochain04_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn/ammochain04_02_bn/ammochain03_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn/ammochain04_02_bn/ammochain03_01_bn/ammochain03_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn/ammochain04_02_bn/ammochain03_01_bn/ammochain03_02_bn/ammochain02_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn/ammochain04_02_bn/ammochain03_01_bn/ammochain03_02_bn/ammochain02_01_bn/ammochain02_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn/ammochain04_02_bn/ammochain03_01_bn/ammochain03_02_bn/ammochain02_01_bn/ammochain02_02_bn/ammochain01_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn/ammochain04_02_bn/ammochain03_01_bn/ammochain03_02_bn/ammochain02_01_bn/ammochain02_02_bn/ammochain01_01_bn/ammochain01_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn/ammochain04_02_bn/ammochain03_01_bn/ammochain03_02_bn/ammochain02_01_bn/ammochain02_02_bn/ammochain01_01_bn/ammochain01_02_bn/ammoclip01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn/ammochain04_02_bn/ammochain03_01_bn/ammochain03_02_bn/ammochain02_01_bn/ammochain02_02_bn/ammochain01_01_bn/ammochain01_02_bn/ammoclip01_bn/ammorocket01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn/ammochain04_02_bn/ammochain03_01_bn/ammochain03_02_bn/ammochain02_01_bn/ammochain02_02_bn/ammoclip02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn/ammochain04_02_bn/ammochain03_01_bn/ammochain03_02_bn/ammochain02_01_bn/ammochain02_02_bn/ammoclip02_bn/ammorocket02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn/ammochain04_02_bn/ammochain03_01_bn/ammochain03_02_bn/ammoclip03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn/ammochain04_02_bn/ammochain03_01_bn/ammochain03_02_bn/ammoclip03_bn/ammorocket03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn/ammochain04_02_bn/ammoclip04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/ammochain04_01_bn/ammochain04_02_bn/ammoclip04_bn/ammorocket04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/magazinelatch_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/magazine_bn/secondhandik_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/overheatneedle_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/recoilmain_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/recoilmain_bn/l_barrelcover_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/recoilmain_bn/r_barrelcover_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/recoilmain_bn/recoilsec_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/recoilmain_bn/recoilsec_bn/muzzleflash_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/recoilmain_bn/ventbutton_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/shellejectionflap_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/tophose_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01/r_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11/r_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21/r_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31/r_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_shoulderpad_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/necklace_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/necklace_01_bn/necklace_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_01_bn/r_hydrolic_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_01_bn/r_wing_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_01_bn/r_wing_02_bn/r_hydrolic_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_01_bn/r_wing_02_bn/r_wing_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_01_bn/r_wing_02_bn/r_wing_03_bn/r_wing_04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_01_bn/r_wingfx_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_01_bn/r_wingfx_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_01_bn/r_wingfx_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger0_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger0_bn/r_wing_finger01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger1_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger1_bn/r_wing_finger11_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger1_bn/r_wing_finger11_bn/r_wing_finger12_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger1_bn/r_wing_finger11_bn/r_wingmembrane1_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger2_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger2_bn/r_wing_finger21_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger2_bn/r_wing_finger21_bn/r_wing_finger22_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger2_bn/r_wing_finger21_bn/r_wingmembrane2_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger2_bn/r_wing_finger21_bn/r_wingmembrane3_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger3_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger3_bn/r_wing_finger31_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger3_bn/r_wing_finger31_bn/r_wing_finger32_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger3_bn/r_wing_finger31_bn/r_wingmembrane4_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_finger3_bn/r_wing_finger31_bn/r_wingmembrane5_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_lowerarm_bn/r_wing_hand_bn/r_wing_radius2_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/pelvis/spine/spine1/spine2/r_wing_clavicle_bn/r_wing_upperarm_bn/r_wing_radius1_bn
+    m_Weight: 1
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/prop1_sc
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/prop2_sc
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/prop3_sc
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/prop4_sc
+    m_Weight: 0
+  - m_Path: skl_pc_drogoz_skin00a_3p/root/r_footstrike_ex
+    m_Weight: 0
