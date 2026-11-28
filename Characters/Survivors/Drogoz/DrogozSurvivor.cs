@@ -156,7 +156,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 damage = 12f,
                 attackSpeed = 1f,
                 crit = 1f,
-                moveSpeed = 3.5f,
+                moveSpeed = 7f,
                 acceleration = 80f,
                 jumpPower = 15f,
                 jumpCount = 1
