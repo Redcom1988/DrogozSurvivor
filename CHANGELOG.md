@@ -20,6 +20,7 @@
 - Fixed Fire Spit damage type access and added an explicit Fire Spit animation reset.
 - Animation logs now show state names and report active attack timers without repeated idle logs.
 - Added a silent Body compatibility layer for the game's main-state animation calls.
+- Override layers now drop to zero weight in BufferEmpty so attack poses cannot freeze.
 - Added a Wwise bank version check and a Unity audio fallback.
 - Removed all C# build warnings. One targeted suppress remains for a runtime-created projectile ghost.
 

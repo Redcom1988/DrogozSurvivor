@@ -589,4 +589,54 @@ Restart and test Fire Spit, reload, Salvo, aim, and Booster. Check the log for t
 
 - No game was launched by the assistant.
 
+## Round 16 — Override layers hold the last attack pose
+
+### What I changed
+
+- Added `DrogozAnimationLayerController`.
+- Sets `FullBody, Override` and `Gesture, Override` to weight zero in `BufferEmpty`.
+- Keeps weight one during attack states and during blends.
+- Added the component before the logger so the log shows the new weight in the same frame.
+
+### Measurement
+
+The live log contained 82 animation lines. Shoot, Fire Spit, Thrust, Salvo, SalvoAlt, SalvoLast, Booster, and aim states all appeared.
+
+The old warnings and access errors were absent:
+
+```text
+Animator.GotoState: 0
+Invalid Layer: 0
+FieldAccessException: 0
+MethodAccessException: 0
+```
+
+The state changed back to empty, but both override layers stayed at weight one:
+
+```text
+Gesture, Override:Shoot(...) w=1.00
+Gesture, Override:BufferEmpty(...) w=1.00
+FullBody, Override:BufferEmpty(...) w=1.00
+```
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+fe227509961d8980937a188ccd530692912e847bb5a8008eae7d80f0cbeb6413
+```
+
+### Conclusion
+
+The state machine exits the attack states. The visible freeze comes from the override layers keeping weight one while their state is empty. Zero weight removes their contribution and lets the Base and Aim layers control the pose.
+
+### Next step
+
+Restart, fire one rocket, finish one Salvo, and confirm that `BufferEmpty` logs with `w=0.00`.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 
