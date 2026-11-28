@@ -763,7 +763,7 @@ public static class DrogozAssetBuilder
             Material material = bodyMaterial;
             if (renderer.gameObject.name == "DrogozHead")
                 material = headMaterial;
-            else if (renderer.gameObject.name == "DrogozGun")
+            else if (renderer.gameObject.name.StartsWith("DrogozWeapon"))
                 material = weaponMaterial;
             renderer.sharedMaterial = material;
             renderer.updateWhenOffscreen = true;
@@ -774,27 +774,6 @@ public static class DrogozAssetBuilder
         animator.runtimeAnimatorController = controller;
         animator.applyRootMotion = false;
         animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-
-        Transform weaponBone = FindTransform(instance.transform, "r_wep_root_bn");
-        if (!weaponBone)
-            weaponBone = FindTransform(instance.transform, "r_hand");
-        if (weaponBone && weaponPrefab)
-        {
-            GameObject weapon = UnityEngine.Object.Instantiate(weaponPrefab, weaponBone, false);
-            weapon.name = "DrogozGun";
-            weapon.transform.localPosition = Vector3.zero;
-            weapon.transform.localRotation = Quaternion.identity;
-            weapon.transform.localScale = Vector3.one * 4.5f;
-
-            // Keep the Paladins grip offset, but align the Root bone rotation with the hand socket.
-            Transform weaponRootBone = FindTransform(weapon.transform, "Root");
-            if (weaponRootBone)
-                weaponRootBone.localRotation = Quaternion.identity;
-        }
-        else
-        {
-            Debug.LogWarning("Drogoz weapon bone or weapon prefab was not found.");
-        }
 
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(instance, ModelPrefabPath);
         UnityEngine.Object.DestroyImmediate(instance);
