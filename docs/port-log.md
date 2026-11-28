@@ -825,4 +825,36 @@ Restart and check the Fire Spit description and keyword panel.
 
 - No game was launched by the assistant.
 
+## Round 22 — Overview skill summaries
+
+### What I changed
+
+- Added all five `< ! >` skill summaries to Drogoz's main overview.
+- Matched Rocket Survivor's `<style=cSub>` overview format.
+- Restored the original concise passive and skill descriptions.
+
+### Measurement
+
+Rocket Survivor stores its skill summaries inside `MOFFEIN_ROCKET_BODY_DESCRIPTION` with `<style=cSub>` and `< ! >` separators.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+288712dfa11920529f91e3104d40d57e05d67f71f97480f01bd612bad12e80e2
+```
+
+### Conclusion
+
+Drogoz's overview now uses the same layout as Rocket Survivor. The individual passive and skill fields keep their original concise descriptions.
+
+### Next step
+
+Restart and check the full survivor overview.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

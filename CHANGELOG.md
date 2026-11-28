@@ -31,7 +31,7 @@
 - Thrust and Fire Spit now reset their override layers on every exit.
 - Close-range rocket and Fire Spit impact audio now fades in over the first few meters.
 - Removed the body scale config. The scale is fixed at 2.0.
-- Updated Drogoz's overview and all skill descriptions.
+- Updated Drogoz's overview with the `< ! >` skill summaries in Rocket Survivor style. The individual skill descriptions use the original concise text.
 - Renamed the Fire Spit debuff to Draconic Brand and added its skill keyword. The status icon is unchanged.
 - Added a Wwise bank version check and a Unity audio fallback.
 - Removed all C# build warnings. One targeted suppress remains for a runtime-created projectile ghost.
