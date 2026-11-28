@@ -4,6 +4,7 @@ namespace DrogozSurvivor.Modules
 {
     internal static class DrogozConfig
     {
+        internal static ConfigEntry<bool> UseRoR2Facing;
         internal static ConfigEntry<bool> DebugLogging;
         internal static ConfigEntry<float> AudioVolumeScale;
 
@@ -85,6 +86,8 @@ namespace DrogozSurvivor.Modules
 
         internal static void Init()
         {
+            UseRoR2Facing = Config.BindAndOptions("General", "UseRoR2Facing", false,
+                "Use normal Risk of Rain 2 movement-facing instead of forcing the model to face the crosshair.");
             DebugLogging = Config.BindAndOptions("General", "DebugLogging", false,
                 "Enable Drogoz animation debug logs.");
             AudioVolumeScale = Config.BindAndOptions("Audio", "VolumeScale", 0.75f,
@@ -223,11 +226,11 @@ namespace DrogozSurvivor.Modules
                 "Fuel refill speed multiplier while in the air.");
             BoosterReactivationPercent = Config.BindAndOptions("Booster", "ReactivationPercent", 0.15f,
                 "Fuel percentage required to restart Booster after the tank reaches zero. 0.15 is 15%.");
-            BoosterLiftAcceleration = Config.BindAndOptions("Booster", "LiftAcceleration", 58.5f,
+            BoosterLiftAcceleration = Config.BindAndOptions("Booster", "LiftAcceleration", 40f,
                 "Upward acceleration in meters per second squared.");
             BoosterMaxLiftSpeed = Config.BindAndOptions("Booster", "MaxLiftSpeed", 7f,
                 "Maximum upward speed added by Booster.");
-            BoosterHorizontalAcceleration = Config.BindAndOptions("Booster", "HorizontalAcceleration", 20f,
+            BoosterHorizontalAcceleration = Config.BindAndOptions("Booster", "HorizontalAcceleration", 17f,
                 "Horizontal acceleration while Booster is active. Speed is capped by MaxHorizontalSpeed.");
             BoosterMaxHorizontalSpeed = Config.BindAndOptions("Booster", "MaxHorizontalSpeed", 24f,
                 "Maximum speed Booster can add along one input direction. Total diagonal speed can be higher.");

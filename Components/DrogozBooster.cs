@@ -11,7 +11,7 @@ namespace DrogozSurvivor.Components
         public float FuelPercent => FuelCapacity > 0f ? Mathf.Clamp01(Fuel / FuelCapacity) : 0f;
         public bool IsBoosting { get; private set; }
 
-        const float GroundJumpBoosterDelay = 0.10f;
+        const float GroundJumpBoosterDelay = 0.20f;
 
         CharacterBody body;
         CharacterMotor motor;
@@ -56,7 +56,10 @@ namespace DrogozSurvivor.Components
             UpdateFuelFromJumpItems();
             float reactivationPercent = Mathf.Clamp01(DrogozConfig.BoosterReactivationPercent.Value);
             if (fuelLockout && Fuel >= FuelCapacity * reactivationPercent)
+            {
                 fuelLockout = false;
+                jumpReleaseRequired = false;
+            }
             bool grounded = motor.isGrounded;
             bool alive = body.healthComponent && body.healthComponent.alive;
             bool canControl = alive && body.isPlayerControlled && body.hasEffectiveAuthority && body.inputBank;

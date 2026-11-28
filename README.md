@@ -98,6 +98,13 @@ Example:
 
 ## Config defaults
 
+### General
+
+| Setting | Default |
+| --- | --- |
+| DebugLogging | false |
+| UseRoR2Facing | false |
+
 ### Audio
 
 | Setting | Default |
@@ -142,9 +149,9 @@ The body scale is fixed at `2.0`.
 | OverspeedDragFullSpeed | 48m/s |
 | AirControlMultiplier | 0.1 |
 | ReactivationPercent | 0.15 (15%) |
-| LiftAcceleration | 58.5m/s² |
+| LiftAcceleration | 40m/s² |
 | MaxLiftSpeed | 7m/s |
-| HorizontalAcceleration | 20m/s² |
+| HorizontalAcceleration | 17m/s² |
 | MaxHorizontalSpeed | 24m/s |
 | ShowFuelHud | true |
 

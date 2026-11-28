@@ -25,7 +25,10 @@
 - Drogoz now faces the camera direction every frame. Side and back input drives the directional locomotion clips. The Aim layer controls vertical pitch with a 6 degree dead zone and a 70 degree full-blend range.
 - Camera facing now runs before normal Update calls and again in LateUpdate. It also drives CharacterDirection. Movement input is calculated from the crosshair yaw, so diagonal input stays correct.
 - Booster aim now gets a +0.25 vertical blend offset so the launcher does not sit lower than normal aim.
-- A ground jump waits 0.10s before Booster starts if jump is still held. A new air press starts Booster instantly.
+- A ground jump waits 0.20s before Booster starts if jump is still held. A new air press starts Booster instantly.
+- Holding jump now resumes Booster automatically when fuel reaches 15% after empty.
+- Booster lift acceleration is now 40m/s². Horizontal acceleration is now 17m/s².
+- `General -> UseRoR2Facing` enables normal Risk of Rain 2 movement-facing. It is off by default.
 - Booster base fuel now lasts 3.2 seconds. Default refill takes about 2.92 seconds in both air and on the ground.
 - Air and ground refill multipliers now both default to 1.0.
 - Booster refill delay now defaults to 0. The config remains available.

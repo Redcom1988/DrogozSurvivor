@@ -1,3 +1,4 @@
+using DrogozSurvivor.Modules;
 using RoR2;
 using UnityEngine;
 
@@ -27,6 +28,8 @@ namespace DrogozSurvivor.Components
 
         void FaceCamera()
         {
+            if (DrogozConfig.UseRoR2Facing.Value)
+                return;
             if (!body || !locator || !locator.modelBaseTransform || !body.inputBank)
                 return;
 

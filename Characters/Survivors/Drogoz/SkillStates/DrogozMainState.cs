@@ -41,14 +41,18 @@ namespace DrogozSurvivor.SkillStates
                 return;
 
             CharacterDirection characterDirection = characterBody.GetComponent<CharacterDirection>();
-            if (characterDirection)
+            if (characterDirection && !DrogozConfig.UseRoR2Facing.Value)
                 characterDirection.moveVector = inputBank.aimDirection;
 
             Transform facingTransform = GetFacingTransform();
-            Vector3 flatAim = inputBank.aimDirection;
-            flatAim.y = 0f;
-            Quaternion inputFacing = flatAim.sqrMagnitude > 0.0001f ?
-                Quaternion.LookRotation(flatAim.normalized, Vector3.up) : facingTransform.rotation;
+            Quaternion inputFacing = facingTransform.rotation;
+            if (!DrogozConfig.UseRoR2Facing.Value)
+            {
+                Vector3 flatAim = inputBank.aimDirection;
+                flatAim.y = 0f;
+                if (flatAim.sqrMagnitude > 0.0001f)
+                    inputFacing = Quaternion.LookRotation(flatAim.normalized, Vector3.up);
+            }
             Vector3 localMove = Quaternion.Inverse(inputFacing) * inputBank.moveVector;
             localMove.y = 0f;
             float moveAmount = Mathf.Clamp01(localMove.magnitude);
@@ -85,9 +89,16 @@ namespace DrogozSurvivor.SkillStates
                 float pitch = Mathf.Asin(Mathf.Clamp(aimDirection.y / aimLength, -1f, 1f)) * Mathf.Rad2Deg;
                 float blendPitch = Mathf.Abs(pitch) <= AimPitchDeadZone ? 0f :
                     (pitch - Mathf.Sign(pitch) * AimPitchDeadZone) / (AimPitchRange - AimPitchDeadZone);
+                float blendYaw = 0f;
+                if (DrogozConfig.UseRoR2Facing.Value)
+                {
+                    Vector3 localAim = GetFacingTransform().InverseTransformDirection(aimDirection);
+                    float yaw = Mathf.Atan2(localAim.x, localAim.z) * Mathf.Rad2Deg;
+                    blendYaw = Mathf.Clamp(yaw / 55f, -1f, 1f);
+                }
                 if (animator.GetBool("Boosting"))
                     blendPitch += Mathf.Max(0f, DrogozConfig.BoosterAimPitchOffset.Value);
-                targetAim = new Vector2(0f, Mathf.Clamp(blendPitch, -1f, 1f));
+                targetAim = new Vector2(blendYaw, Mathf.Clamp(blendPitch, -1f, 1f));
             }
 
             smoothedAim = Vector2.MoveTowards(smoothedAim, targetAim, Time.deltaTime * 4f);

@@ -1739,4 +1739,44 @@ Install the DLL and test diagonal movement, fast mouse turns, and held S during 
 
 - No game was launched by the assistant.
 
+## Round 47 — Optional RoR2 facing and Booster tuning
+
+### What I changed
+
+- Added `General.UseRoR2Facing`, default false.
+- When enabled, forced camera facing stops.
+- Movement input then uses the model's actual facing, like normal RoR2.
+- The Aim layer uses local yaw in this mode, so the upper body can still aim at the crosshair.
+- Ground-jump Booster delay increased from 0.10s to 0.20s.
+- Reaching 15% fuel after empty now clears the jump-release lockout.
+- Holding jump can therefore restart Booster without releasing and pressing again.
+- Booster lift acceleration lowered from 58.5 to 40m/s².
+- Booster horizontal acceleration lowered from 20 to 17m/s².
+
+### Measurement
+
+The old lockout cleared `fuelLockout` at 15% but left `jumpReleaseRequired` true. Held jump could not restart.
+
+The new code clears both flags at the threshold.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+69b5af0af8eea8f445c30358f481ab0862be40833010b842615b0c1a454f2851
+```
+
+### Conclusion
+
+The mod keeps crosshair-facing by default. `UseRoR2Facing=true` restores normal movement-facing. Held jump now resumes at 15% fuel. Booster lift and horizontal force are lower.
+
+### Next step
+
+Install the DLL and test held-jump recovery, 0.20s takeoff delay, lower flight force, and the optional RoR2 facing mode.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 
