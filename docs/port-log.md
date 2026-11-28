@@ -889,4 +889,38 @@ Install the DLL and test an explosion directly next to Drogoz.
 
 - No game was launched by the assistant.
 
+## Round 24 — Default soundbank volume
+
+### What I changed
+
+- Added `Audio.VolumeScale` with a default of 0.75.
+- Applied the default scale to every custom Wwise one-shot.
+- Applied the default scale to the Wwise Booster loop.
+- Applied the default scale to the Unity audio fallback.
+- Kept the game's master and SFX volume settings.
+
+### Measurement
+
+The close explosion cap is now 0.25 x 0.75 = 0.1875. The zero-distance scale is 0.01 x 0.75 = 0.0075. Normal one-shots and the Booster loop use 0.75 before distance attenuation.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+fd8204ff4545b3d94328da64731d6d5c021fc0fd367a17b2d5425839525990c7
+```
+
+### Conclusion
+
+Every sound from the Drogoz soundbank is 25% quieter by default. The value remains configurable.
+
+### Next step
+
+Install the DLL and check overall custom audio volume.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

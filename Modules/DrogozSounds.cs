@@ -133,7 +133,8 @@ namespace DrogozSurvivor.Modules
 
         internal static float GetVolumeScale()
         {
-            return Mathf.Clamp01(GetVolumePercent("volume_master") * GetVolumePercent("volume_sfx"));
+            float defaultScale = Mathf.Clamp01(DrogozConfig.AudioVolumeScale.Value);
+            return Mathf.Clamp01(defaultScale * GetVolumePercent("volume_master") * GetVolumePercent("volume_sfx"));
         }
 
         static float GetVolumePercent(string commandName)
@@ -177,8 +178,7 @@ namespace DrogozSurvivor.Modules
 
         static float ApplyWwiseCloseRangeScale(GameObject sourceObject, Vector3 position, float distance)
         {
-            if (distance <= 0f)
-                return 1f;
+            float defaultScale = Mathf.Clamp01(DrogozConfig.AudioVolumeScale.Value);
             AkAudioListener listener = null;
             List<AkAudioListener> listeners = AkAudioListener.DefaultListeners.ListenerList;
             for (int i = 0; i < listeners.Count; i++)
@@ -190,13 +190,22 @@ namespace DrogozSurvivor.Modules
                 }
             }
             if (!listener)
-                return 1f;
+                return defaultScale;
 
-            float listenerDistance = Vector3.Distance(position, listener.transform.position);
-            float fade = Mathf.Clamp01(listenerDistance / distance);
-            float scale = Mathf.Lerp(WwiseCloseMinVolume, WwiseOneShotMaxVolume, fade);
+            float scale = defaultScale;
+            if (distance > 0f)
+            {
+                float listenerDistance = Vector3.Distance(position, listener.transform.position);
+                float fade = Mathf.Clamp01(listenerDistance / distance);
+                scale *= Mathf.Lerp(WwiseCloseMinVolume, WwiseOneShotMaxVolume, fade);
+            }
             AkSoundEngine.SetGameObjectOutputBusVolume(sourceObject, listener.gameObject, scale);
             return scale;
+        }
+
+        internal static void ApplyWwiseDefaultVolume(GameObject sourceObject)
+        {
+            ApplyWwiseCloseRangeScale(sourceObject, sourceObject.transform.position, 0f);
         }
 
         static void PlayUnity(AudioClip clip, Vector3 position, float volume, float maxDistance)

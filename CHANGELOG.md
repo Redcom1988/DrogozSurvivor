@@ -7,6 +7,7 @@
 - Moved all Drogoz sound effects to Wwise and R2API SoundAPI.
 - Added 117 Wwise events with 3D attenuation and authored sound levels.
 - Wwise audio now follows the game master and SFX volume settings.
+- All Drogoz custom audio now uses a default 0.75 volume multiplier. This is 25% quieter.
 - Generated the matching Wwise 2023.1.8 bank with version 150.
 - Fixed a startup crash caused by internal DamageTypeCombo fields.
 - Fixed startup access to the default crosshair and skill family fields.

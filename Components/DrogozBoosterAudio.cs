@@ -54,6 +54,7 @@ namespace DrogozSurvivor.Components
                 if (DrogozSounds.UseWwise && clips != null && clips.Length > 0)
                 {
                     string eventName = clips[Random.Range(0, clips.Length)];
+                    DrogozSounds.ApplyWwiseDefaultVolume(gameObject);
                     playingId = Util.PlaySound(eventName, gameObject);
                     Log.Debug("Drogoz booster loop started: " + eventName);
                 }

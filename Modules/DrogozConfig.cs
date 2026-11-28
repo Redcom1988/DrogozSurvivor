@@ -4,6 +4,8 @@ namespace DrogozSurvivor.Modules
 {
     internal static class DrogozConfig
     {
+        internal static ConfigEntry<float> AudioVolumeScale;
+
         internal static ConfigEntry<float> RocketDamage;
         internal static ConfigEntry<float> RocketRadius;
         internal static ConfigEntry<float> RocketSpeed;
@@ -73,6 +75,8 @@ namespace DrogozSurvivor.Modules
 
         internal static void Init()
         {
+            AudioVolumeScale = Config.BindAndOptions("Audio", "VolumeScale", 0.75f,
+                "Multiplier for all Drogoz custom audio. 0.75 is 25% quieter.");
             RocketDamage = Config.BindAndOptions("RocketLauncher", "Damage", 4.8f,
                 "Rocket damage coefficient. 4.8 is 480%.");
             RocketRadius = Config.BindAndOptions("RocketLauncher", "Radius", 8f,

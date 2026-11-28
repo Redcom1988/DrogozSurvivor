@@ -90,6 +90,12 @@ Example:
 
 ## Config defaults
 
+### Audio
+
+| Setting | Default |
+| --- | --- |
+| VolumeScale | 0.75 (25% quieter) |
+
 ### Rocket Launcher
 
 | Setting | Default |
