@@ -19,7 +19,7 @@
 - Added an animation state logger for movement, look direction, Booster, and layer timers.
 - Added an explicit Shoot-to-empty reset when the rocket shot ends.
 - Fixed Fire Spit damage type access and added an explicit Fire Spit animation reset.
-- Animation logs now show state names and report active attack timers without repeated idle logs.
+- Animation logs now show state names, active Base clip names and weights, and attack timers without repeated idle logs.
 - Added a silent Body compatibility layer for the game's main-state animation calls.
 - Override layers now drop to zero weight in BufferEmpty so attack poses cannot freeze.
 - Drogoz now faces the camera direction every frame. Side and back input drives the directional locomotion clips. The Aim layer controls vertical pitch with a 6 degree dead zone and a 70 degree full-blend range.
@@ -43,6 +43,8 @@
 - Normal reload now plays the full reload animation while vanilla recharge runs. It blends in over 0.15s and out over 0.02s.
 - Airborne primary shots now use the booster fire animation.
 - Rocket Launcher and Salvo now fire from `muzzleflash_bn` and aim from that origin to the crosshair target, using the EnforcerAlts method.
+- Fire Spit now fires from the head bone and aims from that origin to the crosshair target.
+- Rocket Launcher waits 0.12s and Fire Spit waits 0.15s before reading the settled pose. Salvo delays its first rocket by 0.12s.
 - The Gesture mask lets the Aim layer control the spine and launcher during shots.
 - Thrust now blends into booster flight over 0.18s. Fire Spit uses its measured 0.10s exit blend.
 - Close-range rocket and Fire Spit impact audio now has a hard Wwise volume cap and a stronger near-character fade.

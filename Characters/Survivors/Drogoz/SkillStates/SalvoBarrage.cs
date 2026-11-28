@@ -10,6 +10,8 @@ namespace DrogozSurvivor.SkillStates
 {
     public class SalvoBarrage : BaseSkillState
     {
+        const float FirstShotDelay = 0.12f;
+
         DrogozSalvoModeComponent mode;
         float nextShotTime;
         int shotIndex;
@@ -22,7 +24,7 @@ namespace DrogozSurvivor.SkillStates
             mode = GetComponent<DrogozSalvoModeComponent>();
             if (!mode)
                 mode = gameObject.AddComponent<DrogozSalvoModeComponent>();
-            nextShotTime = 0f;
+            nextShotTime = FirstShotDelay;
         }
 
         public override void FixedUpdate()

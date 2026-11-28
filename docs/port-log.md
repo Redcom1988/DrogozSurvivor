@@ -1454,4 +1454,69 @@ Install the DLL and test close-range, long-range, aerial, and Salvo shots.
 
 - No game was launched by the assistant.
 
+## Round 39 — Base blend-clip logging
+
+### What I changed
+
+- Added active Base-layer clip names and weights to the animation log.
+- Added clip-signature change detection, so directional clip changes create a log line.
+
+### Measurement
+
+The old log showed only the `BoosterFlight` state hash and `MoveX`/`MoveY`. It could not prove whether `booster_l`, `booster_r`, or `booster_bl` was the active child clip.
+
+The new log includes entries such as `BaseClips=booster_run_r(1.00)`.
+
+The C# build has zero warnings and zero errors.
+
+### Conclusion
+
+The next log can directly confirm each directional Booster clip.
+
+### Next step
+
+Install the DLL and fly left, right, and back-left.
+
+### Doubts
+
+- No game was launched by the assistant.
+
+## Round 40 — Delayed muzzle firing and head-origin Fire Spit
+
+### What I changed
+
+- Rocket Launcher now waits 0.12s before firing.
+- Fire Spit now waits 0.15s before firing.
+- Salvo delays its first rocket by 0.12s.
+- Camera aim is read again at fire time.
+- Muzzle or head position is read after the animation pose settles.
+- Added a wall linecast guard and a behind-player aim guard.
+- Fire Spit uses the head bone, not the launcher muzzle.
+
+### Measurement
+
+The first muzzle implementation fired in `OnEnter`. That read the previous animation pose.
+
+The new state code schedules the animation first, waits, then calls the aim helper. Rocket Launcher and Salvo use `muzzleflash_bn`. Fire Spit uses `head`, with a core-position fallback.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+8b46817762e48a72097681ac5d70646f30696c1dee5a3795659b2a92fe0fac60
+```
+
+### Conclusion
+
+Rockets spawn from the settled launcher pose. Fire Spit spawns from the settled head pose. Both aim from their origin to the current crosshair target.
+
+### Next step
+
+Install the DLL and test running, aerial, reload-to-fire, wall, and head-origin Fire Spit shots.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

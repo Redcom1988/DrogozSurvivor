@@ -8,7 +8,10 @@ namespace DrogozSurvivor.SkillStates
 {
     public class RocketLauncher : BaseSkillState
     {
+        const float FireDelay = 0.12f;
+
         float duration;
+        bool fired;
 
         public override void OnEnter()
         {
@@ -20,34 +23,40 @@ namespace DrogozSurvivor.SkillStates
             string animationState = characterMotor && !characterMotor.isGrounded ? "BoosterShoot" : "Shoot";
             Log.Debug("Drogoz animation request: Gesture, Override -> " + animationState);
             PlayCrossfade("Gesture, Override", animationState, 0.10f);
-
-            if (isAuthority)
-            {
-                DrogozProjectileAim.GetMuzzleAim(gameObject, aim, out Vector3 origin, out Vector3 direction);
-                DrogozSounds.PlayRocketShoot(origin);
-                ProjectileManager.instance.FireProjectile(
-                    Projectiles.RocketPrefab,
-                    origin,
-                    Util.QuaternionSafeLookRotation(direction),
-                    gameObject,
-                    damageStat * Mathf.Max(0f, DrogozConfig.RocketDamage.Value),
-                    Mathf.Max(0f, DrogozConfig.RocketForce.Value),
-                    RollCrit(),
-                    DamageColorIndex.Default,
-                    null,
-                    -1f,
-                    new DamageTypeCombo(DamageType.Generic,
-                        DamageTypeExtended.Generic, DamageSource.Primary));
-            }
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            if (!isAuthority || fixedAge < duration)
+            if (!isAuthority)
                 return;
+            if (!fired && fixedAge >= FireDelay)
+            {
+                fired = true;
+                Fire();
+            }
+            if (fixedAge >= duration)
+                outer.SetNextStateToMain();
+        }
 
-            outer.SetNextStateToMain();
+        void Fire()
+        {
+            Ray aim = GetAimRay();
+            DrogozProjectileAim.GetMuzzleAim(gameObject, aim, out Vector3 origin, out Vector3 direction);
+            DrogozSounds.PlayRocketShoot(origin);
+            ProjectileManager.instance.FireProjectile(
+                Projectiles.RocketPrefab,
+                origin,
+                Util.QuaternionSafeLookRotation(direction),
+                gameObject,
+                damageStat * Mathf.Max(0f, DrogozConfig.RocketDamage.Value),
+                Mathf.Max(0f, DrogozConfig.RocketForce.Value),
+                RollCrit(),
+                DamageColorIndex.Default,
+                null,
+                -1f,
+                new DamageTypeCombo(DamageType.Generic,
+                    DamageTypeExtended.Generic, DamageSource.Primary));
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

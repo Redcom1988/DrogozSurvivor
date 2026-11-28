@@ -28,6 +28,7 @@ namespace DrogozSurvivor.Components
         CharacterBody body;
         InputBankTest input;
         string[] lastStates;
+        string lastBaseClips;
         float nextAttackReport;
 
         void Awake()
@@ -71,6 +72,14 @@ namespace DrogozSurvivor.Components
                 attackActive |= attackStates.Contains(state.shortNameHash);
             }
 
+            string baseClips = GetBaseClipLog();
+            if (lastBaseClips != baseClips)
+            {
+                lastBaseClips = baseClips;
+                changed = true;
+            }
+            message += " BaseClips=" + baseClips;
+
             if (input)
             {
                 Transform facingTransform = body.modelLocator && body.modelLocator.modelBaseTransform ?
@@ -96,6 +105,22 @@ namespace DrogozSurvivor.Components
                 if (attackActive)
                     nextAttackReport = Time.unscaledTime + 1f;
             }
+        }
+
+        string GetBaseClipLog()
+        {
+            AnimatorClipInfo[] clips = animator.GetCurrentAnimatorClipInfo(0);
+            string text = "";
+            for (int i = 0; i < clips.Length; i++)
+            {
+                AnimationClip clip = clips[i].clip;
+                if (!clip)
+                    continue;
+                if (text.Length > 0)
+                    text += ",";
+                text += clip.name + "(" + clips[i].weight.ToString("0.00") + ")";
+            }
+            return text.Length > 0 ? text : "none";
         }
 
         string GetStateName(int hash)

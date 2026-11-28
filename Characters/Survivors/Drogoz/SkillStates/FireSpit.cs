@@ -8,7 +8,10 @@ namespace DrogozSurvivor.SkillStates
 {
     public class FireSpit : BaseSkillState
     {
+        const float FireDelay = 0.15f;
+
         float duration = 0.35f;
+        bool fired;
 
         public override void OnEnter()
         {
@@ -17,32 +20,40 @@ namespace DrogozSurvivor.SkillStates
                 Mathf.Max(0.01f, attackSpeedStat);
             StartAimMode(GetAimRay(), 1f);
             PlayCrossfade("Gesture, Override", "FireSpit", 0.10f);
-
-            if (isAuthority)
-            {
-                Ray aim = GetAimRay();
-                DrogozSounds.PlayFireSpitShoot(aim.origin);
-                ProjectileManager.instance.FireProjectile(
-                    Projectiles.FireSpitPrefab,
-                    aim.origin,
-                    Util.QuaternionSafeLookRotation(aim.direction),
-                    gameObject,
-                    damageStat * Mathf.Max(0f, DrogozConfig.FireSpitDirectDamage.Value),
-                    Mathf.Max(0f, DrogozConfig.FireSpitForce.Value),
-                    RollCrit(),
-                    DamageColorIndex.Default,
-                    null,
-                    -1f,
-                    new DamageTypeCombo(DamageType.Generic,
-                        DamageTypeExtended.Generic, DamageSource.Secondary));
-            }
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            if (fixedAge >= duration && isAuthority)
+            if (!isAuthority)
+                return;
+            if (!fired && fixedAge >= FireDelay)
+            {
+                fired = true;
+                Fire();
+            }
+            if (fixedAge >= duration)
                 outer.SetNextStateToMain();
+        }
+
+        void Fire()
+        {
+            Ray aim = GetAimRay();
+            DrogozProjectileAim.GetHeadAim(gameObject, aim, out Vector3 origin, out Vector3 direction);
+            DrogozSounds.PlayFireSpitShoot(origin);
+            ProjectileManager.instance.FireProjectile(
+                Projectiles.FireSpitPrefab,
+                origin,
+                Util.QuaternionSafeLookRotation(direction),
+                gameObject,
+                damageStat * Mathf.Max(0f, DrogozConfig.FireSpitDirectDamage.Value),
+                Mathf.Max(0f, DrogozConfig.FireSpitForce.Value),
+                RollCrit(),
+                DamageColorIndex.Default,
+                null,
+                -1f,
+                new DamageTypeCombo(DamageType.Generic,
+                    DamageTypeExtended.Generic, DamageSource.Secondary));
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()
