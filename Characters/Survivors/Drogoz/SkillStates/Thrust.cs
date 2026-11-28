@@ -23,6 +23,7 @@ namespace DrogozSurvivor.SkillStates
                 if (booster)
                 {
                     booster.ForceFlightAnimation();
+                    booster.PulseThrustVFX(Mathf.Max(duration, 1f));
                     float refillPercent = Mathf.Clamp01(DrogozConfig.ThrustBoosterRefillPercent.Value);
                     booster.SetFuel(booster.Fuel + booster.FuelCapacity * refillPercent);
                 }
@@ -30,6 +31,9 @@ namespace DrogozSurvivor.SkillStates
                 if (characterMotor)
                 {
                     float forceMultiplier = Mathf.Max(0f, DrogozConfig.ThrustForceMultiplier.Value);
+                    float momentumOverride = Mathf.Clamp01(DrogozConfig.ThrustMomentumOverride.Value);
+                    Vector3 retainedVelocity = characterMotor.velocity * (1f - momentumOverride);
+                    characterMotor.velocity = retainedVelocity;
                     characterMotor.ApplyForce(Vector3.up * 6f * forceMultiplier, true, false);
 
                     Vector3 direction = inputBank ? inputBank.aimDirection : transform.forward;

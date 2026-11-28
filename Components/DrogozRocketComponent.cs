@@ -20,6 +20,7 @@ namespace DrogozSurvivor.Components
         ProjectileDamage damage;
         HealthComponent directTarget;
         bool handled;
+        bool impactSoundPlayed;
 
         void Awake()
         {
@@ -35,8 +36,13 @@ namespace DrogozSurvivor.Components
 
         public void OnProjectileImpact(ProjectileImpactInfo impactInfo)
         {
-            if (impactInfo.collider)
+            if (handled)
+                return;
+            if (impactInfo.collider && !impactSoundPlayed)
+            {
+                impactSoundPlayed = true;
                 DrogozSounds.PlayRocketImpact(impactInfo.estimatedPointOfImpact);
+            }
             if (!NetworkServer.active || !impactInfo.collider || !controller)
                 return;
             HurtBox hurtBox = impactInfo.collider.GetComponent<HurtBox>();

@@ -243,27 +243,17 @@ namespace DrogozSurvivor.Components
             Vector3 position = transform.position;
             DrogozSounds.PlayFireSpitExplosion(position);
             float radius = Mathf.Max(0.5f, DrogozConfig.FireSpitDetonationRadius.Value);
-            float effectScale = Mathf.Max(2.5f, radius / 12f *
+            float effectScale = Mathf.Max(3f, radius / 8f *
                 Mathf.Max(0.1f, DrogozConfig.FireSpitExplosionScale.Value));
-            float customEffectScale = Mathf.Max(6f, radius / 3f *
-                Mathf.Max(0.1f, DrogozConfig.FireSpitExplosionScale.Value));
-            if (vanillaExplosionEffect)
+            GameObject selectedEffect = explosionEffect ? explosionEffect : vanillaExplosionEffect;
+            if (selectedEffect)
             {
-                EffectManager.SpawnEffect(vanillaExplosionEffect, new EffectData
+                EffectManager.SpawnEffect(selectedEffect, new EffectData
                 {
                     origin = position,
                     scale = effectScale
                 }, true);
-            }
-            if (explosionEffect)
-            {
-                EffectData effectData = new EffectData
-                {
-                    origin = position,
-                    scale = customEffectScale
-                };
-                EffectManager.SpawnEffect(explosionEffect, effectData, true);
-                Log.Debug($"Drogoz Fire Spit detonation VFX spawned at {position}, scale={customEffectScale:0.00}.");
+                Log.Debug($"Drogoz Fire Spit detonation VFX spawned at {position}, effect={selectedEffect.name}, scale={effectScale:0.00}.");
             }
 
             if (damage && controller)

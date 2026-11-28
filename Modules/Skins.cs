@@ -33,6 +33,37 @@ namespace DrogozSurvivor.Modules
             return skinDef;
         }
 
+        internal static Sprite CreatePaletteIcon(Color primary, Color secondary,
+            Color tertiary, Color accent)
+        {
+            const int size = 256;
+            Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            texture.name = "DrogozDefaultPalette";
+            for (int y = 0; y < size; y++)
+            {
+                float normalizedY = (y + 0.5f) / size;
+                for (int x = 0; x < size; x++)
+                {
+                    float normalizedX = (x + 0.5f) / size;
+                    float centerX = Mathf.Abs(normalizedX - 0.5f);
+                    float centerY = Mathf.Abs(normalizedY - 0.5f);
+                    Color color;
+                    if (normalizedY >= 0.5f && centerX <= normalizedY - 0.5f)
+                        color = primary;
+                    else if (normalizedY <= 0.5f && centerX <= 0.5f - normalizedY)
+                        color = tertiary;
+                    else if (normalizedX <= 0.5f && centerY <= 0.5f - normalizedX)
+                        color = secondary;
+                    else
+                        color = accent;
+                    texture.SetPixel(x, y, color);
+                }
+            }
+            texture.Apply();
+            return Sprite.Create(texture, new Rect(0f, 0f, size, size),
+                new Vector2(0.5f, 0.5f), 100f);
+        }
+
         private static void DoNothing(On.RoR2.SkinDef.orig_Awake orig, SkinDef self)
         {
         }

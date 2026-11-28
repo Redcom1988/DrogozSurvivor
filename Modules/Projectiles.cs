@@ -156,36 +156,41 @@ namespace DrogozSurvivor.Modules
             simple.updateAfterFiring = false;
 
             DrogozFireSpitComponent spit = FireSpitPrefab.AddComponent<DrogozFireSpitComponent>();
-            spit.vanillaExplosionEffect = Addressables.LoadAssetAsync<GameObject>(
+            GameObject omniExplosion = Addressables.LoadAssetAsync<GameObject>(
                 "RoR2/Base/Common/VFX/OmniExplosionVFXQuick.prefab").WaitForCompletion();
-            GameObject explosion = bundle ?
-                bundle.LoadAsset<GameObject>("fxDrogozFireSpitExplosion") : null;
-            if (explosion)
+            spit.vanillaExplosionEffect = omniExplosion;
+            if (omniExplosion)
             {
-                if (!explosion.GetComponent<DestroyOnTimer>())
+                GameObject greenExplosion = PrefabAPI.InstantiateClone(omniExplosion,
+                    "DrogozFireSpitOmniExplosion", true);
+                try
                 {
-                    DestroyOnTimer timer = explosion.AddComponent<DestroyOnTimer>();
-                    timer.duration = 1.5f;
+                    TintExplosionGreen(greenExplosion);
                 }
-                if (!explosion.GetComponent<EffectComponent>())
-                    explosion.AddComponent<EffectComponent>();
-                if (!explosion.GetComponent<NetworkIdentity>())
-                    explosion.AddComponent<NetworkIdentity>();
-                if (!explosion.GetComponent<VFXAttributes>())
+                catch (System.Exception exception)
                 {
-                    VFXAttributes attributes = explosion.AddComponent<VFXAttributes>();
+                    Log.Warning("Drogoz Fire Spit explosion tint failed: " + exception);
+                }
+
+                if (!greenExplosion.GetComponent<DestroyOnTimer>())
+                    greenExplosion.AddComponent<DestroyOnTimer>().duration = 1.5f;
+                EffectComponent effectComponent = greenExplosion.GetComponent<EffectComponent>();
+                if (!effectComponent)
+                    effectComponent = greenExplosion.AddComponent<EffectComponent>();
+                effectComponent.applyScale = true;
+                if (!greenExplosion.GetComponent<NetworkIdentity>())
+                    greenExplosion.AddComponent<NetworkIdentity>();
+                if (!greenExplosion.GetComponent<VFXAttributes>())
+                {
+                    VFXAttributes attributes = greenExplosion.AddComponent<VFXAttributes>();
                     attributes.vfxPriority = VFXAttributes.VFXPriority.Always;
                 }
-                Transform flash = explosion.transform.Find("Flash");
-                if (flash && !flash.GetComponent<DrogozExplosionFlash>())
-                    flash.gameObject.AddComponent<DrogozExplosionFlash>();
-                Content.CreateAndAddEffectDef(explosion);
-                spit.explosionEffect = explosion;
+                Content.CreateAndAddEffectDef(greenExplosion);
+                spit.explosionEffect = greenExplosion;
             }
             else
             {
-                spit.explosionEffect = Addressables.LoadAssetAsync<GameObject>(
-                    "RoR2/Base/Common/VFX/OmniExplosionVFXQuick.prefab").WaitForCompletion();
+                spit.explosionEffect = null;
             }
             GameObject impactEffect = bundle ?
                 bundle.LoadAsset<GameObject>("fxDrogozFireSpitImpact") : null;
@@ -223,6 +228,99 @@ namespace DrogozSurvivor.Modules
 
             Content.AddProjectilePrefab(FireSpitPrefab);
             Log.Message("Created the Drogoz Fire Spit projectile.");
+        }
+
+        static void TintExplosionGreen(GameObject effect)
+        {
+            Color tint = new Color(0.35f, 1f, 0.08f);
+            Renderer[] renderers = effect.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                Material[] sourceMaterials = renderers[i].sharedMaterials;
+                Material[] tintedMaterials = new Material[sourceMaterials.Length];
+                for (int materialIndex = 0; materialIndex < sourceMaterials.Length; materialIndex++)
+                {
+                    Material sourceMaterial = sourceMaterials[materialIndex];
+                    if (!sourceMaterial)
+                        continue;
+                    Material material = new Material(sourceMaterial);
+                    if (material.HasProperty("_Color"))
+                        material.SetColor("_Color", MakeGreen(material.GetColor("_Color"), tint));
+                    if (material.HasProperty("_EmissionColor"))
+                        material.SetColor("_EmissionColor", MakeGreen(material.GetColor("_EmissionColor"), tint));
+                    if (material.HasProperty("_TintColor"))
+                        material.SetColor("_TintColor", MakeGreen(material.GetColor("_TintColor"), tint));
+                    tintedMaterials[materialIndex] = material;
+                }
+                renderers[i].sharedMaterials = tintedMaterials;
+            }
+
+            ParticleSystem[] systems = effect.GetComponentsInChildren<ParticleSystem>(true);
+            for (int i = 0; i < systems.Length; i++)
+            {
+                ParticleSystem.MainModule main = systems[i].main;
+                main.startColor = TintMinMaxGradient(main.startColor, tint);
+
+                ParticleSystem.ColorOverLifetimeModule color = systems[i].colorOverLifetime;
+                if (color.enabled)
+                    color.color = TintMinMaxGradient(color.color, tint);
+            }
+
+            Light[] lights = effect.GetComponentsInChildren<Light>(true);
+            for (int i = 0; i < lights.Length; i++)
+                lights[i].color = MakeGreen(lights[i].color, tint);
+        }
+
+        static ParticleSystem.MinMaxGradient TintMinMaxGradient(ParticleSystem.MinMaxGradient source, Color tint)
+        {
+            switch (source.mode)
+            {
+                case ParticleSystemGradientMode.TwoColors:
+                    return new ParticleSystem.MinMaxGradient(
+                        MakeGreen(source.colorMin, tint), MakeGreen(source.colorMax, tint));
+                case ParticleSystemGradientMode.Gradient:
+                    return new ParticleSystem.MinMaxGradient(TintGradient(source.gradientMin, tint));
+                case ParticleSystemGradientMode.TwoGradients:
+                    return new ParticleSystem.MinMaxGradient(
+                        TintGradient(source.gradientMin, tint), TintGradient(source.gradientMax, tint));
+                default:
+                    return new ParticleSystem.MinMaxGradient(MakeGreen(source.color, tint));
+            }
+        }
+
+        static Gradient TintGradient(Gradient source, Color tint)
+        {
+            if (source == null)
+            {
+                return new Gradient
+                {
+                    colorKeys = new[]
+                    {
+                        new GradientColorKey(MakeGreen(Color.white, tint), 0f),
+                        new GradientColorKey(MakeGreen(Color.white, tint), 1f)
+                    },
+                    alphaKeys = new[]
+                    {
+                        new GradientAlphaKey(1f, 0f),
+                        new GradientAlphaKey(0f, 1f)
+                    }
+                };
+            }
+
+            GradientColorKey[] colorKeys = source.colorKeys;
+            for (int i = 0; i < colorKeys.Length; i++)
+                colorKeys[i].color = MakeGreen(colorKeys[i].color, tint);
+            return new Gradient
+            {
+                colorKeys = colorKeys,
+                alphaKeys = source.alphaKeys
+            };
+        }
+
+        static Color MakeGreen(Color color, Color tint)
+        {
+            float intensity = Mathf.Max(color.r, Mathf.Max(color.g, color.b));
+            return new Color(tint.r * intensity, tint.g * intensity, tint.b * intensity, color.a);
         }
 
         static void ConfigureFireSpitVisual(GameObject visual)

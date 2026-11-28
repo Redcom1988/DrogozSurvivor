@@ -5,11 +5,12 @@ using UnityEngine;
 
 namespace DrogozSurvivor.Components
 {
+    [DefaultExecutionOrder(200)]
     public class DrogozAnimationLogger : MonoBehaviour
     {
         static readonly string[] StateNames =
         {
-            "Idle", "Run", "JumpPre", "Jump", "Fall", "Land", "BoosterFlight",
+            "Idle", "Run", "TurnLeft", "TurnRight", "JumpPre", "Jump", "Fall", "Land", "BoosterFlight",
             "GroundAim", "FlightAim", "AscendDescend", "BonusJump", "BufferEmpty",
             "Thrust", "SalvoArm", "SalvoFull", "Death", "Intro", "Stunned",
             "Fire", "Shoot", "BoosterShoot", "Reload", "EnterReload", "FireSpit", "Salvo",
@@ -28,9 +29,13 @@ namespace DrogozSurvivor.Components
         Animator animator;
         CharacterBody body;
         InputBankTest input;
+        CharacterDirection direction;
+        Transform rootBone;
+        Transform pelvisBone;
         string[] lastStates;
         string lastBaseClips;
         float nextAttackReport;
+        float nextFacingReport;
 
         void Awake()
         {
@@ -42,6 +47,9 @@ namespace DrogozSurvivor.Components
             animator = GetComponentInChildren<Animator>(true);
             body = GetComponentInParent<CharacterBody>(true);
             input = body ? body.inputBank : null;
+            direction = body ? body.GetComponent<CharacterDirection>() : null;
+            rootBone = animator ? FindTransform(animator.transform, "root") : null;
+            pelvisBone = animator ? FindTransform(animator.transform, "pelvis") : null;
             if (animator)
                 lastStates = new string[animator.layerCount];
         }
@@ -85,11 +93,37 @@ namespace DrogozSurvivor.Components
             {
                 Transform facingTransform = body.modelLocator && body.modelLocator.modelBaseTransform ?
                     body.modelLocator.modelBaseTransform : body.gameObject.transform;
+                Transform modelTransform = body.modelLocator ? body.modelLocator.modelTransform : null;
                 Vector3 localMove = facingTransform.InverseTransformDirection(input.moveVector);
                 Vector3 localLook = facingTransform.InverseTransformDirection(input.aimDirection);
+                Vector3 flatAim = input.aimDirection;
+                flatAim.y = 0f;
+                float aimYaw = Mathf.Atan2(flatAim.x, flatAim.z) * Mathf.Rad2Deg;
                 message += " move=" + input.moveVector + " localMove=" + localMove +
                     " look=" + input.aimDirection + " localLook=" + localLook +
-                    " facingYaw=" + facingTransform.eulerAngles.y.ToString("0.0");
+                    " aimYaw=" + aimYaw.ToString("0.0") +
+                    " facingYaw=" + facingTransform.eulerAngles.y.ToString("0.0") +
+                    " modelYaw=" + (modelTransform ? modelTransform.eulerAngles.y.ToString("0.0") : "none");
+                if (direction)
+                    message += " directionYaw=" + direction.yaw.ToString("0.0") +
+                        " dirMove=" + direction.moveVector +
+                        " dirTarget=" + (direction.targetTransform ? direction.targetTransform.name : "none");
+                if (rootBone)
+                {
+                    Quaternion localRoot = modelTransform ?
+                        Quaternion.Inverse(modelTransform.rotation) * rootBone.rotation : rootBone.localRotation;
+                    message += " rootYaw=" + rootBone.eulerAngles.y.ToString("0.0") +
+                        " rootLocal=" + localRoot.eulerAngles.ToString("0.0");
+                }
+                if (pelvisBone)
+                {
+                    Vector3 pelvisForward = pelvisBone.forward;
+                    pelvisForward.y = 0f;
+                    float pelvisYaw = Mathf.Atan2(pelvisForward.x, pelvisForward.z) * Mathf.Rad2Deg;
+                    message += " pelvisYaw=" + pelvisYaw.ToString("0.0") +
+                        " pelvisLocal=" + pelvisBone.localRotation.eulerAngles.ToString("0.0");
+                }
+                message += " sprinting=" + body.isSprinting;
             }
             if (body && body.characterMotor)
                 message += " velocity=" + body.characterMotor.velocity +
@@ -100,9 +134,12 @@ namespace DrogozSurvivor.Components
                 " AimY=" + animator.GetFloat("AimY") +
                 " Boosting=" + animator.GetBool("Boosting");
 
-            if (changed || (attackActive && Time.unscaledTime >= nextAttackReport))
+            bool facingReportDue = Time.unscaledTime >= nextFacingReport;
+            if (changed || facingReportDue || (attackActive && Time.unscaledTime >= nextAttackReport))
             {
                 Log.Debug(message);
+                if (facingReportDue)
+                    nextFacingReport = Time.unscaledTime + 0.25f;
                 if (attackActive)
                     nextAttackReport = Time.unscaledTime + 1f;
             }
@@ -128,6 +165,19 @@ namespace DrogozSurvivor.Components
         {
             string name;
             return stateNames.TryGetValue(hash, out name) ? name : hash.ToString();
+        }
+
+        static Transform FindTransform(Transform root, string name)
+        {
+            if (root.name == name)
+                return root;
+            for (int i = 0; i < root.childCount; i++)
+            {
+                Transform found = FindTransform(root.GetChild(i), name);
+                if (found)
+                    return found;
+            }
+            return null;
         }
     }
 }

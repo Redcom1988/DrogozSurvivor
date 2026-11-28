@@ -82,6 +82,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 "allowing you to achieve exceptionally high speeds.");
             Modules.Language.Add(TokenPrefix + "OUTRO_FLAVOR", "The dragon takes flight.");
             Modules.Language.Add(TokenPrefix + "OUTRO_FAILURE", "The dragon falls.");
+            Modules.Language.Add(TokenPrefix + "SKIN_DEFAULT", "Default");
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Booster");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
                 "Hold jump in the air to fly. Booster uses fuel. Fuel refills after a short delay from the last use.");
@@ -222,8 +223,14 @@ namespace DrogozSurvivor.Survivors.Drogoz
             ModelSkinController skinController = prefabCharacterModel.GetComponent<ModelSkinController>();
             if (!skinController)
                 skinController = prefabCharacterModel.gameObject.AddComponent<ModelSkinController>();
-            SkinDef defaultSkin = Modules.Skins.CreateSkinDef("DrogozDefault", null,
+            Sprite defaultSkinIcon = Modules.Skins.CreatePaletteIcon(
+                new Color(0.85f, 0.08f, 0.06f),
+                new Color(1f, 0.42f, 0.05f),
+                new Color(0.12f, 0.55f, 0.16f),
+                new Color(1f, 0.78f, 0.12f));
+            SkinDef defaultSkin = Modules.Skins.CreateSkinDef("DrogozDefault", defaultSkinIcon,
                 prefabCharacterModel.baseRendererInfos, prefabCharacterModel.gameObject);
+            defaultSkin.nameToken = TokenPrefix + "SKIN_DEFAULT";
             skinController.skins = new[] { defaultSkin };
             if (animator)
             {
@@ -246,6 +253,17 @@ namespace DrogozSurvivor.Survivors.Drogoz
             boosterAudio.unityClips = Modules.DrogozSounds.BoosterLoop;
             if (!bodyPrefab.GetComponent<Components.DrogozMiscComponent>())
                 bodyPrefab.AddComponent<Components.DrogozMiscComponent>();
+
+            GameObject thrusterEffect = assetBundle ?
+                assetBundle.LoadAsset<GameObject>("fxDrogozThrust") : null;
+            if (thrusterEffect)
+            {
+                Components.DrogozThrusterVFX thrusterVfx =
+                    bodyPrefab.GetComponent<Components.DrogozThrusterVFX>();
+                if (!thrusterVfx)
+                    thrusterVfx = bodyPrefab.AddComponent<Components.DrogozThrusterVFX>();
+                thrusterVfx.effectPrefab = thrusterEffect;
+            }
         }
 
         void SetupModelAttachments()
@@ -274,6 +292,31 @@ namespace DrogozSurvivor.Survivors.Drogoz
             capsule.radius = Mathf.Max(0.1f, Mathf.Min(bounds.size.x, bounds.size.z) * 0.3f);
             capsule.isTrigger = true;
             locator.AddChild("MainHurtbox", hurtboxObject.transform);
+
+            string[] thrusterBones =
+            {
+                "l_wingfx_01_bn", "l_wingfx_02_bn", "l_wingfx_03_bn",
+                "r_wingfx_01_bn", "r_wingfx_02_bn", "r_wingfx_03_bn"
+            };
+            for (int i = 0; i < thrusterBones.Length; i++)
+            {
+                Transform bone = FindTransform(modelRoot.transform, thrusterBones[i]);
+                if (bone)
+                    locator.AddChild(thrusterBones[i], bone);
+            }
+        }
+
+        static Transform FindTransform(Transform root, string name)
+        {
+            if (root.name == name)
+                return root;
+            for (int i = 0; i < root.childCount; i++)
+            {
+                Transform found = FindTransform(root.GetChild(i), name);
+                if (found)
+                    return found;
+            }
+            return null;
         }
 
         void CreatePlaceholderBody()

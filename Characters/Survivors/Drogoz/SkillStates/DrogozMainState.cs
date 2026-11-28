@@ -13,12 +13,16 @@ namespace DrogozSurvivor.SkillStates
         Vector2 smoothedMove;
         Vector2 smoothedAim;
         float aimWeight;
+        float lastFacingYaw;
+        float smoothedYawSpeed;
+        bool turnYawInitialized;
 
         public override void OnEnter()
         {
             base.OnEnter();
             animator = GetModelAnimator();
             aimLayerIndex = -1;
+            turnYawInitialized = false;
             if (animator)
             {
                 animator.enabled = true;
@@ -34,15 +38,27 @@ namespace DrogozSurvivor.SkillStates
             }
         }
 
+        public override void HandleMovements()
+        {
+            base.HandleMovements();
+            if (DrogozConfig.UseRoR2Facing.Value || !characterDirection || !inputBank)
+                return;
+
+            Vector3 modelFacing = inputBank.aimDirection;
+            modelFacing.y = 0f;
+            if (modelFacing.sqrMagnitude < 0.0001f)
+                return;
+
+            modelFacing.Normalize();
+            modelFacing = Quaternion.Euler(0f, DrogozConfig.AimFacingYawOffset.Value, 0f) * modelFacing;
+            characterDirection.moveVector = modelFacing;
+        }
+
         public override void Update()
         {
             base.Update();
             if (!animator || !characterBody || !inputBank)
                 return;
-
-            CharacterDirection characterDirection = characterBody.GetComponent<CharacterDirection>();
-            if (characterDirection && !DrogozConfig.UseRoR2Facing.Value)
-                characterDirection.moveVector = inputBank.aimDirection;
 
             Transform facingTransform = GetFacingTransform();
             Quaternion inputFacing = facingTransform.rotation;
@@ -51,7 +67,10 @@ namespace DrogozSurvivor.SkillStates
                 Vector3 flatAim = inputBank.aimDirection;
                 flatAim.y = 0f;
                 if (flatAim.sqrMagnitude > 0.0001f)
+                {
                     inputFacing = Quaternion.LookRotation(flatAim.normalized, Vector3.up);
+                    inputFacing = Quaternion.Euler(0f, DrogozConfig.AimFacingYawOffset.Value, 0f) * inputFacing;
+                }
             }
             Vector3 localMove = Quaternion.Inverse(inputFacing) * inputBank.moveVector;
             localMove.y = 0f;
@@ -72,12 +91,37 @@ namespace DrogozSurvivor.SkillStates
 
             bool moving = moveAmount > 0.05f && characterBody.moveSpeed > 0.05f;
             bool grounded = characterMotor && characterMotor.isGrounded;
+            UpdateTurnAnimation(facingTransform, moveAmount, grounded);
             AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
             UpdateFootsteps(stateInfo, moving, grounded);
         }
 
+        const float TurnSpeedThreshold = 120f;
         const float AimPitchDeadZone = 6f;
         const float AimPitchRange = 70f;
+
+        void UpdateTurnAnimation(Transform facingTransform, float moveAmount, bool grounded)
+        {
+            float yaw = facingTransform.eulerAngles.y;
+            if (!turnYawInitialized)
+            {
+                lastFacingYaw = yaw;
+                turnYawInitialized = true;
+            }
+
+            float yawStep = Mathf.DeltaAngle(lastFacingYaw, yaw);
+            lastFacingYaw = yaw;
+            float instantYawSpeed = Time.deltaTime > 0.0001f ? yawStep / Time.deltaTime : 0f;
+            float blend = 1f - Mathf.Exp(-Time.deltaTime * 12f);
+            smoothedYawSpeed = Mathf.Lerp(smoothedYawSpeed, instantYawSpeed, blend);
+
+            bool turningStill = grounded && moveAmount <= 0.05f &&
+                Mathf.Abs(smoothedYawSpeed) >= TurnSpeedThreshold;
+            animator.SetBool("TurnLeft", turningStill && smoothedYawSpeed < 0f);
+            animator.SetBool("TurnRight", turningStill && smoothedYawSpeed > 0f);
+            animator.SetFloat("Turn.playbackRate",
+                Mathf.Clamp(Mathf.Abs(smoothedYawSpeed) / 90f, 0.75f, 2.5f));
+        }
 
         void UpdateAim()
         {

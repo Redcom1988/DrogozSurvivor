@@ -389,7 +389,7 @@ public static class DrogozAssetBuilder
         if (!texture)
             throw new InvalidOperationException("Particle texture is missing.");
         material.SetTexture("_MainTex", texture);
-        material.SetColor("_Color", Color.white);
+        material.SetColor("_Color", new Color(1f, 1f, 1f, 0.85f));
         material.renderQueue = 3000;
         EditorUtility.SetDirty(material);
         return material;
@@ -417,7 +417,7 @@ public static class DrogozAssetBuilder
         material.SetFloat("_ZWrite", 0f);
         material.SetFloat("_Metallic", 0f);
         material.SetFloat("_Glossiness", 0f);
-        material.SetColor("_Color", new Color(0.72f, 1f, 0.12f, 0.25f));
+        material.SetColor("_Color", new Color(0.72f, 1f, 0.12f, 0.18f));
         material.EnableKeyword("_EMISSION");
         material.SetColor("_EmissionColor", new Color(1f, 0.9f, 0.15f, 1f));
         EditorUtility.SetDirty(material);
@@ -486,10 +486,10 @@ public static class DrogozAssetBuilder
             new ParticleSystem.MinMaxCurve(0.7f, 1.8f);
         main.startRotation = new ParticleSystem.MinMaxCurve(0f, 6.283185f);
         main.startColor = smoke ?
-            new ParticleSystem.MinMaxGradient(new Color(0.08f, 0.18f, 0.02f, 0.35f),
-                new Color(0.25f, 0.45f, 0.04f, 0.25f)) :
-            new ParticleSystem.MinMaxGradient(new Color(1f, 0.9f, 0.2f, 0.55f),
-                new Color(0.65f, 1f, 0.15f, 0.4f));
+            new ParticleSystem.MinMaxGradient(new Color(0.08f, 0.18f, 0.02f, 0.25f),
+                new Color(0.25f, 0.45f, 0.04f, 0.18f)) :
+            new ParticleSystem.MinMaxGradient(new Color(1f, 0.9f, 0.2f, 0.35f),
+                new Color(0.65f, 1f, 0.15f, 0.25f));
         main.gravityModifier = smoke ? -0.05f : 0.15f;
         main.maxParticles = smoke ? 30 : 70;
         main.simulationSpace = ParticleSystemSimulationSpace.World;
@@ -516,8 +516,8 @@ public static class DrogozAssetBuilder
             },
             new[]
             {
-                new GradientAlphaKey(smoke ? 0.3f : 0.55f, 0f),
-                new GradientAlphaKey(smoke ? 0.18f : 0.35f, 0.25f),
+                new GradientAlphaKey(smoke ? 0.22f : 0.35f, 0f),
+                new GradientAlphaKey(smoke ? 0.12f : 0.22f, 0.25f),
                 new GradientAlphaKey(0f, 1f)
             });
         color.color = new ParticleSystem.MinMaxGradient(gradient);
@@ -546,7 +546,7 @@ public static class DrogozAssetBuilder
             "jump_com_prejump", "jump_com_upstate", "jump_com_downstate", "jump_com_land",
             "booster_idle", "booster_run_f", "booster_run_fr", "booster_run_r",
             "booster_run_br", "booster_run_b", "booster_run_bl", "booster_run_l",
-            "booster_run_fl", "fire", "booster_fire", "reload", "ability_02", "ability_03_jetpack",
+            "booster_run_fl", "turn_com_l90", "turn_com_r90", "fire", "booster_fire", "reload", "ability_02", "ability_03_jetpack",
             "ability_04_preload", "ability_04_fire", "ability_04_fire_last_round",
             "death", "intro", "stunned", "melee", "aim_com_cc", "aim_com_cu", "aim_com_cd",
             "aim_com_lc", "aim_com_rc", "aim_com_lu", "aim_com_ru", "aim_com_ld",
@@ -571,6 +571,9 @@ public static class DrogozAssetBuilder
         AddBool(controller, "Moving");
         AddBool(controller, "Grounded");
         AddBool(controller, "Boosting");
+        AddBool(controller, "TurnLeft");
+        AddBool(controller, "TurnRight");
+        AddFloat(controller, "Turn.playbackRate", 1f);
         AddFloat(controller, "AimX");
         AddFloat(controller, "AimY");
         AddFloat(controller, "AimWeight", 1f);
@@ -588,6 +591,12 @@ public static class DrogozAssetBuilder
         AnimatorState run = baseMachine.AddState("Run");
         run.tag = "Run";
         run.motion = CreateMovementBlendTree(controller, clips, "DrogozRunBlend", "run_com_");
+        AnimatorState turnLeft = baseMachine.AddState("TurnLeft");
+        turnLeft.motion = FindClip(clips, "turn_com_l90");
+        turnLeft.speedParameter = "Turn.playbackRate";
+        AnimatorState turnRight = baseMachine.AddState("TurnRight");
+        turnRight.motion = FindClip(clips, "turn_com_r90");
+        turnRight.speedParameter = "Turn.playbackRate";
         AnimatorState jumpPre = baseMachine.AddState("JumpPre");
         jumpPre.motion = FindClip(clips, "jump_com_prejump");
         AnimatorState jump = baseMachine.AddState("Jump");
@@ -602,8 +611,16 @@ public static class DrogozAssetBuilder
 
         AddBoolTransition(idle, run, "Moving", true);
         AddBoolTransition(run, idle, "Moving", false);
+        AddBoolTransition(idle, turnLeft, "TurnLeft", true);
+        AddBoolTransition(idle, turnRight, "TurnRight", true);
+        AddClipExitTransition(turnLeft, idle, 0.95f, 0.08f);
+        AddClipExitTransition(turnRight, idle, 0.95f, 0.08f);
+        AddBoolTransition(turnLeft, run, "Moving", true);
+        AddBoolTransition(turnRight, run, "Moving", true);
         AddAirTransition(idle, jumpPre, fall);
         AddAirTransition(run, jumpPre, fall);
+        AddAirTransition(turnLeft, jumpPre, fall);
+        AddAirTransition(turnRight, jumpPre, fall);
         AddClipExitTransition(jumpPre, jump, 0.85f);
         AddLandTransition(jumpPre, land);
         AddVerticalTransition(jump, fall);
@@ -613,6 +630,8 @@ public static class DrogozAssetBuilder
 
         AddBoostEntryTransition(idle, fly);
         AddBoostEntryTransition(run, fly);
+        AddBoostEntryTransition(turnLeft, fly);
+        AddBoostEntryTransition(turnRight, fly);
         AddBoostEntryTransition(jumpPre, fly);
         AddBoostEntryTransition(jump, fly);
         AddBoostEntryTransition(fall, fly);

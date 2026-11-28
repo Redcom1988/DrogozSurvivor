@@ -5,17 +5,26 @@ namespace DrogozSurvivor.Components
     public class DrogozExplosionFlash : MonoBehaviour
     {
         public float duration = 0.45f;
-        public float maxScale = 8f;
+        public float maxScale = 3f;
 
         MeshRenderer renderer;
         Material material;
+        Color baseEmission;
+        float baseAlpha;
         float age;
 
         void Awake()
         {
             renderer = GetComponent<MeshRenderer>();
             if (renderer)
+            {
                 material = renderer.material;
+                if (material)
+                {
+                    baseAlpha = material.color.a;
+                    baseEmission = material.GetColor("_EmissionColor");
+                }
+            }
         }
 
         void Update()
@@ -28,10 +37,10 @@ namespace DrogozSurvivor.Components
             if (material)
             {
                 Color color = material.color;
-                color.a = 1f - t;
+                color.a = baseAlpha * (1f - t);
                 material.color = color;
                 Color emission = material.GetColor("_EmissionColor");
-                emission.a = 1f - t;
+                emission.a = baseEmission.a * (1f - t);
                 material.SetColor("_EmissionColor", emission);
             }
 
