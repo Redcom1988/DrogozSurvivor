@@ -11,6 +11,8 @@ namespace DrogozSurvivor.Components
         public float FuelPercent => FuelCapacity > 0f ? Mathf.Clamp01(Fuel / FuelCapacity) : 0f;
         public bool IsBoosting { get; private set; }
 
+        const float GroundJumpBoosterDelay = 0.10f;
+
         CharacterBody body;
         CharacterMotor motor;
         Animator animator;
@@ -21,7 +23,7 @@ namespace DrogozSurvivor.Components
         bool forceFlightAnimation;
         bool forceFlightAnimationAirborne;
         bool wasGrounded;
-        float lastGroundedTime;
+        float boosterDelayUntil;
         float baseFuelCapacity;
         int lastExtraJumps = -1;
 
@@ -32,7 +34,7 @@ namespace DrogozSurvivor.Components
             FuelCapacity = baseFuelCapacity;
             Fuel = FuelCapacity;
             wasGrounded = true;
-            lastGroundedTime = Time.time;
+            boosterDelayUntil = 0f;
         }
 
         void Start()
@@ -58,8 +60,8 @@ namespace DrogozSurvivor.Components
 
             if (grounded)
             {
-                lastGroundedTime = Time.time;
                 wasGrounded = true;
+                boosterDelayUntil = 0f;
                 if (forceFlightAnimationAirborne)
                 {
                     forceFlightAnimation = false;
@@ -69,18 +71,20 @@ namespace DrogozSurvivor.Components
             else
             {
                 if (wasGrounded && jumpDown)
-                    jumpReleaseRequired = true;
+                    boosterDelayUntil = Time.time + GroundJumpBoosterDelay;
                 wasGrounded = false;
                 if (forceFlightAnimation)
                     forceFlightAnimationAirborne = true;
             }
 
             if (!jumpDown)
+            {
                 jumpReleaseRequired = false;
+                boosterDelayUntil = 0f;
+            }
 
-            float activationDelay = Mathf.Max(0f, DrogozConfig.BoosterActivationDelay.Value);
             bool canBoost = canControl && jumpDown && !jumpReleaseRequired &&
-                !grounded && Fuel > 0.001f && Time.time - lastGroundedTime >= activationDelay;
+                !grounded && Fuel > 0.001f && Time.time >= boosterDelayUntil;
             SetMomentumMode(canBoost);
 
             if (canBoost)

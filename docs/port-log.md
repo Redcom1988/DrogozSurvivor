@@ -1171,4 +1171,41 @@ Install the DLL and test Feather, Earthbound Vessel, sprinting with each Agile s
 
 - No game was launched by the assistant.
 
+## Round 32 — Ground-jump Booster delay
+
+### What I changed
+
+- Removed the release-and-repress requirement.
+- Removed the configurable activation delay.
+- Added a fixed 0.10s delay only when jump starts from the ground.
+- If jump stays held, Booster starts after 0.10s.
+- If jump is pressed while already airborne, Booster starts instantly.
+- Releasing jump clears the ground-jump delay.
+
+### Measurement
+
+The old code set `jumpReleaseRequired` on takeoff and used a 0.25s configurable delay.
+
+The new code sets `boosterDelayUntil = Time.time + 0.10f` only on the grounded-to-airborne transition. Air presses use a zero delay.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+cdd3cb3e80cdeeafea2391a81045b089b91f21dd506c62d2591c9c1d183ecef9
+```
+
+### Conclusion
+
+A held ground jump starts Booster after 0.10s. A separate air press starts Booster immediately.
+
+### Next step
+
+Install the DLL and test both input cases.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

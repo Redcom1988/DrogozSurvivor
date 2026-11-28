@@ -24,7 +24,7 @@
 - Override layers now drop to zero weight in BufferEmpty so attack poses cannot freeze.
 - Drogoz now faces the camera direction every frame. Side and back input drives the directional locomotion clips. The Aim layer controls vertical pitch with a 6 degree dead zone and a 70 degree full-blend range.
 - Booster aim now gets a +0.25 vertical blend offset so the launcher does not sit lower than normal aim.
-- The first jump no longer activates Booster. Booster needs a release and a new jump press, plus a 0.25s air delay.
+- A ground jump waits 0.10s before Booster starts if jump is still held. A new air press starts Booster instantly.
 - Feather and Earthbound Vessel now add Booster fuel instead of extra jumps. Each converted jump adds 25 fuel.
 - Rocket Launcher, Fire Spit, Thrust, and the Salvo barrage are Agile. Normal Salvo is not.
 - Override layers now fade to zero weight instead of dropping at once. This smooths the Thrust-to-booster handoff.

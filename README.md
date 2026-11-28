@@ -73,8 +73,8 @@ All players in a network session must use the same mod version.
 ## Controls
 
 - Hold jump in the air to use Booster.
-- The first jump does not activate Booster. Release jump, then press it again in the air.
-- Booster also waits 0.25 seconds after leaving the ground.
+- A ground jump waits 0.10 seconds before Booster starts if jump is still held.
+- A new jump press in the air starts Booster instantly.
 - Release jump after fuel runs out before Booster can start again.
 - Fire Spit is consumed by a direct hit.
 - A surface hit consumes Fire Spit and shows an impact burst with no damage.
@@ -126,7 +126,6 @@ The body scale is fixed at `2.0`.
 | Setting | Default |
 | --- | --- |
 | FuelPerExtraJump | 25 |
-| ActivationDelay | 0.25s |
 | AimPitchOffset | 0.25 |
 | FuelCapacity | 100 |
 | FuelDrainRate | 32/s |
