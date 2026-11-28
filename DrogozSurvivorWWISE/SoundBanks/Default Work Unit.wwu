@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<WwiseDocument Type="WorkUnit" ID="{7AE0B55D-3154-4018-A597-102BF905B533}" SchemaVersion="139">
+<WwiseDocument Type="WorkUnit" ID="{E679CB84-49D3-400F-8CFD-8729280EBA01}" SchemaVersion="119">
 	<SoundBanks>
-		<WorkUnit Name="Default Work Unit" ID="{7AE0B55D-3154-4018-A597-102BF905B533}" PersistMode="Standalone">
+		<WorkUnit Name="Default Work Unit" ID="{E679CB84-49D3-400F-8CFD-8729280EBA01}" PersistMode="Standalone">
 			<ChildrenList>
-				<SoundBank Name="DrogozSoundbank" ID="{24B865CC-2DCB-480E-A377-ABE2F7FEB8BF}">
+				<SoundBank Name="DrogozSoundbank" ID="{023E5325-498F-488F-81B2-4534EBCA2C5A}">
 					<ObjectInclusionList>
-						<ObjectRef Name="RocketShoot" ID="{32B0C75A-6519-40D8-B7FE-7FF49485B634}" WorkUnitID="{603F8893-6B5E-4942-AE0E-A565647E70C0}" Origin="Manual" Filter="7"/>
-						<ObjectRef Name="FireSpitShoot" ID="{E90388D0-3B04-4537-B372-A4BB3030EF82}" WorkUnitID="{603F8893-6B5E-4942-AE0E-A565647E70C0}" Origin="Manual" Filter="7"/>
-						<ObjectRef Name="RocketExplosion" ID="{84E281F3-3F7F-4583-A01D-129F94D18AF1}" WorkUnitID="{603F8893-6B5E-4942-AE0E-A565647E70C0}" Origin="Manual" Filter="7"/>
-						<ObjectRef Name="BoosterLoop" ID="{D3D5B400-4478-464C-9490-D6EBE96D6E89}" WorkUnitID="{603F8893-6B5E-4942-AE0E-A565647E70C0}" Origin="Manual" Filter="7"/>
-						<ObjectRef Name="RocketImpact" ID="{E40EAF26-AD1D-46F7-96CC-1760A89AE402}" WorkUnitID="{603F8893-6B5E-4942-AE0E-A565647E70C0}" Origin="Manual" Filter="7"/>
-						<ObjectRef Name="Walk" ID="{09F5B8CD-4122-4915-9F1B-93FBF61EF476}" WorkUnitID="{603F8893-6B5E-4942-AE0E-A565647E70C0}" Origin="Manual" Filter="7"/>
-						<ObjectRef Name="FireSpitImpact" ID="{80170B02-2E03-4B5A-9457-B4C3FE56E4F9}" WorkUnitID="{603F8893-6B5E-4942-AE0E-A565647E70C0}" Origin="Manual" Filter="7"/>
-						<ObjectRef Name="Thrust" ID="{EB81D85A-C0CF-4CB4-A51D-C21C17571A7B}" WorkUnitID="{603F8893-6B5E-4942-AE0E-A565647E70C0}" Origin="Manual" Filter="7"/>
-						<ObjectRef Name="SalvoArm" ID="{4C4D743A-95CC-4F01-9E31-F0BD1D3411EB}" WorkUnitID="{603F8893-6B5E-4942-AE0E-A565647E70C0}" Origin="Manual" Filter="7"/>
-						<ObjectRef Name="FireSpitExplosion" ID="{C87F2C0B-88FD-4FF2-9033-96548338B5F5}" WorkUnitID="{603F8893-6B5E-4942-AE0E-A565647E70C0}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="BoosterLoop" ID="{C9C8596F-F01A-40B3-BE4B-F2EA71FAF567}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Thrust" ID="{035A3AC9-4C20-42C0-821C-C037B4994D9E}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="FireSpitImpact" ID="{65D894D3-9A1F-42F6-9B0A-1C26CD2363E2}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="RocketShoot" ID="{14A7F9AB-00C8-44A3-9BDB-BD610BD42CA2}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="RocketImpact" ID="{319153C0-EAEB-472B-ADDC-2B27E11FC8AB}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Walk" ID="{803619FF-637F-4841-8145-54CA9505B048}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="FireSpitExplosion" ID="{B4C9437D-24CC-4889-9048-052E01DC3E42}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="RocketExplosion" ID="{A71DDDEA-F6E4-49CF-8672-A9A0D2BAFECE}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="FireSpitShoot" ID="{09956757-BE62-49F3-A747-AC8EE571EF9E}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="SalvoArm" ID="{2F7A77D7-0A67-4B73-BD12-83AD4EB636E5}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
 					</ObjectInclusionList>
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>

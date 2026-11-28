@@ -33,7 +33,8 @@ namespace DrogozSurvivor.SkillStates
                     DamageColorIndex.Default,
                     null,
                     -1f,
-                    DamageTypeCombo.GenericPrimary);
+                    new DamageTypeCombo(DamageType.Generic,
+                        DamageTypeExtended.Generic, DamageSource.Primary));
             }
         }
 

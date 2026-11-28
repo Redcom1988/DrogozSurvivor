@@ -28,7 +28,8 @@ namespace DrogozSurvivor.Modules
 
             RocketPrefab = PrefabAPI.InstantiateClone(source, "DrogozRocketProjectile", true);
             ProjectileDamage damage = RocketPrefab.GetComponent<ProjectileDamage>();
-            damage.damageType = DamageTypeCombo.GenericPrimary;
+            damage.damageType = new DamageTypeCombo(DamageType.Generic,
+                DamageTypeExtended.Generic, DamageSource.Primary);
             damage.force = Mathf.Max(0f, DrogozConfig.RocketForce.Value);
 
             ProjectileSimple simple = RocketPrefab.GetComponent<ProjectileSimple>();
@@ -104,7 +105,8 @@ namespace DrogozSurvivor.Modules
             }
 
             ProjectileDamage damage = FireSpitPrefab.GetComponent<ProjectileDamage>();
-            damage.damageType = DamageTypeCombo.GenericSecondary;
+            damage.damageType = new DamageTypeCombo(DamageType.Generic,
+                DamageTypeExtended.Generic, DamageSource.Secondary);
             damage.force = Mathf.Max(0f, DrogozConfig.FireSpitForce.Value);
 
             Rigidbody rigidbody = FireSpitPrefab.GetComponent<Rigidbody>();

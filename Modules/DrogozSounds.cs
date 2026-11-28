@@ -1,8 +1,10 @@
 using static AkSoundEngine;
 using R2API;
 using RoR2;
+using RoR2.ConVar;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using UnityEngine;
@@ -11,6 +13,7 @@ namespace DrogozSurvivor.Modules
 {
     internal static class DrogozSounds
     {
+        internal static bool UseWwise;
         internal static AudioClip[] RocketShoot;
         internal static AudioClip[] RocketImpact;
         internal static AudioClip[] RocketExplosion;
@@ -35,7 +38,7 @@ namespace DrogozSurvivor.Modules
 
         internal static void Init(AssetBundle bundle)
         {
-            LoadSoundBank();
+            UseWwise = LoadSoundBank();
             if (!bundle)
                 return;
 
@@ -62,21 +65,41 @@ namespace DrogozSurvivor.Modules
             WalkEvents = EventNames(Walk);
             BoosterLoopEvents = EventNames(BoosterLoop);
 
-            Log.Message($"Drogoz Wwise audio loaded: shoot={Count(RocketShoot)}, impact={Count(RocketImpact)}, " +
+            Log.Message($"Drogoz audio mode: {(UseWwise ? "Wwise" : "Unity fallback")}. " +
+                $"shoot={Count(RocketShoot)}, impact={Count(RocketImpact)}, " +
                 $"explosion={Count(RocketExplosion)}, thrust={Count(Thrust)}, salvo={Count(SalvoArm)}, " +
                 $"spitShoot={Count(FireSpitShoot)}, spitBoom={Count(FireSpitExplosion)}, " +
                 $"spitHit={Count(FireSpitImpact)}, walk={Count(Walk)}, booster={Count(BoosterLoop)}.");
         }
 
-        static void LoadSoundBank()
+        static bool LoadSoundBank()
         {
             string pluginDirectory = System.IO.Path.GetDirectoryName(DrogozSurvivorPlugin.instance.Info.Location);
             string bankPath = System.IO.Path.Combine(pluginDirectory, "SoundBanks", "DrogozSoundbank.bnk");
             if (!File.Exists(bankPath))
-                throw new InvalidOperationException("Drogoz Wwise soundbank is missing: " + bankPath);
+            {
+                Log.Warning("Drogoz Wwise soundbank is missing. Using Unity audio fallback.");
+                return false;
+            }
+
             byte[] bankData = File.ReadAllBytes(bankPath);
+            if (bankData.Length < 12 || bankData[0] != 'B' || bankData[1] != 'K' ||
+                bankData[2] != 'H' || bankData[3] != 'D')
+            {
+                Log.Warning("Drogoz Wwise soundbank header is invalid. Using Unity audio fallback.");
+                return false;
+            }
+
+            uint bankVersion = BitConverter.ToUInt32(bankData, 8);
+            if (bankVersion != 150)
+            {
+                Log.Warning($"Drogoz Wwise bank version {bankVersion} does not match the game's version 150. Using Unity audio fallback.");
+                return false;
+            }
+
             SoundAPI.SoundBanks.Add(bankData);
-            Log.Message("Drogoz Wwise soundbank loaded: " + bankPath);
+            Log.Message("Drogoz Wwise soundbank queued: " + bankPath);
+            return true;
         }
 
         static AudioClip[] Find(AudioClip[] all, string prefix, string exclude = null)
@@ -108,7 +131,23 @@ namespace DrogozSurvivor.Modules
 
         static int Count(AudioClip[] clips) => clips == null ? 0 : clips.Length;
 
-        static void Play(AudioClip[] clips, string[] events, Vector3 position)
+        internal static float GetVolumeScale()
+        {
+            return Mathf.Clamp01(GetVolumePercent("volume_master") * GetVolumePercent("volume_sfx"));
+        }
+
+        static float GetVolumePercent(string commandName)
+        {
+            BaseConVar volume = RoR2.Console.instance ? RoR2.Console.instance.FindConVar(commandName) : null;
+            if (volume == null)
+                return 1f;
+            string value = volume.GetString();
+            if (!float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out float percent))
+                return 1f;
+            return Mathf.Clamp01(percent / 100f);
+        }
+
+        static void Play(AudioClip[] clips, string[] events, Vector3 position, float volume, float maxDistance)
         {
             if (clips == null || clips.Length == 0 || events == null || events.Length != clips.Length)
                 return;
@@ -117,22 +156,45 @@ namespace DrogozSurvivor.Modules
             if (!clip)
                 return;
 
+            if (UseWwise)
+            {
+                GameObject sourceObject = new GameObject("DrogozOneShotSound");
+                sourceObject.transform.position = position;
+                sourceObject.AddComponent<AkGameObj>();
+                uint playingId = Util.PlaySound(events[index], sourceObject);
+                Log.Debug($"Drogoz Wwise sound started: {events[index]}, id={playingId}.");
+                UnityEngine.Object.Destroy(sourceObject, clip.length + 0.1f);
+                return;
+            }
+
+            PlayUnity(clip, position, volume, maxDistance);
+        }
+
+        static void PlayUnity(AudioClip clip, Vector3 position, float volume, float maxDistance)
+        {
             GameObject sourceObject = new GameObject("DrogozOneShotSound");
             sourceObject.transform.position = position;
-            sourceObject.AddComponent<AkGameObj>();
-            uint playingId = Util.PlaySound(events[index], sourceObject);
-            Log.Debug($"Drogoz Wwise sound started: {events[index]}, id={playingId}, duration={clip.length:0.00}s.");
+            AudioSource source = sourceObject.AddComponent<AudioSource>();
+            source.clip = clip;
+            source.volume = Mathf.Max(0f, volume) * GetVolumeScale();
+            source.spatialBlend = 1f;
+            source.minDistance = 2f;
+            source.maxDistance = Mathf.Max(3f, maxDistance);
+            source.rolloffMode = AudioRolloffMode.Linear;
+            source.dopplerLevel = 0f;
+            source.Play();
+            Log.Debug($"Drogoz Unity sound started: {clip.name}, global={GetVolumeScale():0.00}.");
             UnityEngine.Object.Destroy(sourceObject, clip.length + 0.1f);
         }
 
-        internal static void PlayRocketShoot(Vector3 position) => Play(RocketShoot, RocketShootEvents, position);
-        internal static void PlayRocketImpact(Vector3 position) => Play(RocketImpact, RocketImpactEvents, position);
-        internal static void PlayRocketExplosion(Vector3 position) => Play(RocketExplosion, RocketExplosionEvents, position);
-        internal static void PlayThrust(Vector3 position) => Play(Thrust, ThrustEvents, position);
-        internal static void PlaySalvoArm(Vector3 position) => Play(SalvoArm, SalvoArmEvents, position);
-        internal static void PlayFireSpitShoot(Vector3 position) => Play(FireSpitShoot, FireSpitShootEvents, position);
-        internal static void PlayFireSpitExplosion(Vector3 position) => Play(FireSpitExplosion, FireSpitExplosionEvents, position);
-        internal static void PlayFireSpitImpact(Vector3 position) => Play(FireSpitImpact, FireSpitImpactEvents, position);
-        internal static void PlayWalk(Vector3 position) => Play(Walk, WalkEvents, position);
+        internal static void PlayRocketShoot(Vector3 position) => Play(RocketShoot, RocketShootEvents, position, 0.22f, 45f);
+        internal static void PlayRocketImpact(Vector3 position) => Play(RocketImpact, RocketImpactEvents, position, 0.28f, 40f);
+        internal static void PlayRocketExplosion(Vector3 position) => Play(RocketExplosion, RocketExplosionEvents, position, 0.45f, 55f);
+        internal static void PlayThrust(Vector3 position) => Play(Thrust, ThrustEvents, position, 0.3f, 40f);
+        internal static void PlaySalvoArm(Vector3 position) => Play(SalvoArm, SalvoArmEvents, position, 0.3f, 35f);
+        internal static void PlayFireSpitShoot(Vector3 position) => Play(FireSpitShoot, FireSpitShootEvents, position, 0.28f, 40f);
+        internal static void PlayFireSpitExplosion(Vector3 position) => Play(FireSpitExplosion, FireSpitExplosionEvents, position, 0.45f, 55f);
+        internal static void PlayFireSpitImpact(Vector3 position) => Play(FireSpitImpact, FireSpitImpactEvents, position, 0.3f, 35f);
+        internal static void PlayWalk(Vector3 position) => Play(Walk, WalkEvents, position, 0.15f, 18f);
     }
 }

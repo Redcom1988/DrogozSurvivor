@@ -7,6 +7,9 @@
 - Moved all Drogoz sound effects to Wwise and R2API SoundAPI.
 - Added 117 Wwise events with 3D attenuation and authored sound levels.
 - Wwise audio now follows the game master and SFX volume settings.
+- Generated the matching Wwise 2023.1.8 bank with version 150.
+- Fixed a startup crash caused by internal DamageTypeCombo fields.
+- Added a Wwise bank version check and a Unity audio fallback.
 - Removed all C# build warnings. One targeted suppress remains for a runtime-created projectile ghost.
 
 - Integrated the alternate Paladins Drogoz model and all 78 trimmed animation clips.

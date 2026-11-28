@@ -1,6 +1,6 @@
 # Drogoz Wwise project
 
-Wwise version: `2026.1.4.9341`
+Wwise version: `2023.1.8.8601`
 
 The project contains 117 play events for Rocket Launcher, Fire Spit, Thrust, Salvo, footsteps, and Booster audio.
 

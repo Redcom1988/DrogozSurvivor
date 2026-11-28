@@ -1,0 +1,3834 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{C3F36631-1D40-4B73-9493-71BF2542C91B}" SchemaVersion="119">
+	<AudioObjects>
+		<WorkUnit Name="Default Work Unit" ID="{C3F36631-1D40-4B73-9493-71BF2542C91B}" PersistMode="Standalone">
+			<ChildrenList>
+				<Folder Name="Drogoz" ID="{ADB74953-F386-4F56-B607-2A9C6521673C}" ShortID="260559478">
+					<ChildrenList>
+						<Folder Name="RocketShoot" ID="{05D0FD99-5237-48E1-9F78-2BA69955DB99}" ShortID="63470350">
+							<ChildrenList>
+								<Sound Name="drogoz_rocket_shoot_3p_01" ID="{616C2890-A4B6-4A0D-93FC-2B4AB7F8F03A}" ShortID="1039673807">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_01" ID="{ABC36AA0-52C8-47B1-9F37-0767DEC23D36}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="654509023"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_01" ID="{ABC36AA0-52C8-47B1-9F37-0767DEC23D36}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_02" ID="{41CDC13B-E481-4A20-90CA-1885F5BD36FA}" ShortID="724576956">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_02" ID="{57D2E6EE-78A3-40C6-B20E-3578A1A39CCF}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="49156343"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_02" ID="{57D2E6EE-78A3-40C6-B20E-3578A1A39CCF}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_03" ID="{6461FCA4-D07C-4988-A96F-9021B4D380AF}" ShortID="877987550">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_03" ID="{C870D109-B61F-421F-B136-2AA6BCC0CD99}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="914309803"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_03" ID="{C870D109-B61F-421F-B136-2AA6BCC0CD99}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_04" ID="{C9C8C53B-391F-4264-8E36-36A73FF866FE}" ShortID="417467295">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_04" ID="{42F86807-016C-4061-8588-259F4BAA9575}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_04.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="731746822"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_04" ID="{42F86807-016C-4061-8588-259F4BAA9575}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_05" ID="{BEF1296E-66C7-40F6-9B65-D9353BF70287}" ShortID="428814419">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_05" ID="{5B28C439-F039-428D-B26E-EB2385B7FC90}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_05.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="389606201"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_05" ID="{5B28C439-F039-428D-B26E-EB2385B7FC90}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_06" ID="{5C0DB4F2-C9E2-40D3-8C78-F01C81AEAE84}" ShortID="408718939">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_06" ID="{013A5329-B4EE-4485-9592-69FC9553F887}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_06.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="96930015"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_06" ID="{013A5329-B4EE-4485-9592-69FC9553F887}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_07" ID="{30DF4253-169B-42B3-8ECF-4AE9BA951FBE}" ShortID="558303611">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_07" ID="{9BD531F4-BBDC-49F0-8D12-C68B93055335}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_07.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="645913308"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_07" ID="{9BD531F4-BBDC-49F0-8D12-C68B93055335}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_08" ID="{336C557D-18A4-4209-BCF9-73F04EF69FE9}" ShortID="960017744">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_08" ID="{FDCC42F5-D08A-4481-A94C-9E372DA37874}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_08.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="914078018"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_08" ID="{FDCC42F5-D08A-4481-A94C-9E372DA37874}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_09" ID="{4DACA855-3E3E-4ECA-A85C-37F5BCA2DEEF}" ShortID="916572756">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_09" ID="{2BAFA61F-03E2-4914-A0C2-6A88A78B8568}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_09.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="913320173"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_09" ID="{2BAFA61F-03E2-4914-A0C2-6A88A78B8568}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_10" ID="{51C3F0E5-DE6D-4D1B-8897-A5318AA55D30}" ShortID="1039505111">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_10" ID="{88909777-3A76-4C61-B193-E8C9E3AD6ECC}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_10.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="526881835"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_10" ID="{88909777-3A76-4C61-B193-E8C9E3AD6ECC}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_11" ID="{93C9980C-65BD-47C3-8BBF-7329CEBD88D6}" ShortID="980088686">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_11" ID="{C1D788B4-09E0-45D1-861E-F68D3509BB7E}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_11.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="732741896"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_11" ID="{C1D788B4-09E0-45D1-861E-F68D3509BB7E}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_12" ID="{A8E6281F-5A14-46CA-8A38-97BB253E9C18}" ShortID="865413869">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_12" ID="{D2D512A4-95FC-46DC-87CD-918287C3F528}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_12.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="10968517"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_12" ID="{D2D512A4-95FC-46DC-87CD-918287C3F528}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_13" ID="{1D3074AC-92D6-4229-B9FD-8850029F4E68}" ShortID="899907893">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_13" ID="{826AF465-25CF-41C1-880B-A8C5D1BDCBA3}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_13.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="641077313"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_13" ID="{826AF465-25CF-41C1-880B-A8C5D1BDCBA3}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_14" ID="{8EFF31D3-0F1D-489B-A736-CA492564E114}" ShortID="432923890">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_14" ID="{0B64FDE4-790C-44EF-AA55-ADAF384112A2}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_14.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="263751255"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_14" ID="{0B64FDE4-790C-44EF-AA55-ADAF384112A2}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_15" ID="{E02FC323-EEBA-4468-9EAA-711AD466C4BE}" ShortID="503568519">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_15" ID="{DCB6F775-2D20-4BAB-BB23-CB978D5145A7}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_15.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="1070242251"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_15" ID="{DCB6F775-2D20-4BAB-BB23-CB978D5145A7}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_16" ID="{22F5E90F-6335-474A-8BBE-DA920203B95F}" ShortID="999221037">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_16" ID="{16E04E7E-EFEB-4E71-A3DE-2BAFCFE1764C}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_16.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="815296802"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_16" ID="{16E04E7E-EFEB-4E71-A3DE-2BAFCFE1764C}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_17" ID="{A64EEDCF-C295-45B9-A721-44F9A22BBE3E}" ShortID="441081507">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_17" ID="{454AF1EB-37A5-43E3-B70A-BA050D7E86D7}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_17.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="112595643"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_17" ID="{454AF1EB-37A5-43E3-B70A-BA050D7E86D7}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_shoot_3p_18" ID="{FB2C14EB-935E-478A-96D2-648AEB60E98C}" ShortID="127574252">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_shoot_3p_18" ID="{02175DF8-7268-4B1A-AFB4-C326215A2B50}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_shoot_3p_18.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="211840883"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_shoot_3p_18" ID="{02175DF8-7268-4B1A-AFB4-C326215A2B50}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="RocketImpact" ID="{9875D2EA-798D-4765-8761-A52FDA45F368}" ShortID="484326510">
+							<ChildrenList>
+								<Sound Name="drogoz_rocket_impact_01" ID="{9CA16DFD-8003-4FFE-915D-D16864FAF6E2}" ShortID="329517693">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-11.0568393731556</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_impact_01" ID="{E110F750-54D0-4A7C-B6A3-F9895AAAD365}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_impact_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="328583361"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_impact_01" ID="{E110F750-54D0-4A7C-B6A3-F9895AAAD365}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_impact_02" ID="{DE848F17-2744-424D-91E7-A46FCFF258B6}" ShortID="1001535498">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-11.0568393731556</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_impact_02" ID="{46D7DBF7-B241-4D4D-8BF1-25A121585C22}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_impact_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="919308960"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_impact_02" ID="{46D7DBF7-B241-4D4D-8BF1-25A121585C22}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_impact_03" ID="{86D202EE-37A5-4ACC-ACED-6A17B87375A1}" ShortID="838794457">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-11.0568393731556</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_impact_03" ID="{1FE4F44A-F1E8-4AE1-BE42-1CD4868089D1}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_impact_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="401229977"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_impact_03" ID="{1FE4F44A-F1E8-4AE1-BE42-1CD4868089D1}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_impact_04" ID="{83E55734-0E52-47F5-BECB-6F09731879E3}" ShortID="831782674">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-11.0568393731556</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_impact_04" ID="{955F6CE9-1F56-4A6F-BAC5-8A3E5E6EF45F}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_impact_04.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="962251811"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_impact_04" ID="{955F6CE9-1F56-4A6F-BAC5-8A3E5E6EF45F}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="RocketExplosion" ID="{241ECADF-BF07-40B2-8D92-E4E2B7295B4B}" ShortID="821540500">
+							<ChildrenList>
+								<Sound Name="drogoz_rocket_explosion_01" ID="{C171F376-C261-4A3F-9E0C-89ED67A99D29}" ShortID="309697584">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_explosion_01" ID="{B3148346-4577-4B58-A0E3-DB1BC90BB881}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_explosion_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="35079881"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_explosion_01" ID="{B3148346-4577-4B58-A0E3-DB1BC90BB881}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_explosion_02" ID="{A57B5098-E704-484F-B261-E4DA7D79D7E9}" ShortID="146393648">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_explosion_02" ID="{77DD293F-423F-4CF1-A852-308BE391C2FE}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_explosion_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="152291321"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_explosion_02" ID="{77DD293F-423F-4CF1-A852-308BE391C2FE}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_rocket_explosion_03" ID="{B3B39726-A3EE-4512-B02F-C1B591B7C678}" ShortID="808028439">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_rocket_explosion_03" ID="{0E35F70D-6C4F-425C-9F06-1D8E6D24D3F3}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_rocket_explosion_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="962297350"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_rocket_explosion_03" ID="{0E35F70D-6C4F-425C-9F06-1D8E6D24D3F3}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="Thrust" ID="{9F36210D-9EAD-498F-9141-DD028259B2F1}" ShortID="991156999">
+							<ChildrenList>
+								<Sound Name="drogoz_thrust" ID="{BD03B16E-07FF-4EFD-9421-C1D7E26FEAF0}" ShortID="671860894">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-10.4575749056068</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_thrust" ID="{B8F3DD16-15CA-4128-9EC7-41FBBA2E2A41}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_thrust.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="570319241"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_thrust" ID="{B8F3DD16-15CA-4128-9EC7-41FBBA2E2A41}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_thrust_01" ID="{F353B613-9E78-4BF5-9C63-63294C6A9815}" ShortID="601367036">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-10.4575749056068</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_thrust_01" ID="{A00F8BD7-0ADF-4E02-83E2-6575B41482D7}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_thrust_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="385637843"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_thrust_01" ID="{A00F8BD7-0ADF-4E02-83E2-6575B41482D7}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_thrust_02" ID="{9A513F46-3916-4360-8060-09416DC80C13}" ShortID="47870510">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-10.4575749056068</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_thrust_02" ID="{E0B868C5-C23E-49D9-8B5C-3B4D057A0E8D}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_thrust_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="614438615"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_thrust_02" ID="{E0B868C5-C23E-49D9-8B5C-3B4D057A0E8D}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="SalvoArm" ID="{24E6F77D-A8D8-4F81-9EB6-0A1ACC3AC9F4}" ShortID="746857769">
+							<ChildrenList>
+								<Sound Name="drogoz_salvo_arm" ID="{C46F1F51-8835-46E7-9B4B-9975285E7F8D}" ShortID="235981382">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-10.4575749056068</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_salvo_arm" ID="{D334D2AB-1976-4770-8295-541086257BA5}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_salvo_arm.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="643498467"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_salvo_arm" ID="{D334D2AB-1976-4770-8295-541086257BA5}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_salvo_arm_01" ID="{07CBA001-2C22-45B4-BE75-0BD24815D577}" ShortID="418223795">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-10.4575749056068</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_salvo_arm_01" ID="{2C703995-2EAF-4369-AC9C-1E648D35E8C5}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_salvo_arm_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="96177072"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_salvo_arm_01" ID="{2C703995-2EAF-4369-AC9C-1E648D35E8C5}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_salvo_arm_02" ID="{A97A0328-7F4E-4AB5-9607-A991A2565285}" ShortID="387513278">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-10.4575749056068</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_salvo_arm_02" ID="{F848DFD2-CBB1-4645-92FA-AE2C80585681}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_salvo_arm_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="167597956"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_salvo_arm_02" ID="{F848DFD2-CBB1-4645-92FA-AE2C80585681}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_salvo_arm_steam_1p" ID="{8255FB00-1838-4CCB-8BDA-0917017B7753}" ShortID="834322689">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-10.4575749056068</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_salvo_arm_steam_1p" ID="{AAA622D0-303E-4B27-9D6F-64AC9004C30C}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_salvo_arm_steam_1p.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="645825621"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_salvo_arm_steam_1p" ID="{AAA622D0-303E-4B27-9D6F-64AC9004C30C}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_salvo_arm_steam_3p" ID="{A619C308-9C3D-43B4-96B7-1E3E52296537}" ShortID="397067724">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-10.4575749056068</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_salvo_arm_steam_3p" ID="{859C7127-DC51-43DF-B844-7CB89C61D009}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_salvo_arm_steam_3p.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="983378258"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_salvo_arm_steam_3p" ID="{859C7127-DC51-43DF-B844-7CB89C61D009}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="FireSpitShoot" ID="{D39FA5A7-8162-48A1-814B-66FFE4E2713A}" ShortID="183444349">
+							<ChildrenList>
+								<Sound Name="drogoz_firespit_shoot" ID="{CBF48E8A-91A0-434F-83A7-2F8904094503}" ShortID="67975445">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-11.0568393731556</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_firespit_shoot" ID="{8546EF5D-A719-4F92-955D-FDB02FC762D8}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_firespit_shoot.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="529569857"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_firespit_shoot" ID="{8546EF5D-A719-4F92-955D-FDB02FC762D8}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="FireSpitExplosion" ID="{33472537-687F-4D25-84D9-87C92AA3A82C}" ShortID="214074865">
+							<ChildrenList>
+								<Sound Name="drogoz_firespit_explosion_01" ID="{59640679-9DD1-4B90-94B6-8287032DC323}" ShortID="386233060">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_firespit_explosion_01" ID="{C6726127-03C6-46BE-947D-F041A02A2F41}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_firespit_explosion_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="132038430"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_firespit_explosion_01" ID="{C6726127-03C6-46BE-947D-F041A02A2F41}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_firespit_explosion_02" ID="{B64943C7-E3BF-4002-A378-F7EF4B8AB6C8}" ShortID="347619170">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_firespit_explosion_02" ID="{4318746C-1C57-4D17-BD05-867F5C4152AF}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_firespit_explosion_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="508919308"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_firespit_explosion_02" ID="{4318746C-1C57-4D17-BD05-867F5C4152AF}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_firespit_explosion_03" ID="{5F1B8ECF-C21C-4A6C-AFAC-6B97D4970527}" ShortID="818587097">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_firespit_explosion_03" ID="{B5752784-3560-4ADB-84D4-6D679B426AB9}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_firespit_explosion_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="457893533"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_firespit_explosion_03" ID="{B5752784-3560-4ADB-84D4-6D679B426AB9}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_firespit_explosion_04" ID="{76503073-9587-48C6-9E6F-CEBF3DD7BD7F}" ShortID="271212603">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_firespit_explosion_04" ID="{649BDAAE-5EFF-4791-91E2-65E7E2389FEA}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_firespit_explosion_04.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="890234743"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_firespit_explosion_04" ID="{649BDAAE-5EFF-4791-91E2-65E7E2389FEA}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_firespit_explosion_05" ID="{ECFF6526-BD08-4EEE-934E-EBF545F6267F}" ShortID="577641501">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_firespit_explosion_05" ID="{EE7ED4D9-36ED-4357-A56F-A03D9AA87301}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_firespit_explosion_05.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="740169229"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_firespit_explosion_05" ID="{EE7ED4D9-36ED-4357-A56F-A03D9AA87301}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_firespit_explosion_06" ID="{F5A87D45-B19F-433E-A94D-CE019DE51610}" ShortID="170238704">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_firespit_explosion_06" ID="{998B3715-25F2-4D4C-B32A-F595C176DE43}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_firespit_explosion_06.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="1054005006"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_firespit_explosion_06" ID="{998B3715-25F2-4D4C-B32A-F595C176DE43}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_firespit_explosion_07" ID="{D636B6FA-FB7C-4A4D-A99E-8B98F2DAF8E7}" ShortID="170688234">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_firespit_explosion_07" ID="{119A5666-1740-452B-9DE1-1EAD7CC3B913}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_firespit_explosion_07.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="761789217"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_firespit_explosion_07" ID="{119A5666-1740-452B-9DE1-1EAD7CC3B913}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_firespit_explosion_08" ID="{D2B780D9-005E-4696-A41C-5F82714D898E}" ShortID="214859331">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_firespit_explosion_08" ID="{A649E85D-BF20-4449-BCF7-2292F2AB4025}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_firespit_explosion_08.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="388704641"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_firespit_explosion_08" ID="{A649E85D-BF20-4449-BCF7-2292F2AB4025}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_firespit_explosion_09" ID="{89776B10-6FBC-4DFF-9B8A-686C9F589E31}" ShortID="133427084">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_firespit_explosion_09" ID="{39B2441B-FAD8-469B-B17D-33B1AFD03EEB}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_firespit_explosion_09.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="754142833"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_firespit_explosion_09" ID="{39B2441B-FAD8-469B-B17D-33B1AFD03EEB}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="FireSpitImpact" ID="{C335BFD6-5F41-4F94-9177-93984A71991A}" ShortID="787572804">
+							<ChildrenList>
+								<Sound Name="drogoz_firespit_impact" ID="{47AA143D-D771-4DA2-B91B-25945EEA3997}" ShortID="366203171">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-10.4575749056068</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_firespit_impact" ID="{05D2846F-ED9F-4D5E-922D-6C21BE2F70DF}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_firespit_impact.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="444315725"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_firespit_impact" ID="{05D2846F-ED9F-4D5E-922D-6C21BE2F70DF}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="Walk" ID="{616E904D-5F78-4084-9A94-AF15EC1BA42A}" ShortID="93562255">
+							<ChildrenList>
+								<Sound Name="drogoz_walk_01" ID="{DE077313-FD96-40DB-8621-DF3EB28720CC}" ShortID="918211038">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_01" ID="{02936F08-82C6-49E3-9446-ED38F3B02ACF}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="989743963"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_01" ID="{02936F08-82C6-49E3-9446-ED38F3B02ACF}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_02" ID="{8875B4CC-FDDC-48D8-B27A-E6864A2CBAC0}" ShortID="81674920">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_02" ID="{58D50393-DBB1-4A8C-B7FD-BB066A5E35B5}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="262986848"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_02" ID="{58D50393-DBB1-4A8C-B7FD-BB066A5E35B5}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_03" ID="{CE0E0276-14A2-4C8C-9A60-EFF487CF0BCC}" ShortID="1033981109">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_03" ID="{44C4FB01-DF50-43BF-B464-309DFB0882AA}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="630748604"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_03" ID="{44C4FB01-DF50-43BF-B464-309DFB0882AA}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_04" ID="{463BC399-7557-41B5-9812-6737EFF50B06}" ShortID="529608282">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_04" ID="{55986F64-F75E-4537-B747-809BD92823B5}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_04.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="98062278"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_04" ID="{55986F64-F75E-4537-B747-809BD92823B5}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_05" ID="{4E1EFD5F-B1BA-4159-A91E-61F082A518E9}" ShortID="172319921">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_05" ID="{8FF89B9D-1CDE-491D-A0A1-F46C987A5474}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_05.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="170131882"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_05" ID="{8FF89B9D-1CDE-491D-A0A1-F46C987A5474}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_06" ID="{764F526F-C91E-487C-A25D-347D89034FBB}" ShortID="283045096">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_06" ID="{4F195590-0096-4FCF-B062-D52599935011}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_06.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="551459007"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_06" ID="{4F195590-0096-4FCF-B062-D52599935011}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_07" ID="{C30727E6-82BE-4493-A24B-5B43FBCDAA8A}" ShortID="371168781">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_07" ID="{47059EBD-751C-49D6-AFE6-C6385517D714}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_07.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="113394003"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_07" ID="{47059EBD-751C-49D6-AFE6-C6385517D714}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_08" ID="{0C32208B-99C2-4C40-8D4D-D87797E300A0}" ShortID="547155944">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_08" ID="{F2DB1CEF-2837-4D6D-9E1E-FD1A901A5139}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_08.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="929615386"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_08" ID="{F2DB1CEF-2837-4D6D-9E1E-FD1A901A5139}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_09" ID="{AB140E69-FD94-41BB-BA8F-A79AF8132FB2}" ShortID="871125918">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_09" ID="{326B4E9E-6C20-4469-8753-0734E616EF64}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_09.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="987520331"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_09" ID="{326B4E9E-6C20-4469-8753-0734E616EF64}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_10" ID="{6E67EAD1-BA91-44E6-B1CE-764563D1F8D2}" ShortID="844691421">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_10" ID="{948F48D5-21C1-4A04-AD28-6754EE32DB8E}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_10.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="109469729"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_10" ID="{948F48D5-21C1-4A04-AD28-6754EE32DB8E}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_11" ID="{9EDDA9E0-2368-4A37-B630-42F21BED63DE}" ShortID="18270888">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_11" ID="{B3700B29-A486-4CCA-B10C-14DB18B6BB2E}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_11.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="815335937"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_11" ID="{B3700B29-A486-4CCA-B10C-14DB18B6BB2E}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_12" ID="{54676FDF-AA1D-4DD3-9887-F7EADD1143B4}" ShortID="438855761">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_12" ID="{A036041C-718B-440B-BC57-6008398C21BA}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_12.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="922619818"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_12" ID="{A036041C-718B-440B-BC57-6008398C21BA}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_13" ID="{F4F0D1F1-0FCB-413A-93F1-9B266EF02528}" ShortID="241548147">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_13" ID="{1F0F5ED6-97A0-4BF0-BD5F-A3C8C0B3716D}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_13.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="116909581"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_13" ID="{1F0F5ED6-97A0-4BF0-BD5F-A3C8C0B3716D}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_14" ID="{1F5BD7F3-3DDF-4F9C-82D2-9BACF08111DF}" ShortID="395000468">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_14" ID="{5CB93085-CCE9-421C-A41A-66FB1866796F}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_14.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="74451011"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_14" ID="{5CB93085-CCE9-421C-A41A-66FB1866796F}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_15" ID="{BAD8567E-3FF0-4C83-9A05-7C10741EC113}" ShortID="271725268">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_15" ID="{B9C6D67E-98D8-4684-8982-69E82A62BCF1}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_15.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="660459580"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_15" ID="{B9C6D67E-98D8-4684-8982-69E82A62BCF1}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_16" ID="{ABDD35C5-B0C6-426A-92B3-A414111EE597}" ShortID="684883841">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_16" ID="{6D59DD61-D4E6-4797-8C5E-D3D3B0DA9E1A}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_16.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="34128356"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_16" ID="{6D59DD61-D4E6-4797-8C5E-D3D3B0DA9E1A}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_17" ID="{7603B3BD-5214-416E-9020-3D3558EC24EB}" ShortID="1059360502">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_17" ID="{C1DD2624-A24B-4B02-9E5B-D8AE5E1B2C87}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_17.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="143702109"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_17" ID="{C1DD2624-A24B-4B02-9E5B-D8AE5E1B2C87}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_18" ID="{A0C0003D-9263-4A57-A1D7-4F8B47DC570F}" ShortID="397879532">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_18" ID="{36725DD7-1690-486C-946C-DACC9C34D9C3}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_18.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="494989227"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_18" ID="{36725DD7-1690-486C-946C-DACC9C34D9C3}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_19" ID="{C990D352-259E-46E0-91B3-5B5D3849455A}" ShortID="716890773">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_19" ID="{64B0F276-8691-4F0D-A8EC-FE834517DE10}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_19.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="1072186696"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_19" ID="{64B0F276-8691-4F0D-A8EC-FE834517DE10}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_20" ID="{C1965F27-6269-4FA1-B42A-D93A2D1FEA61}" ShortID="737698413">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_20" ID="{BDD0B6B3-EC00-4D02-A03D-99E4CCFA1E30}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_20.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="362974373"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_20" ID="{BDD0B6B3-EC00-4D02-A03D-99E4CCFA1E30}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_21" ID="{86137F98-C428-40E2-91EE-9EDA521968E7}" ShortID="508594610">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_21" ID="{E32B5EEE-E608-4357-8643-BAE63FB8E2FA}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_21.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="839492027"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_21" ID="{E32B5EEE-E608-4357-8643-BAE63FB8E2FA}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_22" ID="{5EA212F3-4963-4FF4-AF6E-CABDED1ABEC6}" ShortID="14179654">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_22" ID="{3F93CF76-2134-41D1-A5FF-24FFBC23AA6F}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_22.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="236248346"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_22" ID="{3F93CF76-2134-41D1-A5FF-24FFBC23AA6F}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_23" ID="{C08C5658-530E-4522-88A4-5E73B48DD3ED}" ShortID="387935789">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_23" ID="{EBBCCBB8-2EC0-43A4-AA60-34C362276CFE}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_23.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="975786943"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_23" ID="{EBBCCBB8-2EC0-43A4-AA60-34C362276CFE}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_24" ID="{83DB0928-43A7-46D9-865B-3FAE7D419C6E}" ShortID="511638481">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_24" ID="{69DEF326-BFAD-435D-AE38-33606C2E7335}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_24.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="976083003"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_24" ID="{69DEF326-BFAD-435D-AE38-33606C2E7335}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_25" ID="{BAAD208A-7461-42EF-8651-FF7F77F1FD07}" ShortID="656894071">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_25" ID="{CD897A6D-D29A-412B-B4F1-59875F592A71}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_25.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="253813075"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_25" ID="{CD897A6D-D29A-412B-B4F1-59875F592A71}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_26" ID="{5CB04403-49FD-496F-ABDC-6F60551532BE}" ShortID="928406710">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_26" ID="{E4EE2FD3-32C7-4E1F-BF66-8081B2F2ABD8}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_26.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="984607348"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_26" ID="{E4EE2FD3-32C7-4E1F-BF66-8081B2F2ABD8}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_27" ID="{764AB520-7E38-4592-AE47-3A1C100170A3}" ShortID="277765445">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_27" ID="{E97A1A50-F7DF-449E-9C22-F6424B6091A0}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_27.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="292364000"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_27" ID="{E97A1A50-F7DF-449E-9C22-F6424B6091A0}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_28" ID="{1A903035-C6BB-420D-936C-2115E21A2ABB}" ShortID="279880674">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_28" ID="{4AF7EB47-9A9E-425E-9150-000FD3E87761}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_28.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="567239506"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_28" ID="{4AF7EB47-9A9E-425E-9150-000FD3E87761}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_29" ID="{335E8AEE-4BF4-4969-8F52-D8AFED959DD1}" ShortID="1069346881">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_29" ID="{CB080F22-968E-4150-BD1C-218625B9FF43}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_29.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="490599370"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_29" ID="{CB080F22-968E-4150-BD1C-218625B9FF43}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_30" ID="{A5C69E85-5150-4B5A-9125-E89ADF1FD773}" ShortID="418416436">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_30" ID="{96BA8F6A-115F-47AB-9C4C-4A2FA04F67D7}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_30.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="363324108"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_30" ID="{96BA8F6A-115F-47AB-9C4C-4A2FA04F67D7}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_31" ID="{995BBCE8-B534-47DE-A2EB-1B9E0187C4FE}" ShortID="153716183">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_31" ID="{F14C48DA-31DE-4C8B-8843-D1AAB6BFED93}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_31.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="389087157"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_31" ID="{F14C48DA-31DE-4C8B-8843-D1AAB6BFED93}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_32" ID="{AFD7B74A-1BB5-4287-ABCB-4408E379A5DF}" ShortID="864322472">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_32" ID="{37C10E73-3212-49AB-B73B-4131A7821BC2}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_32.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="103758755"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_32" ID="{37C10E73-3212-49AB-B73B-4131A7821BC2}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_33" ID="{94F4E232-BA9F-4DC4-A535-133AF395F559}" ShortID="137018595">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_33" ID="{0576A1D9-CE24-4AAF-8FC0-7DCD043920B5}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_33.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="702646823"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_33" ID="{0576A1D9-CE24-4AAF-8FC0-7DCD043920B5}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_34" ID="{41E9669D-FEB1-4B80-B7A8-5AC8D51F3073}" ShortID="799522317">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_34" ID="{92E35368-BD34-4B66-9802-4EF79C31FF39}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_34.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="74207980"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_34" ID="{92E35368-BD34-4B66-9802-4EF79C31FF39}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_35" ID="{70F715CE-A996-47A5-8B5D-425CC0A4DA59}" ShortID="123233095">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_35" ID="{A560E593-C21B-42EA-A3F3-AA289C01C7FA}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_35.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="303731004"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_35" ID="{A560E593-C21B-42EA-A3F3-AA289C01C7FA}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_walk_36" ID="{930E6B4F-845E-43F0-A9DE-EE898BB3B875}" ShortID="534938032">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.4781748188864</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_walk_36" ID="{9123CCA7-5610-472C-A51D-0929BE28AC82}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_walk_36.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="796558213"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_walk_36" ID="{9123CCA7-5610-472C-A51D-0929BE28AC82}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="BoosterLoop" ID="{CBB368A8-5246-4E0F-A314-BFF9B00F4649}" ShortID="244619578">
+							<ChildrenList>
+								<Sound Name="drogoz_booster_loop_3p" ID="{53BEE891-7C03-47D7-9B3A-0D2BFE0AF3F6}" ShortID="932391950">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p" ID="{91104B9C-56FE-4410-9A3B-E4D95C4A9BBA}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="647631188"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p" ID="{91104B9C-56FE-4410-9A3B-E4D95C4A9BBA}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_01" ID="{3E090B24-8C55-4D6A-9631-0B1C027CC968}" ShortID="313729079">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_01" ID="{EF5A31DF-526A-497B-96B7-31B2065450C8}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="82145805"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_01" ID="{EF5A31DF-526A-497B-96B7-31B2065450C8}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_02" ID="{F78426BD-5CD9-46BD-A9FB-9A607DF36C35}" ShortID="274250246">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_02" ID="{AD16814C-C1E1-409F-8678-FAAA96CCB688}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="355866001"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_02" ID="{AD16814C-C1E1-409F-8678-FAAA96CCB688}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_03" ID="{B9E78F26-EADB-4D2F-82AF-BC5C3503995D}" ShortID="104454762">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_03" ID="{2615CC75-158D-47D2-BDA0-34B90763703D}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="183847653"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_03" ID="{2615CC75-158D-47D2-BDA0-34B90763703D}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_04" ID="{77A877E2-527E-4E3C-BCA4-BB0ED9429ACD}" ShortID="835320839">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_04" ID="{5A9E40C8-17AE-4E0E-95EC-E808B0E33DD1}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_04.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="247717786"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_04" ID="{5A9E40C8-17AE-4E0E-95EC-E808B0E33DD1}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_05" ID="{CFBB8441-AE08-449C-92CC-79B83A392B78}" ShortID="612535338">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_05" ID="{B528866C-C16A-482D-A0A2-882B9B29F501}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_05.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="282614213"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_05" ID="{B528866C-C16A-482D-A0A2-882B9B29F501}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_06" ID="{206B1C8E-4D8A-41D2-B356-7871223ED148}" ShortID="647367760">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_06" ID="{F3C728FE-9E5A-47F9-A006-733CDD1CFD34}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_06.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="29705379"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_06" ID="{F3C728FE-9E5A-47F9-A006-733CDD1CFD34}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_07" ID="{C96EBA85-BC64-4BBF-80E3-BBBAEB1935B9}" ShortID="476616146">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_07" ID="{C1810BA3-A09E-4229-880B-B55F16DA7D4B}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_07.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="347752201"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_07" ID="{C1810BA3-A09E-4229-880B-B55F16DA7D4B}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_08" ID="{E62CA782-BE05-43A7-A3FF-7B699F8E5BE7}" ShortID="867513014">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_08" ID="{2BF47BBA-489E-43A6-98B8-1DF8B691315C}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_08.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="701164031"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_08" ID="{2BF47BBA-489E-43A6-98B8-1DF8B691315C}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_09" ID="{A149F75C-7A75-4A6F-BAC8-D0A550E0BD0F}" ShortID="193188662">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_09" ID="{E8340EAE-2BC3-4997-AB54-74B73C4ED691}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_09.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="417619879"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_09" ID="{E8340EAE-2BC3-4997-AB54-74B73C4ED691}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_10" ID="{D4E49C49-E7D5-4B68-980F-5EDB14FD27E0}" ShortID="271656397">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_10" ID="{270F8DF6-41A7-48A9-9DF2-BFD0D587E3D6}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_10.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="787146649"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_10" ID="{270F8DF6-41A7-48A9-9DF2-BFD0D587E3D6}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_11" ID="{B7434702-5D3B-473B-97AE-24424D429378}" ShortID="451403425">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_11" ID="{471000F6-B3BC-4ED7-9A32-78E37BCB9FFC}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_11.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="627272398"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_11" ID="{471000F6-B3BC-4ED7-9A32-78E37BCB9FFC}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_12" ID="{CE552413-88D4-4687-B5A3-0154BD53B19B}" ShortID="277008457">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_12" ID="{F7099A33-B104-4121-BEEF-AE756DCBEE23}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_12.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="494012247"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_12" ID="{F7099A33-B104-4121-BEEF-AE756DCBEE23}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_13" ID="{8D5DEBCB-11E3-436F-A6F1-EF358B36F61A}" ShortID="488743878">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_13" ID="{F207D532-ED00-41E1-8D27-2C766E013301}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_13.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="992273047"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_13" ID="{F207D532-ED00-41E1-8D27-2C766E013301}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_14" ID="{94AB4D6F-F4CA-4EDF-9979-0D271C1A35D8}" ShortID="302368830">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_14" ID="{B7C1447F-A2E8-48DD-A3D7-AA150C29BDAB}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_14.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="739934047"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_14" ID="{B7C1447F-A2E8-48DD-A3D7-AA150C29BDAB}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_15" ID="{E82FA354-3019-426A-A59C-C2BB6050CAA9}" ShortID="308919361">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_15" ID="{2C11BB85-29D4-4701-AEBA-FCA9BD265490}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_15.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="39725558"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_15" ID="{2C11BB85-29D4-4701-AEBA-FCA9BD265490}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_16" ID="{93D7449D-E39F-4447-AEC2-C131C27D5E38}" ShortID="353185312">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_16" ID="{8BF78B11-CB6C-43B5-ADD3-CF30D88F2FC4}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_16.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="991022390"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_16" ID="{8BF78B11-CB6C-43B5-ADD3-CF30D88F2FC4}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_17" ID="{953D5873-AD90-49F6-B35C-D84AD02D6424}" ShortID="725649215">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_17" ID="{D76637F9-0A4F-46A5-9BD3-F59CFBF62E33}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_17.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="987107173"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_17" ID="{D76637F9-0A4F-46A5-9BD3-F59CFBF62E33}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_18" ID="{6AAEC7E7-2110-43D1-92AA-7425EE1983CA}" ShortID="435777327">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_18" ID="{992357B2-A68F-415E-8CA7-1BF0008B3359}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_18.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="744046802"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_18" ID="{992357B2-A68F-415E-8CA7-1BF0008B3359}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_19" ID="{C6069002-09BF-4E99-AE09-6D23958F34AD}" ShortID="266673837">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_19" ID="{0FD02271-72DF-45C7-B8E0-D4553C75E6B8}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_19.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="729911285"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_19" ID="{0FD02271-72DF-45C7-B8E0-D4553C75E6B8}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_20" ID="{E9B194F3-B1B2-4DC5-AF49-DF622B9CBE83}" ShortID="86177090">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_20" ID="{6233932E-339A-4679-B84D-E275CE9F0AFE}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_20.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="843996919"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_20" ID="{6233932E-339A-4679-B84D-E275CE9F0AFE}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_21" ID="{120F086A-73D0-4B1B-91D4-9818D0BC1D61}" ShortID="696577710">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_21" ID="{8FFF25DD-54ED-464B-8E2E-D7572243002C}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_21.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="579671924"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_21" ID="{8FFF25DD-54ED-464B-8E2E-D7572243002C}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_22" ID="{41B432C8-2E84-4812-8308-BEF31154CBC3}" ShortID="24062879">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_22" ID="{2F4F90F1-B002-4B91-9C86-E32006211C50}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_22.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="300642732"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_22" ID="{2F4F90F1-B002-4B91-9C86-E32006211C50}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_23" ID="{A05DE6C0-AE3B-4678-8952-C862F8BF5907}" ShortID="364102934">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_23" ID="{8AE29FEC-2ECA-407D-8EA0-CE24147ACC72}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_23.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="189987318"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_23" ID="{8AE29FEC-2ECA-407D-8EA0-CE24147ACC72}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_24" ID="{BC9C95A3-5029-412D-9999-42BB3EEA4D57}" ShortID="144739868">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_24" ID="{D66EA970-836E-4C34-AAAA-924210827EE1}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_24.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="300664781"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_24" ID="{D66EA970-836E-4C34-AAAA-924210827EE1}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_25" ID="{84DACE30-C212-41EE-8F06-A8964649ABEC}" ShortID="238087785">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_25" ID="{DB33EE4D-D548-4D3C-8C1D-2A9C9F1EE7DD}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_25.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="493632006"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_25" ID="{DB33EE4D-D548-4D3C-8C1D-2A9C9F1EE7DD}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_26" ID="{F498653E-BB53-4800-9699-7D00D1B9683A}" ShortID="537675361">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_26" ID="{00423814-2767-40D2-83A3-BCCA0EB1CE2F}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_26.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="802519574"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_26" ID="{00423814-2767-40D2-83A3-BCCA0EB1CE2F}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_27" ID="{A376A476-568E-4133-A27F-CF16C99A2229}" ShortID="239677093">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_27" ID="{BB562308-8F81-479F-8A67-D3732A3E5495}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_27.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="569580904"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_27" ID="{BB562308-8F81-479F-8A67-D3732A3E5495}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_28" ID="{9BDDDC96-7AA8-464D-A22B-82BA13F455F5}" ShortID="786908180">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_28" ID="{EE510407-2785-4968-B5EC-8B07BE9DDCD5}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_28.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="866774340"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_28" ID="{EE510407-2785-4968-B5EC-8B07BE9DDCD5}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_29" ID="{2565B5E7-F39F-4C5C-959A-EC55F4640ADF}" ShortID="828089660">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_29" ID="{1A46F222-EA40-4E86-AC92-2D583C08406F}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_29.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="139350382"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_29" ID="{1A46F222-EA40-4E86-AC92-2D583C08406F}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_30" ID="{3D78B529-ACA0-4EDC-988D-3A3260718A91}" ShortID="867820924">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_30" ID="{E62AD4A9-1BFA-4F4B-B67E-5EF0891080C1}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_30.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="144038661"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_30" ID="{E62AD4A9-1BFA-4F4B-B67E-5EF0891080C1}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_31" ID="{07A25FFC-0E47-477A-B964-73E755A8D09E}" ShortID="177715040">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_31" ID="{979AAC42-6E92-4C0C-9DDC-E04468805724}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_31.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="1059489935"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_31" ID="{979AAC42-6E92-4C0C-9DDC-E04468805724}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_32" ID="{EF6D4594-C624-4371-B1F1-36FAE5B34563}" ShortID="430025805">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_32" ID="{A7E88182-09DE-4B8A-8EC7-D363F9F20FA1}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_32.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="968922416"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_32" ID="{A7E88182-09DE-4B8A-8EC7-D363F9F20FA1}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_33" ID="{3D3CBDBC-1C52-4585-9AF3-602F3F7B9501}" ShortID="818241645">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_33" ID="{C29562B1-E61E-4D05-B886-691D8BC8D1F2}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_33.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="322705167"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_33" ID="{C29562B1-E61E-4D05-B886-691D8BC8D1F2}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_34" ID="{F44108AA-9DC9-4056-A024-372D5C2B0B7D}" ShortID="92584788">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_34" ID="{DE734FBF-4FDF-4CA5-B2D4-DC8CE70C3411}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_34.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="880488151"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_34" ID="{DE734FBF-4FDF-4CA5-B2D4-DC8CE70C3411}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_35" ID="{7F1EAB34-30D3-452A-A42C-453193CAF532}" ShortID="351373432">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_35" ID="{336F52D2-424A-4767-A741-E7D48314CC83}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_35.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="33268209"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_35" ID="{336F52D2-424A-4767-A741-E7D48314CC83}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_booster_loop_3p_36" ID="{8F6299DD-DD35-45A5-AD18-F63AA039E176}" ShortID="192015358">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-20.9151498112135</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_booster_loop_3p_36" ID="{32719FCC-B38D-4733-8745-1D430E14820D}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_booster_loop_3p_36.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="811191394"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_booster_loop_3p_36" ID="{32719FCC-B38D-4733-8745-1D430E14820D}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+					</ChildrenList>
+				</Folder>
+			</ChildrenList>
+		</WorkUnit>
+	</AudioObjects>
+</WwiseDocument>

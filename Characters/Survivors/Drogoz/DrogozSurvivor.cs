@@ -222,6 +222,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
             if (!boosterAudio)
                 boosterAudio = bodyPrefab.AddComponent<Components.DrogozBoosterAudio>();
             boosterAudio.clips = Modules.DrogozSounds.BoosterLoopEvents;
+            boosterAudio.unityClips = Modules.DrogozSounds.BoosterLoop;
             if (!bodyPrefab.GetComponent<Components.DrogozMiscComponent>())
                 bodyPrefab.AddComponent<Components.DrogozMiscComponent>();
         }

@@ -282,4 +282,40 @@ Install the build and verify model size, Wwise playback, global volume, pause, a
 - The bank was generated with Wwise 2026.1.4. Live game loading still needs a test.
 - No game was launched.
 
+## Round 7 — live startup crash and audio fallback
+
+### What I changed
+
+- Replaced internal `DamageTypeCombo.GenericPrimary` and `GenericSecondary` fields with public constructors.
+- Added a Wwise bank version check.
+- Added a Unity AudioSource fallback with master and SFX volume scaling.
+- Added fallback support for the Booster loop.
+
+### Measurement
+
+The live game log showed:
+
+```text
+Wwise SDK Version 2023.1.8 Build 8601
+FieldAccessException: DamageTypeCombo.GenericPrimary is inaccessible
+```
+
+The Wwise 2026 bank header contains version `176`. The RocketSurvivor Wwise 2023 bank contains version `150`.
+
+### Conclusion
+
+The inaccessible internal field stopped plugin startup before the model was created. The public constructor fixes that path.
+
+The Wwise 2026 bank is not compatible with the game's Wwise 2023 runtime. The fallback keeps audio working until a version 150 bank is generated.
+
+A new project was generated with Wwise 2023.1.8. Its bank header is version `150` and its size is `17,470,095` bytes.
+
+### Next step
+
+Install the version 150 bank and retest startup, scale, Wwise playback, global volume, pause, and Booster audio in game.
+
+### Doubts
+
+- The fallback has not been tested in game yet.
+
 

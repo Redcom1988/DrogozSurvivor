@@ -52,7 +52,8 @@ namespace DrogozSurvivor.SkillStates
             PlayAnimation("Gesture, Override", animationState);
             shotIndex++;
             DrogozSounds.PlayRocketShoot(aim.origin);
-            DamageTypeCombo damageType = DamageTypeCombo.GenericPrimary;
+            DamageTypeCombo damageType = new DamageTypeCombo(DamageType.Generic,
+                DamageTypeExtended.Generic, DamageSource.Primary);
             DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.SalvoRocket);
             ProjectileManager.instance.FireProjectile(
                 Projectiles.RocketPrefab,

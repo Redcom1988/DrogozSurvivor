@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<WwiseDocument Type="WorkUnit" ID="{DC1FF263-687D-4105-8BF3-934A090A655F}" SchemaVersion="139">
+<WwiseDocument Type="WorkUnit" ID="{37598332-CC2A-4759-9AE0-2A9D855F8932}" SchemaVersion="119">
 	<Metadatas>
-		<WorkUnit Name="Default Work Unit" ID="{DC1FF263-687D-4105-8BF3-934A090A655F}" PersistMode="Standalone"/>
+		<WorkUnit Name="Default Work Unit" ID="{37598332-CC2A-4759-9AE0-2A9D855F8932}" PersistMode="Standalone"/>
 	</Metadatas>
 </WwiseDocument>
