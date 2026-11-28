@@ -27,6 +27,8 @@
 - Increased Fire Spit detonation force and Combustible upward knockback.
 - Kept CharacterModel rendering enabled and moved the display prefab into the asset bundle so it does not run startup updates.
 - Held vanilla Rocket Launcher recharge until the six-round magazine is empty.
+- Added a direct Primary Salvo override field so SubSkillsDisplay can list the transformation.
+- Restored separate DrogozBody, DrogozHead, and DrogozWings renderers so the body renders in game and in loadout.
 - Removed the old custom reload-state path.
 
 ## 0.1.11

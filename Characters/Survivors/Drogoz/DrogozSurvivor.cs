@@ -408,6 +408,12 @@ namespace DrogozSurvivor.Survivors.Drogoz
             if (controller.transformationSkillDefs == null)
                 controller.transformationSkillDefs = new List<SkillTransformationController.SkillDefRelationship>();
 
+            Components.DrogozSalvoModeComponent salvoMode =
+                bodyPrefab.GetComponent<Components.DrogozSalvoModeComponent>();
+            if (!salvoMode)
+                salvoMode = bodyPrefab.AddComponent<Components.DrogozSalvoModeComponent>();
+            salvoMode.primarySkillOverride = SalvoBarrageDef;
+
             // Match EnforcerAlts: keep existing relationships and add or update ours.
             foreach (SkillTransformationController.SkillDefRelationship relationship in controller.transformationSkillDefs)
             {

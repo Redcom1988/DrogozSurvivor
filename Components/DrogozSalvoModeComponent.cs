@@ -12,7 +12,12 @@ namespace DrogozSurvivor.Components
         bool manualOverride;
         bool active;
 
+        public SkillDef primarySkillOverride;
+
         public bool IsActive => active;
+
+        SkillDef BarrageSkill => primarySkillOverride ?
+            primarySkillOverride : Survivors.Drogoz.DrogozSurvivor.instance?.SalvoBarrageDef;
 
         public bool Begin(CharacterBody body, int? ammoOverride = null)
         {
@@ -33,10 +38,10 @@ namespace DrogozSurvivor.Components
             if (transformation)
             {
                 transformation.SetAllOverrides();
-                if (primary.skillDef != Survivors.Drogoz.DrogozSurvivor.instance.SalvoBarrageDef)
+                if (primary.skillDef != BarrageSkill)
                 {
                     primary.SetSkillOverride(this,
-                        Survivors.Drogoz.DrogozSurvivor.instance.SalvoBarrageDef,
+                        BarrageSkill,
                         GenericSkill.SkillOverridePriority.Upgrade);
                     manualOverride = true;
                 }
@@ -44,7 +49,7 @@ namespace DrogozSurvivor.Components
             else
             {
                 primary.SetSkillOverride(this,
-                    Survivors.Drogoz.DrogozSurvivor.instance.SalvoBarrageDef,
+                    BarrageSkill,
                     GenericSkill.SkillOverridePriority.Upgrade);
                 manualOverride = true;
             }
@@ -60,7 +65,7 @@ namespace DrogozSurvivor.Components
                 CharacterBody body = GetComponent<CharacterBody>();
                 GenericSkill slot = primary ? primary :
                     body && body.skillLocator ? body.skillLocator.primary : null;
-                if (!slot || slot.skillDef != Survivors.Drogoz.DrogozSurvivor.instance.SalvoBarrageDef)
+                if (!slot || slot.skillDef != BarrageSkill)
                     return;
                 primary = slot;
             }
@@ -71,7 +76,7 @@ namespace DrogozSurvivor.Components
             {
                 if (manualOverride)
                     primary.UnsetSkillOverride(this,
-                        Survivors.Drogoz.DrogozSurvivor.instance.SalvoBarrageDef,
+                        BarrageSkill,
                         GenericSkill.SkillOverridePriority.Upgrade);
                 if (transformation)
                     transformation.UnSetAllOverrides();
