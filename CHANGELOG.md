@@ -42,6 +42,7 @@
 - Rockets now detonate nearby Fire Spit with a 2.5m proximity assist and a 12m splash assist radius.
 - Normal reload now plays the full reload animation while vanilla recharge runs. It blends in over 0.15s and out over 0.02s.
 - Airborne primary shots now use the booster fire animation.
+- Rocket Launcher and Salvo now fire from `muzzleflash_bn` and aim from that origin to the crosshair target, using the EnforcerAlts method.
 - The Gesture mask lets the Aim layer control the spine and launcher during shots.
 - Thrust now blends into booster flight over 0.18s. Fire Spit uses its measured 0.10s exit blend.
 - Close-range rocket and Fire Spit impact audio now has a hard Wwise volume cap and a stronger near-character fade.

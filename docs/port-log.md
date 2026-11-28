@@ -1416,4 +1416,42 @@ Install the DLL and compare normal jump air control with active Booster air cont
 
 - No game was launched by the assistant.
 
+## Round 38 — Muzzle-origin rocket firing
+
+### What I changed
+
+- Added `DrogozProjectileAim.GetMuzzleAim`.
+- Uses `muzzleflash_bn` as the rocket origin.
+- Falls back to `r_wep_root_bn`, then to the camera aim origin.
+- Raycasts the camera aim ray to find the crosshair target.
+- Points the projectile from the muzzle to that target.
+- Applied the method to Rocket Launcher and every Salvo rocket.
+- Rocket shoot audio now starts at the muzzle.
+
+### Measurement
+
+The method matches EnforcerAlts `BreacherSlug`: muzzle position for origin, camera ray for target, then direction from origin to target.
+
+The Drogoz rig contains `muzzleflash_bn` under the launcher bone hierarchy.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+8d1dd10b336e0f3b34994be37b21aaabdc1c245cb9e3aa5921a5330cef5e119f
+```
+
+### Conclusion
+
+Rockets now leave the launcher instead of the character center. The offset no longer changes where the crosshair aims.
+
+### Next step
+
+Install the DLL and test close-range, long-range, aerial, and Salvo shots.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

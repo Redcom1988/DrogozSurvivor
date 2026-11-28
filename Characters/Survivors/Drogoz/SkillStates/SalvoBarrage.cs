@@ -51,14 +51,15 @@ namespace DrogozSurvivor.SkillStates
                 (shotIndex % 2 == 0 ? "Salvo" : "SalvoAlt");
             PlayCrossfade("Gesture, Override", animationState, 0.05f);
             shotIndex++;
-            DrogozSounds.PlayRocketShoot(aim.origin);
+            DrogozProjectileAim.GetMuzzleAim(gameObject, aim, out Vector3 origin, out Vector3 direction);
+            DrogozSounds.PlayRocketShoot(origin);
             DamageTypeCombo damageType = new DamageTypeCombo(DamageType.Generic,
                 DamageTypeExtended.Generic, DamageSource.Primary);
             DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.SalvoRocket);
             ProjectileManager.instance.FireProjectile(
                 Projectiles.SalvoRocketPrefab,
-                aim.origin,
-                Util.QuaternionSafeLookRotation(aim.direction),
+                origin,
+                Util.QuaternionSafeLookRotation(direction),
                 gameObject,
                 damageStat * Mathf.Max(0f, DrogozConfig.SalvoDamage.Value),
                 Mathf.Max(0f, DrogozConfig.RocketForce.Value),

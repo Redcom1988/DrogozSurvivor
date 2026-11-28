@@ -23,11 +23,12 @@ namespace DrogozSurvivor.SkillStates
 
             if (isAuthority)
             {
-                DrogozSounds.PlayRocketShoot(aim.origin);
+                DrogozProjectileAim.GetMuzzleAim(gameObject, aim, out Vector3 origin, out Vector3 direction);
+                DrogozSounds.PlayRocketShoot(origin);
                 ProjectileManager.instance.FireProjectile(
                     Projectiles.RocketPrefab,
-                    aim.origin,
-                    Util.QuaternionSafeLookRotation(aim.direction),
+                    origin,
+                    Util.QuaternionSafeLookRotation(direction),
                     gameObject,
                     damageStat * Mathf.Max(0f, DrogozConfig.RocketDamage.Value),
                     Mathf.Max(0f, DrogozConfig.RocketForce.Value),
