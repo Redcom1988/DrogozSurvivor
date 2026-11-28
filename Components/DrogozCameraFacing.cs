@@ -17,6 +17,16 @@ namespace DrogozSurvivor.Components
 
         void Update()
         {
+            FaceCamera();
+        }
+
+        void LateUpdate()
+        {
+            FaceCamera();
+        }
+
+        void FaceCamera()
+        {
             if (!body || !locator || !locator.modelBaseTransform || !body.inputBank)
                 return;
 

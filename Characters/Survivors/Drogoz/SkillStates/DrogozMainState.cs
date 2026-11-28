@@ -45,7 +45,11 @@ namespace DrogozSurvivor.SkillStates
                 characterDirection.moveVector = inputBank.aimDirection;
 
             Transform facingTransform = GetFacingTransform();
-            Vector3 localMove = facingTransform.InverseTransformDirection(inputBank.moveVector);
+            Vector3 flatAim = inputBank.aimDirection;
+            flatAim.y = 0f;
+            Quaternion inputFacing = flatAim.sqrMagnitude > 0.0001f ?
+                Quaternion.LookRotation(flatAim.normalized, Vector3.up) : facingTransform.rotation;
+            Vector3 localMove = Quaternion.Inverse(inputFacing) * inputBank.moveVector;
             localMove.y = 0f;
             float moveAmount = Mathf.Clamp01(localMove.magnitude);
             if (localMove.sqrMagnitude > 0.0001f)

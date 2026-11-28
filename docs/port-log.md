@@ -1706,4 +1706,37 @@ Install the DLL and test fast mouse turns, left and right movement, and held S d
 
 - No game was launched by the assistant.
 
+## Round 46 — Final camera-facing correction
+
+### What I changed
+
+- Camera facing now runs in both early Update and LateUpdate.
+- LateUpdate reapplies the crosshair yaw after CharacterDirection.
+- Movement input now uses a quaternion built directly from the crosshair yaw.
+- Diagonal and side input no longer depend on the model's temporary rotation.
+
+### Measurement
+
+The early update fixes input calculation. The late update fixes the final visible pose. Using the crosshair quaternion also prevents a one-frame model turn from changing the selected locomotion clip.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+c2f7004073af3265bf2af906668b2d68c71a10218bfe02b9b376effb5ddbfe8c
+```
+
+### Conclusion
+
+Forward-left, forward-right, full-right, and back input should remain relative to the crosshair. The model should also stay aligned after all normal updates.
+
+### Next step
+
+Install the DLL and test diagonal movement, fast mouse turns, and held S during Booster.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 
