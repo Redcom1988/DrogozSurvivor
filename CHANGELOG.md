@@ -22,7 +22,7 @@
 - Animation logs now show state names and report active attack timers without repeated idle logs.
 - Added a silent Body compatibility layer for the game's main-state animation calls.
 - Override layers now drop to zero weight in BufferEmpty so attack poses cannot freeze.
-- Drogoz now faces the crosshair. The Aim layer controls vertical pitch, and movement uses the model-base transform.
+- Drogoz now faces the camera direction every frame. The Aim layer controls vertical pitch with a 6 degree dead zone and a 70 degree full-blend range.
 - Thrust force is now 30% stronger.
 - Each Thrust activation restores 25% of maximum booster fuel.
 - Fire Spit ground impacts now play a burst and disappear at once, with no damage.

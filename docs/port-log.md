@@ -923,4 +923,40 @@ Install the DLL and check overall custom audio volume.
 
 - No game was launched by the assistant.
 
+## Round 25 — Camera-facing body and gentler pitch aim
+
+### What I changed
+
+- Added `DrogozCameraFacing`.
+- The component sets the model-base yaw directly from the camera aim direction every LateUpdate.
+- Added a 6 degree vertical aim dead zone.
+- Changed full vertical aim blend from 35 degrees to 70 degrees.
+- Reduced aim smoothing speed from 6 to 4.
+
+### Measurement
+
+The old code relied on `CharacterDirection` smoothing. The new component runs after normal Update calls and directly aligns the model base with the crosshair direction.
+
+The old pitch mapping reached full up or down animation at 35 degrees. The new mapping stays neutral inside 6 degrees and reaches full blend at 70 degrees.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+e64f4456f68ca68ab1a381fc34ba78b784cde4cc05daee58460a6622b008e0e4
+```
+
+### Conclusion
+
+Drogoz now keeps facing the camera direction like Paladins. Small vertical aim changes no longer trigger the full up or down pose.
+
+### Next step
+
+Install the DLL and test camera-facing movement and small up or down aim changes.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

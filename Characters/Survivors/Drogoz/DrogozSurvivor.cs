@@ -236,6 +236,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
         {
             if (!bodyPrefab.GetComponent<Components.DrogozBooster>())
                 bodyPrefab.AddComponent<Components.DrogozBooster>();
+            if (!bodyPrefab.GetComponent<Components.DrogozCameraFacing>())
+                bodyPrefab.AddComponent<Components.DrogozCameraFacing>();
             Components.DrogozBoosterAudio boosterAudio =
                 bodyPrefab.GetComponent<Components.DrogozBoosterAudio>();
             if (!boosterAudio)

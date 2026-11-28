@@ -68,6 +68,9 @@ namespace DrogozSurvivor.SkillStates
             UpdateFootsteps(stateInfo, moving, grounded);
         }
 
+        const float AimPitchDeadZone = 6f;
+        const float AimPitchRange = 70f;
+
         void UpdateAim()
         {
             Vector3 aimDirection = inputBank.aimDirection;
@@ -76,10 +79,12 @@ namespace DrogozSurvivor.SkillStates
             if (aimLength > 0.001f)
             {
                 float pitch = Mathf.Asin(Mathf.Clamp(aimDirection.y / aimLength, -1f, 1f)) * Mathf.Rad2Deg;
-                targetAim = new Vector2(0f, Mathf.Clamp(pitch / 35f, -1f, 1f));
+                float blendPitch = Mathf.Abs(pitch) <= AimPitchDeadZone ? 0f :
+                    (pitch - Mathf.Sign(pitch) * AimPitchDeadZone) / (AimPitchRange - AimPitchDeadZone);
+                targetAim = new Vector2(0f, Mathf.Clamp(blendPitch, -1f, 1f));
             }
 
-            smoothedAim = Vector2.MoveTowards(smoothedAim, targetAim, Time.deltaTime * 6f);
+            smoothedAim = Vector2.MoveTowards(smoothedAim, targetAim, Time.deltaTime * 4f);
             float targetWeight = aimLength > 0.001f ? 1f : 0f;
             aimWeight = Mathf.MoveTowards(aimWeight, targetWeight, Time.deltaTime * 8f);
             animator.SetFloat("AimX", smoothedAim.x);
