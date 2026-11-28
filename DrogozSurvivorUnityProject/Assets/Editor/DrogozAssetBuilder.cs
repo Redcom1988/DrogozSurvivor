@@ -144,7 +144,7 @@ public static class DrogozAssetBuilder
         CreateDisplayPrefab(modelPrefab);
         GameObject fireSpitPrefab = CreateFireSpitPrefab(fireSpitMaterial);
         GameObject explosionPrefab = CreateFireSpitExplosionPrefab(explosionMaterial, explosionFlashMaterial);
-        GameObject impactPrefab = CreateFireSpitImpactPrefab();
+        GameObject impactPrefab = CreateFireSpitImpactPrefab(explosionMaterial);
         GameObject rocketPrefab = CreateRocketPrefab(rocketMaterial);
 
         SetBundleName(FbxPath, BundleName);
@@ -442,9 +442,23 @@ public static class DrogozAssetBuilder
         return prefab;
     }
 
-    static GameObject CreateFireSpitImpactPrefab()
+    static GameObject CreateFireSpitImpactPrefab(Material material)
     {
         GameObject root = new GameObject("fxDrogozFireSpitImpact");
+        ConfigureExplosionParticles(root, material, false);
+        ParticleSystem particles = root.GetComponent<ParticleSystem>();
+        ParticleSystem.MainModule main = particles.main;
+        main.duration = 0.35f;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(0.2f, 0.45f);
+        main.startSpeed = new ParticleSystem.MinMaxCurve(3f, 7f);
+        main.startSize = new ParticleSystem.MinMaxCurve(0.25f, 0.7f);
+        main.maxParticles = 24;
+        ParticleSystem.EmissionModule emission = particles.emission;
+        emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 18) });
+        ParticleSystem.ShapeModule shape = particles.shape;
+        shape.radius = 0.35f;
+        shape.radiusThickness = 0.5f;
+
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, FireSpitImpactPrefabPath);
         UnityEngine.Object.DestroyImmediate(root);
         return prefab;

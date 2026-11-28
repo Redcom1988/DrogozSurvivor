@@ -177,7 +177,7 @@ namespace DrogozSurvivor.Modules
             if (impactEffect)
             {
                 if (!impactEffect.GetComponent<DestroyOnTimer>())
-                    impactEffect.AddComponent<DestroyOnTimer>().duration = 0.4f;
+                    impactEffect.AddComponent<DestroyOnTimer>().duration = 0.6f;
                 if (!impactEffect.GetComponent<EffectComponent>())
                     impactEffect.AddComponent<EffectComponent>();
                 if (!impactEffect.GetComponent<NetworkIdentity>())

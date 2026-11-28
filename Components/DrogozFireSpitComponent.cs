@@ -139,7 +139,9 @@ namespace DrogozSurvivor.Components
             if (detonated || settled)
                 return;
             settled = true;
+            age = 0f;
             DrogozSounds.PlayFireSpitImpact(position);
+            Log.Debug("Drogoz Fire Spit settled. Ground lifetime reset.");
             if (impactEffect)
             {
                 EffectManager.SpawnEffect(impactEffect, new EffectData

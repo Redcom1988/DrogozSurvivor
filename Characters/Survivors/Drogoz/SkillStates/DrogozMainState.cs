@@ -40,7 +40,8 @@ namespace DrogozSurvivor.SkillStates
             if (!animator || !characterBody || !inputBank)
                 return;
 
-            Vector3 localMove = characterBody.gameObject.transform.InverseTransformDirection(inputBank.moveVector);
+            Transform facingTransform = GetFacingTransform();
+            Vector3 localMove = facingTransform.InverseTransformDirection(inputBank.moveVector);
             localMove.y = 0f;
             float moveAmount = Mathf.Clamp01(localMove.magnitude);
             if (localMove.sqrMagnitude > 0.0001f)
@@ -55,7 +56,7 @@ namespace DrogozSurvivor.SkillStates
             animator.SetBool("Grounded", characterMotor && characterMotor.isGrounded);
             animator.SetFloat("VerticalSpeed", characterMotor ? characterMotor.velocity.y : 0f);
 
-            UpdateAim();
+            UpdateAim(facingTransform);
 
             bool moving = moveAmount > 0.05f && characterBody.moveSpeed > 0.05f;
             bool grounded = characterMotor && characterMotor.isGrounded;
@@ -63,9 +64,9 @@ namespace DrogozSurvivor.SkillStates
             UpdateFootsteps(stateInfo, moving, grounded);
         }
 
-        void UpdateAim()
+        void UpdateAim(Transform facingTransform)
         {
-            Vector3 localAim = characterBody.gameObject.transform.InverseTransformDirection(inputBank.aimDirection);
+            Vector3 localAim = facingTransform.InverseTransformDirection(inputBank.aimDirection);
             float aimLength = localAim.magnitude;
             Vector2 targetAim = Vector2.zero;
             if (aimLength > 0.001f)
@@ -84,6 +85,13 @@ namespace DrogozSurvivor.SkillStates
             animator.SetFloat("AimWeight", aimWeight);
             if (aimLayerIndex >= 0)
                 animator.SetLayerWeight(aimLayerIndex, aimWeight);
+        }
+
+        Transform GetFacingTransform()
+        {
+            if (characterBody && characterBody.modelLocator && characterBody.modelLocator.modelBaseTransform)
+                return characterBody.modelLocator.modelBaseTransform;
+            return characterBody ? characterBody.gameObject.transform : transform;
         }
 
         void UpdateFootsteps(AnimatorStateInfo stateInfo, bool moving, bool grounded)

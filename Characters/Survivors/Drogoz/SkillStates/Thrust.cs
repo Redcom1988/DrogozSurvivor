@@ -1,3 +1,4 @@
+using DrogozSurvivor.Components;
 using DrogozSurvivor.Modules;
 using EntityStates;
 using RoR2;
@@ -16,19 +17,31 @@ namespace DrogozSurvivor.SkillStates
             PlayAnimation("FullBody, Override", "Thrust");
             DrogozSounds.PlayThrust(characterBody ? characterBody.corePosition : transform.position);
 
-            if (isAuthority && characterMotor)
+            if (isAuthority)
             {
-                characterMotor.ApplyForce(Vector3.up * 6f, true, false);
+                DrogozBooster booster = GetComponent<DrogozBooster>();
+                if (booster)
+                {
+                    float refillPercent = Mathf.Clamp01(DrogozConfig.ThrustBoosterRefillPercent.Value);
+                    booster.SetFuel(booster.Fuel + booster.FuelCapacity * refillPercent);
+                }
 
-                Vector3 direction = inputBank ? inputBank.aimDirection : transform.forward;
-                direction.y = 0f;
-                if (direction.sqrMagnitude > 0.0001f)
-                    direction.Normalize();
+                if (characterMotor)
+                {
+                    float forceMultiplier = Mathf.Max(0f, DrogozConfig.ThrustForceMultiplier.Value);
+                    characterMotor.ApplyForce(Vector3.up * 6f * forceMultiplier, true, false);
 
-                Vector3 velocity = characterMotor.velocity;
-                velocity += direction * Mathf.Max(0f, DrogozConfig.ThrustForwardVelocity.Value);
-                velocity.y = Mathf.Max(velocity.y, Mathf.Max(0f, DrogozConfig.ThrustUpwardVelocity.Value));
-                characterMotor.velocity = velocity;
+                    Vector3 direction = inputBank ? inputBank.aimDirection : transform.forward;
+                    direction.y = 0f;
+                    if (direction.sqrMagnitude > 0.0001f)
+                        direction.Normalize();
+
+                    Vector3 velocity = characterMotor.velocity;
+                    velocity += direction * Mathf.Max(0f, DrogozConfig.ThrustForwardVelocity.Value) * forceMultiplier;
+                    velocity.y = Mathf.Max(velocity.y,
+                        Mathf.Max(0f, DrogozConfig.ThrustUpwardVelocity.Value) * forceMultiplier);
+                    characterMotor.velocity = velocity;
+                }
             }
         }
 

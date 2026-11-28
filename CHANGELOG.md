@@ -21,6 +21,10 @@
 - Animation logs now show state names and report active attack timers without repeated idle logs.
 - Added a silent Body compatibility layer for the game's main-state animation calls.
 - Override layers now drop to zero weight in BufferEmpty so attack poses cannot freeze.
+- Movement and aim now use the turning model-base transform as their reference.
+- Thrust force is now 30% stronger.
+- Each Thrust activation restores 25% of maximum booster fuel.
+- Fire Spit now gets a fresh 5s ground lifetime after impact and shows an impact burst.
 - Added a Wwise bank version check and a Unity audio fallback.
 - Removed all C# build warnings. One targeted suppress remains for a runtime-created projectile ghost.
 

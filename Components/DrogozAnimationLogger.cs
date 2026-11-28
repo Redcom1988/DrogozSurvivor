@@ -73,10 +73,13 @@ namespace DrogozSurvivor.Components
 
             if (input)
             {
-                Vector3 localMove = body.gameObject.transform.InverseTransformDirection(input.moveVector);
-                Vector3 localLook = body.gameObject.transform.InverseTransformDirection(input.aimDirection);
+                Transform facingTransform = body.modelLocator && body.modelLocator.modelBaseTransform ?
+                    body.modelLocator.modelBaseTransform : body.gameObject.transform;
+                Vector3 localMove = facingTransform.InverseTransformDirection(input.moveVector);
+                Vector3 localLook = facingTransform.InverseTransformDirection(input.aimDirection);
                 message += " move=" + input.moveVector + " localMove=" + localMove +
-                    " look=" + input.aimDirection + " localLook=" + localLook;
+                    " look=" + input.aimDirection + " localLook=" + localLook +
+                    " facingYaw=" + facingTransform.eulerAngles.y.ToString("0.0");
             }
             if (body && body.characterMotor)
                 message += " velocity=" + body.characterMotor.velocity +

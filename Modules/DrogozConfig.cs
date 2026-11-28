@@ -23,6 +23,8 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> ThrustRefundPerEnemy;
         internal static ConfigEntry<float> ThrustUpwardVelocity;
         internal static ConfigEntry<float> ThrustForwardVelocity;
+        internal static ConfigEntry<float> ThrustForceMultiplier;
+        internal static ConfigEntry<float> ThrustBoosterRefillPercent;
         internal static ConfigEntry<float> ThrustDuration;
 
         internal static ConfigEntry<float> FireSpitCooldown;
@@ -108,6 +110,10 @@ namespace DrogozSurvivor.Modules
                 "Minimum upward speed in meters per second.");
             ThrustForwardVelocity = Config.BindAndOptions("Thrust", "ForwardVelocity", 6f,
                 "Forward speed in meters per second.");
+            ThrustForceMultiplier = Config.BindAndOptions("Thrust", "ForceMultiplier", 1.3f,
+                "Multiplier for all Thrust impulse and velocity. 1.3 is 30% stronger.");
+            ThrustBoosterRefillPercent = Config.BindAndOptions("Thrust", "BoosterRefillPercent", 0.25f,
+                "Fraction of maximum booster fuel restored on each Thrust activation. 0.25 is 25%.");
             ThrustDuration = Config.BindAndOptions("Thrust", "Duration", 0.25f,
                 "Seconds before Thrust returns to the main state.");
 
@@ -132,7 +138,7 @@ namespace DrogozSurvivor.Modules
             FireSpitExplosionScale = Config.BindAndOptions("FireSpit", "ExplosionScale", 2f,
                 "Fire Spit explosion effect size multiplier. 2 is 100% bigger.");
             FireSpitLifetime = Config.BindAndOptions("FireSpit", "Lifetime", 5f,
-                "Seconds before an untouched Fire Spit expires without detonating.");
+                "Seconds before an untouched Fire Spit expires, or before a settled Fire Spit expires after impact.");
             FireSpitForce = Config.BindAndOptions("FireSpit", "Force", 600f,
                 "Fire Spit detonation force.");
             FireSpitCastDuration = Config.BindAndOptions("FireSpit", "CastDuration", 0.35f,

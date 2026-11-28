@@ -639,4 +639,46 @@ Restart, fire one rocket, finish one Salvo, and confirm that `BufferEmpty` logs 
 
 - No game was launched by the assistant.
 
+## Round 17 — Aim reference, Thrust tuning, and Fire Spit impact
+
+### What I changed
+
+- Movement and aim now use `ModelLocator.modelBaseTransform`. This is the transform that turns with the character.
+- The animation log now includes the model-base facing yaw.
+- Added a Thrust force multiplier with a default of 1.3.
+- Each Thrust activation restores 25% of maximum booster fuel.
+- Fire Spit resets its lifetime when it settles, so it remains for 5s after ground impact.
+- Replaced the empty Fire Spit impact prefab with an 18-particle impact burst.
+- Increased the impact effect lifetime to 0.6s.
+
+### Measurement
+
+The old aim code transformed world input through `CharacterBody.gameObject.transform`. `CharacterDirection` rotates `ModelLocator.modelBaseTransform`, not that body root.
+
+The Fire Spit config already had a 5s lifetime. The timer started at launch, so flight time reduced the ground time.
+
+The old `fxDrogozFireSpitImpact.prefab` contained only an empty transform.
+
+Unity rebuilt the bundle with 78 clips and four renderers. The new impact prefab contains a ParticleSystem. The C# build has zero warnings and zero errors.
+
+Installed SHA-256 values:
+
+```text
+DLL    4a7fd574edebe83615af06969015d14dc09d1953dbec5ff0ce178438ee45fc3c
+Bundle f08e3d7bf34abbf2ad8d713cf06ae55449eeb4ec6845f6c017ab0be1126180bb
+Bank   397a830c7d6bd35b84eeeddf963310cf82c51090ab701828e6612b13b3b54df2
+```
+
+### Conclusion
+
+The aim and movement directions now use the same facing transform as the character turn controller. Thrust is 30% stronger and restores 25% booster fuel per activation. Fire Spit keeps its full ground lifetime and has a visible impact effect.
+
+### Next step
+
+Install the new DLL and bundle. Restart and test aim, Thrust fuel, and Fire Spit ground impact.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 
