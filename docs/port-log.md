@@ -1381,4 +1381,39 @@ Install the DLL and test high-speed turns, opposite input, and diagonal flight.
 
 - No game was launched by the assistant.
 
+## Round 37 — Air control only during Booster
+
+### What I changed
+
+- Normal mid-air movement now sets motor air control to zero.
+- Booster keeps 10% air control while active.
+- Ground movement restores the original air control.
+- Disabling the component restores the original air control.
+
+### Measurement
+
+The old code restored normal air control as soon as Booster stopped. That allowed normal mid-air steering and momentum loss.
+
+The new code keeps zero air control for all airborne movement unless Booster is active. Active Booster uses the configured 0.1 multiplier.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+6a8752f67ab8b43a45f1100c6c97e95d9d397f8dc96246f8a876f6512e327d86
+```
+
+### Conclusion
+
+Momentum is conserved during normal mid-air movement. Only active Booster adds a small amount of air control and momentum loss.
+
+### Next step
+
+Install the DLL and compare normal jump air control with active Booster air control.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

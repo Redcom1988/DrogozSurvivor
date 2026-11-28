@@ -214,14 +214,18 @@ namespace DrogozSurvivor.Components
         {
             if (!motor)
                 return;
-            if (active && !momentumMode)
+            if (!motor.isGrounded)
             {
-                originalAirControl = motor.airControl;
-                motor.airControl = originalAirControl *
-                    Mathf.Clamp01(DrogozConfig.BoosterAirControlMultiplier.Value);
-                momentumMode = true;
+                if (!momentumMode)
+                {
+                    originalAirControl = motor.airControl;
+                    momentumMode = true;
+                }
+                float multiplier = active ?
+                    Mathf.Clamp01(DrogozConfig.BoosterAirControlMultiplier.Value) : 0f;
+                motor.airControl = originalAirControl * multiplier;
             }
-            else if (!active && momentumMode)
+            else if (momentumMode)
             {
                 motor.airControl = originalAirControl;
                 momentumMode = false;
@@ -230,7 +234,11 @@ namespace DrogozSurvivor.Components
 
         void OnDisable()
         {
-            SetMomentumMode(false);
+            if (motor && momentumMode)
+            {
+                motor.airControl = originalAirControl;
+                momentumMode = false;
+            }
         }
 
         void UpdateAnimation()

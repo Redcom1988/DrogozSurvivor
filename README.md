@@ -45,6 +45,7 @@ All players in a network session must use the same mod version.
 - Rockets deal 15% self damage by default.
 - Booster flight with a fuel meter.
 - Booster keeps horizontal momentum while flying.
+- Normal mid-air movement conserves momentum. Booster keeps 10% air control for a small momentum loss.
 - Booster adds controlled horizontal acceleration up to 24m/s, then only maintains speed.
 - Fuel refill starts 0.75 seconds after the last Booster use.
 - Fuel refills in the air and on the ground at the same default rate.
