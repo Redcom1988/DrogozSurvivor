@@ -29,7 +29,7 @@
 - Airborne primary shots now use the booster fire animation.
 - The Gesture mask lets the Aim layer control the spine and launcher during shots.
 - Thrust and Fire Spit now reset their override layers on every exit.
-- Close-range rocket and Fire Spit impact audio now fades in over the first few meters.
+- Close-range rocket and Fire Spit impact audio now has a hard Wwise volume cap and a stronger near-character fade.
 - Removed the body scale config. The scale is fixed at 2.0.
 - Updated Drogoz's overview with the `< ! >` skill summaries in Rocket Survivor style. The individual skill descriptions use the original concise text.
 - Renamed the Fire Spit debuff to Draconic Brand and added its skill keyword. The status icon is unchanged.

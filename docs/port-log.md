@@ -857,4 +857,36 @@ Restart and check the full survivor overview.
 
 - No game was launched by the assistant.
 
+## Round 23 — Hard Wwise volume cap
+
+### What I changed
+
+- Added a hard Wwise one-shot cap of 0.25 for close-range impact and explosion sounds.
+- Changed the minimum close-range scale from 0.12 to 0.01.
+- Added the applied volume scale to the Wwise debug log.
+
+### Measurement
+
+At zero distance, the output scale is 0.01. It rises to the 0.25 cap over 6m for impacts and 8m for explosions. The cap stays at 0.25 beyond that range.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+d4175d43a34b5cb0e155e358f1b7749bdcdadcccc037d50ba9484b59942cd45d
+```
+
+### Conclusion
+
+Close explosions can no longer use full Wwise output volume. The log now shows the exact scale used for each one-shot.
+
+### Next step
+
+Install the DLL and test an explosion directly next to Drogoz.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

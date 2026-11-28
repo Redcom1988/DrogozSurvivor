@@ -147,6 +147,9 @@ namespace DrogozSurvivor.Modules
             return Mathf.Clamp01(percent / 100f);
         }
 
+        const float WwiseOneShotMaxVolume = 0.25f;
+        const float WwiseCloseMinVolume = 0.01f;
+
         static void Play(AudioClip[] clips, string[] events, Vector3 position, float volume, float maxDistance,
             float closeRangeDistance = 0f)
         {
@@ -162,9 +165,9 @@ namespace DrogozSurvivor.Modules
                 GameObject sourceObject = new GameObject("DrogozOneShotSound");
                 sourceObject.transform.position = position;
                 sourceObject.AddComponent<AkGameObj>();
-                ApplyWwiseCloseRangeScale(sourceObject, position, closeRangeDistance);
+                float wwiseScale = ApplyWwiseCloseRangeScale(sourceObject, position, closeRangeDistance);
                 uint playingId = Util.PlaySound(events[index], sourceObject);
-                Log.Debug($"Drogoz Wwise sound started: {events[index]}, id={playingId}.");
+                Log.Debug($"Drogoz Wwise sound started: {events[index]}, id={playingId}, volumeScale={wwiseScale:0.00}.");
                 UnityEngine.Object.Destroy(sourceObject, clip.length + 0.1f);
                 return;
             }
@@ -172,10 +175,10 @@ namespace DrogozSurvivor.Modules
             PlayUnity(clip, position, volume, maxDistance);
         }
 
-        static void ApplyWwiseCloseRangeScale(GameObject sourceObject, Vector3 position, float distance)
+        static float ApplyWwiseCloseRangeScale(GameObject sourceObject, Vector3 position, float distance)
         {
             if (distance <= 0f)
-                return;
+                return 1f;
             AkAudioListener listener = null;
             List<AkAudioListener> listeners = AkAudioListener.DefaultListeners.ListenerList;
             for (int i = 0; i < listeners.Count; i++)
@@ -187,12 +190,13 @@ namespace DrogozSurvivor.Modules
                 }
             }
             if (!listener)
-                return;
+                return 1f;
 
             float listenerDistance = Vector3.Distance(position, listener.transform.position);
             float fade = Mathf.Clamp01(listenerDistance / distance);
-            float scale = Mathf.Lerp(0.12f, 1f, fade);
+            float scale = Mathf.Lerp(WwiseCloseMinVolume, WwiseOneShotMaxVolume, fade);
             AkSoundEngine.SetGameObjectOutputBusVolume(sourceObject, listener.gameObject, scale);
+            return scale;
         }
 
         static void PlayUnity(AudioClip clip, Vector3 position, float volume, float maxDistance)
