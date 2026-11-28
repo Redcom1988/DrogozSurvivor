@@ -33,7 +33,8 @@ namespace DrogozSurvivor.SkillStates
                     DamageColorIndex.Default,
                     null,
                     -1f,
-                    DamageTypeCombo.GenericSecondary);
+                    new DamageTypeCombo(DamageType.Generic,
+                        DamageTypeExtended.Generic, DamageSource.Secondary));
             }
         }
 
@@ -41,7 +42,10 @@ namespace DrogozSurvivor.SkillStates
         {
             base.FixedUpdate();
             if (fixedAge >= duration && isAuthority)
+            {
+                PlayAnimation("Gesture, Override", "BufferEmpty");
                 outer.SetNextStateToMain();
+            }
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

@@ -17,6 +17,9 @@
 - Replaced hidden CharacterBody transform access with gameObject.transform.
 - Added an animation state logger for movement, look direction, Booster, and layer timers.
 - Added an explicit Shoot-to-empty reset when the rocket shot ends.
+- Fixed Fire Spit damage type access and added an explicit Fire Spit animation reset.
+- Animation logs now show state names and report active attack timers without repeated idle logs.
+- Added a silent Body compatibility layer for the game's main-state animation calls.
 - Added a Wwise bank version check and a Unity audio fallback.
 - Removed all C# build warnings. One targeted suppress remains for a runtime-created projectile ghost.
 

@@ -533,4 +533,60 @@ Restart, fire one rocket, and send the new Drogoz animation log lines.
 
 - No game was launched by the assistant.
 
+## Round 15 — Fire Spit access fix and animation warnings
+
+### What I changed
+
+- Replaced the inaccessible `DamageTypeCombo.GenericSecondary` field with the public constructor.
+- Added an explicit Fire Spit reset to `BufferEmpty`.
+- Changed the animation log to show state names and short state hashes.
+- Limited timer reports to active attack states.
+- Added a zero-weight `Body` layer with empty Idle and jump states.
+
+### Measurement
+
+The live log showed:
+
+```text
+Gesture, Override:835562107 t=0.00
+Gesture, Override:-1382219612 t=0.00
+Gesture, Override:-1382219612 t=0.12
+```
+
+This confirms that Shoot starts and then returns to `BufferEmpty`.
+
+The same log showed:
+
+```text
+Animator.GotoState: State could not be found
+Invalid Layer Index '-1'
+FieldAccessException: DamageTypeCombo.GenericSecondary is inaccessible
+```
+
+The C# build has zero warnings and zero errors.
+
+Unity rebuilt the bundle with 78 clips, four renderers, and five layers. The `Body` layer has zero weight. The existing 26 states and 37 transitions stayed the same. Four empty compatibility states were added.
+
+Installed SHA-256 values:
+
+```text
+DLL    c9627931c21d87eb8455a294b9b597d3b07cef50c70ace793aca83f6b9d22371
+Bundle fcaee5c3c38aeb87d2a7b5bb94fb86b2a0bad81944106e4fe345215025499c11
+Bank   397a830c7d6bd35b84eeeddf963310cf82c51090ab701828e6612b13b3b54df2
+```
+
+### Conclusion
+
+The Shoot state machine is not stuck. Fire Spit now uses the public damage type constructor. The game's main state now has the `Body` layer it requires, without a visible animation change.
+
+The DLL, bundle, and bank are installed in Gale `modtest`. The release zip passed its file check.
+
+### Next step
+
+Restart and test Fire Spit, reload, Salvo, aim, and Booster. Check the log for the two animation warnings and any new access errors.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

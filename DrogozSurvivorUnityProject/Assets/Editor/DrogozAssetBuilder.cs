@@ -603,6 +603,7 @@ public static class DrogozAssetBuilder
         AddLandTransition(fly, land);
 
         AddAimLayer(controller, clips);
+        AddBodyCompatibilityLayer(controller);
 
         AddOverrideLayer(controller, "FullBody, Override", new[]
         {
@@ -648,6 +649,25 @@ public static class DrogozAssetBuilder
         layer.FindPropertyRelative("m_Mask").objectReferenceValue = mask;
         serializedController.ApplyModifiedPropertiesWithoutUndo();
         EditorUtility.SetDirty(controller);
+    }
+
+    static void AddBodyCompatibilityLayer(AnimatorController controller)
+    {
+        // BaseCharacterMain asks this layer for Idle and jump states. Keep the
+        // layer silent so only the Base layer controls the visible pose.
+        controller.AddLayer("Body");
+        int index = System.Array.FindIndex(controller.layers, item => item.name == "Body");
+        if (index < 0)
+            throw new InvalidOperationException("Could not create the Body compatibility layer.");
+
+        ConfigureLayer(controller, index, "Body", 0f, null);
+        AnimatorStateMachine machine = controller.layers[index].stateMachine;
+        machine.name = "DrogozBodyCompatibility";
+        AnimatorState idle = machine.AddState("Idle");
+        machine.AddState("AscendDescend");
+        machine.AddState("Jump");
+        machine.AddState("BonusJump");
+        machine.defaultState = idle;
     }
 
     static void AddAimLayer(AnimatorController controller, AnimationClip[] clips)

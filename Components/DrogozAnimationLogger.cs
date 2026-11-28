@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RoR2;
 using UnityEngine;
 
@@ -5,14 +6,37 @@ namespace DrogozSurvivor.Components
 {
     public class DrogozAnimationLogger : MonoBehaviour
     {
+        static readonly string[] StateNames =
+        {
+            "Idle", "Run", "JumpPre", "Jump", "Fall", "Land", "BoosterFlight",
+            "GroundAim", "FlightAim", "AscendDescend", "BonusJump", "BufferEmpty",
+            "Thrust", "SalvoArm", "SalvoFull", "Death", "Intro", "Stunned",
+            "Fire", "Shoot", "Reload", "EnterReload", "FireSpit", "Salvo",
+            "SalvoAlt", "SalvoLast", "Melee"
+        };
+
+        static readonly string[] AttackStateNames =
+        {
+            "Thrust", "SalvoArm", "SalvoFull", "Death", "Intro", "Stunned",
+            "Fire", "Shoot", "Reload", "EnterReload", "FireSpit", "Salvo",
+            "SalvoAlt", "SalvoLast", "Melee"
+        };
+
+        readonly Dictionary<int, string> stateNames = new Dictionary<int, string>();
+        readonly HashSet<int> attackStates = new HashSet<int>();
         Animator animator;
         CharacterBody body;
         InputBankTest input;
         string[] lastStates;
-        float nextStuckReport;
+        float nextAttackReport;
 
         void Awake()
         {
+            foreach (string name in StateNames)
+                stateNames[Animator.StringToHash(name)] = name;
+            foreach (string name in AttackStateNames)
+                attackStates.Add(Animator.StringToHash(name));
+
             animator = GetComponentInChildren<Animator>(true);
             body = GetComponentInParent<CharacterBody>(true);
             input = body ? body.inputBank : null;
@@ -24,21 +48,27 @@ namespace DrogozSurvivor.Components
         {
             if (!animator || !animator.enabled || lastStates == null)
                 return;
+            if (!input && body)
+                input = body.inputBank;
 
             bool changed = false;
+            bool attackActive = false;
             string message = "Drogoz animation:";
             for (int i = 0; i < animator.layerCount; i++)
             {
                 AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(i);
-                string stateName = animator.GetLayerName(i) + "=" + state.fullPathHash;
-                message += " [" + animator.GetLayerName(i) + ":" + state.fullPathHash +
-                    " t=" + state.normalizedTime.ToString("0.00") + " w=" +
+                string layerName = animator.GetLayerName(i);
+                string stateKey = layerName + "=" + state.fullPathHash;
+                string stateName = GetStateName(state.shortNameHash);
+                message += " [" + layerName + ":" + stateName + "(" + state.fullPathHash +
+                    ") t=" + state.normalizedTime.ToString("0.00") + " w=" +
                     animator.GetLayerWeight(i).ToString("0.00") + "]";
-                if (lastStates[i] != stateName)
+                if (lastStates[i] != stateKey)
                 {
-                    lastStates[i] = stateName;
+                    lastStates[i] = stateKey;
                     changed = true;
                 }
+                attackActive |= attackStates.Contains(state.shortNameHash);
             }
 
             if (input)
@@ -57,26 +87,18 @@ namespace DrogozSurvivor.Components
                 " AimY=" + animator.GetFloat("AimY") +
                 " Boosting=" + animator.GetBool("Boosting");
 
-            if (changed)
-                Log.Debug(message);
-            else if (Time.unscaledTime >= nextStuckReport && IsAttackState())
+            if (changed || (attackActive && Time.unscaledTime >= nextAttackReport))
             {
                 Log.Debug(message);
-                nextStuckReport = Time.unscaledTime + 1f;
+                if (attackActive)
+                    nextAttackReport = Time.unscaledTime + 1f;
             }
         }
 
-        bool IsAttackState()
+        string GetStateName(int hash)
         {
-            for (int i = 0; i < animator.layerCount; i++)
-            {
-                if (animator.GetLayerName(i) != "Gesture, Override")
-                    continue;
-                AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(i);
-                if (state.normalizedTime < 1f || state.normalizedTime > 1.05f)
-                    return true;
-            }
-            return false;
+            string name;
+            return stateNames.TryGetValue(hash, out name) ? name : hash.ToString();
         }
     }
 }
