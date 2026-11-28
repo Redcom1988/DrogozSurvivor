@@ -165,6 +165,7 @@ The body scale is fixed at `2.0`.
 | --- | --- |
 | Cooldown | 20s |
 | Damage | 2.5 (250%) |
+| Radius | 9.5m |
 | ShotInterval | 0.08s |
 | ReloadDelay | 0.5s |
 | ShieldBonus | 1.0 (100% extra) |

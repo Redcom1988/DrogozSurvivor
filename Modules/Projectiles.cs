@@ -11,6 +11,7 @@ namespace DrogozSurvivor.Modules
     internal static class Projectiles
     {
         internal static GameObject RocketPrefab;
+        internal static GameObject SalvoRocketPrefab;
         internal static GameObject FireSpitPrefab;
 
         internal static void Init()
@@ -74,6 +75,16 @@ namespace DrogozSurvivor.Modules
 
             Content.AddProjectilePrefab(RocketPrefab);
             Log.Message("Created the Drogoz rocket projectile.");
+
+            SalvoRocketPrefab = PrefabAPI.InstantiateClone(RocketPrefab, "DrogozSalvoRocketProjectile", true);
+            ProjectileImpactExplosion salvoExplosion = SalvoRocketPrefab.GetComponent<ProjectileImpactExplosion>();
+            salvoExplosion.blastRadius = Mathf.Max(0.5f, DrogozConfig.SalvoRadius.Value);
+            salvoExplosion.falloffModel = BlastAttack.FalloffModel.QuarterLinear;
+            DrogozRocketComponent salvoRocket = SalvoRocketPrefab.GetComponent<DrogozRocketComponent>();
+            if (salvoRocket)
+                salvoRocket.selfKnockbackRadius = salvoExplosion.blastRadius;
+            Content.AddProjectilePrefab(SalvoRocketPrefab);
+            Log.Message("Created the Drogoz Salvo rocket projectile.");
 
             CreateFireSpitPrefab(source);
             DrogozSounds.Init(Asset.LoadAssetBundle("drogozassetbundle"));

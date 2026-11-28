@@ -43,6 +43,7 @@ namespace DrogozSurvivor.Modules
 
         internal static ConfigEntry<float> SalvoCooldown;
         internal static ConfigEntry<float> SalvoDamage;
+        internal static ConfigEntry<float> SalvoRadius;
         internal static ConfigEntry<float> SalvoShotInterval;
         internal static ConfigEntry<float> SalvoReloadDelay;
         internal static ConfigEntry<float> SalvoShieldBonus;
@@ -147,6 +148,8 @@ namespace DrogozSurvivor.Modules
                 "Seconds for Salvo cooldown.");
             SalvoDamage = Config.BindAndOptions("Salvo", "Damage", 2.5f,
                 "Damage coefficient per Salvo rocket. 2.5 is 250%.");
+            SalvoRadius = Config.BindAndOptions("Salvo", "Radius", 9.5f,
+                "Salvo rocket explosion radius in meters. Slightly larger than Rocket Launcher.");
             SalvoShotInterval = Config.BindAndOptions("Salvo", "ShotInterval", 0.08f,
                 "Seconds between Salvo rockets.");
             SalvoReloadDelay = Config.BindAndOptions("Salvo", "ReloadDelay", 0.5f,

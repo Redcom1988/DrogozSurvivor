@@ -56,7 +56,7 @@ namespace DrogozSurvivor.SkillStates
                 DamageTypeExtended.Generic, DamageSource.Primary);
             DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.SalvoRocket);
             ProjectileManager.instance.FireProjectile(
-                Projectiles.RocketPrefab,
+                Projectiles.SalvoRocketPrefab,
                 aim.origin,
                 Util.QuaternionSafeLookRotation(aim.direction),
                 gameObject,

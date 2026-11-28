@@ -68,6 +68,7 @@
 - Doubled Fire Spit explosion effect scale.
 - Fire Spit direct hits now apply vanilla Soul Branded for 4 seconds and increase all incoming damage by 30%.
 - Normal Salvo now arms over 1 second. Reign of Terror stays instant.
+- Salvo rockets now use a 9.5m AOE with QuarterLinear falloff. Rocket Launcher keeps its 8m HalfLinear AOE.
 - Salvo now uses its preload, repeating rocket, and final rocket clips.
 - Removed the old custom reload-state path.
 

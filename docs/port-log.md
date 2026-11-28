@@ -727,4 +727,37 @@ Install the DLL and bundle. Restart and test crosshair facing, ground and air sh
 
 - No game was launched by the assistant.
 
+## Round 19 — Salvo AOE and falloff
+
+### What I changed
+
+- Added a separate `DrogozSalvoRocketProjectile` prefab clone.
+- Set Salvo radius to 9.5m. Rocket Launcher stays at 8m.
+- Set Salvo falloff to `QuarterLinear`. Rocket Launcher keeps `HalfLinear`.
+- Salvo now fires the new prefab. All other rocket behavior stays shared.
+
+### Measurement
+
+The live `BlastAttack.FalloffModel` enum provides `QuarterLinear`, which drops damage faster than `HalfLinear`.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+b36e1ab6c0c7d5d4c8ddf915d3d111a8fe16a68b497edf3570af06576e2305e3
+```
+
+### Conclusion
+
+Salvo now has a slightly larger AOE and worse damage falloff than Rocket Launcher.
+
+### Next step
+
+Install the DLL and compare Rocket Launcher and Salvo at the edge of their AOE.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 
