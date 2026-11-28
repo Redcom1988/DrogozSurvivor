@@ -15,6 +15,8 @@
 - Removed unnecessary private SkillTransformationController skill-locator assignment.
 - Replaced the internal ContentPack identifier setter with controlled reflection.
 - Replaced hidden CharacterBody transform access with gameObject.transform.
+- Added an animation state logger for movement, look direction, Booster, and layer timers.
+- Added an explicit Shoot-to-empty reset when the rocket shot ends.
 - Added a Wwise bank version check and a Unity audio fallback.
 - Removed all C# build warnings. One targeted suppress remains for a runtime-created projectile ghost.
 

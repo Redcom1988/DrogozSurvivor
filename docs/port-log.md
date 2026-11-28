@@ -505,4 +505,32 @@ Restart and verify movement, aim, and animation playback.
 
 - No game was launched by the assistant.
 
+## Round 14 — Shoot animation diagnostics
+
+### What I changed
+
+- Added `DrogozAnimationLogger`.
+- Logs every Animator layer state change.
+- Logs movement input, local movement, look direction, local look, velocity, grounded state, and Booster state.
+- Logs attack-state timers once per second while an attack state is active.
+- Added an explicit `Shoot` to `BufferEmpty` reset when Rocket Launcher ends.
+
+### Measurement
+
+The Shoot state has a valid exit-time transition to `BufferEmpty` at `0.9`.
+
+The C# build has zero warnings and zero errors.
+
+### Conclusion
+
+The logger will show whether the state timer advances, whether the layer weight changes, and whether movement or look input stops after the shot.
+
+### Next step
+
+Restart, fire one rocket, and send the new Drogoz animation log lines.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 
