@@ -47,7 +47,8 @@ All players in a network session must use the same mod version.
 - Booster keeps horizontal momentum while flying.
 - Booster adds controlled horizontal acceleration up to 24m/s, then only maintains speed.
 - Fuel refill starts 0.75 seconds after the last Booster use.
-- Fuel refill works in the air and is 1.5 times faster on the ground.
+- Fuel refills only on the ground.
+- After the tank reaches zero, Booster restarts only after fuel reaches 15%.
 - Feather and Earthbound Vessel add 25 Booster fuel per converted extra jump instead of extra jumps.
 - Rocket Launcher, Fire Spit, Thrust, and the Salvo barrage can be used while sprinting.
 - Thrust launches Drogoz up and forward.
@@ -128,11 +129,11 @@ The body scale is fixed at `2.0`.
 | FuelPerExtraJump | 25 |
 | AimPitchOffset | 0.25 |
 | FuelCapacity | 100 |
-| FuelDrainRate | 32/s |
+| FuelDrainRate | 31.25/s |
 | FuelRefillDelay | 0.75s |
-| FuelRefillRate | 40/s |
+| FuelRefillRate | 34.2/s |
 | GroundRefillMultiplier | 1.5 |
-| AirRefillMultiplier | 1.0 |
+| ReactivationPercent | 0.15 (15%) |
 | LiftAcceleration | 58.5m/s² |
 | MaxLiftSpeed | 7m/s |
 | HorizontalAcceleration | 20m/s² |

@@ -18,6 +18,7 @@ namespace DrogozSurvivor.Components
         Animator animator;
         float lastFuelUseTime = float.NegativeInfinity;
         bool jumpReleaseRequired;
+        bool fuelLockout;
         float originalAirControl;
         bool momentumMode;
         bool forceFlightAnimation;
@@ -53,6 +54,9 @@ namespace DrogozSurvivor.Components
 
             float deltaTime = Time.fixedDeltaTime;
             UpdateFuelFromJumpItems();
+            float reactivationPercent = Mathf.Clamp01(DrogozConfig.BoosterReactivationPercent.Value);
+            if (fuelLockout && Fuel >= FuelCapacity * reactivationPercent)
+                fuelLockout = false;
             bool grounded = motor.isGrounded;
             bool alive = body.healthComponent && body.healthComponent.alive;
             bool canControl = alive && body.isPlayerControlled && body.hasEffectiveAuthority && body.inputBank;
@@ -83,7 +87,7 @@ namespace DrogozSurvivor.Components
                 boosterDelayUntil = 0f;
             }
 
-            bool canBoost = canControl && jumpDown && !jumpReleaseRequired &&
+            bool canBoost = canControl && jumpDown && !jumpReleaseRequired && !fuelLockout &&
                 !grounded && Fuel > 0.001f && Time.time >= boosterDelayUntil;
             SetMomentumMode(canBoost);
 
@@ -148,6 +152,7 @@ namespace DrogozSurvivor.Components
                     Fuel = 0f;
                     IsBoosting = false;
                     jumpReleaseRequired = true;
+                    fuelLockout = true;
                     SetMomentumMode(false);
                 }
             }
@@ -157,12 +162,10 @@ namespace DrogozSurvivor.Components
             }
 
             float refillDelay = Mathf.Max(0f, DrogozConfig.BoosterFuelRefillDelay.Value);
-            if (!IsBoosting && Time.time - lastFuelUseTime >= refillDelay)
+            if (!IsBoosting && grounded && Time.time - lastFuelUseTime >= refillDelay)
             {
-                float multiplier = grounded ?
-                    Mathf.Max(0f, DrogozConfig.BoosterGroundRefillMultiplier.Value) :
-                    Mathf.Max(0f, DrogozConfig.BoosterAirRefillMultiplier.Value);
-                float refillRate = Mathf.Max(0f, DrogozConfig.BoosterFuelRefillRate.Value) * multiplier;
+                float refillRate = Mathf.Max(0f, DrogozConfig.BoosterFuelRefillRate.Value) *
+                    Mathf.Max(0f, DrogozConfig.BoosterGroundRefillMultiplier.Value);
                 Fuel = Mathf.Min(FuelCapacity, Fuel + refillRate * deltaTime);
             }
 

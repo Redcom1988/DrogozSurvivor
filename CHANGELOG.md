@@ -25,6 +25,8 @@
 - Drogoz now faces the camera direction every frame. Side and back input drives the directional locomotion clips. The Aim layer controls vertical pitch with a 6 degree dead zone and a 70 degree full-blend range.
 - Booster aim now gets a +0.25 vertical blend offset so the launcher does not sit lower than normal aim.
 - A ground jump waits 0.10s before Booster starts if jump is still held. A new air press starts Booster instantly.
+- Booster base fuel now lasts 3.2 seconds and recharges from empty to full in 2.7 seconds on the ground.
+- Booster now recharges only on the ground. After reaching zero fuel, it must recharge to 15% before it can restart.
 - Feather and Earthbound Vessel now add Booster fuel instead of extra jumps. Each converted jump adds 25 fuel.
 - Rocket Launcher, Fire Spit, Thrust, and the Salvo barrage are Agile. Normal Salvo is not.
 - Override layers now fade to zero weight instead of dropping at once. This smooths the Thrust-to-booster handoff.

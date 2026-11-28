@@ -1208,4 +1208,51 @@ Install the DLL and test both input cases.
 
 - No game was launched by the assistant.
 
+## Round 33 — Ground-only Booster recharge and exact timing
+
+### What I changed
+
+- Booster now recharges only while grounded.
+- Removed the air refill multiplier.
+- Added a 15% fuel lockout after the tank reaches zero.
+- Tuned base fuel drain to 31.25 per second.
+- Tuned base ground refill to 34.2 per second with the 1.5 ground multiplier.
+- Updated the installed modtest config to the new drain and refill values.
+
+### Measurement
+
+Base flight time:
+
+```text
+100 / 31.25 = 3.20 seconds
+```
+
+Base ground recharge time:
+
+```text
+0.75 + 100 / (34.2 x 1.5) = 2.70 seconds
+```
+
+The old values gave 3.125 seconds of flight and about 2.42 seconds of ground recharge.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+d8d4866fc9f74c08582d4b92c9af6dd0ba7cec2d1ea96ac09bc69455c38aba88
+```
+
+### Conclusion
+
+The base Booster now matches the requested 3.2s flight and 2.7s ground recharge. It does not recharge in the air. After empty, it must reach 15% fuel before restarting.
+
+### Next step
+
+Install the DLL and measure flight and ground recharge in game.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 
