@@ -23,6 +23,7 @@
 - Added a silent Body compatibility layer for the game's main-state animation calls.
 - Override layers now drop to zero weight in BufferEmpty so attack poses cannot freeze.
 - Drogoz now faces the camera direction every frame. Side and back input drives the directional locomotion clips. The Aim layer controls vertical pitch with a 6 degree dead zone and a 70 degree full-blend range.
+- Camera facing now runs before normal Update calls and also drives CharacterDirection. This removes movement-based oversteer and keeps back input mapped to the back clip.
 - Booster aim now gets a +0.25 vertical blend offset so the launcher does not sit lower than normal aim.
 - A ground jump waits 0.10s before Booster starts if jump is still held. A new air press starts Booster instantly.
 - Booster base fuel now lasts 3.2 seconds. Default refill takes about 2.92 seconds in both air and on the ground.

@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace DrogozSurvivor.Components
 {
+    [DefaultExecutionOrder(-100)]
     public class DrogozCameraFacing : MonoBehaviour
     {
         CharacterBody body;
@@ -14,10 +15,14 @@ namespace DrogozSurvivor.Components
             locator = GetComponent<ModelLocator>();
         }
 
-        void LateUpdate()
+        void Update()
         {
             if (!body || !locator || !locator.modelBaseTransform || !body.inputBank)
                 return;
+
+            CharacterDirection characterDirection = body.GetComponent<CharacterDirection>();
+            if (characterDirection)
+                characterDirection.moveVector = body.inputBank.aimDirection;
 
             Vector3 forward = body.inputBank.aimDirection;
             forward.y = 0f;

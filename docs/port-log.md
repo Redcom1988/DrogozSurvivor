@@ -1670,4 +1670,40 @@ Install the DLL and test low and high overspeed again.
 
 - No game was launched by the assistant.
 
+## Round 45 — Early camera facing and stable directional input
+
+### What I changed
+
+- Camera facing now runs in Update with execution order -100.
+- It sets `CharacterDirection.moveVector` to the crosshair direction before normal updates.
+- It aligns the model base before locomotion calculations.
+- This removes movement-based model oversteer.
+- Back input now stays relative to the crosshair instead of drifting into left or right.
+
+### Measurement
+
+The old logger had no `BoosterFlight` sample with `MoveY < -0.85`. That means the back input was being converted into a side direction before the blend tree saw it.
+
+The camera-facing component now runs before `DrogozMainState`, so local movement uses the crosshair-facing rotation.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+79b8f4cd2c0d328dc3a1e0c08eead805ef11b589bd2d52a03a6fa8def7efe472
+```
+
+### Conclusion
+
+The model should stay aligned with the crosshair during mouse turns and strafing. Holding S should select `booster_run_b` instead of briefly blending into a side clip.
+
+### Next step
+
+Install the DLL and test fast mouse turns, left and right movement, and held S during Booster.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 
