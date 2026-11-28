@@ -10,6 +10,7 @@
 - Generated the matching Wwise 2023.1.8 bank with version 150.
 - Fixed a startup crash caused by internal DamageTypeCombo fields.
 - Fixed startup access to the default crosshair and skill family fields.
+- Replaced private ChildLocator transform-pair access with public lookup methods.
 - Added a Wwise bank version check and a Unity audio fallback.
 - Removed all C# build warnings. One targeted suppress remains for a runtime-created projectile ghost.
 

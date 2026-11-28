@@ -414,8 +414,8 @@ namespace DrogozSurvivor.Modules
             }
 
             ChildLocator childLocator = model.GetComponent<ChildLocator>();
-
-            if (string.IsNullOrEmpty(childLocator.FindChildNameInsensitive("MainHurtbox")))
+            GameObject mainHurtboxObject = childLocator.FindChildGameObject("MainHurtbox");
+            if (!mainHurtboxObject)
             {
                 Log.Error("Could not set up main hurtbox: make sure you have a transform pair in your prefab's ChildLocator called 'MainHurtbox'");
                 return;
@@ -424,7 +424,7 @@ namespace DrogozSurvivor.Modules
             HurtBoxGroup hurtBoxGroup = model.AddComponent<HurtBoxGroup>();
 
             HurtBox headHurtbox = null;
-            GameObject headHurtboxObject = childLocator.FindChildGameObjectInsensitive("HeadHurtbox");
+            GameObject headHurtboxObject = childLocator.FindChildGameObject("HeadHurtbox");
             if (headHurtboxObject)
             {
                 Log.Debug("HeadHurtboxFound. Setting up");
@@ -438,7 +438,7 @@ namespace DrogozSurvivor.Modules
                 headHurtbox.indexInGroup = 1;
             }
 
-            HurtBox mainHurtbox = childLocator.FindChildGameObjectInsensitive("MainHurtbox").AddComponent<HurtBox>();
+            HurtBox mainHurtbox = mainHurtboxObject.AddComponent<HurtBox>();
             mainHurtbox.gameObject.layer = LayerIndex.entityPrecise.intVal;
             mainHurtbox.healthComponent = bodyPrefab.GetComponent<HealthComponent>();
             mainHurtbox.isBullseye = true;
@@ -464,19 +464,6 @@ namespace DrogozSurvivor.Modules
             }
             hurtBoxGroup.mainHurtBox = mainHurtbox;
             hurtBoxGroup.bullseyeCount = 1;
-        }
-
-        private static string FindChildNameInsensitive(this ChildLocator childLocator, string child)
-        {
-            return childLocator.transformPairs.Where((pair) => pair.name.ToLowerInvariant() == child.ToLowerInvariant()).FirstOrDefault().name;
-        }
-        private static Transform FindChildInsensitive(this ChildLocator childLocator, string child)
-        {
-            return childLocator.FindChild(childLocator.FindChildNameInsensitive(child));
-        }
-        private static GameObject FindChildGameObjectInsensitive(this ChildLocator childLocator, string child)
-        {
-            return childLocator.FindChildGameObject(childLocator.FindChildNameInsensitive(child));
         }
 
         public static void SetHurtboxesHealthComponents(GameObject bodyPrefab)

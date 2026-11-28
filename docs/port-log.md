@@ -348,4 +348,34 @@ Restart and verify that character creation completes.
 
 - No game was launched by the assistant.
 
+## Round 9 — ChildLocator private-field crash
+
+### What I changed
+
+- Replaced `ChildLocator.transformPairs` access with `FindChildGameObject`.
+- Removed the private case-insensitive helper methods.
+- Scanned the remaining game-type member accesses for private fields.
+
+### Measurement
+
+The live log showed:
+
+```text
+FieldAccessException: ChildLocator.transformPairs is inaccessible
+```
+
+The C# build has zero warnings and zero errors.
+
+### Conclusion
+
+The public ChildLocator lookup methods provide the required hurtbox objects without private-field access.
+
+### Next step
+
+Restart and verify that character creation completes.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 
