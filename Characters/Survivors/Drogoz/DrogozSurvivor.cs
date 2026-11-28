@@ -82,8 +82,9 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 "It is more ammo-limited in the sense that it only reloads after emptying the entire magazine.");
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Fire Spit");
             Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
-                "Fire Spit launches a glob of draconic mucus that debuffs enemies hit, causing them to take increased damage. " +
-                "Alternatively, it can be detonated by shooting it with an explosive projectile, dealing damage in a large area.");
+                "Fire Spit launches a glob of draconic mucus that applies <style=cIsHealth>Draconic Brand</style> to enemies hit, " +
+                "causing them to take increased damage. Alternatively, it can be detonated by shooting it with an explosive projectile, " +
+                "dealing damage in a large area.");
             Modules.Language.Add(TokenPrefix + "DRACONIC_BRAND", "Draconic Brand");
             Modules.Language.Add(TokenPrefix + "KEYWORD_DRACONIC_BRAND",
                 "<style=cKeywordName>Draconic Brand</style><style=cSub>Enemies hit by Fire Spit take " +

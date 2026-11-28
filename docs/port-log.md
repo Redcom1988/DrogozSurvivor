@@ -796,4 +796,33 @@ Install the DLL and check the survivor select overview, skill descriptions, keyw
 
 - No game was launched by the assistant.
 
+## Round 21 — Draconic Brand text style
+
+### What I changed
+
+- Fire Spit now names the debuff as `<style=cIsHealth>Draconic Brand</style>`.
+- The keyword entry keeps `<style=cKeywordName>Draconic Brand</style>`.
+
+### Measurement
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+9ab920decbb9a836d76f03210436094ff60b609d2c46ab65d48074b5da344c2a
+```
+
+### Conclusion
+
+The Fire Spit description uses the health color. The keyword panel keeps the standard keyword style.
+
+### Next step
+
+Restart and check the Fire Spit description and keyword panel.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 
