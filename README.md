@@ -174,13 +174,12 @@ The body scale is fixed at `2.0`.
 | Cooldown | 8s |
 | DirectDamage | 0.6 (60%) |
 | DetonationDamage | 5.4 (540%) |
-| DetonationRadius | 12m |
-| RocketDetonationRadius | 12m |
-| RocketProximityRadius | 2.5m |
+| DetonationRadius | 20m |
+| RocketDetonationRadius | 20m |
 | UseFalloff | true |
 | Speed | 20m/s |
 | GravityScale | 0 (straight flight) |
-| HitboxScale | 2.5 |
+| HitboxScale | 1.5 |
 | VisualScale | 1.75 |
 | ExplosionScale | 2.0 |
 | Lifetime | 5s |

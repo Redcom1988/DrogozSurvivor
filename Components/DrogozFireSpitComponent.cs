@@ -245,6 +245,8 @@ namespace DrogozSurvivor.Components
             float radius = Mathf.Max(0.5f, DrogozConfig.FireSpitDetonationRadius.Value);
             float effectScale = Mathf.Max(2.5f, radius / 12f *
                 Mathf.Max(0.1f, DrogozConfig.FireSpitExplosionScale.Value));
+            float customEffectScale = Mathf.Max(6f, radius / 3f *
+                Mathf.Max(0.1f, DrogozConfig.FireSpitExplosionScale.Value));
             if (vanillaExplosionEffect)
             {
                 EffectManager.SpawnEffect(vanillaExplosionEffect, new EffectData
@@ -258,10 +260,10 @@ namespace DrogozSurvivor.Components
                 EffectData effectData = new EffectData
                 {
                     origin = position,
-                    scale = effectScale
+                    scale = customEffectScale
                 };
                 EffectManager.SpawnEffect(explosionEffect, effectData, true);
-                Log.Debug($"Drogoz Fire Spit detonation VFX spawned at {position}, scale={effectScale:0.00}.");
+                Log.Debug($"Drogoz Fire Spit detonation VFX spawned at {position}, scale={customEffectScale:0.00}.");
             }
 
             if (damage && controller)
@@ -311,6 +313,31 @@ namespace DrogozSurvivor.Components
                 if (spit.IsWithinRadius(position, radiusSqr))
                     spit.Detonate();
             }
+        }
+
+        public static bool DetonateOnRocketContact(Vector3 position, float radius,
+            GameObject owner, TeamIndex team, GameObject rocket)
+        {
+            if (!NetworkServer.active)
+                return false;
+            float radiusSqr = Mathf.Max(0f, radius) * Mathf.Max(0f, radius);
+            for (int i = liveSpits.Count - 1; i >= 0; i--)
+            {
+                DrogozFireSpitComponent spit = liveSpits[i];
+                if (!spit || spit.detonated || !spit.controller || spit.controller.owner != owner ||
+                    !spit.controller.teamFilter || spit.controller.teamFilter.teamIndex != team)
+                    continue;
+                if (!spit.IsWithinRadius(position, radiusSqr))
+                    continue;
+
+                spit.Detonate();
+                DrogozRocketComponent rocketComponent = rocket ?
+                    rocket.GetComponent<DrogozRocketComponent>() : null;
+                if (rocketComponent)
+                    rocketComponent.ExplodeOnFireSpit();
+                return true;
+            }
+            return false;
         }
 
         bool IsWithinRadius(Vector3 position, float radiusSqr)

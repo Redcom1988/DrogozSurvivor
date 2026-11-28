@@ -34,7 +34,6 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> FireSpitDetonationDamage;
         internal static ConfigEntry<float> FireSpitDetonationRadius;
         internal static ConfigEntry<float> FireSpitRocketDetonationRadius;
-        internal static ConfigEntry<float> FireSpitRocketProximityRadius;
         internal static ConfigEntry<bool> FireSpitUseFalloff;
         internal static ConfigEntry<float> FireSpitSpeed;
         internal static ConfigEntry<float> FireSpitGravityScale;
@@ -138,19 +137,17 @@ namespace DrogozSurvivor.Modules
                 "Direct-hit damage coefficient. 0.6 is 60%.");
             FireSpitDetonationDamage = Config.BindAndOptions("FireSpit", "DetonationDamage", 5.4f,
                 "Detonation damage coefficient. 5.4 is 540%.");
-            FireSpitDetonationRadius = Config.BindAndOptions("FireSpit", "DetonationRadius", 12f,
+            FireSpitDetonationRadius = Config.BindAndOptions("FireSpit", "DetonationRadius", 20f,
                 "Fire Spit detonation radius in meters.");
-            FireSpitRocketDetonationRadius = Config.BindAndOptions("FireSpit", "RocketDetonationRadius", 12f,
+            FireSpitRocketDetonationRadius = Config.BindAndOptions("FireSpit", "RocketDetonationRadius", 20f,
                 "Radius around a rocket explosion that detonates Fire Spit. This can be larger than the damage radius.");
-            FireSpitRocketProximityRadius = Config.BindAndOptions("FireSpit", "RocketProximityRadius", 2.5f,
-                "Radius around a flying rocket that detonates nearby Fire Spit before impact.");
             FireSpitUseFalloff = Config.BindAndOptions("FireSpit", "UseFalloff", true,
                 "Use gradual HalfLinear damage falloff for Fire Spit detonation.");
             FireSpitSpeed = Config.BindAndOptions("FireSpit", "Speed", 20f,
                 "Fire Spit projectile speed in meters per second.");
             FireSpitGravityScale = Config.BindAndOptions("FireSpit", "GravityScale", 0f,
                 "Fire Spit gravity scale. Default 0 keeps it straight. Paladins stores 0.7.");
-            FireSpitHitboxScale = Config.BindAndOptions("FireSpit", "HitboxScale", 2.5f,
+            FireSpitHitboxScale = Config.BindAndOptions("FireSpit", "HitboxScale", 1.5f,
                 "Fire Spit collider size multiplier.");
             FireSpitVisualScale = Config.BindAndOptions("FireSpit", "VisualScale", 1.75f,
                 "Fire Spit model size multiplier.");

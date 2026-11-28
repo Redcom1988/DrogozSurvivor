@@ -1779,4 +1779,45 @@ Install the DLL and test held-jump recovery, 0.20s takeoff delay, lower flight f
 
 - No game was launched by the assistant.
 
+## Round 48 — Direct rocket impact and clearer Fire Spit VFX
+
+### What I changed
+
+- Direct rocket contact now detonates Fire Spit and calls the rocket's normal explosion.
+- The rocket is deleted after that explosion.
+- Rocket splash still detonates Fire Spit with the 20m assist radius.
+- Removed the separate flying-rocket proximity assist.
+- Lowered Fire Spit hitbox scale from 2.5 to 1.5.
+- Increased the custom explosion effect scale to match the 20m AOE.
+- Lowered particle and flash alpha for a much more transparent explosion.
+- Increased the flash sphere size.
+
+### Measurement
+
+`ProjectileImpactExplosion.Detonate()` runs the normal rocket blast and destroys the rocket. The direct-contact path calls it once and sets the handled flag.
+
+The splash path remains in `HandleExplosion`, so one rocket can damage an enemy and detonate nearby Fire Spit.
+
+The C# build has zero warnings and zero errors.
+
+Installed SHA-256 values:
+
+```text
+DLL    93e264851f74e7281bc28e1d99f97f609094df83881560a7b55034d9b7ce1b62
+Bundle 2a52756ba72ae248db16919ba07cdac79f3d26f93a9099ae21b8c1d08ab7e559
+Bank   397a830c7d6bd35b84eeeddf963310cf82c51090ab701828e6612b13b3b54df2
+```
+
+### Conclusion
+
+Direct rocket hits now consume both objects. Rocket splash still triggers Fire Spit. The smaller hitbox reduces accidental direct contacts, and the explosion VFX is larger and clearer.
+
+### Next step
+
+Install the DLL and bundle, then test direct hits, splash combos, VFX size, and transparency.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

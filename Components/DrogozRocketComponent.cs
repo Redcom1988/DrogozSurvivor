@@ -40,6 +40,13 @@ namespace DrogozSurvivor.Components
             if (!NetworkServer.active || !impactInfo.collider || !controller)
                 return;
             HurtBox hurtBox = impactInfo.collider.GetComponent<HurtBox>();
+            DrogozFireSpitComponent spit = impactInfo.collider.GetComponentInParent<DrogozFireSpitComponent>();
+            if (spit)
+            {
+                spit.Detonate();
+                ExplodeOnFireSpit();
+                return;
+            }
             if (hurtBox && hurtBox.healthComponent && hurtBox.healthComponent.gameObject != controller.owner)
                 directTarget = hurtBox.healthComponent;
         }
@@ -48,10 +55,19 @@ namespace DrogozSurvivor.Components
         {
             if (!NetworkServer.active || handled || !controller || !controller.owner || !controller.teamFilter)
                 return;
-            float proximityRadius = Mathf.Max(0f, DrogozConfig.FireSpitRocketProximityRadius.Value);
-            if (proximityRadius > 0f)
-                DrogozFireSpitComponent.DetonateSpitsInRadius(transform.position, proximityRadius,
-                    controller.owner, controller.teamFilter.teamIndex);
+            DrogozFireSpitComponent.DetonateOnRocketContact(transform.position, 0.75f,
+                controller.owner, controller.teamFilter.teamIndex, gameObject);
+        }
+
+        public void ExplodeOnFireSpit()
+        {
+            if (handled || !NetworkServer.active)
+                return;
+            if (explosion)
+                explosion.Detonate();
+            else
+                NetworkServer.Destroy(gameObject);
+            handled = true;
         }
 
         void ConfigureBlastDamage(BlastAttack attack)

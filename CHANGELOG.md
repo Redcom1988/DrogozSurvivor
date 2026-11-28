@@ -44,7 +44,11 @@
 - Each Thrust activation restores 25% of maximum booster fuel.
 - Fire Spit ground impacts now play a burst and disappear at once, with no damage.
 - Fire Spit detonation VFX now has a larger guaranteed flash and a debug spawn line.
-- Rockets now detonate nearby Fire Spit with a 2.5m proximity assist and a 12m splash assist radius.
+- Rocket splash still detonates Fire Spit. A rocket that directly touches Fire Spit now explodes and is deleted.
+- A rocket that touches Fire Spit now explodes and is deleted.
+- Fire Spit detonation and rocket-splash trigger radii are now 20m.
+- Fire Spit hitbox scale is now 1.5.
+- Fire Spit explosion VFX is larger and much more transparent.
 - Normal reload now plays the full reload animation while vanilla recharge runs. It blends in over 0.15s and out over 0.02s.
 - Airborne primary shots now use the booster fire animation.
 - Rocket Launcher and Salvo now fire from `muzzleflash_bn` and aim from that origin to the crosshair target, using the EnforcerAlts method.
