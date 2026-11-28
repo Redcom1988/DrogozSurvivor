@@ -63,6 +63,8 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<int> ReignOfTerrorAmmo;
         internal static ConfigEntry<float> ReignOfTerrorCooldownReduction;
 
+        internal static ConfigEntry<float> BoosterActivationDelay;
+        internal static ConfigEntry<float> BoosterAimPitchOffset;
         internal static ConfigEntry<float> BoosterFuelCapacity;
         internal static ConfigEntry<float> BoosterFuelDrainRate;
         internal static ConfigEntry<float> BoosterFuelRefillDelay;
@@ -187,6 +189,10 @@ namespace DrogozSurvivor.Modules
             ReignOfTerrorCooldownReduction = Config.BindAndOptions("ReignOfTerror", "CooldownReduction", 5f,
                 "Seconds removed from Salvo cooldown per Reign of Terror stack.");
 
+            BoosterActivationDelay = Config.BindAndOptions("Booster", "ActivationDelay", 0.25f,
+                "Minimum time after leaving the ground before Booster can activate. The first jump also requires a release and new press.");
+            BoosterAimPitchOffset = Config.BindAndOptions("Booster", "AimPitchOffset", 0.25f,
+                "Vertical aim blend added while Booster is active. Positive values aim higher.");
             BoosterFuelCapacity = Config.BindAndOptions("Booster", "FuelCapacity", 100f,
                 "Maximum Booster fuel.");
             BoosterFuelDrainRate = Config.BindAndOptions("Booster", "FuelDrainRate", 32f,

@@ -1057,4 +1057,81 @@ Install the DLL and bundle, then test Fire Spit VFX and rocket detonation assist
 
 - No game was launched by the assistant.
 
+## Round 29 — Tiled UVs, booster aim, and layer fade
+
+### What I changed
+
+- Changed Drogoz texture wrap mode from Clamp to Repeat.
+- Added `Booster.AimPitchOffset` with a default of 0.25.
+- Added the booster offset only while the Boosting animation parameter is true.
+- Changed override-layer release from an instant weight drop to a 0.18s weight fade.
+
+### Measurement
+
+The integrated FBX SHA-256 is `91787c5f786bd57cafa11af0aa1d73c489eecd9f93976ca2d6c1e42c8cc2dcd7`. It exactly matches `AltAssets/drogoz_unity_ror2.fbx`.
+
+The clean Unity UV audit found:
+
+```text
+DrogozBody: 2766 UVs outside 0..1, max X 3.80
+DrogozHead: 217 UVs outside 0..1, max X 1.99
+Launcher: 15672 UVs outside 0..1, Y range 1..2
+Glass: 576 UVs outside 0..1, Y range 1..2
+```
+
+Clamp made those coordinates sample the atlas edge. Repeat wraps them back over the atlas.
+
+The live log also showed FullBody Thrust at weight 1.00 followed by BufferEmpty at weight 0.00. The new fade removes that instant drop.
+
+The C# build has zero warnings and zero errors.
+
+### Conclusion
+
+The thigh texture issue came from Unity wrap mode after the clean reimport, not from a different model. Booster aim is raised slightly. Thrust now fades into the booster pose instead of snapping.
+
+### Next step
+
+Rebuild the Unity bundle, install the DLL and bundle, then check the thigh texture, booster aim height, and Thrust handoff.
+
+### Doubts
+
+- No game was launched by the assistant.
+
+## Round 30 — Booster jump delay
+
+### What I changed
+
+- Added `Booster.ActivationDelay` with a default of 0.25 seconds.
+- The first jump now sets a release requirement.
+- Booster cannot activate until jump is released and pressed again in the air.
+- Booster also waits for the activation delay after leaving the ground.
+
+### Measurement
+
+The old Booster code could activate on the same held jump input that left the ground.
+
+The new code tracks the grounded-to-airborne transition, sets `jumpReleaseRequired`, and checks both the release state and the delay.
+
+The C# build has zero warnings and zero errors.
+
+Installed SHA-256 values:
+
+```text
+DLL    d196bff9d8eaad997cd981412dacee42458ac390bd434178fb24e8e84333ce9a
+Bundle c53e042717771b085ce277b85e1a6464c0e3b51e9ec49586375fcd2d87bcaacf
+Bank   397a830c7d6bd35b84eeeddf963310cf82c51090ab701828e6612b13b3b54df2
+```
+
+### Conclusion
+
+The first jump now behaves like a normal jump. It does not consume Booster fuel. A fresh air press starts Booster after the short delay.
+
+### Next step
+
+Install the DLL and bundle, then test a ground jump followed by a release and new air press.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

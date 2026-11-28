@@ -81,6 +81,8 @@ namespace DrogozSurvivor.SkillStates
                 float pitch = Mathf.Asin(Mathf.Clamp(aimDirection.y / aimLength, -1f, 1f)) * Mathf.Rad2Deg;
                 float blendPitch = Mathf.Abs(pitch) <= AimPitchDeadZone ? 0f :
                     (pitch - Mathf.Sign(pitch) * AimPitchDeadZone) / (AimPitchRange - AimPitchDeadZone);
+                if (animator.GetBool("Boosting"))
+                    blendPitch += Mathf.Max(0f, DrogozConfig.BoosterAimPitchOffset.Value);
                 targetAim = new Vector2(0f, Mathf.Clamp(blendPitch, -1f, 1f));
             }
 

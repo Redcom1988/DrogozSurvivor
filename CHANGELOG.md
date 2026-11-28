@@ -23,6 +23,10 @@
 - Added a silent Body compatibility layer for the game's main-state animation calls.
 - Override layers now drop to zero weight in BufferEmpty so attack poses cannot freeze.
 - Drogoz now faces the camera direction every frame. Side and back input drives the directional locomotion clips. The Aim layer controls vertical pitch with a 6 degree dead zone and a 70 degree full-blend range.
+- Booster aim now gets a +0.25 vertical blend offset so the launcher does not sit lower than normal aim.
+- The first jump no longer activates Booster. Booster needs a release and a new jump press, plus a 0.25s air delay.
+- Override layers now fade to zero weight instead of dropping at once. This smooths the Thrust-to-booster handoff.
+- Fixed the missing thigh texture. The FBX uses tiled UVs above 1.0, so Unity textures now use Repeat wrap mode.
 - Thrust force is now 30% stronger.
 - Each Thrust activation restores 25% of maximum booster fuel.
 - Fire Spit ground impacts now play a burst and disappear at once, with no damage.

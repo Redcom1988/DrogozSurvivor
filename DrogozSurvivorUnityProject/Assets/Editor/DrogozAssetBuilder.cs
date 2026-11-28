@@ -250,7 +250,7 @@ public static class DrogozAssetBuilder
         importer.textureType = normalMap ? TextureImporterType.NormalMap : TextureImporterType.Default;
         importer.sRGBTexture = !normalMap;
         importer.mipmapEnabled = true;
-        importer.wrapMode = TextureWrapMode.Clamp;
+        importer.wrapMode = TextureWrapMode.Repeat;
         importer.SaveAndReimport();
     }
 

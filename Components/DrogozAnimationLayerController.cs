@@ -44,7 +44,12 @@ namespace DrogozSurvivor.Components
             }
 
             if (!Mathf.Approximately(animator.GetLayerWeight(layerIndex), targetWeight))
-                animator.SetLayerWeight(layerIndex, targetWeight);
+            {
+                float currentWeight = animator.GetLayerWeight(layerIndex);
+                float fadeSpeed = targetWeight == 0f ? 5.5f : 20f;
+                float nextWeight = Mathf.MoveTowards(currentWeight, targetWeight, Time.deltaTime * fadeSpeed);
+                animator.SetLayerWeight(layerIndex, nextWeight);
+            }
         }
     }
 }

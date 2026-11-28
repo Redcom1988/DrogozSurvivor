@@ -20,12 +20,16 @@ namespace DrogozSurvivor.Components
         bool momentumMode;
         bool forceFlightAnimation;
         bool forceFlightAnimationAirborne;
+        bool wasGrounded;
+        float lastGroundedTime;
 
         void Awake()
         {
             body = GetComponent<CharacterBody>();
             FuelCapacity = Mathf.Max(1f, DrogozConfig.BoosterFuelCapacity.Value);
             Fuel = FuelCapacity;
+            wasGrounded = true;
+            lastGroundedTime = Time.time;
         }
 
         void Start()
@@ -44,27 +48,35 @@ namespace DrogozSurvivor.Components
 
             float deltaTime = Time.fixedDeltaTime;
             bool grounded = motor.isGrounded;
+            bool alive = body.healthComponent && body.healthComponent.alive;
+            bool canControl = alive && body.isPlayerControlled && body.hasEffectiveAuthority && body.inputBank;
+            bool jumpDown = canControl && body.inputBank.jump.down;
+
             if (grounded)
             {
+                lastGroundedTime = Time.time;
+                wasGrounded = true;
                 if (forceFlightAnimationAirborne)
                 {
                     forceFlightAnimation = false;
                     forceFlightAnimationAirborne = false;
                 }
             }
-            else if (forceFlightAnimation)
+            else
             {
-                forceFlightAnimationAirborne = true;
+                if (wasGrounded && jumpDown)
+                    jumpReleaseRequired = true;
+                wasGrounded = false;
+                if (forceFlightAnimation)
+                    forceFlightAnimationAirborne = true;
             }
-            bool alive = body.healthComponent && body.healthComponent.alive;
-            bool canControl = alive && body.isPlayerControlled && body.hasEffectiveAuthority && body.inputBank;
-            bool jumpDown = canControl && body.inputBank.jump.down;
 
             if (!jumpDown)
                 jumpReleaseRequired = false;
 
+            float activationDelay = Mathf.Max(0f, DrogozConfig.BoosterActivationDelay.Value);
             bool canBoost = canControl && jumpDown && !jumpReleaseRequired &&
-                !grounded && Fuel > 0.001f;
+                !grounded && Fuel > 0.001f && Time.time - lastGroundedTime >= activationDelay;
             SetMomentumMode(canBoost);
 
             if (canBoost)
