@@ -542,6 +542,8 @@ namespace DrogozSurvivor.Modules
             aimAnimator.yawGiveupRange = 10f;
             aimAnimator.giveupDuration = 3f;
             aimAnimator.inputBank = prefab.GetComponent<InputBankTest>();
+            // Temporary pose-isolation test. Re-enable after the idle head/feet comparison.
+            aimAnimator.enabled = false;
         }
         #endregion
 

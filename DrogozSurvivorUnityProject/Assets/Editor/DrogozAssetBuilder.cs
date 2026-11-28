@@ -71,6 +71,7 @@ public static class DrogozAssetBuilder
         importer.animationCompression = ModelImporterAnimationCompression.KeyframeReduction;
         importer.animationWrapMode = WrapMode.Loop;
         importer.isReadable = false;
+        importer.bakeAxisConversion = false;
         importer.SaveAndReimport();
         AssetDatabase.Refresh();
 

@@ -1,0 +1,150 @@
+# Drogoz port log
+
+## Round 1 — `idle_com` measurement and Unity axis-conversion test
+
+### What I changed
+
+- Added `tools/dump_blender_animation_deltas.py`.
+- Added `DrogozSurvivorUnityProject/Assets/Editor/DumpUnityAnimationDeltas.cs`.
+- Measured Blender and Unity local bone deltas for `idle_com`.
+- Tested Unity `ModelImporter.bakeAxisConversion = true`.
+- Reverted `bakeAxisConversion` to the previous value.
+
+### Measurement
+
+Delta angles in degrees. Unity axis 0 is the baseline. Unity axis 1 is the `bakeAxisConversion` test.
+
+| Bone | Frame | Blender | Unity axis 0 | Unity axis 1 | Axis 1 minus Blender |
+|---|---:|---:|---:|---:|---:|
+| pelvis | 0 | 109.56 | 50.21 | 50.21 | -59.35 |
+| neck | 0 | 40.60 | 18.99 | 18.99 | -21.62 |
+| neck1 | 0 | 14.18 | 12.79 | 12.79 | -1.40 |
+| head | 0 | 81.93 | 20.33 | 20.33 | -61.61 |
+| l_calf | 0 | 117.05 | 14.64 | 14.64 | -102.41 |
+| r_calf | 0 | 131.77 | 27.60 | 27.60 | -104.17 |
+| l_foot | 0 | 47.36 | 57.76 | 57.76 | +10.40 |
+| r_foot | 0 | 59.88 | 27.05 | 27.05 | -32.83 |
+
+The same broad mismatch appears at frames 47 and 95.
+
+`bakeAxisConversion` only mirrored X and Z. It did not change any delta angle.
+
+### Conclusion
+
+The mismatch is not caused by Unity's `bakeAxisConversion` setting.
+
+The raw Unity FBX bind transforms do not match the Blender rest transforms. Example:
+
+```text
+pelvis Blender rest local position: [-0.220143, 0.601560, 0.000000]
+pelvis Unity raw FBX local position: [0.928493, -0.061486, 0.481145]
+```
+
+This is not a fixed axis permutation. The bind-pose conversion is still wrong or measured against different spaces.
+
+The Step 4 table cannot be applied to animation curves yet. We must fix or explain the bind pose first.
+
+### Next step
+
+Test the Blender FBX armature export setting `use_armature_deform_only`. Change it from `true` to `false`, rebuild, and repeat the same measurement.
+
+### Doubts
+
+- Blender delta angles are large. This may be correct because `idle_com` frame 0 is far from the rest pose.
+- Unity `Animator.Rebind()` applies the controller's Idle pose. It is not a true rest-pose reset.
+- The Unity dump now uses the raw FBX with no controller, but its bind transforms still differ from Blender.
+- No in-game test was run.
+
+## Round 2 — `use_armature_deform_only` test
+
+### What I changed
+
+- Exported the combined FBX with `use_armature_deform_only = false`.
+- Kept Unity `bakeAxisConversion = false`.
+- Repeated the `idle_com` dump.
+- Reverted the export setting to `true`.
+
+### Measurement
+
+The clean comparison showed no change:
+
+| Bone | Frame | Baseline Unity | Deform-false Unity | Difference |
+|---|---:|---:|---:|---:|
+| pelvis | 0 | 50.21 | 50.21 | 0.00 |
+| head | 0 | 20.33 | 20.33 | 0.00 |
+| l_calf | 0 | 14.64 | 14.64 | 0.00 |
+| r_foot | 0 | 27.05 | 27.05 | 0.00 |
+
+The same result appeared at frames 47 and 95.
+
+### Conclusion
+
+`use_armature_deform_only` does not affect this model's imported transforms or animation deltas.
+
+### Next step
+
+Validate the FBX rest-pose round trip and reconstruct the true Unity bind pose from mesh bind poses.
+
+### Doubts
+
+The first deform-false test was contaminated by `bakeAxisConversion = true` in the Unity `.meta` file. The result above is the clean repeat with `bakeAxisConversion = false`.
+
+## Round 3 — true bind-pose reconstruction
+
+### What I changed
+
+- Added `tools/compare_fbx_rest_pose.py`.
+- Re-imported the combined FBX into Blender and compared rest transforms with the source blend.
+- Changed the Unity dump to reconstruct bind transforms from `SkinnedMeshRenderer.sharedMesh.bindposes` and the bone hierarchy.
+- Repeated the `idle_com` comparison.
+
+### Measurement
+
+Blender FBX round trip:
+
+| Bone | Position distance | Rotation difference |
+|---|---:|---:|
+| pelvis | 0.000000 | 0.00° |
+| head | 0.000000 | 0.00° |
+| l_foot | 0.000001 | 0.00° |
+| r_foot | 0.000001 | 0.00° |
+
+Unity versus Blender `idle_com` delta angles:
+
+| Bone | Frame | Blender | Unity | Difference |
+|---|---:|---:|---:|---:|
+| pelvis | 0 | 109.56 | 109.56 | 0.00 |
+| neck | 0 | 40.60 | 40.60 | 0.00 |
+| head | 0 | 81.93 | 81.94 | +0.01 |
+| l_calf | 0 | 117.05 | 117.05 | 0.00 |
+| r_calf | 0 | 131.77 | 131.77 | 0.00 |
+| l_foot | 0 | 47.36 | 47.36 | 0.00 |
+| r_foot | 0 | 59.88 | 59.88 | 0.00 |
+
+Worst difference across all measured bones and frames: about `0.3°`.
+
+Reconstructed bind positions match Blender with X mirrored. Example:
+
+```text
+pelvis Blender: [-0.220143, 0.601560, 0.000000]
+pelvis Unity:  [ 0.220143, 0.601560, 0.000000]
+```
+
+### Conclusion
+
+The FBX exporter preserves the rest pose. Unity's mesh bind poses preserve the rest pose. The imported `idle_com` animation also matches Blender within `0.3°`.
+
+The twisted head and feet are not caused by the FBX animation import.
+
+The next likely cause is `AimAnimator`, or the game screenshot was captured during a run, jump, or attack pose.
+
+### Next step
+
+Disable `AimAnimator` only. Play `idle_com` in a fixed front-side view and compare the head and feet with Blender.
+
+### Doubts
+
+- The gameplay screenshot may not show `idle_com`.
+- `AimAnimator` can rotate the model or upper body on top of the clip.
+- The preview cameras are different, so image comparison alone is not enough.
+
