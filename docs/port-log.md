@@ -407,4 +407,36 @@ Restart and verify that character creation completes.
 
 - No game was launched by the assistant.
 
+## Round 11 — SkillTransformationController private-field crash
+
+### What I changed
+
+- Removed the private `skillLocator` assignment.
+- Confirmed that `SkillTransformationController.Awake` sets the field itself.
+- Compared the last working commit with the current source. The private-field lines already existed in `9b3c9dd`.
+
+### Measurement
+
+The live log showed:
+
+```text
+FieldAccessException: SkillTransformationController.skillLocator is inaccessible
+```
+
+The C# build has zero warnings and zero errors.
+
+### Conclusion
+
+The assignment was redundant. The component's own `Awake` method initializes the field.
+
+The current live game assembly marks several template fields private. The last working source used the same lines, so the likely difference is the game build or assembly accessibility.
+
+### Next step
+
+Restart and verify that character creation completes.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

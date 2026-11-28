@@ -406,7 +406,6 @@ namespace DrogozSurvivor.Survivors.Drogoz
             if (!SkillTransformationController.TryFindByCustomName(bodyPrefab, "Salvo", out controller) || !controller)
                 controller = bodyPrefab.AddComponent<SkillTransformationController>();
             controller.customName = "Salvo";
-            controller.skillLocator = bodyPrefab.GetComponent<SkillLocator>();
             if (controller.transformationSkillDefs == null)
                 controller.transformationSkillDefs = new List<SkillTransformationController.SkillDefRelationship>();
 
