@@ -27,6 +27,9 @@ namespace DrogozSurvivor.Modules
             }
 
             RocketPrefab = PrefabAPI.InstantiateClone(source, "DrogozRocketProjectile", true);
+            ProjectileController rocketController = RocketPrefab.GetComponent<ProjectileController>();
+            if (rocketController)
+                rocketController.startSound = string.Empty;
             ProjectileDamage damage = RocketPrefab.GetComponent<ProjectileDamage>();
             damage.damageType = new DamageTypeCombo(DamageType.Generic,
                 DamageTypeExtended.Generic, DamageSource.Primary);
@@ -55,6 +58,7 @@ namespace DrogozSurvivor.Modules
             explosion.lifetimeRandomOffset = 0f;
             explosion.lifetimeAfterImpact = 0f;
             explosion.timerAfterImpact = false;
+            explosion.lifetimeExpiredSound = null;
             explosion.impactEffect = Addressables.LoadAssetAsync<GameObject>(
                 "RoR2/Base/Common/VFX/OmniExplosionVFXQuick.prefab").WaitForCompletion();
             explosion.blastAttackerFiltering = AttackerFiltering.NeverHitSelf;
@@ -189,6 +193,7 @@ namespace DrogozSurvivor.Modules
             if (spitController)
             {
                 spitController.allowPrediction = false;
+                spitController.startSound = string.Empty;
                 GameObject visual = blobSource ?
                     PrefabAPI.InstantiateClone(blobSource, "DrogozFireSpitGhost", true) : null;
                 if (visual)

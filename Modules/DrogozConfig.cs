@@ -17,8 +17,6 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> RocketSelfDamageMultiplier;
         internal static ConfigEntry<bool> RocketUseFalloff;
 
-        internal static ConfigEntry<float> ModelScale;
-
         internal static ConfigEntry<float> ThrustCooldown;
         internal static ConfigEntry<float> ThrustRefundPerEnemy;
         internal static ConfigEntry<float> ThrustUpwardVelocity;
@@ -99,9 +97,6 @@ namespace DrogozSurvivor.Modules
             RocketUseFalloff = Config.BindAndOptions("RocketLauncher", "UseFalloff", true,
                 "Use gradual HalfLinear damage falloff for rocket splash.");
 
-            ModelScale = Config.BindAndOptions("Body", "ModelScale", 2f,
-                "Drogoz model size multiplier. 2 is 100% bigger than the original model.");
-
             ThrustCooldown = Config.BindAndOptions("Thrust", "Cooldown", 11f,
                 "Seconds for Thrust cooldown.");
             ThrustRefundPerEnemy = Config.BindAndOptions("Thrust", "RefundPerEnemy", 1.5f,
@@ -138,7 +133,7 @@ namespace DrogozSurvivor.Modules
             FireSpitExplosionScale = Config.BindAndOptions("FireSpit", "ExplosionScale", 2f,
                 "Fire Spit explosion effect size multiplier. 2 is 100% bigger.");
             FireSpitLifetime = Config.BindAndOptions("FireSpit", "Lifetime", 5f,
-                "Seconds before an untouched Fire Spit expires, or before a settled Fire Spit expires after impact.");
+                "Seconds before an untouched Fire Spit expires without detonating.");
             FireSpitForce = Config.BindAndOptions("FireSpit", "Force", 600f,
                 "Fire Spit detonation force.");
             FireSpitCastDuration = Config.BindAndOptions("FireSpit", "CastDuration", 0.35f,

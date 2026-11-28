@@ -28,7 +28,6 @@ namespace DrogozSurvivor.Components
         float age;
         float shotBaseDamage;
         bool detonated;
-        bool settled;
 
         void Awake()
         {
@@ -68,7 +67,7 @@ namespace DrogozSurvivor.Components
                 Expire();
                 return;
             }
-            if (settled || !rigidbody)
+            if (!rigidbody)
                 return;
 
             float gravityScale = Mathf.Max(0f, DrogozConfig.FireSpitGravityScale.Value);
@@ -77,7 +76,7 @@ namespace DrogozSurvivor.Components
 
         public void OnProjectileImpact(ProjectileImpactInfo impactInfo)
         {
-            if (!NetworkServer.active || detonated || settled || !impactInfo.collider || !controller)
+            if (!NetworkServer.active || detonated || !impactInfo.collider || !controller)
                 return;
 
             HurtBox hurtBox = impactInfo.collider.GetComponent<HurtBox>();
@@ -131,36 +130,7 @@ namespace DrogozSurvivor.Components
                 return;
             }
 
-            Settle(impactInfo.estimatedPointOfImpact);
-        }
-
-        void Settle(Vector3 position)
-        {
-            if (detonated || settled)
-                return;
-            settled = true;
-            age = 0f;
-            DrogozSounds.PlayFireSpitImpact(position);
-            Log.Debug("Drogoz Fire Spit settled. Ground lifetime reset.");
-            if (impactEffect)
-            {
-                EffectManager.SpawnEffect(impactEffect, new EffectData
-                {
-                    origin = position,
-                    scale = 1f
-                }, true);
-            }
-            if (rigidbody)
-            {
-                rigidbody.velocity = Vector3.zero;
-                rigidbody.angularVelocity = Vector3.zero;
-                rigidbody.isKinematic = true;
-            }
-            for (int i = 0; i < colliders.Length; i++)
-            {
-                if (colliders[i])
-                    colliders[i].enabled = false;
-            }
+            Consume(impactInfo.estimatedPointOfImpact);
         }
 
         void Expire()

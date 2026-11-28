@@ -11,14 +11,14 @@ namespace DrogozSurvivor.Components
             "Idle", "Run", "JumpPre", "Jump", "Fall", "Land", "BoosterFlight",
             "GroundAim", "FlightAim", "AscendDescend", "BonusJump", "BufferEmpty",
             "Thrust", "SalvoArm", "SalvoFull", "Death", "Intro", "Stunned",
-            "Fire", "Shoot", "Reload", "EnterReload", "FireSpit", "Salvo",
+            "Fire", "Shoot", "BoosterShoot", "Reload", "EnterReload", "FireSpit", "Salvo",
             "SalvoAlt", "SalvoLast", "Melee"
         };
 
         static readonly string[] AttackStateNames =
         {
             "Thrust", "SalvoArm", "SalvoFull", "Death", "Intro", "Stunned",
-            "Fire", "Shoot", "Reload", "EnterReload", "FireSpit", "Salvo",
+            "Fire", "Shoot", "BoosterShoot", "Reload", "EnterReload", "FireSpit", "Salvo",
             "SalvoAlt", "SalvoLast", "Melee"
         };
 

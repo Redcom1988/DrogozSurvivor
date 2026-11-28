@@ -8,7 +8,7 @@ namespace DrogozSurvivor.SkillStates
         public override void OnEnter()
         {
             base.OnEnter();
-            PlayAnimation("Gesture, Override", "EnterReload");
+            PlayAnimation("FullBody, Override", "EnterReload");
         }
 
         public override void FixedUpdate()

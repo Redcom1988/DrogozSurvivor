@@ -3,7 +3,7 @@
 ## 0.1.12
 
 - Fixed the alternate FBX scale. Unity imported the armature at 100x, which made the player gigantic.
-- Normalized the model prefab to meters before the runtime ModelScale multiplier.
+- Normalized the model prefab to meters before the fixed runtime scale of 2.0.
 - Moved all Drogoz sound effects to Wwise and R2API SoundAPI.
 - Added 117 Wwise events with 3D attenuation and authored sound levels.
 - Wwise audio now follows the game master and SFX volume settings.
@@ -21,10 +21,16 @@
 - Animation logs now show state names and report active attack timers without repeated idle logs.
 - Added a silent Body compatibility layer for the game's main-state animation calls.
 - Override layers now drop to zero weight in BufferEmpty so attack poses cannot freeze.
-- Movement and aim now use the turning model-base transform as their reference.
+- Drogoz now faces the crosshair. The Aim layer controls vertical pitch, and movement uses the model-base transform.
 - Thrust force is now 30% stronger.
 - Each Thrust activation restores 25% of maximum booster fuel.
-- Fire Spit now gets a fresh 5s ground lifetime after impact and shows an impact burst.
+- Fire Spit ground impacts now play a burst and disappear at once, with no damage.
+- Normal reload now plays the full reload animation while vanilla recharge runs.
+- Airborne primary shots now use the booster fire animation.
+- The Gesture mask lets the Aim layer control the spine and launcher during shots.
+- Thrust and Fire Spit now reset their override layers on every exit.
+- Close-range rocket and Fire Spit impact audio now fades in over the first few meters.
+- Removed the body scale config. The scale is fixed at 2.0.
 - Added a Wwise bank version check and a Unity audio fallback.
 - Removed all C# build warnings. One targeted suppress remains for a runtime-created projectile ghost.
 
@@ -56,7 +62,7 @@
 - Kept CharacterModel rendering enabled and moved the display prefab into the asset bundle so it does not run startup updates.
 - Held vanilla Rocket Launcher recharge until the six-round magazine is empty.
 - Added a direct Primary Salvo override field so SubSkillsDisplay can list the transformation.
-- Fire Spit now settles on ground hits and only detonates from rockets or rocket splash.
+- Fire Spit can be detonated by rockets or rocket splash before it hits a surface.
 - Set Rocket Launcher damage to 480%, Salvo damage to 250%, and Fire Spit detonation damage to 540%.
 - Set full reload time to 2.5 seconds and rocket self-damage to 15%.
 - Doubled Fire Spit explosion effect scale.

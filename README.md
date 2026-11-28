@@ -109,9 +109,7 @@ Example:
 
 ### Body
 
-| Setting | Default |
-| --- | --- |
-| ModelScale | 2.0 |
+The body scale is fixed at `2.0`.
 
 ### Booster
 
@@ -137,6 +135,8 @@ Example:
 | RefundPerEnemy | 1.5s |
 | UpwardVelocity | 22m/s |
 | ForwardVelocity | 6m/s |
+| ForceMultiplier | 1.3 (30% stronger) |
+| BoosterRefillPercent | 0.25 (25%) |
 | Duration | 0.25s |
 
 ### Fire Spit and Soul Branded

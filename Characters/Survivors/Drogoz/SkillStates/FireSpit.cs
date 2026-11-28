@@ -48,6 +48,12 @@ namespace DrogozSurvivor.SkillStates
             }
         }
 
+        public override void OnExit()
+        {
+            base.OnExit();
+            PlayAnimation("Gesture, Override", "BufferEmpty");
+        }
+
         public override InterruptPriority GetMinimumInterruptPriority()
         {
             return InterruptPriority.PrioritySkill;

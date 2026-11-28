@@ -12,7 +12,7 @@ namespace DrogozSurvivor.SkillStates
             base.OnEnter();
             float duration = Mathf.Max(0.1f, DrogozConfig.RocketReloadDuration.Value) /
                 Mathf.Max(0.01f, attackSpeedStat);
-            PlayCrossfade("Gesture, Override", "Reload", "Reload.playbackRate",
+            PlayCrossfade("FullBody, Override", "Reload", "Reload.playbackRate",
                 duration, 0.1f);
         }
 

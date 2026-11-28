@@ -17,8 +17,9 @@ namespace DrogozSurvivor.SkillStates
                 Mathf.Max(0.01f, attackSpeedStat);
             Ray aim = GetAimRay();
             StartAimMode(aim, 1f);
-            Log.Debug("Drogoz animation request: Gesture, Override -> Shoot");
-            PlayAnimation("Gesture, Override", "Shoot");
+            string animationState = characterMotor && !characterMotor.isGrounded ? "BoosterShoot" : "Shoot";
+            Log.Debug("Drogoz animation request: Gesture, Override -> " + animationState);
+            PlayAnimation("Gesture, Override", animationState);
 
             if (isAuthority)
             {

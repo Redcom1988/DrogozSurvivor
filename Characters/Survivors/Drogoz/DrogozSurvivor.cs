@@ -14,6 +14,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
 {
     public class DrogozSurvivor
     {
+        public const float ModelScale = 2f;
         public const string BodyName = "DrogozBody";
         public const string DisplayName = "DrogozDisplay";
         public const string TokenPrefix = DrogozSurvivorPlugin.DEVELOPER_PREFIX + "_DROGOZ_";
@@ -146,7 +147,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
             bodyPrefab = Modules.Prefabs.CreateBodyPrefab(modelPrefab, CreateBodyInfo());
             prefabCharacterBody = bodyPrefab.GetComponent<CharacterBody>();
             Transform modelTransform = bodyPrefab.GetComponent<ModelLocator>().modelTransform;
-            modelTransform.localScale *= Mathf.Max(0.1f, Modules.DrogozConfig.ModelScale.Value);
+            modelTransform.localScale *= ModelScale;
             GroundScaledModel(modelTransform);
             SetupModelAttachments();
             prefabCharacterModel = Modules.Prefabs.SetupCharacterModel(bodyPrefab,

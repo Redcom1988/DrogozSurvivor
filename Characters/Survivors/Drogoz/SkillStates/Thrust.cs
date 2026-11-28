@@ -70,6 +70,12 @@ namespace DrogozSurvivor.SkillStates
             return utility.cooldownRemaining < oldRemaining - 0.0001f;
         }
 
+        public override void OnExit()
+        {
+            base.OnExit();
+            PlayAnimation("FullBody, Override", "BufferEmpty");
+        }
+
         public override InterruptPriority GetMinimumInterruptPriority()
         {
             return InterruptPriority.PrioritySkill;

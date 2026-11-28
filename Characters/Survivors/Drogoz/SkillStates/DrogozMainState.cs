@@ -40,6 +40,10 @@ namespace DrogozSurvivor.SkillStates
             if (!animator || !characterBody || !inputBank)
                 return;
 
+            CharacterDirection characterDirection = characterBody.GetComponent<CharacterDirection>();
+            if (characterDirection)
+                characterDirection.moveVector = inputBank.aimDirection;
+
             Transform facingTransform = GetFacingTransform();
             Vector3 localMove = facingTransform.InverseTransformDirection(inputBank.moveVector);
             localMove.y = 0f;
@@ -56,7 +60,7 @@ namespace DrogozSurvivor.SkillStates
             animator.SetBool("Grounded", characterMotor && characterMotor.isGrounded);
             animator.SetFloat("VerticalSpeed", characterMotor ? characterMotor.velocity.y : 0f);
 
-            UpdateAim(facingTransform);
+            UpdateAim();
 
             bool moving = moveAmount > 0.05f && characterBody.moveSpeed > 0.05f;
             bool grounded = characterMotor && characterMotor.isGrounded;
@@ -64,17 +68,15 @@ namespace DrogozSurvivor.SkillStates
             UpdateFootsteps(stateInfo, moving, grounded);
         }
 
-        void UpdateAim(Transform facingTransform)
+        void UpdateAim()
         {
-            Vector3 localAim = facingTransform.InverseTransformDirection(inputBank.aimDirection);
-            float aimLength = localAim.magnitude;
+            Vector3 aimDirection = inputBank.aimDirection;
+            float aimLength = aimDirection.magnitude;
             Vector2 targetAim = Vector2.zero;
             if (aimLength > 0.001f)
             {
-                float yaw = Mathf.Atan2(localAim.x, localAim.z) * Mathf.Rad2Deg;
-                float pitch = Mathf.Asin(Mathf.Clamp(localAim.y / aimLength, -1f, 1f)) * Mathf.Rad2Deg;
-                targetAim = new Vector2(Mathf.Clamp(yaw / 55f, -1f, 1f),
-                    Mathf.Clamp(pitch / 35f, -1f, 1f));
+                float pitch = Mathf.Asin(Mathf.Clamp(aimDirection.y / aimLength, -1f, 1f)) * Mathf.Rad2Deg;
+                targetAim = new Vector2(0f, Mathf.Clamp(pitch / 35f, -1f, 1f));
             }
 
             smoothedAim = Vector2.MoveTowards(smoothedAim, targetAim, Time.deltaTime * 6f);

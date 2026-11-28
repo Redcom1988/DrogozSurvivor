@@ -13,6 +13,7 @@ public static class DrogozAssetBuilder
     const string FbxPath = AssetsFolder + "/drogoz_paladins_master.fbx";
     const string ControllerPath = AssetsFolder + "/animDrogoz.controller";
     const string UpperBodyMaskPath = AssetsFolder + "/DrogozUpperBody.mask";
+    const string GestureMaskPath = AssetsFolder + "/DrogozGesture.mask";
     const string MaterialPath = AssetsFolder + "/matDrogozPlaceholder.mat";
     const string BodyMaterialPath = AssetsFolder + "/matDrogozBody.mat";
     const string HeadMaterialPath = AssetsFolder + "/matDrogozHead.mat";
@@ -152,6 +153,7 @@ public static class DrogozAssetBuilder
         SetBundleName(DisplayPrefabPath, BundleName);
         SetBundleName(ControllerPath, BundleName);
         SetBundleName(UpperBodyMaskPath, BundleName);
+        SetBundleName(GestureMaskPath, BundleName);
         SetBundleName(MaterialPath, "");
         SetBundleName(BodyMaterialPath, BundleName);
         SetBundleName(HeadMaterialPath, BundleName);
@@ -542,7 +544,7 @@ public static class DrogozAssetBuilder
             "jump_com_prejump", "jump_com_upstate", "jump_com_downstate", "jump_com_land",
             "booster_idle", "booster_run_f", "booster_run_fr", "booster_run_r",
             "booster_run_br", "booster_run_b", "booster_run_bl", "booster_run_l",
-            "booster_run_fl", "fire", "reload", "ability_02", "ability_03_jetpack",
+            "booster_run_fl", "fire", "booster_fire", "reload", "ability_02", "ability_03_jetpack",
             "ability_04_preload", "ability_04_fire", "ability_04_fire_last_round",
             "death", "intro", "stunned", "melee", "aim_com_cc", "aim_com_cu", "aim_com_cd",
             "aim_com_lc", "aim_com_rc", "aim_com_lu", "aim_com_ru", "aim_com_ld",
@@ -625,6 +627,8 @@ public static class DrogozAssetBuilder
             new ClipState("Thrust", "ability_03_jetpack"),
             new ClipState("SalvoArm", "ability_04_preload"),
             new ClipState("SalvoFull", "ability_04_fire_last_round"),
+            new ClipState("Reload", "reload"),
+            new ClipState("EnterReload", "reload"),
             new ClipState("Death", "death"),
             new ClipState("Intro", "intro"),
             new ClipState("Stunned", "stunned")
@@ -635,6 +639,7 @@ public static class DrogozAssetBuilder
             new ClipState("BufferEmpty", null),
             new ClipState("Fire", "fire"),
             new ClipState("Shoot", "fire"),
+            new ClipState("BoosterShoot", "booster_fire"),
             new ClipState("Reload", "reload"),
             new ClipState("EnterReload", "reload"),
             new ClipState("FireSpit", "ability_02"),
@@ -642,7 +647,7 @@ public static class DrogozAssetBuilder
             new ClipState("SalvoAlt", "ability_04_fire"),
             new ClipState("SalvoLast", "ability_04_fire_last_round"),
             new ClipState("Melee", "melee")
-        }, clips);
+        }, clips, CreateGestureMask());
 
         EditorUtility.SetDirty(controller);
         AssetDatabase.SaveAssets();
@@ -706,14 +711,15 @@ public static class DrogozAssetBuilder
         AddBoolTransition(flightAim, groundAim, "Boosting", false);
     }
 
-    static void AddOverrideLayer(AnimatorController controller, string layerName, ClipState[] states, AnimationClip[] clips)
+    static void AddOverrideLayer(AnimatorController controller, string layerName, ClipState[] states,
+        AnimationClip[] clips, AvatarMask mask = null)
     {
         controller.AddLayer(layerName);
         int index = System.Array.FindIndex(controller.layers, item => item.name == layerName);
         if (index < 0)
             throw new InvalidOperationException("Could not create animator layer: " + layerName);
         AnimatorControllerLayer layer = controller.layers[index];
-        ConfigureLayer(controller, index, layerName, 1f, null);
+        ConfigureLayer(controller, index, layerName, 1f, mask);
         AnimatorStateMachine machine = layer.stateMachine;
         machine.name = layerName;
         AnimatorState first = null;
@@ -722,6 +728,8 @@ public static class DrogozAssetBuilder
             AnimatorState state = machine.AddState(item.StateName);
             state.motion = string.IsNullOrEmpty(item.ClipName) ? null : FindClip(clips, item.ClipName);
             state.writeDefaultValues = !string.IsNullOrEmpty(item.ClipName);
+            if (item.StateName == "Reload" || item.StateName == "EnterReload")
+                state.speedParameter = "Reload.playbackRate";
             if (first == null)
                 first = state;
             else if (!string.IsNullOrEmpty(item.ClipName) && !IsLoopingClip(item.ClipName))
@@ -808,6 +816,54 @@ public static class DrogozAssetBuilder
         AssetDatabase.SaveAssets();
         Debug.Log("DROGOZ_UPPER_BODY_BONES " + bones.Length);
         return mask;
+    }
+
+    static AvatarMask CreateGestureMask()
+    {
+        if (AssetDatabase.LoadAssetAtPath<AvatarMask>(GestureMaskPath) != null)
+            AssetDatabase.DeleteAsset(GestureMaskPath);
+        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(FbxPath);
+        if (source == null)
+            throw new InvalidOperationException("Could not load Drogoz FBX for the gesture mask.");
+        Transform[] bones = source.GetComponentsInChildren<Transform>(true);
+
+        AvatarMask mask = new AvatarMask();
+        mask.name = "DrogozGesture";
+        AssetDatabase.CreateAsset(mask, GestureMaskPath);
+
+        SerializedObject serializedMask = new SerializedObject(mask);
+        SerializedProperty elements = serializedMask.FindProperty("m_Elements");
+        if (elements == null)
+            throw new InvalidOperationException("Could not open the Drogoz gesture mask data.");
+        elements.arraySize = bones.Length;
+        for (int i = 0; i < bones.Length; i++)
+        {
+            SerializedProperty entry = elements.GetArrayElementAtIndex(i);
+            entry.FindPropertyRelative("m_Path").stringValue = GetTransformPath(bones[i], source.transform);
+            entry.FindPropertyRelative("m_Weight").floatValue = IsGestureBone(bones[i]) ? 1f : 0f;
+        }
+        serializedMask.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(mask);
+        AssetDatabase.SaveAssets();
+        Debug.Log("DROGOZ_GESTURE_BONES " + bones.Length);
+        return mask;
+    }
+
+    static bool IsGestureBone(Transform bone)
+    {
+        string name = bone.name.ToLowerInvariant();
+        if (name == "spine" || name == "spine1" || name == "spine2" ||
+            name == "neck" || name == "neck1" || name == "head" ||
+            name == "secondhandik_bn")
+            return false;
+
+        // Let the Aim layer control the launcher and all of its child bones.
+        for (Transform current = bone; current != null; current = current.parent)
+        {
+            if (current.name.ToLowerInvariant() == "r_wep_root_bn")
+                return false;
+        }
+        return true;
     }
 
     static string GetTransformPath(Transform bone, Transform root)
@@ -985,7 +1041,7 @@ public static class DrogozAssetBuilder
         GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(source);
         instance.name = "mdlDrogoz";
         // The Paladins FBX imports its armature at 100x. Normalize the whole
-        // prefab to meters before the runtime ModelScale multiplier is applied.
+        // prefab to meters before the fixed runtime scale is applied.
         instance.transform.localScale = Vector3.one * 0.01f;
         SkinnedMeshRenderer[] renderers = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true);
         if (renderers.Length != 4)

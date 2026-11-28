@@ -147,7 +147,8 @@ namespace DrogozSurvivor.Modules
             return Mathf.Clamp01(percent / 100f);
         }
 
-        static void Play(AudioClip[] clips, string[] events, Vector3 position, float volume, float maxDistance)
+        static void Play(AudioClip[] clips, string[] events, Vector3 position, float volume, float maxDistance,
+            float closeRangeDistance = 0f)
         {
             if (clips == null || clips.Length == 0 || events == null || events.Length != clips.Length)
                 return;
@@ -161,6 +162,7 @@ namespace DrogozSurvivor.Modules
                 GameObject sourceObject = new GameObject("DrogozOneShotSound");
                 sourceObject.transform.position = position;
                 sourceObject.AddComponent<AkGameObj>();
+                ApplyWwiseCloseRangeScale(sourceObject, position, closeRangeDistance);
                 uint playingId = Util.PlaySound(events[index], sourceObject);
                 Log.Debug($"Drogoz Wwise sound started: {events[index]}, id={playingId}.");
                 UnityEngine.Object.Destroy(sourceObject, clip.length + 0.1f);
@@ -168,6 +170,29 @@ namespace DrogozSurvivor.Modules
             }
 
             PlayUnity(clip, position, volume, maxDistance);
+        }
+
+        static void ApplyWwiseCloseRangeScale(GameObject sourceObject, Vector3 position, float distance)
+        {
+            if (distance <= 0f)
+                return;
+            AkAudioListener listener = null;
+            List<AkAudioListener> listeners = AkAudioListener.DefaultListeners.ListenerList;
+            for (int i = 0; i < listeners.Count; i++)
+            {
+                if (listeners[i])
+                {
+                    listener = listeners[i];
+                    break;
+                }
+            }
+            if (!listener)
+                return;
+
+            float listenerDistance = Vector3.Distance(position, listener.transform.position);
+            float fade = Mathf.Clamp01(listenerDistance / distance);
+            float scale = Mathf.Lerp(0.12f, 1f, fade);
+            AkSoundEngine.SetGameObjectOutputBusVolume(sourceObject, listener.gameObject, scale);
         }
 
         static void PlayUnity(AudioClip clip, Vector3 position, float volume, float maxDistance)
@@ -188,13 +213,13 @@ namespace DrogozSurvivor.Modules
         }
 
         internal static void PlayRocketShoot(Vector3 position) => Play(RocketShoot, RocketShootEvents, position, 0.22f, 45f);
-        internal static void PlayRocketImpact(Vector3 position) => Play(RocketImpact, RocketImpactEvents, position, 0.28f, 40f);
-        internal static void PlayRocketExplosion(Vector3 position) => Play(RocketExplosion, RocketExplosionEvents, position, 0.45f, 55f);
+        internal static void PlayRocketImpact(Vector3 position) => Play(RocketImpact, RocketImpactEvents, position, 0.28f, 40f, 6f);
+        internal static void PlayRocketExplosion(Vector3 position) => Play(RocketExplosion, RocketExplosionEvents, position, 0.45f, 55f, 8f);
         internal static void PlayThrust(Vector3 position) => Play(Thrust, ThrustEvents, position, 0.3f, 40f);
         internal static void PlaySalvoArm(Vector3 position) => Play(SalvoArm, SalvoArmEvents, position, 0.3f, 35f);
         internal static void PlayFireSpitShoot(Vector3 position) => Play(FireSpitShoot, FireSpitShootEvents, position, 0.28f, 40f);
-        internal static void PlayFireSpitExplosion(Vector3 position) => Play(FireSpitExplosion, FireSpitExplosionEvents, position, 0.45f, 55f);
-        internal static void PlayFireSpitImpact(Vector3 position) => Play(FireSpitImpact, FireSpitImpactEvents, position, 0.3f, 35f);
+        internal static void PlayFireSpitExplosion(Vector3 position) => Play(FireSpitExplosion, FireSpitExplosionEvents, position, 0.45f, 55f, 8f);
+        internal static void PlayFireSpitImpact(Vector3 position) => Play(FireSpitImpact, FireSpitImpactEvents, position, 0.3f, 35f, 6f);
         internal static void PlayWalk(Vector3 position) => Play(Walk, WalkEvents, position, 0.15f, 18f);
     }
 }

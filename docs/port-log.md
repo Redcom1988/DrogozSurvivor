@@ -681,4 +681,50 @@ Install the new DLL and bundle. Restart and test aim, Thrust fuel, and Fire Spit
 
 - No game was launched by the assistant.
 
+## Round 18 — Crosshair facing, reload, booster shot, and audio
+
+### What I changed
+
+- Removed the body scale config. The runtime scale is now a fixed constant of 2.0.
+- Drogoz now follows the crosshair yaw through `CharacterDirection.moveVector`.
+- The Aim layer now controls vertical pitch only.
+- Added a Gesture avatar mask. It leaves the spine and launcher under Aim control during shots.
+- Added the `booster_fire` clip as `BoosterShoot`. Airborne primary shots use it.
+- Added a vanilla-recharge watcher that starts the FullBody reload animation when the magazine reaches zero.
+- Added reload playback-rate control so the clip matches the 2.5s recharge.
+- Added explicit override resets on Thrust and Fire Spit exits.
+- Fire Spit now consumes on the first surface hit. It plays the impact burst and deals no ground damage.
+- Removed cloned vanilla projectile start sounds.
+- Added close-range Wwise output scaling for impact and explosion sounds.
+
+### Measurement
+
+The old Gesture layer had no mask. Its full-body shoot clip replaced the Aim layer during every shot.
+
+The old magazine component only held the recharge timer. It never started an animation.
+
+The cloned Toolbot projectile kept its vanilla start sound.
+
+Unity rebuilt the bundle with 78 clips, four renderers, and 260 gesture-mask bones. The controller now has `BoosterShoot`, FullBody reload states, and the Gesture mask. The C# build has zero warnings and zero errors.
+
+Installed SHA-256 values:
+
+```text
+DLL    863d2047a7f8abdffaf4734e3f35aeff0d95e581c4a9fde24e89694d3a22afb1
+Bundle 7e8b78d98a0360330e6fa4caba15b0cccfeb3f65e444208c171427bdf67b2030
+Bank   397a830c7d6bd35b84eeeddf963310cf82c51090ab701828e6612b13b3b54df2
+```
+
+### Conclusion
+
+Drogoz faces the crosshair directly. The Aim layer can still pitch the launcher during Shoot because the Gesture mask leaves those bones open. Airborne shots use the booster clip. Reload now plays during vanilla recharge. Fire Spit no longer remains on the ground.
+
+### Next step
+
+Install the DLL and bundle. Restart and test crosshair facing, ground and air shots, reload, Thrust exit, Fire Spit impact, and close-range audio.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 
