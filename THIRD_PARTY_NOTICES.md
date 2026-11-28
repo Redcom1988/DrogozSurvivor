@@ -1,5 +1,13 @@
 # Third-party notices
 
+## Paladins and Drogoz assets
+
+Drogoz, Paladins, and all related character models, rigs, animations, textures, icons, audio, VFX, and other game assets used by this mod are owned by Hi-Rez Studios.
+
+This is a non-commercial fan project. It is not affiliated with, endorsed by, sponsored by, or approved by Hi-Rez Studios. No ownership of these assets is claimed.
+
+If Hi-Rez Studios or another rights holder asks for this mod to be removed, the maintainer will comply promptly and stop distribution.
+
 ## RocketSurvivor
 
 The Drogoz rocket projectile and self-knockback code are adapted from RocketSurvivor by Moffein.

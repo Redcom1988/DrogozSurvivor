@@ -1,0 +1,21 @@
+{
+  "source_blend": "C:\\Personal\\projects\\DrogozSurvivor\\AltAssets\\drogoz_terrormorph.blend",
+  "fbx": "C:\\Personal\\projects\\DrogozSurvivor\\AltAssets\\drogoz_terrormorph.fbx",
+  "meshes": [
+    "DrogozBody",
+    "DrogozHead",
+    "Drogoz_TerrormorphMaw"
+  ],
+  "bones": 254,
+  "actions": 78,
+  "nla_tracks": 78,
+  "bytes": 102028364,
+  "sha256": "350a4e90204922e085fa8a7ea2b3e8a375f0d0a53b42bca1202c04a5219adb87",
+  "copies": [
+    {
+      "path": "C:\\Personal\\projects\\DrogozSurvivor\\Assets\\Models\\drogoz_terrormorph.fbx",
+      "sha256": "350a4e90204922e085fa8a7ea2b3e8a375f0d0a53b42bca1202c04a5219adb87",
+      "bytes": 102028364
+    }
+  ]
+}

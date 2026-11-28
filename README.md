@@ -4,6 +4,14 @@ A work-in-progress fan port of Drogoz from Paladins to Risk of Rain 2.
 
 Dragon Punch is not implemented.
 
+## Asset ownership and takedown
+
+Drogoz, Paladins, and all related character models, rigs, animations, textures, icons, audio, VFX, and other game assets used by this mod are owned by Hi-Rez Studios.
+
+This is a non-commercial fan project. It is not affiliated with, endorsed by, sponsored by, or approved by Hi-Rez Studios. No ownership of these assets is claimed.
+
+If Hi-Rez Studios or another rights holder asks for this mod to be removed, the maintainer will comply promptly and stop distribution.
+
 ## Requirements
 
 - Risk of Rain 2
@@ -104,6 +112,7 @@ Example:
 | --- | --- |
 | DebugLogging | false |
 | UseRoR2Facing | false |
+| AllowTwoTalents | false |
 
 ### Audio
 
@@ -201,6 +210,8 @@ The body scale is fixed at `2.0`.
 
 ### Talents
 
+`General -> AllowTwoTalents = true` adds a second talent row after restart. The first row selects Combustible or Fusillade. The second selects Wyrm Jets or Reign of Terror. With the setting off, all four stay in one row.
+
 | Setting | Default |
 | --- | --- |
 | BurnStacks | 8 |
@@ -208,7 +219,6 @@ The body scale is fixed at `2.0`.
 | BurnDamageMultiplier | 0.25 |
 | KnockbackForce | 1200 |
 | DirectBonus | 0.25 (25%) |
-| AllowBothTalents | false |
 
 ### Wyrm Jets
 

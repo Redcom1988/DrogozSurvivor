@@ -118,7 +118,9 @@ public static class BuildDrogozThrust
         }
 
         GameObject prefab = bundle.LoadAsset<GameObject>("fxDrogozThrust");
+        GameObject terrormorph = bundle.LoadAsset<GameObject>("mdlDrogozTerrormorph");
         Debug.Log("[Drogoz] Bundle thruster prefab: " + (prefab != null));
+        Debug.Log("[Drogoz] Bundle Terrormorph prefab: " + (terrormorph != null));
         Debug.Log("[Drogoz] Bundle assets: " + string.Join(", ", bundle.GetAllAssetNames()));
         bundle.Unload(true);
     }

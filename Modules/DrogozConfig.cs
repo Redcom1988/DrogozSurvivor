@@ -7,6 +7,7 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<bool> UseRoR2Facing;
         internal static ConfigEntry<float> AimFacingYawOffset;
         internal static ConfigEntry<bool> DebugLogging;
+        internal static ConfigEntry<bool> AllowTwoTalents;
         internal static ConfigEntry<float> AudioVolumeScale;
 
         internal static ConfigEntry<float> RocketDamage;
@@ -59,7 +60,6 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> CombustibleBurnDamageMultiplier;
         internal static ConfigEntry<float> CombustibleKnockbackForce;
         internal static ConfigEntry<float> FusilladeDirectBonus;
-        internal static ConfigEntry<bool> AllowBothTalents;
 
         internal static ConfigEntry<float> WyrmJetsVerticalSpeedMultiplier;
         internal static ConfigEntry<float> WyrmJetsVerticalAccelerationMultiplier;
@@ -96,6 +96,8 @@ namespace DrogozSurvivor.Modules
                 "Model facing offset in degrees while crosshair-facing is active. Negative values turn the model left. The crosshair and projectiles do not change.");
             DebugLogging = Config.BindAndOptions("General", "DebugLogging", false,
                 "Enable Drogoz animation debug logs.");
+            AllowTwoTalents = Config.BindAndOptions("General", "AllowTwoTalents", false,
+                "Allow two talent rows so one talent from each pair can be active. Restart required.", true);
             AudioVolumeScale = Config.BindAndOptions("Audio", "VolumeScale", 0.75f,
                 "Multiplier for all Drogoz custom audio. 0.75 is 25% quieter.");
             RocketDamage = Config.BindAndOptions("RocketLauncher", "Damage", 4.8f,
@@ -195,8 +197,6 @@ namespace DrogozSurvivor.Modules
                 "Extra upward Fire Spit detonation knockback force.");
             FusilladeDirectBonus = Config.BindAndOptions("Fusillade", "DirectBonus", 0.25f,
                 "Extra direct rocket damage. 0.25 is 25%.");
-            AllowBothTalents = Config.BindAndOptions("Talents", "AllowBothTalents", false,
-                "Allow Combustible and Fusillade effects at the same time for testing.");
             WyrmJetsVerticalSpeedMultiplier = Config.BindAndOptions("WyrmJets", "VerticalSpeedMultiplier", 2f,
                 "Booster maximum vertical speed multiplier per Wyrm Jets stack.");
             WyrmJetsVerticalAccelerationMultiplier = Config.BindAndOptions("WyrmJets", "VerticalAccelerationMultiplier", 1.57f,

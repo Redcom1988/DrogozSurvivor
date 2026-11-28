@@ -354,17 +354,9 @@ namespace DrogozSurvivor.Components
             Color oldColor = GUI.color;
             GUI.color = new Color(0f, 0f, 0f, 0.7f);
             GUI.DrawTexture(new Rect(x - 2f, y - 2f, width + 4f, height + 4f), Texture2D.whiteTexture);
-            GUI.color = new Color(0.18f, 0.75f, 1f, 1f);
+            GUI.color = new Color(1f, 1f, 1f, 1f);
             GUI.DrawTexture(new Rect(x, y, width * FuelPercent, height), Texture2D.whiteTexture);
             GUI.color = oldColor;
-
-            GUIStyle style = new GUIStyle(GUI.skin.label)
-            {
-                alignment = TextAnchor.MiddleCenter,
-                fontStyle = FontStyle.Bold
-            };
-            GUI.Label(new Rect(x, y - 22f, width, 20f),
-                "Booster " + Mathf.RoundToInt(FuelPercent * 100f) + "%", style);
         }
     }
 }

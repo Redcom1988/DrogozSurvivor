@@ -50,6 +50,18 @@ public static class DrogozAssetBuilder
     const string WyrmJetsIconPath = AssetsFolder + "/Textures/talent_wyrmjets.png";
     const string ReignOfTerrorIconPath = AssetsFolder + "/Textures/talent_reign_of_terror.png";
     const string PortraitTexturePath = AssetsFolder + "/Textures/drogoz_portrait.png";
+    const string LoadoutPortraitTexturePath = AssetsFolder + "/Textures/drogoz_loadout_portrait.png";
+    const string TerrormorphFbxPath = AssetsFolder + "/drogoz_terrormorph.fbx";
+    const string TerrormorphBodyTexturePath = AssetsFolder + "/Textures/drogoz_terrormorph_body.png";
+    const string TerrormorphBodyNormalPath = AssetsFolder + "/Textures/drogoz_terrormorph_body_normal.png";
+    const string TerrormorphHeadTexturePath = AssetsFolder + "/Textures/drogoz_terrormorph_head.png";
+    const string TerrormorphHeadNormalPath = AssetsFolder + "/Textures/drogoz_terrormorph_head_normal.png";
+    const string MawTexturePath = AssetsFolder + "/Textures/drogoz_maw_body.png";
+    const string MawNormalPath = AssetsFolder + "/Textures/drogoz_maw_normal.png";
+    const string TerrormorphBodyMaterialPath = AssetsFolder + "/matDrogozTerrormorphBody.mat";
+    const string TerrormorphHeadMaterialPath = AssetsFolder + "/matDrogozTerrormorphHead.mat";
+    const string MawMaterialPath = AssetsFolder + "/matDrogozTerrormorphMaw.mat";
+    const string TerrormorphPrefabPath = AssetsFolder + "/mdlDrogozTerrormorph.prefab";
     const string ModelPrefabPath = AssetsFolder + "/mdlDrogoz.prefab";
     const string DisplayPrefabPath = AssetsFolder + "/DrogozDisplay.prefab";
     const string BundleOutput = "AssetBundles";
@@ -114,6 +126,13 @@ public static class DrogozAssetBuilder
         ConfigureTexture(WyrmJetsIconPath, false);
         ConfigureTexture(ReignOfTerrorIconPath, false);
         ConfigureTexture(PortraitTexturePath, false);
+        ConfigureTexture(LoadoutPortraitTexturePath, false);
+        ConfigureTexture(TerrormorphBodyTexturePath, false);
+        ConfigureTexture(TerrormorphBodyNormalPath, true);
+        ConfigureTexture(TerrormorphHeadTexturePath, false);
+        ConfigureTexture(TerrormorphHeadNormalPath, true);
+        ConfigureTexture(MawTexturePath, false);
+        ConfigureTexture(MawNormalPath, true);
         string[] audioPaths = Directory.GetFiles(AudioFolder, "drogoz_*.ogg")
             .Select(path => path.Replace('\\', '/'))
             .ToArray();
@@ -139,6 +158,17 @@ public static class DrogozAssetBuilder
             "matDrogozFireSpitExplosionFlash");
         Material rocketMaterial = CreateMaterial(RocketMaterialPath, "matDrogozRocket",
             RocketTexturePath, RocketNormalPath, 0.4f);
+        Material terrormorphBodyMaterial = CreateMaterial(TerrormorphBodyMaterialPath,
+            "matDrogozTerrormorphBody", TerrormorphBodyTexturePath,
+            TerrormorphBodyNormalPath, 0.15f);
+        Material terrormorphHeadMaterial = CreateMaterial(TerrormorphHeadMaterialPath,
+            "matDrogozTerrormorphHead", TerrormorphHeadTexturePath,
+            TerrormorphHeadNormalPath, 0.2f);
+        ConfigureCharacterMaterial(terrormorphBodyMaterial, TerrormorphBodyTexturePath, 1.2f, 0.1f);
+        ConfigureCharacterMaterial(terrormorphHeadMaterial, TerrormorphHeadTexturePath, 1.18f, 0.08f);
+        Material mawMaterial = CreateMaterial(MawMaterialPath,
+            "matDrogozTerrormorphMaw", MawTexturePath, MawNormalPath, 0.3f);
+        ConfigureCharacterMaterial(mawMaterial, MawTexturePath, 1f, 0.02f);
 
         AnimatorController controller = CreateController(clips);
         GameObject modelPrefab = CreateModelPrefab(controller, bodyMaterial, headMaterial,
@@ -148,6 +178,8 @@ public static class DrogozAssetBuilder
         GameObject explosionPrefab = CreateFireSpitExplosionPrefab(explosionMaterial, explosionFlashMaterial);
         GameObject impactPrefab = CreateFireSpitImpactPrefab(explosionMaterial);
         GameObject rocketPrefab = CreateRocketPrefab(rocketMaterial);
+        GameObject terrormorphPrefab = CreateTerrormorphPrefab(terrormorphBodyMaterial,
+            terrormorphHeadMaterial, mawMaterial);
 
         SetBundleName(FbxPath, BundleName);
         SetBundleName(ModelPrefabPath, BundleName);
@@ -193,6 +225,18 @@ public static class DrogozAssetBuilder
         SetBundleName(WyrmJetsIconPath, BundleName);
         SetBundleName(ReignOfTerrorIconPath, BundleName);
         SetBundleName(PortraitTexturePath, BundleName);
+        SetBundleName(LoadoutPortraitTexturePath, BundleName);
+        SetBundleName(TerrormorphFbxPath, BundleName);
+        SetBundleName(TerrormorphBodyTexturePath, BundleName);
+        SetBundleName(TerrormorphBodyNormalPath, BundleName);
+        SetBundleName(TerrormorphHeadTexturePath, BundleName);
+        SetBundleName(TerrormorphHeadNormalPath, BundleName);
+        SetBundleName(MawTexturePath, BundleName);
+        SetBundleName(MawNormalPath, BundleName);
+        SetBundleName(TerrormorphBodyMaterialPath, BundleName);
+        SetBundleName(TerrormorphHeadMaterialPath, BundleName);
+        SetBundleName(MawMaterialPath, BundleName);
+        SetBundleName(TerrormorphPrefabPath, BundleName);
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
 
@@ -1083,6 +1127,56 @@ public static class DrogozAssetBuilder
             renderer.sharedMaterial = material;
         }
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(instance, FireSpitPrefabPath);
+        UnityEngine.Object.DestroyImmediate(instance);
+        return prefab;
+    }
+
+    static GameObject CreateTerrormorphPrefab(Material bodyMaterial, Material headMaterial,
+        Material mawMaterial)
+    {
+        ModelImporter importer = AssetImporter.GetAtPath(TerrormorphFbxPath) as ModelImporter;
+        if (importer == null)
+            throw new InvalidOperationException("Terrormorph FBX was not imported.");
+        importer.animationType = ModelImporterAnimationType.Generic;
+        importer.avatarSetup = ModelImporterAvatarSetup.NoAvatar;
+        importer.importAnimation = false;
+        importer.importCameras = false;
+        importer.importLights = false;
+        importer.optimizeGameObjects = false;
+        importer.bakeAxisConversion = false;
+        importer.useFileScale = true;
+        importer.globalScale = 1f;
+        importer.isReadable = false;
+        importer.SaveAndReimport();
+        AssetDatabase.Refresh();
+
+        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(TerrormorphFbxPath);
+        if (source == null)
+            throw new InvalidOperationException("Could not load the Terrormorph FBX.");
+        GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(source);
+        instance.name = "mdlDrogozTerrormorph";
+        instance.transform.localScale = Vector3.one * 0.01f;
+
+        SkinnedMeshRenderer[] renderers = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            SkinnedMeshRenderer renderer = renderers[i];
+            renderer.updateWhenOffscreen = true;
+            switch (renderer.gameObject.name)
+            {
+                case "DrogozBody":
+                    renderer.sharedMaterial = bodyMaterial;
+                    break;
+                case "DrogozHead":
+                    renderer.sharedMaterial = headMaterial;
+                    break;
+                case "Drogoz_TerrormorphMaw":
+                    renderer.sharedMaterial = mawMaterial;
+                    break;
+            }
+        }
+
+        GameObject prefab = PrefabUtility.SaveAsPrefabAsset(instance, TerrormorphPrefabPath);
         UnityEngine.Object.DestroyImmediate(instance);
         return prefab;
     }

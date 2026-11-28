@@ -1,3 +1,4 @@
+using DrogozSurvivor.Modules;
 using RoR2;
 using RoR2.Skills;
 using UnityEngine;
@@ -10,10 +11,12 @@ namespace DrogozSurvivor.Components
             Survivors.Drogoz.DrogozSurvivor.instance.CombustibleDef);
         public bool HasFusillade => HasSelectedSkill("Talent",
             Survivors.Drogoz.DrogozSurvivor.instance.FusilladeDef);
-        public bool HasWyrmJets => HasSelectedSkill("Talent",
+        public bool HasWyrmJets => HasSelectedSkill(SecondaryTalentSlot,
             Survivors.Drogoz.DrogozSurvivor.instance.WyrmJetsDef);
-        public bool HasReignOfTerror => HasSelectedSkill("Talent",
+        public bool HasReignOfTerror => HasSelectedSkill(SecondaryTalentSlot,
             Survivors.Drogoz.DrogozSurvivor.instance.ReignOfTerrorDef);
+
+        static string SecondaryTalentSlot => DrogozConfig.AllowTwoTalents.Value ? "Talent2" : "Talent";
 
         bool HasSelectedSkill(string slotName, SkillDef skill)
         {
