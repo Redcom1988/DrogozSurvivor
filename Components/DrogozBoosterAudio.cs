@@ -1,3 +1,5 @@
+using static AkSoundEngine;
+using DrogozSurvivor.Modules;
 using RoR2;
 using UnityEngine;
 
@@ -5,13 +7,13 @@ namespace DrogozSurvivor.Components
 {
     public class DrogozBoosterAudio : MonoBehaviour
     {
-        public AudioClip[] clips;
+        public string[] clips;
         public float volume = 0.09f;
 
         CharacterBody body;
         CharacterMotor motor;
         DrogozBooster booster;
-        AudioSource source;
+        uint playingId;
         bool playing;
 
         void Start()
@@ -19,31 +21,8 @@ namespace DrogozSurvivor.Components
             body = GetComponent<CharacterBody>();
             motor = body ? body.characterMotor : null;
             booster = GetComponent<DrogozBooster>();
-            source = GetComponent<AudioSource>();
-            if (!source)
-                source = gameObject.AddComponent<AudioSource>();
-            source.playOnAwake = false;
-            source.loop = true;
-            source.spatialBlend = 1f;
-            source.minDistance = 2f;
-            source.maxDistance = 22f;
-            source.dopplerLevel = 0f;
-            source.volume = Mathf.Max(0f, volume);
-            source.rolloffMode = AudioRolloffMode.Linear;
-
-            AudioLowPassFilter filter = gameObject.AddComponent<AudioLowPassFilter>();
-            filter.cutoffFrequency = 1200f;
-            filter.lowpassResonanceQ = 0.7f;
-
-            if (clips != null && clips.Length > 0)
-            {
-                AudioClip clip = clips[Random.Range(0, clips.Length)];
-                if (clip)
-                {
-                    source.clip = clip;
-                    Log.Debug("Drogoz booster loop loaded: " + clip.name);
-                }
-            }
+            if (!GetComponent<AkGameObj>())
+                gameObject.AddComponent<AkGameObj>();
         }
 
         void Update()
@@ -54,22 +33,31 @@ namespace DrogozSurvivor.Components
             if (active == playing)
                 return;
             playing = active;
-            if (playing && source && source.clip)
+            if (playing && clips != null && clips.Length > 0)
             {
-                source.Play();
-                Log.Debug("Drogoz booster loop started.");
+                string eventName = clips[Random.Range(0, clips.Length)];
+                playingId = Util.PlaySound(eventName, gameObject);
+                Log.Debug("Drogoz booster loop started: " + eventName);
             }
-            else if (source)
+            else
             {
-                source.Stop();
-                Log.Debug("Drogoz booster loop stopped.");
+                Stop();
             }
+        }
+
+        void Stop()
+        {
+            if (playingId != 0)
+            {
+                AkSoundEngine.StopPlayingID(playingId);
+                playingId = 0;
+            }
+            Log.Debug("Drogoz booster loop stopped.");
         }
 
         void OnDisable()
         {
-            if (source)
-                source.Stop();
+            Stop();
             playing = false;
         }
     }

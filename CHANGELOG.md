@@ -2,6 +2,13 @@
 
 ## 0.1.12
 
+- Fixed the alternate FBX scale. Unity imported the armature at 100x, which made the player gigantic.
+- Normalized the model prefab to meters before the runtime ModelScale multiplier.
+- Moved all Drogoz sound effects to Wwise and R2API SoundAPI.
+- Added 117 Wwise events with 3D attenuation and authored sound levels.
+- Wwise audio now follows the game master and SFX volume settings.
+- Removed all C# build warnings. One targeted suppress remains for a runtime-created projectile ghost.
+
 - Integrated the alternate Paladins Drogoz model and all 78 trimmed animation clips.
 - Added separate body, head, launcher, and glass renderers.
 - Kept the launcher baked to `r_wep_root_bn`. The build no longer adds a second weapon.

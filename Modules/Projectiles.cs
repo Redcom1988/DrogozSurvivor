@@ -197,7 +197,9 @@ namespace DrogozSurvivor.Modules
                         visual.AddComponent<ProjectileGhostController>();
                     ConfigureFireSpitVisual(visual);
                     spitController.ghostPrefabAddress = new AssetReferenceT<GameObject>("");
+#pragma warning disable CS0618 // Runtime-created ghosts cannot use an addressable asset reference.
                     spitController.ghostPrefab = visual;
+#pragma warning restore CS0618
                 }
             }
 

@@ -13,6 +13,7 @@ Dragon Punch is not implemented.
 - R2API Language
 - R2API DamageType
 - R2API Networking
+- R2API Sound
 
 All players in a network session must use the same mod version.
 
@@ -24,6 +25,7 @@ All players in a network session must use the same mod version.
 - Fire Spit uses extracted Paladins shoot, explosion, and impact audio.
 - Rocket Launcher uses extracted Paladins shoot, impact, and explosion audio.
 - Thrust and Salvo use extracted Paladins audio.
+- All Drogoz sound effects use a Wwise soundbank and follow the game master and SFX volume settings.
 - Walking uses Paladins footstep sounds. Booster uses the Paladins third-person flying loop.
 - Primary rockets use the RocketSurvivor-style rocket and trail.
 - The supplied official Paladins Drogoz thumbnail is used in character select and loadouts.
@@ -201,6 +203,7 @@ Example:
 ## Asset folders
 
 - `AltAssets/`: alternate Blender model, 78-clip source, textures, bindings, and Unity setup guide.
+- `DrogozSurvivorWWISE/`: Wwise project, event map, and bank build script.
 - `Assets/`: final models, textures, icons, audio, and previews.
 - `Assets/Source/Paladins/`: original Source-engine files.
 - `ExtractedPaladins/`: raw package exports and intermediate files.

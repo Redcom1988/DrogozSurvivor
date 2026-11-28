@@ -1,13 +1,12 @@
 using BepInEx;
 using DrogozSurvivor.Survivors.Drogoz;
+using R2API;
 using R2API.Utils;
 using RoR2;
 using System.Collections.Generic;
 using System.Security;
-using System.Security.Permissions;
 
 [module: UnverifiableCode]
-[assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
 
 //rename this namespace
 namespace DrogozSurvivor
@@ -18,6 +17,7 @@ namespace DrogozSurvivor
     [BepInDependency("com.bepis.r2api.language")]
     [BepInDependency("com.bepis.r2api.networking")]
     [BepInDependency("com.bepis.r2api.damagetype")]
+    [BepInDependency(R2API.SoundAPI.PluginGUID)]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.EveryoneNeedSameModVersion)]
     [BepInPlugin(MODUID, MODNAME, MODVERSION)]
     public class DrogozSurvivorPlugin : BaseUnityPlugin

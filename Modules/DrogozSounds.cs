@@ -1,6 +1,10 @@
+using static AkSoundEngine;
+using R2API;
 using RoR2;
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using UnityEngine;
 
 namespace DrogozSurvivor.Modules
@@ -18,10 +22,23 @@ namespace DrogozSurvivor.Modules
         internal static AudioClip[] Walk;
         internal static AudioClip[] BoosterLoop;
 
+        internal static string[] RocketShootEvents;
+        internal static string[] RocketImpactEvents;
+        internal static string[] RocketExplosionEvents;
+        internal static string[] ThrustEvents;
+        internal static string[] SalvoArmEvents;
+        internal static string[] FireSpitShootEvents;
+        internal static string[] FireSpitExplosionEvents;
+        internal static string[] FireSpitImpactEvents;
+        internal static string[] WalkEvents;
+        internal static string[] BoosterLoopEvents;
+
         internal static void Init(AssetBundle bundle)
         {
+            LoadSoundBank();
             if (!bundle)
                 return;
+
             AudioClip[] all = bundle.LoadAllAssets<AudioClip>();
             RocketShoot = Find(all, "drogoz_rocket_shoot_3p_");
             RocketImpact = Find(all, "drogoz_rocket_impact_");
@@ -33,10 +50,33 @@ namespace DrogozSurvivor.Modules
             FireSpitImpact = Find(all, "drogoz_firespit_impact");
             Walk = Find(all, "drogoz_walk_", "drogoz_walk_1p_");
             BoosterLoop = Find(all, "drogoz_booster_loop_3p");
-            Log.Message($"Drogoz audio loaded: shoot={Count(RocketShoot)}, impact={Count(RocketImpact)}, " +
+
+            RocketShootEvents = EventNames(RocketShoot);
+            RocketImpactEvents = EventNames(RocketImpact);
+            RocketExplosionEvents = EventNames(RocketExplosion);
+            ThrustEvents = EventNames(Thrust);
+            SalvoArmEvents = EventNames(SalvoArm);
+            FireSpitShootEvents = EventNames(FireSpitShoot);
+            FireSpitExplosionEvents = EventNames(FireSpitExplosion);
+            FireSpitImpactEvents = EventNames(FireSpitImpact);
+            WalkEvents = EventNames(Walk);
+            BoosterLoopEvents = EventNames(BoosterLoop);
+
+            Log.Message($"Drogoz Wwise audio loaded: shoot={Count(RocketShoot)}, impact={Count(RocketImpact)}, " +
                 $"explosion={Count(RocketExplosion)}, thrust={Count(Thrust)}, salvo={Count(SalvoArm)}, " +
                 $"spitShoot={Count(FireSpitShoot)}, spitBoom={Count(FireSpitExplosion)}, " +
                 $"spitHit={Count(FireSpitImpact)}, walk={Count(Walk)}, booster={Count(BoosterLoop)}.");
+        }
+
+        static void LoadSoundBank()
+        {
+            string pluginDirectory = System.IO.Path.GetDirectoryName(DrogozSurvivorPlugin.instance.Info.Location);
+            string bankPath = System.IO.Path.Combine(pluginDirectory, "SoundBanks", "DrogozSoundbank.bnk");
+            if (!File.Exists(bankPath))
+                throw new InvalidOperationException("Drogoz Wwise soundbank is missing: " + bankPath);
+            byte[] bankData = File.ReadAllBytes(bankPath);
+            SoundAPI.SoundBanks.Add(bankData);
+            Log.Message("Drogoz Wwise soundbank loaded: " + bankPath);
         }
 
         static AudioClip[] Find(AudioClip[] all, string prefix, string exclude = null)
@@ -56,39 +96,43 @@ namespace DrogozSurvivor.Modules
             return result.ToArray();
         }
 
+        static string[] EventNames(AudioClip[] clips)
+        {
+            if (clips == null)
+                return Array.Empty<string>();
+            string[] events = new string[clips.Length];
+            for (int i = 0; i < clips.Length; i++)
+                events[i] = "Play_" + clips[i].name;
+            return events;
+        }
+
         static int Count(AudioClip[] clips) => clips == null ? 0 : clips.Length;
 
-        static void Play(AudioClip[] clips, Vector3 position, float volume, float maxDistance)
+        static void Play(AudioClip[] clips, string[] events, Vector3 position)
         {
-            if (clips == null || clips.Length == 0)
+            if (clips == null || clips.Length == 0 || events == null || events.Length != clips.Length)
                 return;
-            AudioClip clip = clips[UnityEngine.Random.Range(0, clips.Length)];
+            int index = UnityEngine.Random.Range(0, clips.Length);
+            AudioClip clip = clips[index];
             if (!clip)
                 return;
 
             GameObject sourceObject = new GameObject("DrogozOneShotSound");
             sourceObject.transform.position = position;
-            AudioSource source = sourceObject.AddComponent<AudioSource>();
-            source.clip = clip;
-            source.volume = Mathf.Max(0f, volume);
-            source.spatialBlend = 1f;
-            source.minDistance = 2f;
-            source.maxDistance = Mathf.Max(3f, maxDistance);
-            source.rolloffMode = AudioRolloffMode.Linear;
-            source.dopplerLevel = 0f;
-            source.Play();
-            Log.Debug($"Drogoz sound started: {clip.name}, volume={volume:0.00}, max={maxDistance:0}.");
+            sourceObject.AddComponent<AkGameObj>();
+            uint playingId = Util.PlaySound(events[index], sourceObject);
+            Log.Debug($"Drogoz Wwise sound started: {events[index]}, id={playingId}, duration={clip.length:0.00}s.");
             UnityEngine.Object.Destroy(sourceObject, clip.length + 0.1f);
         }
 
-        internal static void PlayRocketShoot(Vector3 position) => Play(RocketShoot, position, 0.22f, 45f);
-        internal static void PlayRocketImpact(Vector3 position) => Play(RocketImpact, position, 0.28f, 40f);
-        internal static void PlayRocketExplosion(Vector3 position) => Play(RocketExplosion, position, 0.45f, 55f);
-        internal static void PlayThrust(Vector3 position) => Play(Thrust, position, 0.3f, 40f);
-        internal static void PlaySalvoArm(Vector3 position) => Play(SalvoArm, position, 0.3f, 35f);
-        internal static void PlayFireSpitShoot(Vector3 position) => Play(FireSpitShoot, position, 0.28f, 40f);
-        internal static void PlayFireSpitExplosion(Vector3 position) => Play(FireSpitExplosion, position, 0.45f, 55f);
-        internal static void PlayFireSpitImpact(Vector3 position) => Play(FireSpitImpact, position, 0.3f, 35f);
-        internal static void PlayWalk(Vector3 position) => Play(Walk, position, 0.15f, 18f);
+        internal static void PlayRocketShoot(Vector3 position) => Play(RocketShoot, RocketShootEvents, position);
+        internal static void PlayRocketImpact(Vector3 position) => Play(RocketImpact, RocketImpactEvents, position);
+        internal static void PlayRocketExplosion(Vector3 position) => Play(RocketExplosion, RocketExplosionEvents, position);
+        internal static void PlayThrust(Vector3 position) => Play(Thrust, ThrustEvents, position);
+        internal static void PlaySalvoArm(Vector3 position) => Play(SalvoArm, SalvoArmEvents, position);
+        internal static void PlayFireSpitShoot(Vector3 position) => Play(FireSpitShoot, FireSpitShootEvents, position);
+        internal static void PlayFireSpitExplosion(Vector3 position) => Play(FireSpitExplosion, FireSpitExplosionEvents, position);
+        internal static void PlayFireSpitImpact(Vector3 position) => Play(FireSpitImpact, FireSpitImpactEvents, position);
+        internal static void PlayWalk(Vector3 position) => Play(Walk, WalkEvents, position);
     }
 }

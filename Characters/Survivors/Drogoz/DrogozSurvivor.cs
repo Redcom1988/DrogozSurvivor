@@ -205,12 +205,11 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 skinController = prefabCharacterModel.gameObject.AddComponent<ModelSkinController>();
             SkinDef defaultSkin = Modules.Skins.CreateSkinDef("DrogozDefault", null,
                 prefabCharacterModel.baseRendererInfos, prefabCharacterModel.gameObject);
-            defaultSkin.skinDefParams = SkinDefParams.FromSkinDef(defaultSkin);
             skinController.skins = new[] { defaultSkin };
             if (animator)
             {
-                skinController._animatorController = animator.runtimeAnimatorController;
-                skinController._avatar = animator.avatar;
+                skinController.animatorControllerRef.directRef = animator.runtimeAnimatorController;
+                skinController.avatarRef.directRef = animator.avatar;
             }
         }
 
@@ -222,7 +221,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 bodyPrefab.GetComponent<Components.DrogozBoosterAudio>();
             if (!boosterAudio)
                 boosterAudio = bodyPrefab.AddComponent<Components.DrogozBoosterAudio>();
-            boosterAudio.clips = Modules.DrogozSounds.BoosterLoop;
+            boosterAudio.clips = Modules.DrogozSounds.BoosterLoopEvents;
             if (!bodyPrefab.GetComponent<Components.DrogozMiscComponent>())
                 bodyPrefab.AddComponent<Components.DrogozMiscComponent>();
         }
@@ -510,12 +509,11 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 skinController = characterModel.gameObject.AddComponent<ModelSkinController>();
             SkinDef displaySkin = Modules.Skins.CreateSkinDef("DrogozDisplayDefault", null,
                 characterModel.baseRendererInfos, characterModel.gameObject);
-            displaySkin.skinDefParams = SkinDefParams.FromSkinDef(displaySkin);
             skinController.skins = new[] { displaySkin };
             if (animator)
             {
-                skinController._animatorController = animator.runtimeAnimatorController;
-                skinController._avatar = animator.avatar;
+                skinController.animatorControllerRef.directRef = animator.runtimeAnimatorController;
+                skinController.avatarRef.directRef = animator.avatar;
                 animator.Rebind();
                 for (int i = 0; i < animator.layerCount; i++)
                 {

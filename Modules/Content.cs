@@ -2,6 +2,7 @@ using RoR2;
 using RoR2.Skills;
 using System;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 namespace DrogozSurvivor.Modules
 {
@@ -54,12 +55,13 @@ namespace DrogozSurvivor.Modules
         {
             ContentPacks.unlockableDefs.Add(unlockableDef);
         }
-        internal static UnlockableDef CreateAndAddUnlockbleDef(string identifier, string nameToken, Sprite achievementIcon)
+        internal static UnlockableDef CreateAndAddUnlockbleDef(string identifier, string nameToken,
+            AssetReferenceT<Sprite> achievementIconRef)
         {
             UnlockableDef unlockableDef = ScriptableObject.CreateInstance<UnlockableDef>();
             unlockableDef.cachedName = identifier;
             unlockableDef.nameToken = nameToken;
-            unlockableDef.achievementIcon = achievementIcon;
+            unlockableDef.achievementIconRef = achievementIconRef;
 
             AddUnlockableDef(unlockableDef);
 

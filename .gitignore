@@ -29,3 +29,10 @@ tools/__pycache__/
 /tools/*.exe
 /tools/*.zip
 /tools/*.msi
+/DrogozSurvivorWWISE/.backup/
+/DrogozSurvivorWWISE/.cache/
+/DrogozSurvivorWWISE/GeneratedSoundBanks/
+/DrogozSurvivorWWISE/Originals/
+/DrogozSurvivorWWISE/*.wsettings
+/DrogozSurvivorWWISE/*.validationcache
+/DrogozSurvivorWWISE/import_test.tsv

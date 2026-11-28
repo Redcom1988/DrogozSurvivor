@@ -242,4 +242,44 @@ Install the build and verify movement, aim, Booster, Fire Spit, reload, and Salv
 - No game was launched.
 - In-game animation smoothness and network playback still need a live test.
 
+## Round 6 — model unit scale and Wwise audio
+
+### What I changed
+
+- Measured the imported model transforms.
+- Set the model prefab root scale to `0.01`.
+- Preserved that scale in the display prefab.
+- Created a Wwise project with 117 events.
+- Added four attenuation settings.
+- Authored per-group volume in Wwise.
+- Switched one-shots and the Booster loop to Wwise.
+- Loaded the bank with R2API SoundAPI.
+- Removed all C# warnings except one targeted obsolete-API suppress.
+
+### Measurement
+
+| Check | Before | After |
+|---|---:|---:|
+| Preview height | 151.39 units | 1.51 units |
+| Model root local scale | 1.0 | 0.01 |
+| Runtime height with ModelScale 2.0 | 302.78 units | 3.02 units |
+| Wwise events | 0 | 117 |
+| Wwise bank size | None | 17,457,165 bytes |
+| C# warnings | 24 | 0 |
+
+### Conclusion
+
+The gigantic player size came from the 100x FBX armature import. The prefab now converts the source units to meters before the gameplay scale is applied.
+
+Raw Unity AudioSource playback bypassed the game's Wwise volume controls. The mod now uses Wwise events like RocketSurvivor.
+
+### Next step
+
+Install the build and verify model size, Wwise playback, global volume, pause, and Booster audio in game.
+
+### Doubts
+
+- The bank was generated with Wwise 2026.1.4. Live game loading still needs a test.
+- No game was launched.
+
 

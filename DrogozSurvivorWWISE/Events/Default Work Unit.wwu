@@ -1,0 +1,1341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{603F8893-6B5E-4942-AE0E-A565647E70C0}" SchemaVersion="139">
+	<Events>
+		<WorkUnit Name="Default Work Unit" ID="{603F8893-6B5E-4942-AE0E-A565647E70C0}" PersistMode="Standalone">
+			<ChildrenList>
+				<Folder Name="Drogoz" ID="{F3AE63A6-F0EC-4DC2-9302-EB672F7574C1}" ShortID="87944144">
+					<ChildrenList>
+						<Event Name="Play_drogoz_rocket_shoot_3p_01" ID="{9A3C0D00-7E10-47FD-8F81-D8F403A037B5}">
+							<ChildrenList>
+								<Action Name="" ID="{8468C9DD-0425-487C-B4E0-168840DCC075}" ShortID="662146073">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="drogoz_rocket_shoot_3p_01" ID="{F1165EC3-FE7C-4CFC-9780-5532BC2D025A}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Folder Name="RocketShoot" ID="{32B0C75A-6519-40D8-B7FE-7FF49485B634}" ShortID="205401276">
+							<ChildrenList>
+								<Event Name="Play_drogoz_rocket_shoot_3p_02" ID="{DA59BD84-0328-4FCD-BEBB-3EF0ECBC04E5}">
+									<ChildrenList>
+										<Action Name="" ID="{5F7A3CA6-D488-4449-9269-C93B80268EFA}" ShortID="1072408389">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_02" ID="{6FFEDD0B-AC84-4231-85FD-34538AF7C568}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_03" ID="{76281C5D-4EDD-47F9-A42D-1DF69EDECD57}">
+									<ChildrenList>
+										<Action Name="" ID="{EF787A1F-5EB3-4412-939F-AFCF6F1F76B4}" ShortID="680562709">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_03" ID="{5D694BEE-6DE8-4E61-88F4-C03838D58111}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_04" ID="{697EA63B-66D6-4993-90F6-2EA8D2004F21}">
+									<ChildrenList>
+										<Action Name="" ID="{5785672D-A74C-406D-A6A8-F7DF79724988}" ShortID="197612130">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_04" ID="{A0A0BDCD-956D-49A8-B96F-83EFF34E95A0}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_05" ID="{CE1D5A8E-D162-4B5F-8566-3D4670DE7879}">
+									<ChildrenList>
+										<Action Name="" ID="{BA00A735-CF67-49C9-85A1-D8F36BF89ADA}" ShortID="318565379">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_05" ID="{D5466F1F-A46C-4754-8B8B-CD9BECDED404}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_06" ID="{2618AA83-FACB-41E7-9F51-D847032D5C29}">
+									<ChildrenList>
+										<Action Name="" ID="{951466DF-AE28-414E-A350-ABFF532B5822}" ShortID="1004522888">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_06" ID="{833616BC-7A1D-4BE4-8B92-01C30A5A605E}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_07" ID="{ECA70B9C-0887-47EA-B874-AB63DA3118E6}">
+									<ChildrenList>
+										<Action Name="" ID="{490A2F5B-0736-4AE0-BDA1-DE860345B04E}" ShortID="53660217">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_07" ID="{A8DED44C-380A-4B1F-B143-8C0C5C54AD61}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_08" ID="{6B964A44-B316-47AB-BD83-03097A0478E5}">
+									<ChildrenList>
+										<Action Name="" ID="{F1E3D8DF-7D8A-4FA9-80E4-F35236FC43B4}" ShortID="700355776">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_08" ID="{479DE01D-2994-4200-BC90-2C903DBE8FBC}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_09" ID="{BC6896DB-D453-4BA6-A9DF-6D1663ACC621}">
+									<ChildrenList>
+										<Action Name="" ID="{1FEC640D-0E61-4860-9281-C6479D16D3D0}" ShortID="200628719">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_09" ID="{7EE4FD4D-11A7-4484-9763-180386D1E7BE}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_10" ID="{0F36D8CE-EB82-4B3A-8404-A4D5D370CA39}">
+									<ChildrenList>
+										<Action Name="" ID="{533EAB6B-79CD-48DB-8C7A-08DF91F35A5D}" ShortID="201042762">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_10" ID="{DD778D0E-C8C2-4482-A6D9-1581D967F8B8}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_11" ID="{BA241A03-1539-49DD-96C6-3161DF07DAC0}">
+									<ChildrenList>
+										<Action Name="" ID="{06B2B933-4050-412D-BFCB-20EE646237E3}" ShortID="527182670">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_11" ID="{E2941BBE-8932-4621-B74A-20895F886976}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_12" ID="{9C19B3BD-DCC4-418E-8BE3-1EFADB7D8FF1}">
+									<ChildrenList>
+										<Action Name="" ID="{95805346-F7C7-478E-8BD2-AD957484A307}" ShortID="1031107927">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_12" ID="{6A8D2EC7-4ADD-4BC6-B567-E57D0B4EF300}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_13" ID="{10E68D3F-CA21-49DF-B3C6-DD2732A6A1FF}">
+									<ChildrenList>
+										<Action Name="" ID="{647250FC-B5D9-4C77-897E-64E2C7555E33}" ShortID="682386528">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_13" ID="{53C24796-DD12-4398-9067-FB0FC54A17B7}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_14" ID="{1DF68BFC-E11D-439B-87BD-A24B47D9AC0C}">
+									<ChildrenList>
+										<Action Name="" ID="{C89382E3-900A-4FBD-AAD3-8EDA1E46D5A6}" ShortID="160813946">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_14" ID="{F9C70286-7588-41FD-8C9F-99B2DC7BB867}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_15" ID="{9E86B849-31CD-497E-972C-0334C869312A}">
+									<ChildrenList>
+										<Action Name="" ID="{2D5F9798-E7C7-4141-8DF7-9909751E5F23}" ShortID="483568087">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_15" ID="{BD64DDB3-A126-459F-BB9C-8D642D16CD1C}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_16" ID="{5BAFBC93-DF7E-4199-8D8E-E937614B40AF}">
+									<ChildrenList>
+										<Action Name="" ID="{F8B4566D-FFFC-482A-8F30-D2261E0B4099}" ShortID="640708074">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_16" ID="{9C61053D-232D-45E3-BA8C-FED02917DDC8}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_17" ID="{7A015CE9-2DE6-4776-BA6A-7739B41748E0}">
+									<ChildrenList>
+										<Action Name="" ID="{0E05B534-C1C2-4516-B37C-B5B04A0D7A35}" ShortID="513272030">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_17" ID="{A2B9179F-90E0-44E1-80CB-F2DC43933FA1}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_shoot_3p_18" ID="{C80455CD-C0D5-4906-948F-44876E6EA67C}">
+									<ChildrenList>
+										<Action Name="" ID="{239956CF-5629-43D7-9BE6-1F16DE5A32E2}" ShortID="333032741">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_shoot_3p_18" ID="{4F794DC3-5AC4-4BA2-975E-15CBDC91784F}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="RocketImpact" ID="{E40EAF26-AD1D-46F7-96CC-1760A89AE402}" ShortID="294263909">
+							<ChildrenList>
+								<Event Name="Play_drogoz_rocket_impact_01" ID="{18AC5449-C5C1-44AF-B908-88600F661AE5}">
+									<ChildrenList>
+										<Action Name="" ID="{7AEB88F3-633D-4377-A7FD-43E52F3BC1E0}" ShortID="728022642">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_impact_01" ID="{3959538F-CFF0-406C-B707-CEE79F7AD5C5}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_impact_02" ID="{66208AD8-6453-42A5-8C7E-15ED76FA7C19}">
+									<ChildrenList>
+										<Action Name="" ID="{698007AA-65E3-4C44-9587-779B41412748}" ShortID="608853880">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_impact_02" ID="{2C5C7A6D-E6FB-49D1-A6FE-9DFE2629282C}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_impact_03" ID="{909E81F7-8AE5-4FD5-AE11-24FF3DD9A58C}">
+									<ChildrenList>
+										<Action Name="" ID="{2036581F-A8BA-460A-ADB9-0DC0339DFF29}" ShortID="600269209">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_impact_03" ID="{2837E141-3D9A-4E9F-ADED-78A3A1DD3061}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_impact_04" ID="{3814F556-5510-4592-B1D4-60FECB265145}">
+									<ChildrenList>
+										<Action Name="" ID="{58916C2D-E38F-487D-A274-A4727E7B67B8}" ShortID="488927164">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_impact_04" ID="{3DBB0DE5-C8D0-49DD-A648-2288F4F78F96}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="RocketExplosion" ID="{84E281F3-3F7F-4583-A01D-129F94D18AF1}" ShortID="937943397">
+							<ChildrenList>
+								<Event Name="Play_drogoz_rocket_explosion_01" ID="{105480B5-89D0-44F8-8A31-0E3A8E8C0B48}">
+									<ChildrenList>
+										<Action Name="" ID="{025371AA-1119-48B8-82D5-1ADD8841E1EA}" ShortID="923793878">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_explosion_01" ID="{2E03FE58-206E-4080-A6F9-55C749439C4E}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_explosion_02" ID="{1E86FC30-54C5-4DBF-855F-57B69FF8D62F}">
+									<ChildrenList>
+										<Action Name="" ID="{D64B5513-97F1-4996-AA5D-512CD98EFAEF}" ShortID="597607050">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_explosion_02" ID="{A165719B-AA64-452D-9B0E-D82CA5D28351}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_rocket_explosion_03" ID="{20B62887-FDA6-4A75-9D5C-F552A849470B}">
+									<ChildrenList>
+										<Action Name="" ID="{E9A1D76C-FBC4-4EBE-A0B6-B91A2EB8111C}" ShortID="930558868">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_rocket_explosion_03" ID="{7FAAEB0E-7789-43F1-A11B-4CD5128C1466}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="Thrust" ID="{EB81D85A-C0CF-4CB4-A51D-C21C17571A7B}" ShortID="184098906">
+							<ChildrenList>
+								<Event Name="Play_drogoz_thrust" ID="{A14F957C-8F56-461B-8E10-E4671B1CC36E}">
+									<ChildrenList>
+										<Action Name="" ID="{7F1B34A7-308B-45A7-9EE5-8A76431F3B3F}" ShortID="85441006">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_thrust" ID="{95548039-52A5-41A8-9A88-7E86035807BD}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_thrust_01" ID="{3587A669-9792-4AFA-9A74-766B3BB6E92E}">
+									<ChildrenList>
+										<Action Name="" ID="{1017D3AC-6A28-4F30-BCE3-679C08CC3D27}" ShortID="520891871">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_thrust_01" ID="{1605C0F6-3DB8-46BF-89ED-63F94889D013}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_thrust_02" ID="{90D18E2C-3D7E-4DE9-96DB-1A2F6524A5C4}">
+									<ChildrenList>
+										<Action Name="" ID="{83D1E6FD-13F2-4586-993B-A86B1938646F}" ShortID="827609804">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_thrust_02" ID="{3D9AEEB2-A19A-48C0-BF84-152BD0E7520E}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="SalvoArm" ID="{4C4D743A-95CC-4F01-9E31-F0BD1D3411EB}" ShortID="505406635">
+							<ChildrenList>
+								<Event Name="Play_drogoz_salvo_arm" ID="{4B066A1B-27E9-40EA-9AC8-C29532F9B746}">
+									<ChildrenList>
+										<Action Name="" ID="{0C2F14F9-D0AE-47D6-8248-B670F7E64083}" ShortID="876654664">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_salvo_arm" ID="{B5BC0F74-3EB4-4948-901C-80F2C92561F8}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_salvo_arm_01" ID="{1E13A427-77E8-460B-85CD-882CEF51F1CA}">
+									<ChildrenList>
+										<Action Name="" ID="{8D08E47A-B92E-4407-82DA-33218084E998}" ShortID="951670862">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_salvo_arm_01" ID="{86C63E22-AC8D-4049-B923-5BAD87C48697}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_salvo_arm_02" ID="{052453D4-3790-4416-B1C2-0C2F68CCBC0C}">
+									<ChildrenList>
+										<Action Name="" ID="{AD1C7CA9-2AD9-41D3-A02B-1AD1BA9A9E2F}" ShortID="529832179">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_salvo_arm_02" ID="{EDECA48B-BE3D-4A31-AEB6-861584E425E4}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_salvo_arm_steam_1p" ID="{5E269F75-0C80-4D76-B013-DE91FCDF3A2E}">
+									<ChildrenList>
+										<Action Name="" ID="{F59989DF-7ABC-4675-B613-C15A8C878BAA}" ShortID="775997376">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_salvo_arm_steam_1p" ID="{4B0E68E9-2BE6-4A9C-98E0-7FEFC404C43B}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_salvo_arm_steam_3p" ID="{C02FDC64-3837-4B5A-AA58-E0CD079B9E14}">
+									<ChildrenList>
+										<Action Name="" ID="{4D4956E9-9A54-46FE-B739-24E6C3AD27C8}" ShortID="86494837">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_salvo_arm_steam_3p" ID="{50BC5A0D-79ED-46EC-9B6D-DE634ECAE6CA}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="FireSpitShoot" ID="{E90388D0-3B04-4537-B372-A4BB3030EF82}" ShortID="586170717">
+							<ChildrenList>
+								<Event Name="Play_drogoz_firespit_shoot" ID="{8413742E-EB47-4E9D-8977-1DA9E53E007E}">
+									<ChildrenList>
+										<Action Name="" ID="{55B8F150-E7F7-458A-BEFD-2B40F6D7CF38}" ShortID="854200953">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_firespit_shoot" ID="{3B4DE082-66CD-476B-B8BE-B6248174D6DE}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="FireSpitExplosion" ID="{C87F2C0B-88FD-4FF2-9033-96548338B5F5}" ShortID="704938404">
+							<ChildrenList>
+								<Event Name="Play_drogoz_firespit_explosion_01" ID="{0A4E4A8C-2D55-4A13-9047-A150F3E87BCE}">
+									<ChildrenList>
+										<Action Name="" ID="{40F53F86-301B-45E6-830A-2FC14FB325F1}" ShortID="283368261">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_firespit_explosion_01" ID="{7091C3FE-8771-4E3C-A43B-0CA81EAAD2BA}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_firespit_explosion_02" ID="{13337358-09E0-443E-A9BD-EB6F17DA03B5}">
+									<ChildrenList>
+										<Action Name="" ID="{52065F82-E7C0-40A6-A4B9-81FA2BAE768F}" ShortID="652548541">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_firespit_explosion_02" ID="{9459D682-E3A5-42CC-A43B-600AE42AAD62}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_firespit_explosion_03" ID="{19AA9D3C-89D6-400D-B263-A878910937C3}">
+									<ChildrenList>
+										<Action Name="" ID="{4CB382A8-72D4-4B13-8FDA-A00FA20CAE1C}" ShortID="516668872">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_firespit_explosion_03" ID="{BA7C3D90-7757-4114-9737-D48ECE724690}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_firespit_explosion_04" ID="{5B9F5E2F-9DDF-4D0A-A279-52A291A33C81}">
+									<ChildrenList>
+										<Action Name="" ID="{AE5CFB7D-C1C6-432E-93E6-2A92AD5EA3F3}" ShortID="415181017">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_firespit_explosion_04" ID="{C66A4ADB-F036-4F2C-AE8F-C0E7A83DAEFB}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_firespit_explosion_05" ID="{C567150F-A018-49AE-8CF1-6CE9FFA9B760}">
+									<ChildrenList>
+										<Action Name="" ID="{D7FBBC5D-BD9B-424A-9F83-8A9C4E9CFA0E}" ShortID="751014826">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_firespit_explosion_05" ID="{5DDA883C-0DB6-42FB-A04E-D8A000590F62}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_firespit_explosion_06" ID="{0E16706F-58AE-4C9F-87AF-2F66F5BB18C5}">
+									<ChildrenList>
+										<Action Name="" ID="{FDFBC723-E8E0-448E-BE51-54DFDC5DA55F}" ShortID="584128391">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_firespit_explosion_06" ID="{22CE0789-0177-4E31-B5F7-510B0AA5660A}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_firespit_explosion_07" ID="{BD0D3E11-CE0A-4E2B-9F28-484843272B3B}">
+									<ChildrenList>
+										<Action Name="" ID="{A2889CEF-A41F-44B1-9EAC-C2F9830F51F6}" ShortID="246867895">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_firespit_explosion_07" ID="{29E6E654-A2B6-4E0A-BCB5-44D079A310C3}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_firespit_explosion_08" ID="{62C296D1-B456-4DA6-A83F-33062762380E}">
+									<ChildrenList>
+										<Action Name="" ID="{1FABCD7A-8DE0-408A-93A1-93B3A0CCA680}" ShortID="581538860">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_firespit_explosion_08" ID="{4EE6E6C4-AE0A-4A8D-B8BB-9333CCA733E4}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_firespit_explosion_09" ID="{EC5033BB-1538-43A6-968A-ABA4A12DDCDA}">
+									<ChildrenList>
+										<Action Name="" ID="{D73C4530-6D72-436A-A603-8C86CE3739E0}" ShortID="694083929">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_firespit_explosion_09" ID="{61271B05-A7DE-418F-9310-2738DD589953}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="FireSpitImpact" ID="{80170B02-2E03-4B5A-9457-B4C3FE56E4F9}" ShortID="540634288">
+							<ChildrenList>
+								<Event Name="Play_drogoz_firespit_impact" ID="{25FCCD1E-98A1-4C06-ACCB-480BDDC3E5FE}">
+									<ChildrenList>
+										<Action Name="" ID="{088B14D7-6668-46B9-9B0F-638D5D22F6A0}" ShortID="83634810">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_firespit_impact" ID="{4085F5DF-23CD-400E-9460-D5B6002BE62C}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="Walk" ID="{09F5B8CD-4122-4915-9F1B-93FBF61EF476}" ShortID="428845772">
+							<ChildrenList>
+								<Event Name="Play_drogoz_walk_01" ID="{A3F42A28-36A1-4A1A-B3D4-6501E1218167}">
+									<ChildrenList>
+										<Action Name="" ID="{5BE574D9-D91D-4D6A-946E-D74B7382D506}" ShortID="217190748">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_01" ID="{64D51CA0-3467-4238-938A-59D032B1F6B2}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_02" ID="{05C8C3EA-C850-49C7-A5D1-7F40393877CA}">
+									<ChildrenList>
+										<Action Name="" ID="{37A6B9F2-DCB9-4A02-869F-F5ED381857C7}" ShortID="513833268">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_02" ID="{EE089D3A-3EC6-4DDB-A289-3AA668C1FDFB}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_03" ID="{4C31EC29-FD96-4886-B050-D27B4F9C8A25}">
+									<ChildrenList>
+										<Action Name="" ID="{22702D3B-1309-4B90-B7EB-90F82D087CC7}" ShortID="810175909">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_03" ID="{347DDB6A-021C-4A30-B422-941ADD4CEDE4}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_04" ID="{A7EBA4B7-5840-454F-9E32-A48EAA539D1C}">
+									<ChildrenList>
+										<Action Name="" ID="{694A180E-6ADE-43C2-83BB-A023406648E2}" ShortID="772122131">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_04" ID="{10EA90B1-F767-4B17-B6CE-283E603A5DF0}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_05" ID="{FEECB20C-21A4-46F3-95A1-4B2D539D6A8B}">
+									<ChildrenList>
+										<Action Name="" ID="{AF911847-AF9B-4A59-AD56-7CC265232A01}" ShortID="149522153">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_05" ID="{AE7C400A-FDAC-4FB8-93BA-C1C99CBCA788}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_06" ID="{A3C9619E-A0CA-45D0-B899-3D2BF2494657}">
+									<ChildrenList>
+										<Action Name="" ID="{A22EF94A-E1AA-419C-8315-BB08DE21D298}" ShortID="314175401">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_06" ID="{E7F373DA-3431-4612-95D1-FF0CD1106040}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_07" ID="{E5526524-985C-4436-BAF1-30353BD02F42}">
+									<ChildrenList>
+										<Action Name="" ID="{ACF7CA2F-B20F-4003-80F8-B5B341CB5470}" ShortID="164292412">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_07" ID="{3029CD83-B26C-4589-B6DD-3D58D59EA5A8}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_08" ID="{23819DBC-AC71-424B-B7E7-79C859F08148}">
+									<ChildrenList>
+										<Action Name="" ID="{8CE3092B-6A0D-4332-A390-10B032F97ED0}" ShortID="214303788">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_08" ID="{6CECC144-95BE-4269-A462-08314E13464F}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_09" ID="{2C1787A6-5F42-46E7-BF04-FF179A2A8B24}">
+									<ChildrenList>
+										<Action Name="" ID="{430CF046-E2E3-49A9-B4FD-688A097062FB}" ShortID="694419603">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_09" ID="{D9141E39-B8D8-47B4-A24B-30D05B358889}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_10" ID="{5086E22E-E691-4566-8096-6A0DD3E36945}">
+									<ChildrenList>
+										<Action Name="" ID="{5907E2C2-5EFD-48F4-BA02-4DF58782C4AD}" ShortID="129586606">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_10" ID="{FA034B1F-1C08-462F-83E4-2A9625E4D215}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_11" ID="{34BEB562-CEB7-4269-BC6D-1DED6DB7A54F}">
+									<ChildrenList>
+										<Action Name="" ID="{EDF29DDC-43DD-4C2E-9F4D-B0E001DE3FD6}" ShortID="976105953">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_11" ID="{D187E87C-55A5-4066-A166-B678B2974CEC}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_12" ID="{6339661E-1592-4A82-991D-C9E717E16BBD}">
+									<ChildrenList>
+										<Action Name="" ID="{76879B49-6D3B-45C8-8DBA-524342AEFFCE}" ShortID="394682412">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_12" ID="{8F59C26C-4480-4817-949C-D2671E8585D1}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_13" ID="{78BBA977-0264-4C4F-BBCA-EE5C06FA4BEC}">
+									<ChildrenList>
+										<Action Name="" ID="{A55B355F-A06D-405F-B6B5-B4237E1E865F}" ShortID="245294199">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_13" ID="{BA917CED-50FB-43F1-9080-3D68055C1B39}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_14" ID="{7A4D3AAD-211C-48B4-852D-86A821A23173}">
+									<ChildrenList>
+										<Action Name="" ID="{41CE652F-D728-4654-9A37-4E9D81459558}" ShortID="1064301299">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_14" ID="{5FBA19F7-51D6-4B9C-A3D9-C7F1619B1733}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_15" ID="{ABF680CC-CBA1-462A-BBE2-8F73230F00E2}">
+									<ChildrenList>
+										<Action Name="" ID="{92A605A7-F342-4BAC-A617-B7D1568FCFDC}" ShortID="676748868">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_15" ID="{187DC1D2-B8BA-48DC-A82D-788A27D8813F}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_16" ID="{F20AB608-55F7-46E7-BE2D-8D6190F81E9E}">
+									<ChildrenList>
+										<Action Name="" ID="{CF720DC3-B040-41E6-AD82-B8B726F3E202}" ShortID="693304902">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_16" ID="{7FD7EA72-2FD6-41AB-9835-C97DF67355E2}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_17" ID="{C971F715-F5B0-4331-B1F3-09CD96E7D62B}">
+									<ChildrenList>
+										<Action Name="" ID="{EF36A640-9632-4BB8-B85B-5FB9CAA59EE4}" ShortID="623997915">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_17" ID="{16E521A5-659C-486A-9B83-F91C0EB45556}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_18" ID="{EE49BE81-6E62-4184-9558-4D9405954827}">
+									<ChildrenList>
+										<Action Name="" ID="{28366802-492B-40B3-8627-06E054C87B1F}" ShortID="625485982">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_18" ID="{38731FC0-F780-4CB2-A913-4BA30C118F97}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_19" ID="{62A9A1CE-8EBC-4DFE-8719-1CCA19E4CDED}">
+									<ChildrenList>
+										<Action Name="" ID="{8D56DC32-540A-4FD1-8641-A11EB75333C9}" ShortID="874054891">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_19" ID="{97144ECE-6114-4E1F-99B8-7434C615E886}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_20" ID="{1EC6C969-4C9A-4201-8576-EEB6E18E0F8A}">
+									<ChildrenList>
+										<Action Name="" ID="{508C848D-9706-4EAE-83E7-B08515B48049}" ShortID="934842646">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_20" ID="{50BC7E56-2975-4CCE-BF7E-F29468E14EB5}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_21" ID="{9E64A56B-DF38-4C5E-B032-2C7A012E49D6}">
+									<ChildrenList>
+										<Action Name="" ID="{DC4D75A7-C757-44E0-9659-C915501639B2}" ShortID="942555106">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_21" ID="{95E7A29F-3E10-4B1E-A3F6-EE5C48C873A6}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_22" ID="{443F3A66-5AC9-4944-9DE0-DDD498A45D71}">
+									<ChildrenList>
+										<Action Name="" ID="{E9487DBF-FCDA-4AA4-8407-30731EDCBE04}" ShortID="938728707">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_22" ID="{402C6188-8103-42C4-8DC8-4C61719C2B06}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_23" ID="{E48AB1DC-E4F5-48AB-BB2D-DE9C4A68C957}">
+									<ChildrenList>
+										<Action Name="" ID="{49E2B2B5-B64A-470A-BFF2-0CF6A543FEBA}" ShortID="378204626">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_23" ID="{DC6C0CAE-2E25-4FB5-B191-79FF357F9751}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_24" ID="{8F214D85-8626-476A-BC74-82116A23C542}">
+									<ChildrenList>
+										<Action Name="" ID="{D25AA9FB-D9FC-4F05-846D-7637C66D3559}" ShortID="686251409">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_24" ID="{CEA180C5-E80A-4CAD-8CE1-B53D56A5B390}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_25" ID="{B24488E7-E7C5-4C3C-BA6D-C31323BBAAFB}">
+									<ChildrenList>
+										<Action Name="" ID="{EC31C0B3-F2A7-4C9B-8D75-97B6C871043B}" ShortID="988850753">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_25" ID="{DD3ABB93-7F57-4800-A8B9-22BC4CC43610}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_26" ID="{3A4B2747-EF3B-4702-AE25-12314141F280}">
+									<ChildrenList>
+										<Action Name="" ID="{BD7E9978-6A28-4505-BE0A-27DF0C92A3B6}" ShortID="877623331">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_26" ID="{D91E7383-D870-435B-B902-AF4E158BDA9C}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_27" ID="{124F1BC0-C7DE-4D52-9B06-4ECFF89738A7}">
+									<ChildrenList>
+										<Action Name="" ID="{EF140CF3-CEAD-4B3B-940D-7459B242A715}" ShortID="262087900">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_27" ID="{1A7026FD-A7F7-4FD1-8BEB-A946AF79AAED}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_28" ID="{3278206D-1714-47DF-BA53-E2A0CD234B83}">
+									<ChildrenList>
+										<Action Name="" ID="{7C51202A-C188-427B-8B30-B43CDD2C60A8}" ShortID="622448444">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_28" ID="{181630A2-7F55-4FAF-9448-C9143E95B8AE}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_29" ID="{97119DE4-B55F-4761-98E7-794946F8B90D}">
+									<ChildrenList>
+										<Action Name="" ID="{1207D222-1BC3-47ED-9E06-C7E4E25940A3}" ShortID="456476530">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_29" ID="{A544EEA4-E16E-41EF-8BF8-31C619CC6F44}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_30" ID="{35D4CF0C-AFC0-459A-AF96-FE2BBB9F9B58}">
+									<ChildrenList>
+										<Action Name="" ID="{681943E8-3AB0-4CD4-B3E4-F446EA9EF51F}" ShortID="227429865">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_30" ID="{A664C060-9E77-41CC-8781-DA3D34761D24}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_31" ID="{97A45726-8599-4805-90FF-4D242D9D5BEC}">
+									<ChildrenList>
+										<Action Name="" ID="{F0714703-AF18-45F0-8F65-062B2A391440}" ShortID="127399408">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_31" ID="{8CCC7913-17F8-4CC8-B196-23CB695BAA39}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_32" ID="{FDF71A68-C732-4FDD-A30B-C73DA75945CC}">
+									<ChildrenList>
+										<Action Name="" ID="{1BF7C2BD-F3A9-49BC-9005-C204213B17BC}" ShortID="530227196">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_32" ID="{76F5FDD1-B3AD-4641-9262-89F3F5C48546}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_33" ID="{E01C87F3-94F3-4B2F-83E5-52B5E9D66480}">
+									<ChildrenList>
+										<Action Name="" ID="{D8ADDC89-C1A0-438A-A8E1-70241B0965CF}" ShortID="282808766">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_33" ID="{2F0FD307-2C3E-4CF8-9F34-79084B078CA4}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_34" ID="{7A324483-485D-4470-AB91-45B1DE579D46}">
+									<ChildrenList>
+										<Action Name="" ID="{033ABA5C-EF02-49FE-BDCF-F688163F5A58}" ShortID="821889353">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_34" ID="{89AA8481-4A49-477D-A944-A72C8996D527}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_35" ID="{57878EDB-4B29-4B52-B47F-341C681CAAD1}">
+									<ChildrenList>
+										<Action Name="" ID="{7DF25796-49B2-4797-A82F-9CE6752D7DFE}" ShortID="485550391">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_35" ID="{5348FF20-9890-4E8D-B579-0CB293085BC6}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_walk_36" ID="{A9FCFCE6-1B76-4935-A33B-65D5470215BD}">
+									<ChildrenList>
+										<Action Name="" ID="{2BF4544F-3829-4D6B-B79E-83CFAE8841F5}" ShortID="419804647">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_walk_36" ID="{624F6779-4F7B-4EE7-8CDE-8B9EE641BE52}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="BoosterLoop" ID="{D3D5B400-4478-464C-9490-D6EBE96D6E89}" ShortID="995419012">
+							<ChildrenList>
+								<Event Name="Play_drogoz_booster_loop_3p" ID="{C43707B6-EE05-47B3-89F5-AC02868A017C}">
+									<ChildrenList>
+										<Action Name="" ID="{41124338-5FA5-403E-87BF-B455FA6B7906}" ShortID="966892520">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p" ID="{E0433ECA-C0C1-474F-8095-734394B23751}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_01" ID="{A08A517A-1A51-4DA0-893C-0BDC87382B20}">
+									<ChildrenList>
+										<Action Name="" ID="{64772769-2C6E-43CB-A299-F098320A6B41}" ShortID="422364175">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_01" ID="{709B9093-82D6-47F2-9FFE-6304D8629C02}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_02" ID="{CFDB2CBC-FC89-444A-A901-36C2CB91CD6C}">
+									<ChildrenList>
+										<Action Name="" ID="{D79DF75D-AEB2-49DE-AC17-A2CA6997702E}" ShortID="833127914">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_02" ID="{58D8C1E4-E94C-476A-98A5-61DB5BA9E0C9}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_03" ID="{03119327-76FE-47D1-A687-55C5F8C34B94}">
+									<ChildrenList>
+										<Action Name="" ID="{EB6D095B-787C-40D1-B50B-1525D3F82892}" ShortID="1060936496">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_03" ID="{75B667A2-F6CE-4959-A400-E5FB248A8924}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_04" ID="{47C972FC-E2A9-43B6-BAE8-0EEC90FE147B}">
+									<ChildrenList>
+										<Action Name="" ID="{FBDF26A2-121C-4784-8C87-AAEB534BBD50}" ShortID="138230043">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_04" ID="{E9AF3DA8-E448-47CA-9FE5-753241DF93AD}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_05" ID="{7EC77A9E-674C-4121-9CC6-2C6D1730A983}">
+									<ChildrenList>
+										<Action Name="" ID="{1E8125EE-CCB4-4B0B-AB02-8234C1EB0217}" ShortID="1026826336">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_05" ID="{6625452A-4D18-4A1E-B992-D40C93E061B8}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_06" ID="{BA66D145-CC0B-42DE-A000-D75FB9764619}">
+									<ChildrenList>
+										<Action Name="" ID="{79D1D65B-8376-42DF-BF4C-9930F8C4533F}" ShortID="920489637">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_06" ID="{1F6605B7-8B13-4021-AD65-29FFBDB7A4E1}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_07" ID="{66FCF1B0-0067-4E9C-A185-767C5FE5B9BB}">
+									<ChildrenList>
+										<Action Name="" ID="{F73B8196-F87E-489B-89CE-4E6F7D161FDC}" ShortID="1066806681">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_07" ID="{07FD3112-CF7D-4C61-9549-E0F1DE92D6ED}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_08" ID="{006305B2-3384-4F8F-A170-B48DD3EA4FFE}">
+									<ChildrenList>
+										<Action Name="" ID="{FF9D4741-3BEB-47D9-A796-C5D8AD407794}" ShortID="176986984">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_08" ID="{C7ED13ED-1444-4814-82C7-F9948C6F769D}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_09" ID="{EEDD580B-D915-47F8-BC3F-80400AF58F66}">
+									<ChildrenList>
+										<Action Name="" ID="{9F6534C5-2609-4BA5-8025-E037AED8D31D}" ShortID="931464668">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_09" ID="{7338C417-0348-4737-9EF0-A2C2FF3F0325}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_10" ID="{3E26315A-1DD9-484A-909D-1B845B376622}">
+									<ChildrenList>
+										<Action Name="" ID="{CFE0582F-CB1C-4AE9-9371-DD335271FE15}" ShortID="938108454">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_10" ID="{1EB4A33B-5CA9-4D74-B918-95AEFE69B12C}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_11" ID="{409DE6BA-A46E-4C7E-A994-835F166D932C}">
+									<ChildrenList>
+										<Action Name="" ID="{5FCD9A1F-34E9-458F-91D9-E4C4D28D5563}" ShortID="121925344">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_11" ID="{B558B914-2AC8-4B88-98C5-F21BF3A72774}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_12" ID="{5624A45A-64FC-423C-8E23-A86FB78F47DA}">
+									<ChildrenList>
+										<Action Name="" ID="{FEB61259-AAF5-4E93-B017-4480254D1282}" ShortID="902544961">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_12" ID="{EDE0D160-F072-4DC3-8F5E-C0A41E9C81AE}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_13" ID="{B07E3609-511F-4093-B8AE-A7E0EDFB4BA2}">
+									<ChildrenList>
+										<Action Name="" ID="{1A6744B8-5F83-4E69-B6C2-3CBA19242557}" ShortID="545934750">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_13" ID="{1BF9695A-A40C-4E5A-B71D-4B074F9CE4D1}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_14" ID="{94E5328D-1152-4FE7-9D9F-CF379FDFB5F1}">
+									<ChildrenList>
+										<Action Name="" ID="{F53596E8-8625-4C98-8334-055B05071165}" ShortID="309753041">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_14" ID="{12BB6D5C-5885-4D1E-BDE3-235B5AD889DE}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_15" ID="{3FAC32AB-8819-410F-9225-841D5070924D}">
+									<ChildrenList>
+										<Action Name="" ID="{35ACFE09-9794-43FF-9105-7F890057FDEC}" ShortID="25027411">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_15" ID="{A3190D5D-4CEC-4B3E-B410-E0413C6C8E44}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_16" ID="{9BC6B0C6-A8A8-45B0-AAC0-D921AE17C482}">
+									<ChildrenList>
+										<Action Name="" ID="{9219BC05-D6B6-4546-94F8-8085B4C5A158}" ShortID="309910852">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_16" ID="{4F241CF6-63D4-40D9-8E2C-8770037AEE23}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_17" ID="{D735E74C-7927-4E77-B197-34138A1F5975}">
+									<ChildrenList>
+										<Action Name="" ID="{3B83505B-DF8C-43D4-B27C-76799906D4FD}" ShortID="49755900">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_17" ID="{C871C110-DA60-41A9-A08C-824CA9DE462C}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_18" ID="{48505EC2-4984-4B4E-98F4-B6472511F8AE}">
+									<ChildrenList>
+										<Action Name="" ID="{1498B354-CD1C-4411-BF98-F75EBB40243C}" ShortID="917322338">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_18" ID="{C72A018A-056F-4457-A5F9-80445446F4B8}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_19" ID="{9AD8A83C-5735-4033-A155-F97403C67C92}">
+									<ChildrenList>
+										<Action Name="" ID="{939A4DD8-0643-492A-842D-3205AB84500B}" ShortID="535167">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_19" ID="{19F9BA98-64E9-40E1-966B-92262C996064}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_20" ID="{CDEB7AB4-3D03-40E4-8C03-94C8DEB155E2}">
+									<ChildrenList>
+										<Action Name="" ID="{9ED3FA1A-E877-48A6-AAE5-1B7CE91CBFB5}" ShortID="464614374">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_20" ID="{86B758A7-83C3-4CAA-9FEE-2E32405DCE28}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_21" ID="{28E10FB3-E4AE-4BE2-ACF9-0FEF0DB4EA1E}">
+									<ChildrenList>
+										<Action Name="" ID="{9D346A90-7BBC-43B6-9F09-1D2BFD536B34}" ShortID="890441422">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_21" ID="{240CD150-1B57-43F9-8150-5D2DF008B158}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_22" ID="{260B9635-33AA-4D76-9DB6-15ADC16D15A9}">
+									<ChildrenList>
+										<Action Name="" ID="{BC4261E4-DE92-4750-A42B-B6745C0804EE}" ShortID="553385769">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_22" ID="{5D3ABDD6-B78E-45FD-ACD7-A1C680BB4D16}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_23" ID="{B0AEC2EC-3F5D-410D-AC4C-13011F1F563B}">
+									<ChildrenList>
+										<Action Name="" ID="{C317FECF-91AA-4777-B119-13AA1368EC34}" ShortID="195647943">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_23" ID="{90F1E26F-BA4A-4D3F-9546-35BB9833E931}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_24" ID="{77667F5F-869F-4F67-AAAF-BF0BF1578377}">
+									<ChildrenList>
+										<Action Name="" ID="{CCE53175-DE39-476D-9C9A-6BE0DB90B13C}" ShortID="601367477">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_24" ID="{6CB3BE7A-CA21-47FD-A7C3-752D0B6E5C3B}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_25" ID="{69319386-9CAE-45CA-BCC4-FB714CDD71A6}">
+									<ChildrenList>
+										<Action Name="" ID="{CCC084A8-5B25-4FC3-A777-8D950EF84687}" ShortID="484073413">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_25" ID="{B9EE8291-2865-4210-B02F-A2CEED31A2F4}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_26" ID="{9DE037BA-C83B-4B54-87E4-63D12C77F779}">
+									<ChildrenList>
+										<Action Name="" ID="{A2E9F593-D022-4230-AF8D-7CB15D032A75}" ShortID="580279962">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_26" ID="{FF396A50-2DCC-449C-B0D7-44CD3F587F4C}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_27" ID="{A03E6981-FE13-46B2-80B7-5CEF0810B970}">
+									<ChildrenList>
+										<Action Name="" ID="{5CF15FEC-EBF7-4E65-9AE6-798A9BD46276}" ShortID="1044882548">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_27" ID="{958BA47D-2551-4DE5-90B6-1FE0FFB3DBD6}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_28" ID="{7CF9293A-AFF9-4DA1-9E85-FB3C073845FC}">
+									<ChildrenList>
+										<Action Name="" ID="{5A89DCE0-7A56-46EF-8F05-637645A9EAB6}" ShortID="164895351">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_28" ID="{68DBC9B9-EE80-4F2B-A361-5195B86F266B}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_29" ID="{638D3F79-ADB0-4D98-A932-B5DD8C276851}">
+									<ChildrenList>
+										<Action Name="" ID="{06E187E7-02FA-45C4-9FB0-3F87A1DD47D5}" ShortID="533689322">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_29" ID="{36211D19-B3BE-42C2-87F1-D90FB16D80C9}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_30" ID="{650784FB-0B12-4D19-8BEE-A051631D40F5}">
+									<ChildrenList>
+										<Action Name="" ID="{0CEA7EEF-4D94-4314-ACE4-463BAB810923}" ShortID="411608892">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_30" ID="{45FB83A1-2309-4295-8A19-BBA66429D4DA}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_31" ID="{DE004F3A-FA70-49CF-87DB-1BAF6557017D}">
+									<ChildrenList>
+										<Action Name="" ID="{36CD2C32-4121-4376-AF69-B75F5F26DB4D}" ShortID="9994216">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_31" ID="{2F8F1B9F-B4ED-4A0D-8995-0D3282AC2F39}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_32" ID="{5459A992-070D-4750-A58C-D372CB97E039}">
+									<ChildrenList>
+										<Action Name="" ID="{7E775E98-B259-4B1A-A4B0-0F51AD1A8E3F}" ShortID="618410352">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_32" ID="{17F72514-F263-4350-84DC-CA9B66627D5D}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_33" ID="{F6E83601-7E6D-4D11-9C03-681510FDFB28}">
+									<ChildrenList>
+										<Action Name="" ID="{06BB6D51-9972-44A8-BF54-17B697EB1FB4}" ShortID="188101285">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_33" ID="{6E6E6C23-3C35-413B-9637-4E7D428B8687}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_34" ID="{7ED30E68-1E21-4322-8FA6-0579B9EFCCEF}">
+									<ChildrenList>
+										<Action Name="" ID="{921F2938-C6F9-408E-A975-2AEF9F8610C9}" ShortID="401535325">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_34" ID="{CCC9D818-8248-44CF-A27A-43AECC8A31FE}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_35" ID="{7F81995E-11CA-48BF-8FDB-94E13120218F}">
+									<ChildrenList>
+										<Action Name="" ID="{243B41AD-D96C-4828-AC1E-A05DE7610892}" ShortID="292715080">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_35" ID="{79DF62B6-D086-4674-81F3-840BB4BB4052}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_booster_loop_3p_36" ID="{0F2965C8-A36A-4722-84C7-2F711DAD3066}">
+									<ChildrenList>
+										<Action Name="" ID="{A11885AE-C166-4477-8767-E915F8F31CF0}" ShortID="1035338480">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_booster_loop_3p_36" ID="{B76C230A-4175-4FF1-B8C7-5D2BFD4986A5}" WorkUnitID="{0A8103FA-4224-4AA7-8FC6-669EF963B97A}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+					</ChildrenList>
+				</Folder>
+				<Folder Name="TestFolder" ID="{E48AF8A2-0711-4587-85C1-9B3AD8E6F486}" ShortID="88794458"/>
+			</ChildrenList>
+		</WorkUnit>
+	</Events>
+</WwiseDocument>

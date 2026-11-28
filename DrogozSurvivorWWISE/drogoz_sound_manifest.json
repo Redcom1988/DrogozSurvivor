@@ -1,0 +1,189 @@
+{
+  "RocketShoot": {
+    "events": [
+      "Play_drogoz_rocket_shoot_3p_01",
+      "Play_drogoz_rocket_shoot_3p_02",
+      "Play_drogoz_rocket_shoot_3p_03",
+      "Play_drogoz_rocket_shoot_3p_04",
+      "Play_drogoz_rocket_shoot_3p_05",
+      "Play_drogoz_rocket_shoot_3p_06",
+      "Play_drogoz_rocket_shoot_3p_07",
+      "Play_drogoz_rocket_shoot_3p_08",
+      "Play_drogoz_rocket_shoot_3p_09",
+      "Play_drogoz_rocket_shoot_3p_10",
+      "Play_drogoz_rocket_shoot_3p_11",
+      "Play_drogoz_rocket_shoot_3p_12",
+      "Play_drogoz_rocket_shoot_3p_13",
+      "Play_drogoz_rocket_shoot_3p_14",
+      "Play_drogoz_rocket_shoot_3p_15",
+      "Play_drogoz_rocket_shoot_3p_16",
+      "Play_drogoz_rocket_shoot_3p_17",
+      "Play_drogoz_rocket_shoot_3p_18"
+    ],
+    "volume": 0.22,
+    "max_distance": 45,
+    "loop": false
+  },
+  "RocketImpact": {
+    "events": [
+      "Play_drogoz_rocket_impact_01",
+      "Play_drogoz_rocket_impact_02",
+      "Play_drogoz_rocket_impact_03",
+      "Play_drogoz_rocket_impact_04"
+    ],
+    "volume": 0.28,
+    "max_distance": 40,
+    "loop": false
+  },
+  "RocketExplosion": {
+    "events": [
+      "Play_drogoz_rocket_explosion_01",
+      "Play_drogoz_rocket_explosion_02",
+      "Play_drogoz_rocket_explosion_03"
+    ],
+    "volume": 0.45,
+    "max_distance": 55,
+    "loop": false
+  },
+  "Thrust": {
+    "events": [
+      "Play_drogoz_thrust",
+      "Play_drogoz_thrust_01",
+      "Play_drogoz_thrust_02"
+    ],
+    "volume": 0.3,
+    "max_distance": 40,
+    "loop": false
+  },
+  "SalvoArm": {
+    "events": [
+      "Play_drogoz_salvo_arm",
+      "Play_drogoz_salvo_arm_01",
+      "Play_drogoz_salvo_arm_02",
+      "Play_drogoz_salvo_arm_steam_1p",
+      "Play_drogoz_salvo_arm_steam_3p"
+    ],
+    "volume": 0.3,
+    "max_distance": 35,
+    "loop": false
+  },
+  "FireSpitShoot": {
+    "events": [
+      "Play_drogoz_firespit_shoot"
+    ],
+    "volume": 0.28,
+    "max_distance": 40,
+    "loop": false
+  },
+  "FireSpitExplosion": {
+    "events": [
+      "Play_drogoz_firespit_explosion_01",
+      "Play_drogoz_firespit_explosion_02",
+      "Play_drogoz_firespit_explosion_03",
+      "Play_drogoz_firespit_explosion_04",
+      "Play_drogoz_firespit_explosion_05",
+      "Play_drogoz_firespit_explosion_06",
+      "Play_drogoz_firespit_explosion_07",
+      "Play_drogoz_firespit_explosion_08",
+      "Play_drogoz_firespit_explosion_09"
+    ],
+    "volume": 0.45,
+    "max_distance": 55,
+    "loop": false
+  },
+  "FireSpitImpact": {
+    "events": [
+      "Play_drogoz_firespit_impact"
+    ],
+    "volume": 0.3,
+    "max_distance": 35,
+    "loop": false
+  },
+  "Walk": {
+    "events": [
+      "Play_drogoz_walk_01",
+      "Play_drogoz_walk_02",
+      "Play_drogoz_walk_03",
+      "Play_drogoz_walk_04",
+      "Play_drogoz_walk_05",
+      "Play_drogoz_walk_06",
+      "Play_drogoz_walk_07",
+      "Play_drogoz_walk_08",
+      "Play_drogoz_walk_09",
+      "Play_drogoz_walk_10",
+      "Play_drogoz_walk_11",
+      "Play_drogoz_walk_12",
+      "Play_drogoz_walk_13",
+      "Play_drogoz_walk_14",
+      "Play_drogoz_walk_15",
+      "Play_drogoz_walk_16",
+      "Play_drogoz_walk_17",
+      "Play_drogoz_walk_18",
+      "Play_drogoz_walk_19",
+      "Play_drogoz_walk_20",
+      "Play_drogoz_walk_21",
+      "Play_drogoz_walk_22",
+      "Play_drogoz_walk_23",
+      "Play_drogoz_walk_24",
+      "Play_drogoz_walk_25",
+      "Play_drogoz_walk_26",
+      "Play_drogoz_walk_27",
+      "Play_drogoz_walk_28",
+      "Play_drogoz_walk_29",
+      "Play_drogoz_walk_30",
+      "Play_drogoz_walk_31",
+      "Play_drogoz_walk_32",
+      "Play_drogoz_walk_33",
+      "Play_drogoz_walk_34",
+      "Play_drogoz_walk_35",
+      "Play_drogoz_walk_36"
+    ],
+    "volume": 0.15,
+    "max_distance": 18,
+    "loop": false
+  },
+  "BoosterLoop": {
+    "events": [
+      "Play_drogoz_booster_loop_3p",
+      "Play_drogoz_booster_loop_3p_01",
+      "Play_drogoz_booster_loop_3p_02",
+      "Play_drogoz_booster_loop_3p_03",
+      "Play_drogoz_booster_loop_3p_04",
+      "Play_drogoz_booster_loop_3p_05",
+      "Play_drogoz_booster_loop_3p_06",
+      "Play_drogoz_booster_loop_3p_07",
+      "Play_drogoz_booster_loop_3p_08",
+      "Play_drogoz_booster_loop_3p_09",
+      "Play_drogoz_booster_loop_3p_10",
+      "Play_drogoz_booster_loop_3p_11",
+      "Play_drogoz_booster_loop_3p_12",
+      "Play_drogoz_booster_loop_3p_13",
+      "Play_drogoz_booster_loop_3p_14",
+      "Play_drogoz_booster_loop_3p_15",
+      "Play_drogoz_booster_loop_3p_16",
+      "Play_drogoz_booster_loop_3p_17",
+      "Play_drogoz_booster_loop_3p_18",
+      "Play_drogoz_booster_loop_3p_19",
+      "Play_drogoz_booster_loop_3p_20",
+      "Play_drogoz_booster_loop_3p_21",
+      "Play_drogoz_booster_loop_3p_22",
+      "Play_drogoz_booster_loop_3p_23",
+      "Play_drogoz_booster_loop_3p_24",
+      "Play_drogoz_booster_loop_3p_25",
+      "Play_drogoz_booster_loop_3p_26",
+      "Play_drogoz_booster_loop_3p_27",
+      "Play_drogoz_booster_loop_3p_28",
+      "Play_drogoz_booster_loop_3p_29",
+      "Play_drogoz_booster_loop_3p_30",
+      "Play_drogoz_booster_loop_3p_31",
+      "Play_drogoz_booster_loop_3p_32",
+      "Play_drogoz_booster_loop_3p_33",
+      "Play_drogoz_booster_loop_3p_34",
+      "Play_drogoz_booster_loop_3p_35",
+      "Play_drogoz_booster_loop_3p_36"
+    ],
+    "volume": 0.09,
+    "max_distance": 22,
+    "loop": true
+  }
+}

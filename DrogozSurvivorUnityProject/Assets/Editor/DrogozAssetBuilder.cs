@@ -74,6 +74,8 @@ public static class DrogozAssetBuilder
         importer.animationWrapMode = WrapMode.Once;
         importer.isReadable = false;
         importer.bakeAxisConversion = false;
+        importer.useFileScale = true;
+        importer.globalScale = 1f;
         ConfigureModelClips(importer);
         importer.SaveAndReimport();
         AssetDatabase.Refresh();
@@ -948,6 +950,9 @@ public static class DrogozAssetBuilder
 
         GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(source);
         instance.name = "mdlDrogoz";
+        // The Paladins FBX imports its armature at 100x. Normalize the whole
+        // prefab to meters before the runtime ModelScale multiplier is applied.
+        instance.transform.localScale = Vector3.one * 0.01f;
         SkinnedMeshRenderer[] renderers = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true);
         if (renderers.Length != 4)
             throw new InvalidOperationException("Drogoz FBX must have four renderers. Found " + renderers.Length);
@@ -1002,7 +1007,7 @@ public static class DrogozAssetBuilder
         model.name = "DrogozDisplayModel";
         model.transform.localPosition = Vector3.zero;
         model.transform.localRotation = Quaternion.identity;
-        model.transform.localScale = Vector3.one;
+        model.transform.localScale = modelPrefab.transform.localScale;
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, DisplayPrefabPath);
         UnityEngine.Object.DestroyImmediate(root);
         return prefab;
@@ -1238,6 +1243,12 @@ public static class DrogozAssetBuilder
         foreach (SkinnedMeshRenderer renderer in modelRenderers)
             modelBounds.Encapsulate(renderer.bounds);
         Debug.Log("DROGOZ_PREVIEW_BOUNDS center=" + modelBounds.center + " size=" + modelBounds.size);
+        Debug.Log("DROGOZ_PREVIEW_SCALE local=" + instance.transform.localScale + " lossy=" + instance.transform.lossyScale);
+        foreach (Transform child in instance.GetComponentsInChildren<Transform>(true))
+        {
+            if (child == instance.transform || child.name == "skl_pc_drogoz_skin00a_3p" || child.name == "root")
+                Debug.Log("DROGOZ_PREVIEW_TRANSFORM " + child.name + " local=" + child.localScale + " lossy=" + child.lossyScale);
+        }
 
         GameObject cameraObject = new GameObject("DrogozPreviewCamera");
         Camera camera = cameraObject.AddComponent<Camera>();
