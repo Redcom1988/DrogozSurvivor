@@ -40,7 +40,7 @@ namespace DrogozSurvivor.SkillStates
             if (!animator || !characterBody || !inputBank)
                 return;
 
-            Vector3 localMove = characterBody.transform.InverseTransformDirection(inputBank.moveVector);
+            Vector3 localMove = characterBody.gameObject.transform.InverseTransformDirection(inputBank.moveVector);
             localMove.y = 0f;
             float moveAmount = Mathf.Clamp01(localMove.magnitude);
             if (localMove.sqrMagnitude > 0.0001f)
@@ -65,7 +65,7 @@ namespace DrogozSurvivor.SkillStates
 
         void UpdateAim()
         {
-            Vector3 localAim = characterBody.transform.InverseTransformDirection(inputBank.aimDirection);
+            Vector3 localAim = characterBody.gameObject.transform.InverseTransformDirection(inputBank.aimDirection);
             float aimLength = localAim.magnitude;
             Vector2 targetAim = Vector2.zero;
             if (aimLength > 0.001f)

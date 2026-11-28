@@ -14,6 +14,7 @@
 - Replaced private NetworkStateMachine state-machine access with controlled reflection.
 - Removed unnecessary private SkillTransformationController skill-locator assignment.
 - Replaced the internal ContentPack identifier setter with controlled reflection.
+- Replaced hidden CharacterBody transform access with gameObject.transform.
 - Added a Wwise bank version check and a Unity audio fallback.
 - Removed all C# build warnings. One targeted suppress remains for a runtime-created projectile ghost.
 

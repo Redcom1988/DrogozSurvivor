@@ -468,4 +468,41 @@ Restart and verify that content loading completes.
 
 - No game was launched by the assistant.
 
+## Round 13 — CharacterBody hidden transform crash
+
+### What I changed
+
+- Replaced `characterBody.transform` with `characterBody.gameObject.transform` in movement and aim code.
+- Confirmed that the live `CharacterBody` class hides the inherited `Component.transform` field.
+
+### Measurement
+
+The live log showed repeated errors:
+
+```text
+FieldAccessException: CharacterBody.transform is inaccessible
+```
+
+The same log confirmed:
+
+```text
+Grounded Drogoz model at scale 0.02.
+Drogoz audio mode: Wwise.
+Registered the Drogoz survivor and skill loadout.
+```
+
+The C# build has zero warnings and zero errors.
+
+### Conclusion
+
+Character creation and content loading now complete. The per-frame error stopped movement and aim updates, which also broke animation driving.
+
+### Next step
+
+Restart and verify movement, aim, and animation playback.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 
