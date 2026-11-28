@@ -194,4 +194,52 @@ Install the new idle build and verify it in game while standing still.
 - The wings remain spread because that is the source rest pose.
 - Final weapon aim still needs a controlled aim rig or aim pose.
 
+## Round 5 — alternate model and controller integration
+
+### What I changed
+
+- Used `AltAssets/drogoz_psk_psa.blend` as the animation source.
+- Split the body into `DrogozBody` and `DrogozHead`.
+- Kept the launcher and glass as separate renderers.
+- Kept the launcher baked to `r_wep_root_bn`.
+- Removed the separate Unity weapon attachment.
+- Restored `idle_com` and the full 78-clip set.
+- Added ground and Booster Freeform Directional blend trees.
+- Added ground and flight Freeform Cartesian aim trees.
+- Added a 139-bone upper-body Avatar Mask.
+- Removed the manual Run restart.
+- Added Salvo preload, repeating rocket, and final rocket states.
+
+### Measurement
+
+| Check | Result |
+|---|---:|
+| FBX meshes | 4 |
+| FBX bones | 254 |
+| FBX actions | 78 |
+| Unity imported clips | 78 |
+| Upper-body mask bones | 139 |
+| Model prefab renderers | 4 |
+
+All three FBX copies have SHA-256:
+
+```text
+91787c5f786bd57cafa11af0aa1d73c489eecd9f93976ca2d6c1e42c8cc2dcd7
+```
+
+The Unity asset bundle built successfully. The front-side preview shows the full model and one baked launcher.
+
+### Conclusion
+
+The alternate model and animation set now drive the mod. The rejected bind-pose idle and separate weapon attachment are not used.
+
+### Next step
+
+Install the build and verify movement, aim, Booster, Fire Spit, reload, and Salvo in game.
+
+### Doubts
+
+- No game was launched.
+- In-game animation smoothness and network playback still need a live test.
+
 

@@ -11,13 +11,13 @@ public static class DrogozAssetBuilder
 {
     const string AssetsFolder = "Assets/DrogozAssets";
     const string FbxPath = AssetsFolder + "/drogoz_paladins_master.fbx";
-    const string WeaponFbxPath = AssetsFolder + "/drogoz_weapon.fbx";
     const string ControllerPath = AssetsFolder + "/animDrogoz.controller";
-    const string IdleClipPath = AssetsFolder + "/clipDrogozIdle.anim";
+    const string UpperBodyMaskPath = AssetsFolder + "/DrogozUpperBody.mask";
     const string MaterialPath = AssetsFolder + "/matDrogozPlaceholder.mat";
     const string BodyMaterialPath = AssetsFolder + "/matDrogozBody.mat";
     const string HeadMaterialPath = AssetsFolder + "/matDrogozHead.mat";
     const string WeaponMaterialPath = AssetsFolder + "/matDrogozWeapon.mat";
+    const string GlassMaterialPath = AssetsFolder + "/matDrogozGlass.mat";
     const string BodyTexturePath = AssetsFolder + "/Textures/drogoz_body.png";
     const string HeadTexturePath = AssetsFolder + "/Textures/drogoz_head.png";
     const string WeaponTexturePath = AssetsFolder + "/Textures/drogoz_weapon.png";
@@ -50,7 +50,6 @@ public static class DrogozAssetBuilder
     const string PortraitTexturePath = AssetsFolder + "/Textures/drogoz_portrait.png";
     const string ModelPrefabPath = AssetsFolder + "/mdlDrogoz.prefab";
     const string DisplayPrefabPath = AssetsFolder + "/DrogozDisplay.prefab";
-    const string WeaponPrefabPath = AssetsFolder + "/mdlDrogozWeapon.prefab";
     const string BundleOutput = "AssetBundles";
     const string BundleName = "drogozassetbundle";
 
@@ -66,27 +65,17 @@ public static class DrogozAssetBuilder
             throw new InvalidOperationException("Drogoz FBX was not imported: " + FbxPath);
 
         importer.animationType = ModelImporterAnimationType.Generic;
+        importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
         importer.importAnimation = true;
         importer.importCameras = false;
         importer.importLights = false;
         importer.optimizeGameObjects = false;
         importer.animationCompression = ModelImporterAnimationCompression.KeyframeReduction;
-        importer.animationWrapMode = WrapMode.Loop;
+        importer.animationWrapMode = WrapMode.Once;
         importer.isReadable = false;
         importer.bakeAxisConversion = false;
+        ConfigureModelClips(importer);
         importer.SaveAndReimport();
-        AssetDatabase.Refresh();
-
-        ModelImporter weaponImporter = AssetImporter.GetAtPath(WeaponFbxPath) as ModelImporter;
-        if (weaponImporter == null)
-            throw new InvalidOperationException("Drogoz weapon FBX was not imported: " + WeaponFbxPath);
-        weaponImporter.animationType = ModelImporterAnimationType.Generic;
-        weaponImporter.importAnimation = false;
-        weaponImporter.importCameras = false;
-        weaponImporter.importLights = false;
-        weaponImporter.optimizeGameObjects = false;
-        weaponImporter.isReadable = false;
-        weaponImporter.SaveAndReimport();
         AssetDatabase.Refresh();
 
         AnimationClip[] clips = AssetDatabase.LoadAllAssetsAtPath(FbxPath)
@@ -94,14 +83,12 @@ public static class DrogozAssetBuilder
             .Where(clip => !clip.name.StartsWith("__preview__"))
             .ToArray();
         Debug.Log("DROGOZ_CLIPS " + clips.Length);
+        if (clips.Length < 70)
+            throw new InvalidOperationException("Drogoz FBX animation import is incomplete: " + clips.Length);
         foreach (AnimationClip clip in clips)
         {
-            Debug.Log("DROGOZ_CLIP " + clip.name);
-            if (IsLocomotionClip(clip.name))
-            {
-                clip.wrapMode = WrapMode.Loop;
-                EditorUtility.SetDirty(clip);
-            }
+            clip.wrapMode = IsLoopingClip(clip.name) ? WrapMode.Loop : WrapMode.Once;
+            EditorUtility.SetDirty(clip);
         }
 
         ConfigureTexture(BodyTexturePath, false);
@@ -135,6 +122,8 @@ public static class DrogozAssetBuilder
             HeadTexturePath, HeadNormalPath, 0.2f);
         Material weaponMaterial = CreateMaterial(WeaponMaterialPath, "matDrogozWeapon",
             WeaponTexturePath, WeaponNormalPath, 0.2f);
+        Material glassMaterial = CreateGlassMaterial(GlassMaterialPath, "matDrogozGlass",
+            WeaponTexturePath, WeaponNormalPath);
         ConfigureCharacterMaterial(bodyMaterial, BodyTexturePath, 1.2f, 0.1f);
         ConfigureCharacterMaterial(headMaterial, HeadTexturePath, 1.18f, 0.08f);
         ConfigureCharacterMaterial(weaponMaterial, WeaponTexturePath, 1.12f, 0.06f);
@@ -147,10 +136,9 @@ public static class DrogozAssetBuilder
         Material rocketMaterial = CreateMaterial(RocketMaterialPath, "matDrogozRocket",
             RocketTexturePath, RocketNormalPath, 0.4f);
 
-        AnimationClip idleClip = CreateIdleClip();
-        AnimatorController controller = CreateController(clips, idleClip);
-        GameObject weaponPrefab = CreateWeaponPrefab(weaponMaterial);
-        GameObject modelPrefab = CreateModelPrefab(controller, bodyMaterial, headMaterial, weaponMaterial, weaponPrefab);
+        AnimatorController controller = CreateController(clips);
+        GameObject modelPrefab = CreateModelPrefab(controller, bodyMaterial, headMaterial,
+            weaponMaterial, glassMaterial);
         CreateDisplayPrefab(modelPrefab);
         GameObject fireSpitPrefab = CreateFireSpitPrefab(fireSpitMaterial);
         GameObject explosionPrefab = CreateFireSpitExplosionPrefab(explosionMaterial, explosionFlashMaterial);
@@ -158,15 +146,15 @@ public static class DrogozAssetBuilder
         GameObject rocketPrefab = CreateRocketPrefab(rocketMaterial);
 
         SetBundleName(FbxPath, BundleName);
-        SetBundleName(WeaponFbxPath, BundleName);
         SetBundleName(ModelPrefabPath, BundleName);
         SetBundleName(DisplayPrefabPath, BundleName);
-        SetBundleName(WeaponPrefabPath, BundleName);
         SetBundleName(ControllerPath, BundleName);
+        SetBundleName(UpperBodyMaskPath, BundleName);
         SetBundleName(MaterialPath, "");
         SetBundleName(BodyMaterialPath, BundleName);
         SetBundleName(HeadMaterialPath, BundleName);
         SetBundleName(WeaponMaterialPath, BundleName);
+        SetBundleName(GlassMaterialPath, BundleName);
         SetBundleName(BodyTexturePath, BundleName);
         SetBundleName(HeadTexturePath, BundleName);
         SetBundleName(WeaponTexturePath, BundleName);
@@ -215,15 +203,39 @@ public static class DrogozAssetBuilder
             Selection.activeObject = modelPrefab;
     }
 
-    static bool IsLocomotionClip(string clipName)
+    static void ConfigureModelClips(ModelImporter importer)
+    {
+        ModelImporterClipAnimation[] importedClips = importer.clipAnimations;
+        if (importedClips == null || importedClips.Length == 0)
+            importedClips = importer.defaultClipAnimations;
+        if (importedClips == null || importedClips.Length == 0)
+            throw new InvalidOperationException("Drogoz FBX has no imported clip definitions.");
+
+        foreach (ModelImporterClipAnimation clip in importedClips)
+        {
+            int separator = clip.name.LastIndexOf('|');
+            if (separator >= 0 && separator < clip.name.Length - 1)
+                clip.name = clip.name.Substring(separator + 1);
+            clip.loopTime = IsLoopingClip(clip.name);
+        }
+        importer.clipAnimations = importedClips;
+    }
+
+    static bool IsLoopingClip(string clipName)
     {
         string name = clipName.ToLowerInvariant();
-        return name.Contains("idle_com") ||
-            name.Contains("run_com_") ||
-            name.Contains("jump_com_") ||
-            name.Contains("booster_idle") ||
-            name.Contains("booster_run_") ||
-            name.Contains("ability_03_loop");
+        if (name == "idle_com" || name == "idle_com_var_01" ||
+            name == "booster_idle" || name == "jump_com_upstate" ||
+            name == "jump_com_downstate" || name == "stunned")
+            return true;
+
+        string[] directions = { "f", "fr", "r", "br", "b", "bl", "l", "fl" };
+        foreach (string direction in directions)
+        {
+            if (name == "run_com_" + direction || name == "booster_run_" + direction)
+                return true;
+        }
+        return false;
     }
 
     static void ConfigureTexture(string path, bool normalMap)
@@ -284,6 +296,21 @@ public static class DrogozAssetBuilder
         material.SetFloat("_Metallic", 0.1f);
         material.SetFloat("_Glossiness", glossiness);
         material.SetColor("_Color", Color.white);
+        EditorUtility.SetDirty(material);
+        return material;
+    }
+
+    static Material CreateGlassMaterial(string path, string materialName, string texturePath,
+        string normalPath)
+    {
+        Material material = CreateMaterial(path, materialName, texturePath, normalPath, 0.55f);
+        material.SetFloat("_Mode", 3f);
+        material.SetInt("_SrcBlend", 5);
+        material.SetInt("_DstBlend", 10);
+        material.SetInt("_ZWrite", 0);
+        material.SetColor("_Color", new Color(1f, 1f, 1f, 0.35f));
+        material.EnableKeyword("_ALPHABLEND_ON");
+        material.DisableKeyword("_ALPHATEST_ON");
         EditorUtility.SetDirty(material);
         return material;
     }
@@ -490,72 +517,29 @@ public static class DrogozAssetBuilder
         renderer.receiveShadows = false;
     }
 
-    static AnimationClip CreateIdleClip()
+    static AnimatorController CreateController(AnimationClip[] clips)
     {
-        if (AssetDatabase.LoadAssetAtPath<AnimationClip>(IdleClipPath) != null)
-            AssetDatabase.DeleteAsset(IdleClipPath);
-
-        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(FbxPath);
-        if (!source)
-            throw new InvalidOperationException("Could not load the Drogoz FBX for the idle clip.");
-        GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(source);
-        Animator animator = instance.GetComponentInChildren<Animator>(true);
-        if (animator)
+        string[] requiredClips =
         {
-            animator.enabled = false;
-            animator.runtimeAnimatorController = null;
+            "idle_com", "run_com_f", "run_com_fr", "run_com_r", "run_com_br",
+            "run_com_b", "run_com_bl", "run_com_l", "run_com_fl",
+            "jump_com_prejump", "jump_com_upstate", "jump_com_downstate", "jump_com_land",
+            "booster_idle", "booster_run_f", "booster_run_fr", "booster_run_r",
+            "booster_run_br", "booster_run_b", "booster_run_bl", "booster_run_l",
+            "booster_run_fl", "fire", "reload", "ability_02", "ability_03_jetpack",
+            "ability_04_preload", "ability_04_fire", "ability_04_fire_last_round",
+            "death", "intro", "stunned", "melee", "aim_com_cc", "aim_com_cu", "aim_com_cd",
+            "aim_com_lc", "aim_com_rc", "aim_com_lu", "aim_com_ru", "aim_com_ld",
+            "aim_com_rd", "booster_aim_cc", "booster_aim_cu", "booster_aim_cd",
+            "booster_aim_lc", "booster_aim_rc", "booster_aim_lu", "booster_aim_ru",
+            "booster_aim_ld", "booster_aim_rd"
+        };
+        foreach (string clipName in requiredClips)
+        {
+            if (FindClip(clips, clipName) == null)
+                throw new InvalidOperationException("Required Drogoz animation clip is missing: " + clipName);
         }
 
-        SkinnedMeshRenderer renderer = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true)
-            .FirstOrDefault(candidate => candidate.bones != null && candidate.bones.Length > 0 &&
-                candidate.sharedMesh != null && candidate.sharedMesh.bindposes != null &&
-                candidate.sharedMesh.bindposes.Length == candidate.bones.Length);
-        if (!renderer)
-            throw new InvalidOperationException("Could not find bind poses for the Drogoz idle clip.");
-
-        Transform[] bones = renderer.bones;
-        Matrix4x4[] bindWorld = new Matrix4x4[bones.Length];
-        var index = new Dictionary<Transform, int>();
-        for (int i = 0; i < bones.Length; i++)
-        {
-            if (bones[i])
-                index[bones[i]] = i;
-            bindWorld[i] = renderer.transform.localToWorldMatrix * renderer.sharedMesh.bindposes[i].inverse;
-        }
-
-        AnimationClip clip = new AnimationClip { name = "DrogozIdle", frameRate = 30f, wrapMode = WrapMode.Loop };
-        for (int i = 0; i < bones.Length; i++)
-        {
-            Transform bone = bones[i];
-            if (!bone)
-                continue;
-            Matrix4x4 local = bindWorld[i];
-            if (bone.parent && index.TryGetValue(bone.parent, out int parentIndex))
-                local = bindWorld[parentIndex].inverse * bindWorld[i];
-            Vector3 position = local.GetColumn(3);
-            Quaternion rotation = local.rotation;
-            rotation.Normalize();
-            if (rotation.w < 0f)
-                rotation = new Quaternion(-rotation.x, -rotation.y, -rotation.z, -rotation.w);
-            string path = AnimationUtility.CalculateTransformPath(bone, instance.transform);
-            if (string.IsNullOrEmpty(path))
-                continue;
-            clip.SetCurve(path, typeof(Transform), "localPosition.x", AnimationCurve.Constant(0f, 1f, position.x));
-            clip.SetCurve(path, typeof(Transform), "localPosition.y", AnimationCurve.Constant(0f, 1f, position.y));
-            clip.SetCurve(path, typeof(Transform), "localPosition.z", AnimationCurve.Constant(0f, 1f, position.z));
-            clip.SetCurve(path, typeof(Transform), "localRotation.x", AnimationCurve.Constant(0f, 1f, rotation.x));
-            clip.SetCurve(path, typeof(Transform), "localRotation.y", AnimationCurve.Constant(0f, 1f, rotation.y));
-            clip.SetCurve(path, typeof(Transform), "localRotation.z", AnimationCurve.Constant(0f, 1f, rotation.z));
-            clip.SetCurve(path, typeof(Transform), "localRotation.w", AnimationCurve.Constant(0f, 1f, rotation.w));
-        }
-        AssetDatabase.CreateAsset(clip, IdleClipPath);
-        UnityEngine.Object.DestroyImmediate(instance);
-        Debug.Log("DROGOZ_IDLE_CLIP " + IdleClipPath + " bones=" + bones.Length);
-        return clip;
-    }
-
-    static AnimatorController CreateController(AnimationClip[] clips, AnimationClip idleClip)
-    {
         if (AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath) != null)
             AssetDatabase.DeleteAsset(ControllerPath);
 
@@ -567,44 +551,67 @@ public static class DrogozAssetBuilder
         AddBool(controller, "Moving");
         AddBool(controller, "Grounded");
         AddBool(controller, "Boosting");
+        AddFloat(controller, "AimX");
+        AddFloat(controller, "AimY");
+        AddFloat(controller, "AimWeight", 1f);
         AddFloat(controller, "Fire.playbackRate", 1f);
         AddFloat(controller, "Reload.playbackRate", 1f);
         AddFloat(controller, "Emote.playbackRate", 1f);
-        AddFloat(controller, "RocketJump", 0f);
 
         AnimatorControllerLayer baseLayer = controller.layers[0];
-        baseLayer.name = "Base";
-        baseLayer.defaultWeight = 1f;
-        controller.layers[0] = baseLayer;
+        ConfigureLayer(controller, 0, "Base", 1f, null);
         AnimatorStateMachine baseMachine = baseLayer.stateMachine;
         baseMachine.name = "DrogozLocomotion";
 
         AnimatorState idle = baseMachine.AddState("Idle");
-        idle.motion = idleClip;
+        idle.motion = FindClip(clips, "idle_com");
         AnimatorState run = baseMachine.AddState("Run");
         run.tag = "Run";
-        run.motion = CreateRunBlendTree(controller, clips, idleClip);
+        run.motion = CreateMovementBlendTree(controller, clips, "DrogozRunBlend", "run_com_");
+        AnimatorState jumpPre = baseMachine.AddState("JumpPre");
+        jumpPre.motion = FindClip(clips, "jump_com_prejump");
         AnimatorState jump = baseMachine.AddState("Jump");
         jump.motion = FindClip(clips, "jump_com_upstate");
         AnimatorState fall = baseMachine.AddState("Fall");
         fall.motion = FindClip(clips, "jump_com_downstate");
+        AnimatorState land = baseMachine.AddState("Land");
+        land.motion = FindClip(clips, "jump_com_land");
         AnimatorState fly = baseMachine.AddState("BoosterFlight");
-        fly.motion = CreateDirectionalBlendTree(controller, clips, "DrogozBoosterBlend",
-            FindClip(clips, "booster_idle"), "booster_run_", 1.6f, 0.9f);
+        fly.motion = CreateMovementBlendTree(controller, clips, "DrogozBoosterBlend", "booster_run_");
         baseMachine.defaultState = idle;
 
         AddBoolTransition(idle, run, "Moving", true);
         AddBoolTransition(run, idle, "Moving", false);
-        AddAirTransition(idle, jump, fall);
-        AddAirTransition(run, jump, fall);
-        AddLandTransition(jump, idle, run);
-        AddLandTransition(fall, idle, run);
+        AddAirTransition(idle, jumpPre, fall);
+        AddAirTransition(run, jumpPre, fall);
+        AddClipExitTransition(jumpPre, jump, 0.85f);
+        AddLandTransition(jumpPre, land);
+        AddVerticalTransition(jump, fall);
+        AddLandTransition(jump, land);
+        AddLandTransition(fall, land);
+        AddLandingExitTransition(land, idle, run);
 
-        AddBoolTransition(jump, fly, "Boosting", true);
-        AddBoolTransition(fall, fly, "Boosting", true);
+        AddBoostEntryTransition(idle, fly);
+        AddBoostEntryTransition(run, fly);
+        AddBoostEntryTransition(jumpPre, fly);
+        AddBoostEntryTransition(jump, fly);
+        AddBoostEntryTransition(fall, fly);
         AddFlightTransition(fly, jump, true);
         AddFlightTransition(fly, fall, false);
-        AddLandTransition(fly, idle, run);
+        AddLandTransition(fly, land);
+
+        AddAimLayer(controller, clips);
+
+        AddOverrideLayer(controller, "FullBody, Override", new[]
+        {
+            new ClipState("BufferEmpty", null),
+            new ClipState("Thrust", "ability_03_jetpack"),
+            new ClipState("SalvoArm", "ability_04_preload"),
+            new ClipState("SalvoFull", "ability_04_fire_last_round"),
+            new ClipState("Death", "death"),
+            new ClipState("Intro", "intro"),
+            new ClipState("Stunned", "stunned")
+        }, clips);
 
         AddOverrideLayer(controller, "Gesture, Override", new[]
         {
@@ -614,33 +621,53 @@ public static class DrogozAssetBuilder
             new ClipState("Reload", "reload"),
             new ClipState("EnterReload", "reload"),
             new ClipState("FireSpit", "ability_02"),
-            new ClipState("Salvo", "ability_04_fire")
-        }, clips);
-
-        AddOverrideLayer(controller, "FullBody, Override", new[]
-        {
-            new ClipState("BufferEmpty", null),
-            new ClipState("Thrust", "ability_03_jetpack"),
-            new ClipState("Jetpack", "ability_03_loop"),
-            new ClipState("SalvoArm", "ability_04_preload"),
-            new ClipState("SalvoFull", "ability_04_fire_last_round"),
-            new ClipState("Death", "death"),
-            new ClipState("Intro", "intro"),
-            new ClipState("Stunned", "stunned")
-        }, clips);
-
-        AddOverrideLayer(controller, "AimPitch", new[]
-        {
-            new ClipState("Empty", null)
-        }, clips);
-        AddOverrideLayer(controller, "AimYaw", new[]
-        {
-            new ClipState("Empty", null)
+            new ClipState("Salvo", "ability_04_fire"),
+            new ClipState("SalvoAlt", "ability_04_fire"),
+            new ClipState("SalvoLast", "ability_04_fire_last_round"),
+            new ClipState("Melee", "melee")
         }, clips);
 
         EditorUtility.SetDirty(controller);
         AssetDatabase.SaveAssets();
         return controller;
+    }
+
+    static void ConfigureLayer(AnimatorController controller, int index, string layerName,
+        float weight, AvatarMask mask)
+    {
+        SerializedObject serializedController = new SerializedObject(controller);
+        SerializedProperty layers = serializedController.FindProperty("m_AnimatorLayers");
+        if (layers == null || index < 0 || index >= layers.arraySize)
+            throw new InvalidOperationException("Could not configure animator layer: " + layerName);
+        SerializedProperty layer = layers.GetArrayElementAtIndex(index);
+        layer.FindPropertyRelative("m_Name").stringValue = layerName;
+        layer.FindPropertyRelative("m_DefaultWeight").floatValue = weight;
+        layer.FindPropertyRelative("m_BlendingMode").enumValueIndex = 0;
+        layer.FindPropertyRelative("m_Mask").objectReferenceValue = mask;
+        serializedController.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(controller);
+    }
+
+    static void AddAimLayer(AnimatorController controller, AnimationClip[] clips)
+    {
+        AvatarMask mask = CreateUpperBodyMask();
+        controller.AddLayer("Aim");
+        int index = System.Array.FindIndex(controller.layers, item => item.name == "Aim");
+        if (index < 0)
+            throw new InvalidOperationException("Could not create the Drogoz aim layer.");
+
+        AnimatorControllerLayer layer = controller.layers[index];
+        ConfigureLayer(controller, index, "Aim", 1f, mask);
+
+        AnimatorStateMachine machine = layer.stateMachine;
+        machine.name = "DrogozAim";
+        AnimatorState groundAim = machine.AddState("GroundAim");
+        groundAim.motion = CreateAimBlendTree(controller, clips, "DrogozGroundAim", "aim_com_");
+        AnimatorState flightAim = machine.AddState("FlightAim");
+        flightAim.motion = CreateAimBlendTree(controller, clips, "DrogozFlightAim", "booster_aim_");
+        machine.defaultState = groundAim;
+        AddBoolTransition(groundAim, flightAim, "Boosting", true);
+        AddBoolTransition(flightAim, groundAim, "Boosting", false);
     }
 
     static void AddOverrideLayer(AnimatorController controller, string layerName, ClipState[] states, AnimationClip[] clips)
@@ -650,8 +677,7 @@ public static class DrogozAssetBuilder
         if (index < 0)
             throw new InvalidOperationException("Could not create animator layer: " + layerName);
         AnimatorControllerLayer layer = controller.layers[index];
-        layer.defaultWeight = 1f;
-        controller.layers[index] = layer;
+        ConfigureLayer(controller, index, layerName, 1f, null);
         AnimatorStateMachine machine = layer.stateMachine;
         machine.name = layerName;
         AnimatorState first = null;
@@ -659,56 +685,129 @@ public static class DrogozAssetBuilder
         {
             AnimatorState state = machine.AddState(item.StateName);
             state.motion = string.IsNullOrEmpty(item.ClipName) ? null : FindClip(clips, item.ClipName);
+            state.writeDefaultValues = !string.IsNullOrEmpty(item.ClipName);
             if (first == null)
                 first = state;
+            else if (!string.IsNullOrEmpty(item.ClipName) && !IsLoopingClip(item.ClipName))
+                AddClipExitTransition(state, first, 0.9f);
         }
         machine.defaultState = first;
     }
 
-    static BlendTree CreateRunBlendTree(AnimatorController controller, AnimationClip[] clips, AnimationClip idleClip)
-    {
-        return CreateDirectionalBlendTree(controller, clips, "DrogozRunBlend",
-            idleClip, "run_com_", 1.6f, 0.9f);
-    }
-
-    static BlendTree CreateDirectionalBlendTree(AnimatorController controller, AnimationClip[] clips,
-        string name, AnimationClip idleClip, string prefix, float forwardScale, float sideScale)
+    static BlendTree CreateMovementBlendTree(AnimatorController controller, AnimationClip[] clips,
+        string treeName, string prefix)
     {
         BlendTree tree = new BlendTree();
-        tree.name = name;
-        tree.blendType = BlendTreeType.SimpleDirectional2D;
+        tree.name = treeName;
+        tree.blendType = BlendTreeType.FreeformDirectional2D;
         tree.blendParameter = "MoveX";
         tree.blendParameterY = "MoveY";
         tree.useAutomaticThresholds = false;
-        tree.minThreshold = 0.1f;
-        tree.maxThreshold = 1f;
-        AddBlendMotion(tree, idleClip, 0f, 0f, 1f);
-        AddBlendMotion(tree, clips, prefix + "f", 0f, 1f, forwardScale);
-        AddBlendMotion(tree, clips, prefix + "b", 0f, -1f, sideScale);
-        AddBlendMotion(tree, clips, prefix + "r", 1f, 0f, sideScale);
-        AddBlendMotion(tree, clips, prefix + "l", -1f, 0f, sideScale);
-        AddBlendMotion(tree, clips, prefix + "fr", 1f, 1f, forwardScale * 0.85f);
-        AddBlendMotion(tree, clips, prefix + "fl", -1f, 1f, forwardScale * 0.85f);
-        AddBlendMotion(tree, clips, prefix + "br", 1f, -1f, sideScale);
-        AddBlendMotion(tree, clips, prefix + "bl", -1f, -1f, sideScale);
+        const float diagonal = 0.70710678f;
+        AddBlendMotion(tree, clips, prefix == "run_com_" ? "idle_com" : "booster_idle", 0f, 0f);
+        AddBlendMotion(tree, clips, prefix + "f", 0f, 1f);
+        AddBlendMotion(tree, clips, prefix + "fr", diagonal, diagonal);
+        AddBlendMotion(tree, clips, prefix + "r", 1f, 0f);
+        AddBlendMotion(tree, clips, prefix + "br", diagonal, -diagonal);
+        AddBlendMotion(tree, clips, prefix + "b", 0f, -1f);
+        AddBlendMotion(tree, clips, prefix + "bl", -diagonal, -diagonal);
+        AddBlendMotion(tree, clips, prefix + "l", -1f, 0f);
+        AddBlendMotion(tree, clips, prefix + "fl", -diagonal, diagonal);
         AssetDatabase.AddObjectToAsset(tree, controller);
         return tree;
     }
 
-    static void AddBlendMotion(BlendTree tree, AnimationClip[] clips, string clipName,
-        float x, float y, float timeScale)
+    static BlendTree CreateAimBlendTree(AnimatorController controller, AnimationClip[] clips,
+        string treeName, string prefix)
     {
-        AddBlendMotion(tree, FindClip(clips, clipName), x, y, timeScale);
+        BlendTree tree = new BlendTree();
+        tree.name = treeName;
+        tree.blendType = BlendTreeType.FreeformCartesian2D;
+        tree.blendParameter = "AimX";
+        tree.blendParameterY = "AimY";
+        tree.useAutomaticThresholds = false;
+        AddBlendMotion(tree, clips, prefix + "cc", 0f, 0f);
+        AddBlendMotion(tree, clips, prefix + "cu", 0f, 1f);
+        AddBlendMotion(tree, clips, prefix + "cd", 0f, -1f);
+        AddBlendMotion(tree, clips, prefix + "lc", -1f, 0f);
+        AddBlendMotion(tree, clips, prefix + "rc", 1f, 0f);
+        AddBlendMotion(tree, clips, prefix + "lu", -1f, 1f);
+        AddBlendMotion(tree, clips, prefix + "ru", 1f, 1f);
+        AddBlendMotion(tree, clips, prefix + "ld", -1f, -1f);
+        AddBlendMotion(tree, clips, prefix + "rd", 1f, -1f);
+        AssetDatabase.AddObjectToAsset(tree, controller);
+        return tree;
     }
 
-    static void AddBlendMotion(BlendTree tree, AnimationClip clip, float x, float y, float timeScale)
+    static AvatarMask CreateUpperBodyMask()
     {
+        if (AssetDatabase.LoadAssetAtPath<AvatarMask>(UpperBodyMaskPath) != null)
+            AssetDatabase.DeleteAsset(UpperBodyMaskPath);
+        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(FbxPath);
+        if (source == null)
+            throw new InvalidOperationException("Could not load Drogoz FBX for the upper-body mask.");
+        Transform[] bones = source.GetComponentsInChildren<Transform>(true)
+            .Where(IsUpperBodyBone)
+            .ToArray();
+        if (bones.Length < 50)
+            throw new InvalidOperationException("Drogoz upper-body mask is incomplete: " + bones.Length);
+
+        AvatarMask mask = new AvatarMask();
+        mask.name = "DrogozUpperBody";
+        AssetDatabase.CreateAsset(mask, UpperBodyMaskPath);
+
+        SerializedObject serializedMask = new SerializedObject(mask);
+        SerializedProperty elements = serializedMask.FindProperty("m_Elements");
+        if (elements == null)
+            throw new InvalidOperationException("Could not open the Drogoz upper-body mask data.");
+        elements.arraySize = bones.Length;
+        for (int i = 0; i < bones.Length; i++)
+        {
+            SerializedProperty entry = elements.GetArrayElementAtIndex(i);
+            entry.FindPropertyRelative("m_Path").stringValue = GetTransformPath(bones[i], source.transform);
+            entry.FindPropertyRelative("m_Weight").floatValue = 1f;
+        }
+        serializedMask.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(mask);
+        AssetDatabase.SaveAssets();
+        Debug.Log("DROGOZ_UPPER_BODY_BONES " + bones.Length);
+        return mask;
+    }
+
+    static string GetTransformPath(Transform bone, Transform root)
+    {
+        string path = bone.name;
+        Transform current = bone.parent;
+        while (current != null && current != root)
+        {
+            path = current.name + "/" + path;
+            current = current.parent;
+        }
+        return path;
+    }
+
+    static bool IsUpperBodyBone(Transform bone)
+    {
+        for (Transform current = bone; current != null; current = current.parent)
+        {
+            string name = current.name.ToLowerInvariant();
+            if (name.Contains("wing"))
+                return false;
+            if (name == "spine" || name == "spine1" || name == "spine2" ||
+                name == "neck" || name == "neck1" || name == "head" ||
+                name == "r_clavicle" || name == "l_clavicle" ||
+                name == "r_wep_root_bn" || name == "secondhandik_bn")
+                return true;
+        }
+        return false;
+    }
+
+    static void AddBlendMotion(BlendTree tree, AnimationClip[] clips, string clipName, float x, float y)
+    {
+        AnimationClip clip = FindClip(clips, clipName);
         if (clip == null)
-            return;
+            throw new InvalidOperationException("Required blend-tree clip is missing: " + clipName);
         tree.AddChild(clip, new Vector2(x, y));
-        ChildMotion[] motions = tree.children;
-        motions[motions.Length - 1].timeScale = timeScale;
-        tree.children = motions;
     }
 
     static AnimationClip FindClip(AnimationClip[] clips, string simpleName)
@@ -735,6 +834,14 @@ public static class DrogozAssetBuilder
         transition.AddCondition(value ? AnimatorConditionMode.If : AnimatorConditionMode.IfNot, 0f, parameter);
     }
 
+    static void AddClipExitTransition(AnimatorState from, AnimatorState to, float exitTime)
+    {
+        AnimatorStateTransition transition = from.AddTransition(to);
+        transition.hasExitTime = true;
+        transition.exitTime = exitTime;
+        transition.duration = 0.05f;
+    }
+
     static void AddAirTransition(AnimatorState ground, AnimatorState up, AnimatorState down)
     {
         AnimatorStateTransition upTransition = ground.AddTransition(up);
@@ -750,6 +857,24 @@ public static class DrogozAssetBuilder
         downTransition.AddCondition(AnimatorConditionMode.Less, 0.11f, "VerticalSpeed");
     }
 
+    static void AddVerticalTransition(AnimatorState from, AnimatorState to)
+    {
+        AnimatorStateTransition transition = from.AddTransition(to);
+        transition.hasExitTime = false;
+        transition.duration = 0.08f;
+        transition.AddCondition(AnimatorConditionMode.IfNot, 0f, "Grounded");
+        transition.AddCondition(AnimatorConditionMode.Less, 0f, "VerticalSpeed");
+    }
+
+    static void AddBoostEntryTransition(AnimatorState from, AnimatorState to)
+    {
+        AnimatorStateTransition transition = from.AddTransition(to);
+        transition.hasExitTime = false;
+        transition.duration = 0.08f;
+        transition.AddCondition(AnimatorConditionMode.If, 0f, "Boosting");
+        transition.AddCondition(AnimatorConditionMode.IfNot, 0f, "Grounded");
+    }
+
     static void AddFlightTransition(AnimatorState from, AnimatorState to, bool rising)
     {
         AnimatorStateTransition transition = from.AddTransition(to);
@@ -761,18 +886,26 @@ public static class DrogozAssetBuilder
             rising ? 0.1f : 0.11f, "VerticalSpeed");
     }
 
-    static void AddLandTransition(AnimatorState air, AnimatorState idle, AnimatorState run)
+    static void AddLandTransition(AnimatorState air, AnimatorState land)
     {
-        AnimatorStateTransition idleTransition = air.AddTransition(idle);
-        idleTransition.hasExitTime = false;
+        AnimatorStateTransition transition = air.AddTransition(land);
+        transition.hasExitTime = false;
+        transition.duration = 0.05f;
+        transition.AddCondition(AnimatorConditionMode.If, 0f, "Grounded");
+    }
+
+    static void AddLandingExitTransition(AnimatorState land, AnimatorState idle, AnimatorState run)
+    {
+        AnimatorStateTransition idleTransition = land.AddTransition(idle);
+        idleTransition.hasExitTime = true;
+        idleTransition.exitTime = 0.9f;
         idleTransition.duration = 0.05f;
-        idleTransition.AddCondition(AnimatorConditionMode.If, 0f, "Grounded");
         idleTransition.AddCondition(AnimatorConditionMode.IfNot, 0f, "Moving");
 
-        AnimatorStateTransition runTransition = air.AddTransition(run);
-        runTransition.hasExitTime = false;
+        AnimatorStateTransition runTransition = land.AddTransition(run);
+        runTransition.hasExitTime = true;
+        runTransition.exitTime = 0.9f;
         runTransition.duration = 0.05f;
-        runTransition.AddCondition(AnimatorConditionMode.If, 0f, "Grounded");
         runTransition.AddCondition(AnimatorConditionMode.If, 0f, "Moving");
     }
 
@@ -806,23 +939,8 @@ public static class DrogozAssetBuilder
         return prefab;
     }
 
-    static GameObject CreateWeaponPrefab(Material material)
-    {
-        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(WeaponFbxPath);
-        if (source == null)
-            throw new InvalidOperationException("Could not load Drogoz weapon model prefab.");
-        GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(source);
-        instance.name = "DrogozGun";
-        Renderer[] renderers = instance.GetComponentsInChildren<Renderer>(true);
-        for (int i = 0; i < renderers.Length; i++)
-            renderers[i].sharedMaterial = material;
-        GameObject prefab = PrefabUtility.SaveAsPrefabAsset(instance, WeaponPrefabPath);
-        UnityEngine.Object.DestroyImmediate(instance);
-        return prefab;
-    }
-
     static GameObject CreateModelPrefab(AnimatorController controller, Material bodyMaterial,
-        Material headMaterial, Material weaponMaterial, GameObject weaponPrefab)
+        Material headMaterial, Material weaponMaterial, Material glassMaterial)
     {
         GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(FbxPath);
         if (source == null)
@@ -830,32 +948,55 @@ public static class DrogozAssetBuilder
 
         GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(source);
         instance.name = "mdlDrogoz";
-        foreach (SkinnedMeshRenderer renderer in instance.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+        SkinnedMeshRenderer[] renderers = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+        if (renderers.Length != 4)
+            throw new InvalidOperationException("Drogoz FBX must have four renderers. Found " + renderers.Length);
+        foreach (SkinnedMeshRenderer renderer in renderers)
         {
-            Material material = bodyMaterial;
-            if (renderer.gameObject.name == "DrogozHead")
-                material = headMaterial;
-            else if (renderer.gameObject.name.StartsWith("DrogozWeapon"))
-                material = weaponMaterial;
+            Material material;
+            switch (renderer.gameObject.name)
+            {
+                case "DrogozBody":
+                    material = bodyMaterial;
+                    break;
+                case "DrogozHead":
+                    material = headMaterial;
+                    break;
+                case "40_MICWEPDrogozV2_1_0_0":
+                    material = weaponMaterial;
+                    break;
+                case "7_MICGlass_1_0_0":
+                    material = glassMaterial;
+                    break;
+                default:
+                    throw new InvalidOperationException("Unexpected Drogoz renderer: " + renderer.gameObject.name);
+            }
             renderer.sharedMaterial = material;
             renderer.updateWhenOffscreen = true;
         }
+
+        if (!FindTransform(instance.transform, "r_wep_root_bn"))
+            throw new InvalidOperationException("Drogoz baked weapon bone is missing: r_wep_root_bn");
+
+        Animator sourceAnimator = source.GetComponentInChildren<Animator>(true);
         Animator animator = instance.GetComponentInChildren<Animator>(true);
         if (animator == null)
             animator = instance.AddComponent<Animator>();
+        if (sourceAnimator)
+            animator.avatar = sourceAnimator.avatar;
         animator.runtimeAnimatorController = controller;
         animator.applyRootMotion = false;
         animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
 
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(instance, ModelPrefabPath);
         UnityEngine.Object.DestroyImmediate(instance);
+        Debug.Log("DROGOZ_MODEL_RENDERERS " + renderers.Length);
         return prefab;
     }
 
     static GameObject CreateDisplayPrefab(GameObject modelPrefab)
     {
         // Keep the display as a bundle asset, not an active runtime GameObject.
-        // This matches vanilla/RocketSurvivor and prevents CharacterModel startup updates.
         GameObject root = new GameObject("DrogozDisplay");
         GameObject model = UnityEngine.Object.Instantiate(modelPrefab, root.transform, false);
         model.name = "DrogozDisplayModel";
@@ -1082,9 +1223,21 @@ public static class DrogozAssetBuilder
         if (animator)
         {
             animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
+            animator.Rebind();
+            for (int i = 0; i < animator.layerCount; i++)
+            {
+                if (animator.GetLayerName(i) == "Aim")
+                    animator.SetLayerWeight(i, 0f);
+            }
             animator.Play("Idle", 0, 0.2f);
             animator.Update(0f);
         }
+
+        Bounds modelBounds = new Bounds(instance.transform.position, Vector3.zero);
+        SkinnedMeshRenderer[] modelRenderers = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+        foreach (SkinnedMeshRenderer renderer in modelRenderers)
+            modelBounds.Encapsulate(renderer.bounds);
+        Debug.Log("DROGOZ_PREVIEW_BOUNDS center=" + modelBounds.center + " size=" + modelBounds.size);
 
         GameObject cameraObject = new GameObject("DrogozPreviewCamera");
         Camera camera = cameraObject.AddComponent<Camera>();
@@ -1092,9 +1245,12 @@ public static class DrogozAssetBuilder
         camera.backgroundColor = new Color(0.06f, 0.06f, 0.06f);
         camera.fieldOfView = 35f;
         camera.nearClipPlane = 0.05f;
-        camera.farClipPlane = 100f;
-        cameraObject.transform.position = new Vector3(3.2f, -5.5f, 2.4f);
-        cameraObject.transform.LookAt(new Vector3(0f, 0f, 0.95f));
+        camera.farClipPlane = 1000f;
+        float frameSize = Mathf.Max(modelBounds.size.x, modelBounds.size.y);
+        float cameraDistance = frameSize / (2f * Mathf.Tan(camera.fieldOfView * 0.5f * Mathf.Deg2Rad)) * 1.25f;
+        Vector3 viewDirection = new Vector3(0.75f, 0.2f, 1.4f).normalized;
+        cameraObject.transform.position = modelBounds.center + viewDirection * cameraDistance;
+        cameraObject.transform.LookAt(modelBounds.center);
 
         GameObject keyObject = new GameObject("DrogozPreviewKey");
         Light key = keyObject.AddComponent<Light>();

@@ -18,7 +18,7 @@ All players in a network session must use the same mod version.
 
 ## Current content
 
-- Animated low-poly Drogoz model with 74 animation clips and the attached rocket launcher.
+- Animated Paladins Drogoz model with 78 animation clips and the baked rocket launcher.
 - Real Paladins body, head, wing, and weapon textures.
 - Fire Spit uses a transparent green-yellow amorphous blob with a pulsing and rotating visual.
 - Fire Spit uses extracted Paladins shoot, explosion, and impact audio.
@@ -29,7 +29,7 @@ All players in a network session must use the same mod version.
 - The supplied official Paladins Drogoz thumbnail is used in character select and loadouts.
 - Real Paladins skill and talent icons are used.
 - Reign of Terror uses the supplied Paladins Rain of Fire talent icon.
-- The model is split into wings, body, and head renderers.
+- The model has separate body, head, launcher, and glass renderers.
 - The loadout display uses the first idle pose and is grounded to the floor.
 - Model size is 100% bigger than the original model.
 - Rocket Launcher with 6 stocks.
@@ -71,7 +71,8 @@ All players in a network session must use the same mod version.
 - Hold jump in the air to use Booster.
 - Release jump after fuel runs out before Booster can start again.
 - Fire Spit is consumed by a direct hit.
-- An untouched Fire Spit detonates after 5 seconds.
+- Ground hits settle Fire Spit without detonating it. Only rockets and rocket splash detonate it.
+- An untouched Fire Spit expires after 5 seconds without exploding.
 
 ## Test commands
 
@@ -199,6 +200,7 @@ Example:
 
 ## Asset folders
 
+- `AltAssets/`: alternate Blender model, 78-clip source, textures, bindings, and Unity setup guide.
 - `Assets/`: final models, textures, icons, audio, and previews.
 - `Assets/Source/Paladins/`: original Source-engine files.
 - `ExtractedPaladins/`: raw package exports and intermediate files.

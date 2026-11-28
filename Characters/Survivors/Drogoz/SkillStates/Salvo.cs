@@ -21,13 +21,13 @@ namespace DrogozSurvivor.SkillStates
             StartAimMode(GetAimRay(), 1f);
             DrogozSounds.PlaySalvoArm(characterBody ? characterBody.corePosition : transform.position);
 
+            DrogozMiscComponent misc = GetComponent<DrogozMiscComponent>();
+            bool reignOfTerror = misc && misc.HasReignOfTerror;
+            armDuration = reignOfTerror ? 0.15f : 1f;
             if (!isAuthority)
                 return;
 
             GenericSkill primary = skillLocator ? skillLocator.primary : null;
-            DrogozMiscComponent misc = GetComponent<DrogozMiscComponent>();
-            bool reignOfTerror = misc && misc.HasReignOfTerror;
-            armDuration = reignOfTerror ? 0.15f : 1f;
             if (!primary)
                 return;
             if (!reignOfTerror && primary.stock <= 0)
@@ -56,7 +56,11 @@ namespace DrogozSurvivor.SkillStates
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            if (!isAuthority || fixedAge < armDuration)
+            if (fixedAge < armDuration)
+                return;
+
+            PlayAnimation("FullBody, Override", "BufferEmpty");
+            if (!isAuthority)
                 return;
 
             BeginSalvo();

@@ -517,6 +517,11 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 skinController._animatorController = animator.runtimeAnimatorController;
                 skinController._avatar = animator.avatar;
                 animator.Rebind();
+                for (int i = 0; i < animator.layerCount; i++)
+                {
+                    if (animator.GetLayerName(i) == "Aim")
+                        animator.SetLayerWeight(i, 0f);
+                }
                 animator.Play("Idle", 0, 0f);
                 animator.Update(0f);
                 animator.enabled = false;

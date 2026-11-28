@@ -2,7 +2,7 @@
   "name": "DrogozSurvivor",
   "version_number": "0.1.12",
   "website_url": "",
-  "description": "A work-in-progress Drogoz survivor port for Risk of Rain 2. Includes Rocket Launcher, Fire Spit, Thrust, Salvo, Booster, talents, and an animated low-poly model.",
+  "description": "A work-in-progress Drogoz survivor port for Risk of Rain 2. Includes Rocket Launcher, Fire Spit, Thrust, Salvo, Booster, talents, the alternate Paladins model, and 78 animation clips.",
   "dependencies": [
     "bbepis-BepInExPack-5.4.2122",
     "RiskofThunder-R2API_Core-5.3.0",

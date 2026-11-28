@@ -1,0 +1,30 @@
+{
+  "source_blend": "C:\\Personal\\projects\\DrogozSurvivor\\AltAssets\\drogoz_psk_psa.blend",
+  "fbx": "C:\\Personal\\projects\\DrogozSurvivor\\AltAssets\\drogoz_unity_ror2.fbx",
+  "meshes": [
+    "40_MICWEPDrogozV2_1_0_0",
+    "7_MICGlass_1_0_0",
+    "DrogozBody",
+    "DrogozHead"
+  ],
+  "bones": 254,
+  "actions": 78,
+  "nla_tracks": 78,
+  "copies": [
+    {
+      "path": "C:\\Personal\\projects\\DrogozSurvivor\\AltAssets\\drogoz_unity_ror2.fbx",
+      "sha256": "91787c5f786bd57cafa11af0aa1d73c489eecd9f93976ca2d6c1e42c8cc2dcd7",
+      "bytes": 102382012
+    },
+    {
+      "path": "C:\\Personal\\projects\\DrogozSurvivor\\Assets\\Models\\drogoz_paladins_master.fbx",
+      "sha256": "91787c5f786bd57cafa11af0aa1d73c489eecd9f93976ca2d6c1e42c8cc2dcd7",
+      "bytes": 102382012
+    },
+    {
+      "path": "C:\\Personal\\projects\\DrogozSurvivor\\DrogozSurvivorUnityProject\\Assets\\DrogozAssets\\drogoz_paladins_master.fbx",
+      "sha256": "91787c5f786bd57cafa11af0aa1d73c489eecd9f93976ca2d6c1e42c8cc2dcd7",
+      "bytes": 102382012
+    }
+  ]
+}

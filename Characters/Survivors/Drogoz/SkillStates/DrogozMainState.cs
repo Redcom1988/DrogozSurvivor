@@ -8,18 +8,29 @@ namespace DrogozSurvivor.SkillStates
     public class DrogozMainState : GenericCharacterMain
     {
         Animator animator;
-        float lastRunRestartTime = float.NegativeInfinity;
+        int aimLayerIndex = -1;
         int lastFootstepStep = -1;
         Vector2 smoothedMove;
+        Vector2 smoothedAim;
+        float aimWeight;
 
         public override void OnEnter()
         {
             base.OnEnter();
             animator = GetModelAnimator();
+            aimLayerIndex = -1;
             if (animator)
             {
                 animator.enabled = true;
                 animator.speed = 1f;
+                for (int i = 0; i < animator.layerCount; i++)
+                {
+                    if (animator.GetLayerName(i) == "Aim")
+                    {
+                        aimLayerIndex = i;
+                        break;
+                    }
+                }
             }
         }
 
@@ -44,19 +55,35 @@ namespace DrogozSurvivor.SkillStates
             animator.SetBool("Grounded", characterMotor && characterMotor.isGrounded);
             animator.SetFloat("VerticalSpeed", characterMotor ? characterMotor.velocity.y : 0f);
 
+            UpdateAim();
+
             bool moving = moveAmount > 0.05f && characterBody.moveSpeed > 0.05f;
             bool grounded = characterMotor && characterMotor.isGrounded;
             AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-            if (moving && grounded && stateInfo.IsTag("Run") &&
-                stateInfo.normalizedTime >= 0.985f &&
-                Time.time - lastRunRestartTime > 0.1f)
-            {
-                // Some imported clips hold their last pose even when Loop is set.
-                // Replay Run once at the end so walking cannot freeze after two steps.
-                animator.Play("Run", 0, 0f);
-                lastRunRestartTime = Time.time;
-            }
             UpdateFootsteps(stateInfo, moving, grounded);
+        }
+
+        void UpdateAim()
+        {
+            Vector3 localAim = characterBody.transform.InverseTransformDirection(inputBank.aimDirection);
+            float aimLength = localAim.magnitude;
+            Vector2 targetAim = Vector2.zero;
+            if (aimLength > 0.001f)
+            {
+                float yaw = Mathf.Atan2(localAim.x, localAim.z) * Mathf.Rad2Deg;
+                float pitch = Mathf.Asin(Mathf.Clamp(localAim.y / aimLength, -1f, 1f)) * Mathf.Rad2Deg;
+                targetAim = new Vector2(Mathf.Clamp(yaw / 55f, -1f, 1f),
+                    Mathf.Clamp(pitch / 35f, -1f, 1f));
+            }
+
+            smoothedAim = Vector2.MoveTowards(smoothedAim, targetAim, Time.deltaTime * 6f);
+            float targetWeight = aimLength > 0.001f ? 1f : 0f;
+            aimWeight = Mathf.MoveTowards(aimWeight, targetWeight, Time.deltaTime * 8f);
+            animator.SetFloat("AimX", smoothedAim.x);
+            animator.SetFloat("AimY", smoothedAim.y);
+            animator.SetFloat("AimWeight", aimWeight);
+            if (aimLayerIndex >= 0)
+                animator.SetLayerWeight(aimLayerIndex, aimWeight);
         }
 
         void UpdateFootsteps(AnimatorStateInfo stateInfo, bool moving, bool grounded)
@@ -85,6 +112,5 @@ namespace DrogozSurvivor.SkillStates
             lastFootstepStep = step;
             DrogozSounds.PlayWalk(transform.position);
         }
-
     }
 }

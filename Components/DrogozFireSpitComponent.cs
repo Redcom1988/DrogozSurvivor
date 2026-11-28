@@ -28,6 +28,7 @@ namespace DrogozSurvivor.Components
         float age;
         float shotBaseDamage;
         bool detonated;
+        bool settled;
 
         void Awake()
         {
@@ -61,20 +62,22 @@ namespace DrogozSurvivor.Components
             if (!NetworkServer.active || detonated)
                 return;
 
-            if (rigidbody)
-            {
-                float gravityScale = Mathf.Max(0f, DrogozConfig.FireSpitGravityScale.Value);
-                rigidbody.AddForce(Physics.gravity * gravityScale, ForceMode.Acceleration);
-            }
-
             age += Time.fixedDeltaTime;
             if (age >= Mathf.Max(0.1f, DrogozConfig.FireSpitLifetime.Value))
-                Detonate();
+            {
+                Expire();
+                return;
+            }
+            if (settled || !rigidbody)
+                return;
+
+            float gravityScale = Mathf.Max(0f, DrogozConfig.FireSpitGravityScale.Value);
+            rigidbody.AddForce(Physics.gravity * gravityScale, ForceMode.Acceleration);
         }
 
         public void OnProjectileImpact(ProjectileImpactInfo impactInfo)
         {
-            if (!NetworkServer.active || detonated || !impactInfo.collider || !controller)
+            if (!NetworkServer.active || detonated || settled || !impactInfo.collider || !controller)
                 return;
 
             HurtBox hurtBox = impactInfo.collider.GetComponent<HurtBox>();
@@ -128,7 +131,43 @@ namespace DrogozSurvivor.Components
                 return;
             }
 
-            Detonate();
+            Settle(impactInfo.estimatedPointOfImpact);
+        }
+
+        void Settle(Vector3 position)
+        {
+            if (detonated || settled)
+                return;
+            settled = true;
+            DrogozSounds.PlayFireSpitImpact(position);
+            if (impactEffect)
+            {
+                EffectManager.SpawnEffect(impactEffect, new EffectData
+                {
+                    origin = position,
+                    scale = 1f
+                }, true);
+            }
+            if (rigidbody)
+            {
+                rigidbody.velocity = Vector3.zero;
+                rigidbody.angularVelocity = Vector3.zero;
+                rigidbody.isKinematic = true;
+            }
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                if (colliders[i])
+                    colliders[i].enabled = false;
+            }
+        }
+
+        void Expire()
+        {
+            if (detonated)
+                return;
+            detonated = true;
+            liveSpits.Remove(this);
+            NetworkServer.Destroy(gameObject);
         }
 
         static void EnsureDirectHitBox()

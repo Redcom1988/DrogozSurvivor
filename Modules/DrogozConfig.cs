@@ -132,7 +132,7 @@ namespace DrogozSurvivor.Modules
             FireSpitExplosionScale = Config.BindAndOptions("FireSpit", "ExplosionScale", 2f,
                 "Fire Spit explosion effect size multiplier. 2 is 100% bigger.");
             FireSpitLifetime = Config.BindAndOptions("FireSpit", "Lifetime", 5f,
-                "Seconds before an untouched Fire Spit detonates.");
+                "Seconds before an untouched Fire Spit expires without detonating.");
             FireSpitForce = Config.BindAndOptions("FireSpit", "Force", 600f,
                 "Fire Spit detonation force.");
             FireSpitCastDuration = Config.BindAndOptions("FireSpit", "CastDuration", 0.35f,

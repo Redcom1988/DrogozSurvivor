@@ -2,9 +2,13 @@
 
 ## 0.1.12
 
-- Rebuilt the low-poly model to remove spikes, disconnected debris, and material gaps.
-- Set Drogoz model scale to 2.0 and grounded the scaled model from its feet.
-- Added a guarded Run-state restart so walking cannot freeze at the end of a clip.
+- Integrated the alternate Paladins Drogoz model and all 78 trimmed animation clips.
+- Added separate body, head, launcher, and glass renderers.
+- Kept the launcher baked to `r_wep_root_bn`. The build no longer adds a second weapon.
+- Replaced the bind-pose idle with the Paladins `idle_com` clip.
+- Added Freeform Directional ground and Booster movement blend trees.
+- Added masked upper-body aim layers for ground and flight.
+- Removed the manual Run-state restart after fixing the imported loops.
 - Set Booster horizontal acceleration to 20m/s² and maximum added speed to 24m/s.
 - Replaced Fire Spit with a transparent green-yellow amorphous blob on both the live projectile and ghost.
 - Added pulsing and rotation to the Fire Spit blob.
@@ -16,10 +20,8 @@
 - Smoothed movement direction and corrected forward, side, and diagonal run speeds.
 - Booster flight now uses directional animations.
 - Added a guaranteed vanilla explosion effect to Fire Spit detonation.
-- Scaled and attached the weapon model to the hand bone.
 - Added extracted Paladins walking and third-person Booster flight audio.
 - Reworked audio to direct 3D one-shots, added load/play logs, and lowered volumes.
-- Added the missing rocket launcher model and attached it to the weapon bone.
 - Brightened the HGStandard character materials and reduced specular highlights.
 - Normal Salvo now arms the current magazine and waits for Primary.
 - Salvo now uses SkillTransformationController overrides like the EnforcerAlts pattern.
@@ -28,14 +30,13 @@
 - Kept CharacterModel rendering enabled and moved the display prefab into the asset bundle so it does not run startup updates.
 - Held vanilla Rocket Launcher recharge until the six-round magazine is empty.
 - Added a direct Primary Salvo override field so SubSkillsDisplay can list the transformation.
-- Restored separate DrogozBody, DrogozHead, and DrogozWings renderers so the body renders in game and in loadout.
-- Welded the Paladins weapon to the hand socket in Blender source space before FBX export.
-- Replaced the crouched Paladins idle with a clean bind-pose RoR2 idle.
+- Fire Spit now settles on ground hits and only detonates from rockets or rocket splash.
 - Set Rocket Launcher damage to 480%, Salvo damage to 250%, and Fire Spit detonation damage to 540%.
 - Set full reload time to 2.5 seconds and rocket self-damage to 15%.
 - Doubled Fire Spit explosion effect scale.
 - Fire Spit direct hits now apply vanilla Soul Branded for 4 seconds and increase all incoming damage by 30%.
 - Normal Salvo now arms over 1 second. Reign of Terror stays instant.
+- Salvo now uses its preload, repeating rocket, and final rocket clips.
 - Removed the old custom reload-state path.
 
 ## 0.1.11

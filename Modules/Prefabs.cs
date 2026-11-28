@@ -320,7 +320,6 @@ namespace DrogozSurvivor.Modules
             }
 
             SetupHurtboxGroup(bodyPrefab, characterModel.gameObject);
-            SetupAimAnimator(bodyPrefab, characterModel.gameObject);
             SetupFootstepController(characterModel.gameObject);
             SetupRagdoll(characterModel.gameObject);
 
@@ -530,19 +529,6 @@ namespace DrogozSurvivor.Modules
             }
         }
 
-        private static void SetupAimAnimator(GameObject prefab, GameObject model)
-        {
-            AimAnimator aimAnimator = model.AddComponent<AimAnimator>();
-            aimAnimator.directionComponent = prefab.GetComponent<CharacterDirection>();
-            aimAnimator.pitchRangeMax = 60f;
-            aimAnimator.pitchRangeMin = -60f;
-            aimAnimator.yawRangeMin = -80f;
-            aimAnimator.yawRangeMax = 80f;
-            aimAnimator.pitchGiveupRange = 30f;
-            aimAnimator.yawGiveupRange = 10f;
-            aimAnimator.giveupDuration = 3f;
-            aimAnimator.inputBank = prefab.GetComponent<InputBankTest>();
-        }
         #endregion
 
         #region master
