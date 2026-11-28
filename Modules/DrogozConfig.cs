@@ -34,6 +34,7 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> FireSpitGravityScale;
         internal static ConfigEntry<float> FireSpitHitboxScale;
         internal static ConfigEntry<float> FireSpitVisualScale;
+        internal static ConfigEntry<float> FireSpitExplosionScale;
         internal static ConfigEntry<float> FireSpitLifetime;
         internal static ConfigEntry<float> FireSpitForce;
         internal static ConfigEntry<float> FireSpitCastDuration;
@@ -71,8 +72,8 @@ namespace DrogozSurvivor.Modules
 
         internal static void Init()
         {
-            RocketDamage = Config.BindAndOptions("RocketLauncher", "Damage", 3.4f,
-                "Rocket damage coefficient. 3.4 is 340%.");
+            RocketDamage = Config.BindAndOptions("RocketLauncher", "Damage", 4.8f,
+                "Rocket damage coefficient. 4.8 is 480%.");
             RocketRadius = Config.BindAndOptions("RocketLauncher", "Radius", 8f,
                 "Rocket explosion radius in meters.");
             RocketSpeed = Config.BindAndOptions("RocketLauncher", "Speed", 75f,
@@ -81,7 +82,7 @@ namespace DrogozSurvivor.Modules
                 "Rocket knockback force against enemies.");
             RocketFireInterval = Config.BindAndOptions("RocketLauncher", "FireInterval", 0.85f,
                 "Seconds between rockets before attack speed.");
-            RocketReloadDuration = Config.BindAndOptions("RocketLauncher", "ReloadDuration", 1.8f,
+            RocketReloadDuration = Config.BindAndOptions("RocketLauncher", "ReloadDuration", 2.5f,
                 "Seconds for a full reload before attack speed.");
             RocketMaxStock = Config.BindAndOptions("RocketLauncher", "MaxStock", 6,
                 "Maximum Rocket Launcher stocks.");
@@ -91,8 +92,8 @@ namespace DrogozSurvivor.Modules
                 "Horizontal multiplier for Drogoz rocket jumps.");
             RocketSelfDamage = Config.BindAndOptions("RocketLauncher", "SelfDamage", true,
                 "Allow rockets to damage Drogoz.");
-            RocketSelfDamageMultiplier = Config.BindAndOptions("RocketLauncher", "SelfDamageMultiplier", 0.25f,
-                "Fraction of rocket damage dealt to Drogoz. 0.25 is 25%.");
+            RocketSelfDamageMultiplier = Config.BindAndOptions("RocketLauncher", "SelfDamageMultiplier", 0.15f,
+                "Fraction of rocket damage dealt to Drogoz. 0.15 is 15%.");
             RocketUseFalloff = Config.BindAndOptions("RocketLauncher", "UseFalloff", true,
                 "Use gradual HalfLinear damage falloff for rocket splash.");
 
@@ -114,8 +115,8 @@ namespace DrogozSurvivor.Modules
                 "Seconds for Fire Spit cooldown.");
             FireSpitDirectDamage = Config.BindAndOptions("FireSpit", "DirectDamage", 0.6f,
                 "Direct-hit damage coefficient. 0.6 is 60%.");
-            FireSpitDetonationDamage = Config.BindAndOptions("FireSpit", "DetonationDamage", 3.6f,
-                "Detonation damage coefficient. 3.6 is 360%.");
+            FireSpitDetonationDamage = Config.BindAndOptions("FireSpit", "DetonationDamage", 5.4f,
+                "Detonation damage coefficient. 5.4 is 540%.");
             FireSpitDetonationRadius = Config.BindAndOptions("FireSpit", "DetonationRadius", 12f,
                 "Fire Spit detonation radius in meters.");
             FireSpitUseFalloff = Config.BindAndOptions("FireSpit", "UseFalloff", true,
@@ -128,6 +129,8 @@ namespace DrogozSurvivor.Modules
                 "Fire Spit collider size multiplier.");
             FireSpitVisualScale = Config.BindAndOptions("FireSpit", "VisualScale", 1.75f,
                 "Fire Spit model size multiplier.");
+            FireSpitExplosionScale = Config.BindAndOptions("FireSpit", "ExplosionScale", 2f,
+                "Fire Spit explosion effect size multiplier. 2 is 100% bigger.");
             FireSpitLifetime = Config.BindAndOptions("FireSpit", "Lifetime", 5f,
                 "Seconds before an untouched Fire Spit detonates.");
             FireSpitForce = Config.BindAndOptions("FireSpit", "Force", 600f,
@@ -135,14 +138,14 @@ namespace DrogozSurvivor.Modules
             FireSpitCastDuration = Config.BindAndOptions("FireSpit", "CastDuration", 0.35f,
                 "Fire Spit cast time in seconds before attack speed.");
             MarkDamageBonus = Config.BindAndOptions("FireSpit", "MarkDamageBonus", 0.3f,
-                "Extra damage from the marked source while Mark is active. 0.3 is 30%.");
+                "Extra damage from all sources while Soul Branded is active. 0.3 is 30%.");
             MarkDuration = Config.BindAndOptions("FireSpit", "MarkDuration", 4f,
                 "Mark duration in seconds.");
 
             SalvoCooldown = Config.BindAndOptions("Salvo", "Cooldown", 20f,
                 "Seconds for Salvo cooldown.");
-            SalvoDamage = Config.BindAndOptions("Salvo", "Damage", 1f,
-                "Damage coefficient per Salvo rocket. 1 is 100%.");
+            SalvoDamage = Config.BindAndOptions("Salvo", "Damage", 2.5f,
+                "Damage coefficient per Salvo rocket. 2.5 is 250%.");
             SalvoShotInterval = Config.BindAndOptions("Salvo", "ShotInterval", 0.08f,
                 "Seconds between Salvo rockets.");
             SalvoReloadDelay = Config.BindAndOptions("Salvo", "ReloadDelay", 0.5f,

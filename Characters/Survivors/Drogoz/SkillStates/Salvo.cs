@@ -8,6 +8,12 @@ namespace DrogozSurvivor.SkillStates
 {
     public class Salvo : BaseSkillState
     {
+        bool canArm;
+        bool began;
+        float armDuration;
+        int? armedAmmo;
+        DrogozSalvoModeComponent mode;
+
         public override void OnEnter()
         {
             base.OnEnter();
@@ -21,6 +27,7 @@ namespace DrogozSurvivor.SkillStates
             GenericSkill primary = skillLocator ? skillLocator.primary : null;
             DrogozMiscComponent misc = GetComponent<DrogozMiscComponent>();
             bool reignOfTerror = misc && misc.HasReignOfTerror;
+            armDuration = reignOfTerror ? 0.15f : 1f;
             if (!primary)
                 return;
             if (!reignOfTerror && primary.stock <= 0)
@@ -30,18 +37,30 @@ namespace DrogozSurvivor.SkillStates
                 return;
             }
 
-            DrogozSalvoModeComponent mode = GetComponent<DrogozSalvoModeComponent>();
+            mode = GetComponent<DrogozSalvoModeComponent>();
             if (!mode)
                 mode = gameObject.AddComponent<DrogozSalvoModeComponent>();
-            int? armedAmmo = reignOfTerror ? (int?)null : primary.stock;
-            mode.Begin(characterBody, armedAmmo);
+            armedAmmo = reignOfTerror ? (int?)null : primary.stock;
+            canArm = true;
+            if (reignOfTerror)
+                BeginSalvo();
+        }
+
+        void BeginSalvo()
+        {
+            if (began || !canArm || !mode)
+                return;
+            began = mode.Begin(characterBody, armedAmmo);
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            if (isAuthority && fixedAge >= 0.15f)
-                outer.SetNextStateToMain();
+            if (!isAuthority || fixedAge < armDuration)
+                return;
+
+            BeginSalvo();
+            outer.SetNextStateToMain();
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

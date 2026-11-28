@@ -33,36 +33,37 @@ All players in a network session must use the same mod version.
 - The loadout display uses the first idle pose and is grounded to the floor.
 - Model size is 100% bigger than the original model.
 - Rocket Launcher with 6 stocks.
-- Rocket damage: 340% for direct hits and splash.
+- Rocket damage: 480% for direct hits and splash.
 - Rocket splash radius: 8m.
 - Rocket splash uses gradual falloff. Splash keeps 50% damage at the edge.
 - Direct rocket hits keep full damage.
 - Fire interval: 0.85 seconds.
-- Full reload: 1.8 seconds. The six stocks refill together with the vanilla recharge bar only after the magazine is empty.
+- Full reload: 2.5 seconds. The six stocks refill together with the vanilla recharge bar only after the magazine is empty.
 - Rocket-jump self-knockback: 600 force.
-- Rockets deal 25% self damage by default.
+- Rockets deal 15% self damage by default.
 - Booster flight with a fuel meter.
 - Booster keeps horizontal momentum while flying.
 - Booster adds controlled horizontal acceleration up to 24m/s, then only maintains speed.
 - Fuel refill starts 0.75 seconds after the last Booster use.
 - Fuel refill works in the air and is 1.5 times faster on the ground.
 - Thrust launches Drogoz up and forward.
-- Fire Spit direct hit: 60% damage and Mark.
+- Fire Spit direct hit: 60% damage and Soul Branded.
 - Fire Spit projectile speed: 20m/s.
-- Mark gives 30% extra damage from the same Drogoz source for 4 seconds.
-- Fire Spit detonation: 360% damage in a 12m radius.
-- Fire Spit uses a custom Paladins-style explosion effect with an expanding blast flash.
+- Soul Branded gives 30% extra damage from all sources for 4 seconds.
+- Fire Spit detonation: 540% damage in a 12m radius.
+- Fire Spit uses a custom Paladins-style explosion effect at 2x scale with an expanding blast flash.
 - Fire Spit splash uses gradual falloff. Splash keeps 50% damage at the edge.
 - Your rockets and Salvo rockets detonate nearby Fire Spit.
 - Each enemy hit by Fire Spit reduces Thrust cooldown by 1.5 seconds.
-- Salvo arms the rockets currently in the magazine. Press Primary to fire the armed barrage.
+- Salvo arms the rockets currently in the magazine over 1 second. Press Primary to fire the armed barrage.
+- Salvo deals 250% damage per rocket and double damage to shields and barriers.
 - Salvo has a 20 second cooldown. Reload starts after the barrage.
 - Combustible applies vanilla Burn and strong upward knockback to Fire Spit detonations only.
 - Fusillade gives 25% extra direct rocket damage.
 - Wyrm Jets doubles Booster vertical speed and raises vertical acceleration by 57%.
 - Reign of Terror makes Salvo instant, refills 6 rockets, transforms Primary into a six-rocket barrage, and reduces Salvo cooldown by 5 seconds.
 - All four options are in the Talent row.
-- Custom Mark debuff.
+- Vanilla Soul Branded debuff with per-source tracking.
 - Test console commands for Thrust refunds and Booster fuel.
 
 ## Controls
@@ -90,17 +91,17 @@ Example:
 
 | Setting | Default |
 | --- | --- |
-| Damage | 3.4 (340%) |
+| Damage | 4.8 (480%) |
 | Radius | 8m |
 | Speed | 75m/s |
 | Force | 600 |
 | FireInterval | 0.85s |
-| ReloadDuration | 1.8s |
+| ReloadDuration | 2.5s |
 | MaxStock | 6 |
 | SelfKnockback | 600 |
 | SelfKnockbackHorizontal | 1.15 |
 | SelfDamage | true |
-| SelfDamageMultiplier | 0.25 (25%) |
+| SelfDamageMultiplier | 0.15 (15%) |
 | UseFalloff | true |
 
 ### Body
@@ -135,19 +136,20 @@ Example:
 | ForwardVelocity | 6m/s |
 | Duration | 0.25s |
 
-### Fire Spit and Mark
+### Fire Spit and Soul Branded
 
 | Setting | Default |
 | --- | --- |
 | Cooldown | 8s |
 | DirectDamage | 0.6 (60%) |
-| DetonationDamage | 3.6 (360%) |
+| DetonationDamage | 5.4 (540%) |
 | DetonationRadius | 12m |
 | UseFalloff | true |
 | Speed | 20m/s |
 | GravityScale | 0 (straight flight) |
 | HitboxScale | 2.5 |
 | VisualScale | 1.75 |
+| ExplosionScale | 2.0 |
 | Lifetime | 5s |
 | Force | 600 |
 | CastDuration | 0.35s |
@@ -159,7 +161,7 @@ Example:
 | Setting | Default |
 | --- | --- |
 | Cooldown | 20s |
-| Damage | 1.0 (100%) |
+| Damage | 2.5 (250%) |
 | ShotInterval | 0.08s |
 | ReloadDelay | 0.5s |
 | ShieldBonus | 1.0 (100% extra) |

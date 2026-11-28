@@ -785,6 +785,11 @@ public static class DrogozAssetBuilder
             weapon.transform.localPosition = Vector3.zero;
             weapon.transform.localRotation = Quaternion.identity;
             weapon.transform.localScale = Vector3.one * 4.5f;
+
+            // Keep the Paladins grip offset, but align the Root bone rotation with the hand socket.
+            Transform weaponRootBone = FindTransform(weapon.transform, "Root");
+            if (weaponRootBone)
+                weaponRootBone.localRotation = Quaternion.identity;
         }
         else
         {
@@ -803,6 +808,9 @@ public static class DrogozAssetBuilder
         GameObject root = new GameObject("DrogozDisplay");
         GameObject model = UnityEngine.Object.Instantiate(modelPrefab, root.transform, false);
         model.name = "DrogozDisplayModel";
+        model.transform.localPosition = Vector3.zero;
+        model.transform.localRotation = Quaternion.identity;
+        model.transform.localScale = Vector3.one;
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, DisplayPrefabPath);
         UnityEngine.Object.DestroyImmediate(root);
         return prefab;

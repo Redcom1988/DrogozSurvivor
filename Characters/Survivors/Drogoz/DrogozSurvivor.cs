@@ -73,17 +73,19 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 "Hold jump in the air to fly. Booster uses fuel. Fuel refills after a short delay from the last use.");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Rocket Launcher");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
-                "Fire a rocket for <style=cIsDamage>340% damage</style>. Hold up to 6.");
+                "Fire a rocket for <style=cIsDamage>480% damage</style>. Hold up to 6.");
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Fire Spit");
             Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
-                "Spit a flaming glob for <style=cIsDamage>60% damage</style> and Mark the target. " +
-                "Shoot the glob to detonate it for <style=cIsDamage>360% damage</style>.");
+                "Spit a flammable orb for <style=cIsDamage>60% damage</style>. Direct hits apply Soul Branded for 4 seconds, " +
+                "causing enemies to take <style=cIsDamage>30% more damage</style> from all sources. " +
+                "Shoot the orb to detonate it for <style=cIsDamage>540% damage</style>.");
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Thrust");
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
                 "Launch into the air. Reduce this cooldown by 1.5s for each enemy hit by Fire Spit.");
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Salvo");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
-                "Arm all loaded rockets. Press Primary to fire them in a rapid barrage for <style=cIsDamage>100% damage</style> each.");
+                "Arm all loaded rockets over 1 second. Press Primary to fire them in a rapid barrage for " +
+                "<style=cIsDamage>250% damage</style> each. Salvo deals double damage to shields and barriers.");
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_NAME", "Combustible");
             Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_DESCRIPTION",

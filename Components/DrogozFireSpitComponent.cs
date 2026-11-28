@@ -232,7 +232,8 @@ namespace DrogozSurvivor.Components
             Vector3 position = transform.position;
             DrogozSounds.PlayFireSpitExplosion(position);
             float radius = Mathf.Max(0.5f, DrogozConfig.FireSpitDetonationRadius.Value);
-            float effectScale = radius / 12f;
+            float effectScale = radius / 12f *
+                Mathf.Max(0.1f, DrogozConfig.FireSpitExplosionScale.Value);
             if (vanillaExplosionEffect)
             {
                 EffectManager.SpawnEffect(vanillaExplosionEffect, new EffectData
