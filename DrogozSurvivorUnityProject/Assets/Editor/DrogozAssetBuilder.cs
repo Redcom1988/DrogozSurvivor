@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
@@ -12,6 +13,7 @@ public static class DrogozAssetBuilder
     const string FbxPath = AssetsFolder + "/drogoz_paladins_master.fbx";
     const string WeaponFbxPath = AssetsFolder + "/drogoz_weapon.fbx";
     const string ControllerPath = AssetsFolder + "/animDrogoz.controller";
+    const string IdleClipPath = AssetsFolder + "/clipDrogozIdle.anim";
     const string MaterialPath = AssetsFolder + "/matDrogozPlaceholder.mat";
     const string BodyMaterialPath = AssetsFolder + "/matDrogozBody.mat";
     const string HeadMaterialPath = AssetsFolder + "/matDrogozHead.mat";
@@ -145,7 +147,8 @@ public static class DrogozAssetBuilder
         Material rocketMaterial = CreateMaterial(RocketMaterialPath, "matDrogozRocket",
             RocketTexturePath, RocketNormalPath, 0.4f);
 
-        AnimatorController controller = CreateController(clips);
+        AnimationClip idleClip = CreateIdleClip();
+        AnimatorController controller = CreateController(clips, idleClip);
         GameObject weaponPrefab = CreateWeaponPrefab(weaponMaterial);
         GameObject modelPrefab = CreateModelPrefab(controller, bodyMaterial, headMaterial, weaponMaterial, weaponPrefab);
         CreateDisplayPrefab(modelPrefab);
@@ -487,7 +490,71 @@ public static class DrogozAssetBuilder
         renderer.receiveShadows = false;
     }
 
-    static AnimatorController CreateController(AnimationClip[] clips)
+    static AnimationClip CreateIdleClip()
+    {
+        if (AssetDatabase.LoadAssetAtPath<AnimationClip>(IdleClipPath) != null)
+            AssetDatabase.DeleteAsset(IdleClipPath);
+
+        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(FbxPath);
+        if (!source)
+            throw new InvalidOperationException("Could not load the Drogoz FBX for the idle clip.");
+        GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(source);
+        Animator animator = instance.GetComponentInChildren<Animator>(true);
+        if (animator)
+        {
+            animator.enabled = false;
+            animator.runtimeAnimatorController = null;
+        }
+
+        SkinnedMeshRenderer renderer = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true)
+            .FirstOrDefault(candidate => candidate.bones != null && candidate.bones.Length > 0 &&
+                candidate.sharedMesh != null && candidate.sharedMesh.bindposes != null &&
+                candidate.sharedMesh.bindposes.Length == candidate.bones.Length);
+        if (!renderer)
+            throw new InvalidOperationException("Could not find bind poses for the Drogoz idle clip.");
+
+        Transform[] bones = renderer.bones;
+        Matrix4x4[] bindWorld = new Matrix4x4[bones.Length];
+        var index = new Dictionary<Transform, int>();
+        for (int i = 0; i < bones.Length; i++)
+        {
+            if (bones[i])
+                index[bones[i]] = i;
+            bindWorld[i] = renderer.transform.localToWorldMatrix * renderer.sharedMesh.bindposes[i].inverse;
+        }
+
+        AnimationClip clip = new AnimationClip { name = "DrogozIdle", frameRate = 30f, wrapMode = WrapMode.Loop };
+        for (int i = 0; i < bones.Length; i++)
+        {
+            Transform bone = bones[i];
+            if (!bone)
+                continue;
+            Matrix4x4 local = bindWorld[i];
+            if (bone.parent && index.TryGetValue(bone.parent, out int parentIndex))
+                local = bindWorld[parentIndex].inverse * bindWorld[i];
+            Vector3 position = local.GetColumn(3);
+            Quaternion rotation = local.rotation;
+            rotation.Normalize();
+            if (rotation.w < 0f)
+                rotation = new Quaternion(-rotation.x, -rotation.y, -rotation.z, -rotation.w);
+            string path = AnimationUtility.CalculateTransformPath(bone, instance.transform);
+            if (string.IsNullOrEmpty(path))
+                continue;
+            clip.SetCurve(path, typeof(Transform), "localPosition.x", AnimationCurve.Constant(0f, 1f, position.x));
+            clip.SetCurve(path, typeof(Transform), "localPosition.y", AnimationCurve.Constant(0f, 1f, position.y));
+            clip.SetCurve(path, typeof(Transform), "localPosition.z", AnimationCurve.Constant(0f, 1f, position.z));
+            clip.SetCurve(path, typeof(Transform), "localRotation.x", AnimationCurve.Constant(0f, 1f, rotation.x));
+            clip.SetCurve(path, typeof(Transform), "localRotation.y", AnimationCurve.Constant(0f, 1f, rotation.y));
+            clip.SetCurve(path, typeof(Transform), "localRotation.z", AnimationCurve.Constant(0f, 1f, rotation.z));
+            clip.SetCurve(path, typeof(Transform), "localRotation.w", AnimationCurve.Constant(0f, 1f, rotation.w));
+        }
+        AssetDatabase.CreateAsset(clip, IdleClipPath);
+        UnityEngine.Object.DestroyImmediate(instance);
+        Debug.Log("DROGOZ_IDLE_CLIP " + IdleClipPath + " bones=" + bones.Length);
+        return clip;
+    }
+
+    static AnimatorController CreateController(AnimationClip[] clips, AnimationClip idleClip)
     {
         if (AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath) != null)
             AssetDatabase.DeleteAsset(ControllerPath);
@@ -513,17 +580,17 @@ public static class DrogozAssetBuilder
         baseMachine.name = "DrogozLocomotion";
 
         AnimatorState idle = baseMachine.AddState("Idle");
-        idle.motion = FindClip(clips, "idle_com");
+        idle.motion = idleClip;
         AnimatorState run = baseMachine.AddState("Run");
         run.tag = "Run";
-        run.motion = CreateRunBlendTree(controller, clips);
+        run.motion = CreateRunBlendTree(controller, clips, idleClip);
         AnimatorState jump = baseMachine.AddState("Jump");
         jump.motion = FindClip(clips, "jump_com_upstate");
         AnimatorState fall = baseMachine.AddState("Fall");
         fall.motion = FindClip(clips, "jump_com_downstate");
         AnimatorState fly = baseMachine.AddState("BoosterFlight");
         fly.motion = CreateDirectionalBlendTree(controller, clips, "DrogozBoosterBlend",
-            "booster_run_", "booster_idle", 1.6f, 0.9f);
+            FindClip(clips, "booster_idle"), "booster_run_", 1.6f, 0.9f);
         baseMachine.defaultState = idle;
 
         AddBoolTransition(idle, run, "Moving", true);
@@ -598,14 +665,14 @@ public static class DrogozAssetBuilder
         machine.defaultState = first;
     }
 
-    static BlendTree CreateRunBlendTree(AnimatorController controller, AnimationClip[] clips)
+    static BlendTree CreateRunBlendTree(AnimatorController controller, AnimationClip[] clips, AnimationClip idleClip)
     {
         return CreateDirectionalBlendTree(controller, clips, "DrogozRunBlend",
-            "run_com_", "idle_com", 1.6f, 0.9f);
+            idleClip, "run_com_", 1.6f, 0.9f);
     }
 
     static BlendTree CreateDirectionalBlendTree(AnimatorController controller, AnimationClip[] clips,
-        string name, string prefix, string idleName, float forwardScale, float sideScale)
+        string name, AnimationClip idleClip, string prefix, float forwardScale, float sideScale)
     {
         BlendTree tree = new BlendTree();
         tree.name = name;
@@ -615,7 +682,7 @@ public static class DrogozAssetBuilder
         tree.useAutomaticThresholds = false;
         tree.minThreshold = 0.1f;
         tree.maxThreshold = 1f;
-        AddBlendMotion(tree, clips, idleName, 0f, 0f, 1f);
+        AddBlendMotion(tree, idleClip, 0f, 0f, 1f);
         AddBlendMotion(tree, clips, prefix + "f", 0f, 1f, forwardScale);
         AddBlendMotion(tree, clips, prefix + "b", 0f, -1f, sideScale);
         AddBlendMotion(tree, clips, prefix + "r", 1f, 0f, sideScale);
@@ -631,7 +698,11 @@ public static class DrogozAssetBuilder
     static void AddBlendMotion(BlendTree tree, AnimationClip[] clips, string clipName,
         float x, float y, float timeScale)
     {
-        AnimationClip clip = FindClip(clips, clipName);
+        AddBlendMotion(tree, FindClip(clips, clipName), x, y, timeScale);
+    }
+
+    static void AddBlendMotion(BlendTree tree, AnimationClip clip, float x, float y, float timeScale)
+    {
         if (clip == null)
             return;
         tree.AddChild(clip, new Vector2(x, y));

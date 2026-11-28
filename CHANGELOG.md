@@ -30,6 +30,7 @@
 - Added a direct Primary Salvo override field so SubSkillsDisplay can list the transformation.
 - Restored separate DrogozBody, DrogozHead, and DrogozWings renderers so the body renders in game and in loadout.
 - Welded the Paladins weapon to the hand socket in Blender source space before FBX export.
+- Replaced the crouched Paladins idle with a clean bind-pose RoR2 idle.
 - Set Rocket Launcher damage to 480%, Salvo damage to 250%, and Fire Spit detonation damage to 540%.
 - Set full reload time to 2.5 seconds and rocket self-damage to 15%.
 - Doubled Fire Spit explosion effect scale.

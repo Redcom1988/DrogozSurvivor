@@ -323,37 +323,37 @@ Fix:
 - Use `position, rotation, scale = matrix.decompose()`.
 - Verify the weapon bounds near the hand socket before export.
 
-### 6.6 Head and feet still look twisted
+### 6.6 Head and feet looked twisted
 
-Current symptom:
+The visible problem was not a bind-pose or quaternion conversion error.
 
-- The source Blender render looks correct.
-- The Unity model has a turned head and rotated feet or lower legs.
+Measurements showed:
 
-Likely causes:
+- Blender FBX rest round trip: exact.
+- Unity bind positions: Blender positions with X mirrored.
+- Unity `idle_com` delta angles: Blender angles within `0.3°`.
 
-- FBX animation import changed local quaternion tracks.
-- Quaternion sign continuity was not preserved.
-- `AimAnimator` adds another rotation.
-- A root or pelvis rotation is folded differently in Unity.
-- The imported clip uses a different coordinate convention from the bind pose.
+The real cause was clip selection. Paladins `idle_com` is a low combat-ready pose. Frame 0 and frame 47 are both crouched. It is not a normal standing idle.
 
-This is not fully fixed yet.
+Fix:
 
-## 7. Current unresolved animation problem
+- Create a clean RoR2 idle from the verified Drogoz bind pose.
+- Use that clip for the Idle state and the idle child of the run blend tree.
+- Keep all other Paladins clips unchanged.
 
-The source `idle_com` action and the Unity imported `idle_com` clip do not produce the same visible pose.
+## 7. Resolved animation investigation
 
-The body root is close enough to stand upright. The head and feet show the largest error. This pattern is common when local bone quaternions are converted incorrectly.
+The imported animation data is correct. Do not replace the FBX animation pipeline only because the old idle looked wrong.
 
-We need to compare:
+Use these measurement rules:
 
-- Blender source local quaternion for `head`, `neck`, `neck1`, `pelvis`, `l_foot`, `r_foot`, `l_calf`, and `r_calf`.
-- Unity imported clip curves for the same bones.
-- Unity bind-pose local rotations for the same bones.
-- The pose with `AimAnimator` disabled.
+- Reconstruct Unity bind transforms from mesh bind poses.
+- Compare local delta angles, not raw prefab Transform state.
+- `Animator.Rebind()` applies the controller pose. It is not a true rest-pose dump.
+- Compare the exact clip and frame used by the game.
+- A source clip can be technically correct but wrong for a RoR2 locomotion state.
 
-Do not tune the head or feet by hand before this comparison. That can hide the real conversion error.
+The new `clipDrogozIdle.anim` is a static bind-pose idle. It keeps the head forward, feet planted, and weapon in the hand. A subtle breathing loop can be added later if needed.
 
 ## 8. Recommended 1:1-style port plan
 
@@ -487,10 +487,9 @@ Fixed:
 - Startup `CharacterModel` null-reference spam.
 - Separate-FBX weapon attachment.
 - Weapon bake position.
+- Crouched Paladins idle replaced with a clean bind-pose idle.
 
 Still needs verification in game:
 
-- Head direction.
-- Foot and lower-leg direction.
-- Animation quaternion conversion.
 - Final weapon aim behavior.
+- Optional subtle idle breathing.

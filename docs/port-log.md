@@ -148,3 +148,50 @@ Disable `AimAnimator` only. Play `idle_com` in a fixed front-side view and compa
 - `AimAnimator` can rotate the model or upper body on top of the clip.
 - The preview cameras are different, so image comparison alone is not enough.
 
+## Round 4 — idle clip selection
+
+### What I changed
+
+- Re-enabled `AimAnimator` after the isolation test.
+- Rendered Blender and Unity `idle_com` at frames 0 and 47 with the same relative camera.
+- Rendered the rest pose.
+- Tested rotation-only and hybrid arm poses.
+- Measured all source pose heights.
+- Created `clipDrogozIdle.anim` from the verified bind pose.
+- Assigned it to the Idle state and the idle child of the run blend tree.
+
+### Measurement
+
+`idle_com` is crouched at both sampled frames.
+
+| Pose | Head above feet | Pelvis above feet | Foot height difference |
+|---|---:|---:|---:|
+| `idle_com` frame 0 | 0.763 | 0.339 | 0.007 |
+| `idle_com` frame 47 | similar crouched pose | similar | similar |
+| `aim_com_cu` frame 0 | 0.882 | 0.339 | 0.007 |
+| Rest pose | upright | upright | planted |
+
+The new Unity idle preview shows:
+
+- Upright body.
+- Head forward.
+- Both feet down.
+- Weapon in hand.
+
+### Conclusion
+
+The head and feet were not twisted by conversion. The game was using a Paladins crouched combat clip as the RoR2 idle.
+
+The new idle uses the verified bind pose. No individual bone offsets were added.
+
+### Next step
+
+Install the new idle build and verify it in game while standing still.
+
+### Doubts
+
+- The bind-pose idle is static. It has no breathing motion yet.
+- The wings remain spread because that is the source rest pose.
+- Final weapon aim still needs a controlled aim rig or aim pose.
+
+
