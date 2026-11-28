@@ -319,7 +319,11 @@ namespace DrogozSurvivor.Survivors.Drogoz
             FireSpitDef = CreateSkill("DrogozFireSpit",
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
                 typeof(FireSpit), 1, Modules.DrogozConfig.FireSpitCooldown.Value, 1, 1, true);
-            FireSpitDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_DRACONIC_BRAND" };
+            FireSpitDef.keywordTokens = new[]
+            {
+                "KEYWORD_AGILE",
+                TokenPrefix + "KEYWORD_DRACONIC_BRAND"
+            };
             ThrustDef = CreateSkill("DrogozThrust",
                 TokenPrefix + "UTILITY_NAME", TokenPrefix + "UTILITY_DESCRIPTION",
                 typeof(Thrust), 1, Modules.DrogozConfig.ThrustCooldown.Value, 1, 1, false);
@@ -331,6 +335,15 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 typeof(SalvoBarrage), Mathf.Max(1, Modules.DrogozConfig.ReignOfTerrorAmmo.Value),
                 0f, 0, 0, true, false, true);
             SalvoBarrageDef.rechargeStock = 0;
+
+            RocketLauncherDef.cancelSprintingOnActivation = false;
+            RocketLauncherDef.keywordTokens = new[] { "KEYWORD_AGILE" };
+            FireSpitDef.cancelSprintingOnActivation = false;
+            ThrustDef.cancelSprintingOnActivation = false;
+            ThrustDef.keywordTokens = new[] { "KEYWORD_AGILE" };
+            SalvoBarrageDef.cancelSprintingOnActivation = false;
+            SalvoBarrageDef.keywordTokens = new[] { "KEYWORD_AGILE" };
+
             RocketLauncherDef.icon = LoadBundleSprite("skill_rocketlauncher");
             FireSpitDef.icon = LoadBundleSprite("skill_firespit");
             ThrustDef.icon = LoadBundleSprite("skill_thrust");

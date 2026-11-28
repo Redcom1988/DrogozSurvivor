@@ -1134,4 +1134,41 @@ Install the DLL and bundle, then test a ground jump followed by a release and ne
 
 - No game was launched by the assistant.
 
+## Round 31 — Jump items become fuel and skills become Agile
+
+### What I changed
+
+- Drogoz now keeps one base jump.
+- Feather now adds 25 Booster fuel per stack instead of an extra jump.
+- Earthbound Vessel now converts its extra jumps into 25 fuel per jump.
+- Fuel capacity and current fuel increase together when these items are picked up.
+- Rocket Launcher, Fire Spit, Thrust, and SalvoBarrage now have `cancelSprintingOnActivation = false`.
+- Those skills now use `KEYWORD_AGILE`.
+- Fire Spit keeps both the Agile keyword and Draconic Brand keyword.
+- Normal Salvo stays non-Agile.
+
+### Measurement
+
+Feather uses `RoR2Content.Items.Feather`. Earthbound Vessel uses `DLC4Content.Items.RechargeableJump` and grants 3 extra jumps for the first stack, then 2 more per additional stack.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+43bd01da3efe5fc615a18edbe8b2659dcabc51e38af54631627857cb0218e891
+```
+
+### Conclusion
+
+Jump-count items now strengthen Booster instead of changing Drogoz's jump count. Four skills can be used while sprinting and show the Agile keyword.
+
+### Next step
+
+Install the DLL and test Feather, Earthbound Vessel, sprinting with each Agile skill, and normal Salvo while sprinting.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

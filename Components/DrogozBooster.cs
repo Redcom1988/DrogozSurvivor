@@ -22,11 +22,14 @@ namespace DrogozSurvivor.Components
         bool forceFlightAnimationAirborne;
         bool wasGrounded;
         float lastGroundedTime;
+        float baseFuelCapacity;
+        int lastExtraJumps = -1;
 
         void Awake()
         {
             body = GetComponent<CharacterBody>();
-            FuelCapacity = Mathf.Max(1f, DrogozConfig.BoosterFuelCapacity.Value);
+            baseFuelCapacity = Mathf.Max(1f, DrogozConfig.BoosterFuelCapacity.Value);
+            FuelCapacity = baseFuelCapacity;
             Fuel = FuelCapacity;
             wasGrounded = true;
             lastGroundedTime = Time.time;
@@ -47,6 +50,7 @@ namespace DrogozSurvivor.Components
                 return;
 
             float deltaTime = Time.fixedDeltaTime;
+            UpdateFuelFromJumpItems();
             bool grounded = motor.isGrounded;
             bool alive = body.healthComponent && body.healthComponent.alive;
             bool canControl = alive && body.isPlayerControlled && body.hasEffectiveAuthority && body.inputBank;
@@ -159,6 +163,35 @@ namespace DrogozSurvivor.Components
             }
 
             UpdateAnimation();
+        }
+
+        void UpdateFuelFromJumpItems()
+        {
+            if (!body)
+                return;
+
+            // Drogoz uses Booster instead of extra jumps.
+            body.baseJumpCount = 1;
+            int extraJumps = 0;
+            if (body.inventory)
+            {
+                extraJumps += body.inventory.GetItemCountEffective(RoR2Content.Items.Feather);
+                int vessels = DLC4Content.Items.RechargeableJump ?
+                    body.inventory.GetItemCountEffective(DLC4Content.Items.RechargeableJump) : 0;
+                if (vessels > 0)
+                    extraJumps += 1 + 2 * vessels;
+            }
+            if (extraJumps == lastExtraJumps)
+                return;
+
+            lastExtraJumps = extraJumps;
+            float oldCapacity = FuelCapacity;
+            FuelCapacity = baseFuelCapacity + extraJumps *
+                Mathf.Max(0f, DrogozConfig.BoosterFuelPerExtraJump.Value);
+            if (FuelCapacity > oldCapacity)
+                Fuel = Mathf.Min(FuelCapacity, Fuel + FuelCapacity - oldCapacity);
+            else
+                Fuel = Mathf.Min(Fuel, FuelCapacity);
         }
 
         void SetMomentumMode(bool active)

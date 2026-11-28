@@ -63,6 +63,7 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<int> ReignOfTerrorAmmo;
         internal static ConfigEntry<float> ReignOfTerrorCooldownReduction;
 
+        internal static ConfigEntry<float> BoosterFuelPerExtraJump;
         internal static ConfigEntry<float> BoosterActivationDelay;
         internal static ConfigEntry<float> BoosterAimPitchOffset;
         internal static ConfigEntry<float> BoosterFuelCapacity;
@@ -189,6 +190,8 @@ namespace DrogozSurvivor.Modules
             ReignOfTerrorCooldownReduction = Config.BindAndOptions("ReignOfTerror", "CooldownReduction", 5f,
                 "Seconds removed from Salvo cooldown per Reign of Terror stack.");
 
+            BoosterFuelPerExtraJump = Config.BindAndOptions("Booster", "FuelPerExtraJump", 25f,
+                "Fuel added for each extra jump granted by Feather or Earthbound Vessel.");
             BoosterActivationDelay = Config.BindAndOptions("Booster", "ActivationDelay", 0.25f,
                 "Minimum time after leaving the ground before Booster can activate. The first jump also requires a release and new press.");
             BoosterAimPitchOffset = Config.BindAndOptions("Booster", "AimPitchOffset", 0.25f,

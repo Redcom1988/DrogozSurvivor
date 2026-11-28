@@ -25,6 +25,8 @@
 - Drogoz now faces the camera direction every frame. Side and back input drives the directional locomotion clips. The Aim layer controls vertical pitch with a 6 degree dead zone and a 70 degree full-blend range.
 - Booster aim now gets a +0.25 vertical blend offset so the launcher does not sit lower than normal aim.
 - The first jump no longer activates Booster. Booster needs a release and a new jump press, plus a 0.25s air delay.
+- Feather and Earthbound Vessel now add Booster fuel instead of extra jumps. Each converted jump adds 25 fuel.
+- Rocket Launcher, Fire Spit, Thrust, and the Salvo barrage are Agile. Normal Salvo is not.
 - Override layers now fade to zero weight instead of dropping at once. This smooths the Thrust-to-booster handoff.
 - Fixed the missing thigh texture. The FBX uses tiled UVs above 1.0, so Unity textures now use Repeat wrap mode.
 - Thrust force is now 30% stronger.
@@ -35,7 +37,7 @@
 - Normal reload now plays the full reload animation while vanilla recharge runs. It blends in over 0.15s and out over 0.02s.
 - Airborne primary shots now use the booster fire animation.
 - The Gesture mask lets the Aim layer control the spine and launcher during shots.
-- Thrust now blends into booster flight over 0.18s. Fire Spit still resets its override layer on exit.
+- Thrust now blends into booster flight over 0.18s. Fire Spit uses its measured 0.10s exit blend.
 - Close-range rocket and Fire Spit impact audio now has a hard Wwise volume cap and a stronger near-character fade.
 - Removed the body scale config. The scale is fixed at 2.0.
 - Updated Drogoz's overview with the `< ! >` skill summaries in Rocket Survivor style. The individual skill descriptions use the original concise text.

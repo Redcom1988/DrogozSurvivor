@@ -48,6 +48,8 @@ All players in a network session must use the same mod version.
 - Booster adds controlled horizontal acceleration up to 24m/s, then only maintains speed.
 - Fuel refill starts 0.75 seconds after the last Booster use.
 - Fuel refill works in the air and is 1.5 times faster on the ground.
+- Feather and Earthbound Vessel add 25 Booster fuel per converted extra jump instead of extra jumps.
+- Rocket Launcher, Fire Spit, Thrust, and the Salvo barrage can be used while sprinting.
 - Thrust launches Drogoz up and forward.
 - Fire Spit direct hit: 60% damage and Draconic Brand.
 - Fire Spit projectile speed: 20m/s.
@@ -123,6 +125,7 @@ The body scale is fixed at `2.0`.
 
 | Setting | Default |
 | --- | --- |
+| FuelPerExtraJump | 25 |
 | ActivationDelay | 0.25s |
 | AimPitchOffset | 0.25 |
 | FuelCapacity | 100 |
