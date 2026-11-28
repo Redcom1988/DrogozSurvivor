@@ -318,4 +318,34 @@ Install the version 150 bank and retest startup, scale, Wwise playback, global v
 
 - The fallback has not been tested in game yet.
 
+## Round 8 — remaining internal-field startup crashes
+
+### What I changed
+
+- Replaced `CharacterBody._defaultCrosshairPrefab` with `defaultCrosshairPrefab`.
+- Replaced direct access to `GenericSkill._skillFamily` with a cached reflection setter.
+- Scanned the mod for other direct accesses to private game fields.
+
+### Measurement
+
+The live log showed:
+
+```text
+FieldAccessException: CharacterBody._defaultCrosshairPrefab is inaccessible
+```
+
+The C# build now has zero warnings and zero errors.
+
+### Conclusion
+
+The reference assembly exposed internal fields that the live game blocks. Public APIs or controlled reflection are required.
+
+### Next step
+
+Restart and verify that character creation completes.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

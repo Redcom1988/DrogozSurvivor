@@ -3,6 +3,7 @@ using RoR2;
 using RoR2.Skills;
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using DrogozSurvivor;
 using UnityEngine;
 
@@ -10,6 +11,9 @@ namespace DrogozSurvivor.Modules
 {
     internal static class Skills
     {
+        static readonly FieldInfo SkillFamilyField = typeof(GenericSkill).GetField(
+            "_skillFamily", BindingFlags.Instance | BindingFlags.NonPublic);
+
         #region genericskills
         public static void CreateSkillFamilies(GameObject targetPrefab) => CreateSkillFamilies(targetPrefab, SkillSlot.Primary, SkillSlot.Secondary, SkillSlot.Utility, SkillSlot.Special);
         /// <summary>
@@ -81,7 +85,9 @@ namespace DrogozSurvivor.Modules
             (newFamily as ScriptableObject).name = targetPrefab.name + familyName + "Family";
             newFamily.variants = new SkillFamily.Variant[0];
 
-            skill._skillFamily = newFamily;
+            if (SkillFamilyField == null)
+                throw new InvalidOperationException("GenericSkill._skillFamily was not found.");
+            SkillFamilyField.SetValue(skill, newFamily);
 
             Content.AddSkillFamily(newFamily);
             return skill;
