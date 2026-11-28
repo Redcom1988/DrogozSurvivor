@@ -959,4 +959,102 @@ Install the DLL and test camera-facing movement and small up or down aim changes
 
 - No game was launched by the assistant.
 
+## Round 26 — Paladins transition rules
+
+### What I changed
+
+- Kept forced camera facing. Side and back input now drives local strafe and back locomotion.
+- Thrust now forces the booster animation state while airborne.
+- Removed the abrupt Thrust exit reset. The ignition clip now reaches its end and blends out over 0.18s.
+- Thrust entry keeps the 0.10s default blend.
+- Reload keeps the 0.15s entry blend and now uses a 0.02s exit blend at the exact clip end.
+- Shoot and BoosterShoot now reach the exact clip end and use a 0.02s exit blend.
+- Booster idle and run transitions use 0.10s. Ground and air transitions use 0.10s. Booster entry uses 0.15s.
+
+### Measurement
+
+The rules match `AltAssets/TRANSITIONS_AND_STATE_FLOW.md`: reload and fire end on the aim pose, so only a 0.02s exit is used. The ignition clip ends far from the booster hover pose, so it uses a 0.18s handoff.
+
+The C# build has zero warnings and zero errors.
+
+### Conclusion
+
+Drogoz keeps camera-facing movement and directional locomotion. Thrust now hands off to booster flight instead of snapping to a ground jump pose. Reload uses the measured Paladins entry and exit timings.
+
+### Next step
+
+Rebuild the Unity bundle, install the DLL and bundle, then test directional movement, Thrust handoff, and reload return.
+
+### Doubts
+
+- No game was launched by the assistant.
+
+## Round 27 — Every active ability uses crossfades
+
+### What I changed
+
+- Replaced instant `PlayAnimation` calls with `PlayCrossfade` for Rocket Launcher, BoosterShoot, Fire Spit, Thrust, Salvo, and SalvoBarrage.
+- Set ability entries to 0.10s. Reload entries stay at 0.15s. Salvo shot changes use 0.05s.
+- Removed early Shoot, Fire Spit, and Salvo resets so their clips reach the measured end pose.
+- Set Fire Spit and melee exits to 0.10s.
+- Set Salvo preload, Salvo rockets, and final Salvo exits to 0.02s.
+
+### Measurement
+
+The live `EntityState.PlayAnimation` method uses `Animator.PlayInFixedTime`, which is instant. `PlayCrossfade` uses `Animator.CrossFadeInFixedTime`.
+
+The rebuilt controller has exact-end exits. Fire Spit uses 0.10s. Shoot, reload, and Salvo use 0.02s. Thrust uses 0.18s.
+
+Unity rebuilt 78 clips and four renderers after the generated cache was cleared.
+
+### Conclusion
+
+Every active Drogoz ability now has an entry crossfade and the documented exit timing. Dragon Punch is not implemented, so it has no mod transition yet.
+
+### Next step
+
+Install the DLL and bundle and test all ability entries and exits.
+
+### Doubts
+
+- No game was launched by the assistant.
+
+## Round 28 — Fire Spit VFX and rocket assist
+
+### What I changed
+
+- Raised the minimum Fire Spit explosion effect scale from 2.0 to 2.5.
+- Added a debug line when the detonation VFX is spawned.
+- Added a 12m rocket-splash detonation assist radius.
+- Added a 2.5m flying-rocket proximity detonation assist.
+- Fire Spit radius checks now use both collider distance and center distance.
+
+### Measurement
+
+The live log contains `Play_drogoz_firespit_explosion_*` lines. This confirms that detonation runs and reaches the sound and effect code.
+
+The custom explosion prefab contains ParticleSystems and a flash mesh. The vanilla explosion fallback is also configured.
+
+The C# build has zero warnings and zero errors.
+
+Installed SHA-256 values:
+
+```text
+DLL    2ca4d4bc79fffe21907d4c708c5feaf88e650cb3df603956f6f1245b37df3cde
+Bundle e90991a3a0bdaa29cf44afd14bbf3e03b8a5c525981d8f1f1e7fe72872c92850
+Bank   397a830c7d6bd35b84eeeddf963310cf82c51090ab701828e6612b13b3b54df2
+```
+
+### Conclusion
+
+The detonation VFX is now larger and has a guaranteed vanilla fallback. Rockets can detonate Fire Spit from a direct near pass or from a generous splash radius.
+
+### Next step
+
+Install the DLL and bundle, then test Fire Spit VFX and rocket detonation assist.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

@@ -44,6 +44,16 @@ namespace DrogozSurvivor.Components
                 directTarget = hurtBox.healthComponent;
         }
 
+        void FixedUpdate()
+        {
+            if (!NetworkServer.active || handled || !controller || !controller.owner || !controller.teamFilter)
+                return;
+            float proximityRadius = Mathf.Max(0f, DrogozConfig.FireSpitRocketProximityRadius.Value);
+            if (proximityRadius > 0f)
+                DrogozFireSpitComponent.DetonateSpitsInRadius(transform.position, proximityRadius,
+                    controller.owner, controller.teamFilter.teamIndex);
+        }
+
         void ConfigureBlastDamage(BlastAttack attack)
         {
             BlastAttack.ModifyBlastInfoCallback previous = attack.modifyOutgoingBlastInfoCallback;

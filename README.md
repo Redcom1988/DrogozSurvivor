@@ -153,6 +153,8 @@ The body scale is fixed at `2.0`.
 | DirectDamage | 0.6 (60%) |
 | DetonationDamage | 5.4 (540%) |
 | DetonationRadius | 12m |
+| RocketDetonationRadius | 12m |
+| RocketProximityRadius | 2.5m |
 | UseFalloff | true |
 | Speed | 20m/s |
 | GravityScale | 0 (straight flight) |

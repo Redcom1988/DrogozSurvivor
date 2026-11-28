@@ -18,6 +18,8 @@ namespace DrogozSurvivor.Components
         bool jumpReleaseRequired;
         float originalAirControl;
         bool momentumMode;
+        bool forceFlightAnimation;
+        bool forceFlightAnimationAirborne;
 
         void Awake()
         {
@@ -42,6 +44,18 @@ namespace DrogozSurvivor.Components
 
             float deltaTime = Time.fixedDeltaTime;
             bool grounded = motor.isGrounded;
+            if (grounded)
+            {
+                if (forceFlightAnimationAirborne)
+                {
+                    forceFlightAnimation = false;
+                    forceFlightAnimationAirborne = false;
+                }
+            }
+            else if (forceFlightAnimation)
+            {
+                forceFlightAnimationAirborne = true;
+            }
             bool alive = body.healthComponent && body.healthComponent.alive;
             bool canControl = alive && body.isPlayerControlled && body.hasEffectiveAuthority && body.inputBank;
             bool jumpDown = canControl && body.inputBank.jump.down;
@@ -160,7 +174,13 @@ namespace DrogozSurvivor.Components
         void UpdateAnimation()
         {
             if (animator)
-                animator.SetBool("Boosting", IsBoosting);
+                animator.SetBool("Boosting", IsBoosting || forceFlightAnimation);
+        }
+
+        public void ForceFlightAnimation()
+        {
+            forceFlightAnimation = true;
+            forceFlightAnimationAirborne = false;
         }
 
         public void SetFuel(float fuel)

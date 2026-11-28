@@ -18,7 +18,7 @@ namespace DrogozSurvivor.SkillStates
         {
             base.OnEnter();
             StartAimMode(GetAimRay(), 1f);
-            PlayAnimation("Gesture, Override", "Salvo");
+            PlayCrossfade("Gesture, Override", "Salvo", 0.10f);
             mode = GetComponent<DrogozSalvoModeComponent>();
             if (!mode)
                 mode = gameObject.AddComponent<DrogozSalvoModeComponent>();
@@ -49,7 +49,7 @@ namespace DrogozSurvivor.SkillStates
             int remaining = skillLocator.primary.stock;
             string animationState = remaining <= 1 ? "SalvoLast" :
                 (shotIndex % 2 == 0 ? "Salvo" : "SalvoAlt");
-            PlayAnimation("Gesture, Override", animationState);
+            PlayCrossfade("Gesture, Override", animationState, 0.05f);
             shotIndex++;
             DrogozSounds.PlayRocketShoot(aim.origin);
             DamageTypeCombo damageType = new DamageTypeCombo(DamageType.Generic,

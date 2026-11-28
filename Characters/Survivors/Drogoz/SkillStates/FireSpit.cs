@@ -16,7 +16,7 @@ namespace DrogozSurvivor.SkillStates
             duration = Mathf.Max(0.1f, DrogozConfig.FireSpitCastDuration.Value) /
                 Mathf.Max(0.01f, attackSpeedStat);
             StartAimMode(GetAimRay(), 1f);
-            PlayAnimation("Gesture, Override", "FireSpit");
+            PlayCrossfade("Gesture, Override", "FireSpit", 0.10f);
 
             if (isAuthority)
             {
@@ -42,16 +42,7 @@ namespace DrogozSurvivor.SkillStates
         {
             base.FixedUpdate();
             if (fixedAge >= duration && isAuthority)
-            {
-                PlayAnimation("Gesture, Override", "BufferEmpty");
                 outer.SetNextStateToMain();
-            }
-        }
-
-        public override void OnExit()
-        {
-            base.OnExit();
-            PlayAnimation("Gesture, Override", "BufferEmpty");
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

@@ -14,7 +14,7 @@ namespace DrogozSurvivor.SkillStates
         {
             base.OnEnter();
             duration = Mathf.Max(0.05f, DrogozConfig.ThrustDuration.Value);
-            PlayAnimation("FullBody, Override", "Thrust");
+            PlayCrossfade("FullBody, Override", "Thrust", 0.10f);
             DrogozSounds.PlayThrust(characterBody ? characterBody.corePosition : transform.position);
 
             if (isAuthority)
@@ -22,6 +22,7 @@ namespace DrogozSurvivor.SkillStates
                 DrogozBooster booster = GetComponent<DrogozBooster>();
                 if (booster)
                 {
+                    booster.ForceFlightAnimation();
                     float refillPercent = Mathf.Clamp01(DrogozConfig.ThrustBoosterRefillPercent.Value);
                     booster.SetFuel(booster.Fuel + booster.FuelCapacity * refillPercent);
                 }
@@ -68,12 +69,6 @@ namespace DrogozSurvivor.SkillStates
             utility.rechargeStopwatch = Mathf.Min(rechargeInterval,
                 utility.rechargeStopwatch + Mathf.Max(0f, seconds));
             return utility.cooldownRemaining < oldRemaining - 0.0001f;
-        }
-
-        public override void OnExit()
-        {
-            base.OnExit();
-            PlayAnimation("FullBody, Override", "BufferEmpty");
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

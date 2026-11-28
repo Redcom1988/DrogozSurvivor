@@ -624,10 +624,10 @@ public static class DrogozAssetBuilder
         AddOverrideLayer(controller, "FullBody, Override", new[]
         {
             new ClipState("BufferEmpty", null),
-            new ClipState("Thrust", "ability_03_jetpack"),
-            new ClipState("SalvoArm", "ability_04_preload"),
-            new ClipState("SalvoFull", "ability_04_fire_last_round"),
-            new ClipState("Reload", "reload"),
+            new ClipState("Thrust", "ability_03_jetpack", 1f, 0.18f),
+            new ClipState("SalvoArm", "ability_04_preload", 1f, 0.02f),
+            new ClipState("SalvoFull", "ability_04_fire_last_round", 1f, 0.02f),
+            new ClipState("Reload", "reload", 1f, 0.02f),
             new ClipState("EnterReload", "reload"),
             new ClipState("Death", "death"),
             new ClipState("Intro", "intro"),
@@ -637,16 +637,16 @@ public static class DrogozAssetBuilder
         AddOverrideLayer(controller, "Gesture, Override", new[]
         {
             new ClipState("BufferEmpty", null),
-            new ClipState("Fire", "fire"),
-            new ClipState("Shoot", "fire"),
-            new ClipState("BoosterShoot", "booster_fire"),
-            new ClipState("Reload", "reload"),
+            new ClipState("Fire", "fire", 1f, 0.02f),
+            new ClipState("Shoot", "fire", 1f, 0.02f),
+            new ClipState("BoosterShoot", "booster_fire", 1f, 0.02f),
+            new ClipState("Reload", "reload", 1f, 0.02f),
             new ClipState("EnterReload", "reload"),
-            new ClipState("FireSpit", "ability_02"),
-            new ClipState("Salvo", "ability_04_fire"),
-            new ClipState("SalvoAlt", "ability_04_fire"),
-            new ClipState("SalvoLast", "ability_04_fire_last_round"),
-            new ClipState("Melee", "melee")
+            new ClipState("FireSpit", "ability_02", 1f, 0.10f),
+            new ClipState("Salvo", "ability_04_fire", 1f, 0.02f),
+            new ClipState("SalvoAlt", "ability_04_fire", 1f, 0.02f),
+            new ClipState("SalvoLast", "ability_04_fire_last_round", 1f, 0.02f),
+            new ClipState("Melee", "melee", 1f, 0.10f)
         }, clips, CreateGestureMask());
 
         EditorUtility.SetDirty(controller);
@@ -733,7 +733,7 @@ public static class DrogozAssetBuilder
             if (first == null)
                 first = state;
             else if (!string.IsNullOrEmpty(item.ClipName) && !IsLoopingClip(item.ClipName))
-                AddClipExitTransition(state, first, 0.9f);
+                AddClipExitTransition(state, first, item.ExitTime, item.ExitDuration);
         }
         machine.defaultState = first;
     }
@@ -926,25 +926,25 @@ public static class DrogozAssetBuilder
         transition.AddCondition(value ? AnimatorConditionMode.If : AnimatorConditionMode.IfNot, 0f, parameter);
     }
 
-    static void AddClipExitTransition(AnimatorState from, AnimatorState to, float exitTime)
+    static void AddClipExitTransition(AnimatorState from, AnimatorState to, float exitTime, float duration = 0.05f)
     {
         AnimatorStateTransition transition = from.AddTransition(to);
         transition.hasExitTime = true;
         transition.exitTime = exitTime;
-        transition.duration = 0.05f;
+        transition.duration = duration;
     }
 
     static void AddAirTransition(AnimatorState ground, AnimatorState up, AnimatorState down)
     {
         AnimatorStateTransition upTransition = ground.AddTransition(up);
         upTransition.hasExitTime = false;
-        upTransition.duration = 0.05f;
+        upTransition.duration = 0.1f;
         upTransition.AddCondition(AnimatorConditionMode.IfNot, 0f, "Grounded");
         upTransition.AddCondition(AnimatorConditionMode.Greater, 0.1f, "VerticalSpeed");
 
         AnimatorStateTransition downTransition = ground.AddTransition(down);
         downTransition.hasExitTime = false;
-        downTransition.duration = 0.05f;
+        downTransition.duration = 0.1f;
         downTransition.AddCondition(AnimatorConditionMode.IfNot, 0f, "Grounded");
         downTransition.AddCondition(AnimatorConditionMode.Less, 0.11f, "VerticalSpeed");
     }
@@ -953,7 +953,7 @@ public static class DrogozAssetBuilder
     {
         AnimatorStateTransition transition = from.AddTransition(to);
         transition.hasExitTime = false;
-        transition.duration = 0.08f;
+        transition.duration = 0.12f;
         transition.AddCondition(AnimatorConditionMode.IfNot, 0f, "Grounded");
         transition.AddCondition(AnimatorConditionMode.Less, 0f, "VerticalSpeed");
     }
@@ -962,7 +962,7 @@ public static class DrogozAssetBuilder
     {
         AnimatorStateTransition transition = from.AddTransition(to);
         transition.hasExitTime = false;
-        transition.duration = 0.08f;
+        transition.duration = 0.15f;
         transition.AddCondition(AnimatorConditionMode.If, 0f, "Boosting");
         transition.AddCondition(AnimatorConditionMode.IfNot, 0f, "Grounded");
     }
@@ -971,7 +971,7 @@ public static class DrogozAssetBuilder
     {
         AnimatorStateTransition transition = from.AddTransition(to);
         transition.hasExitTime = false;
-        transition.duration = 0.08f;
+        transition.duration = 0.12f;
         transition.AddCondition(AnimatorConditionMode.IfNot, 0f, "Boosting");
         transition.AddCondition(AnimatorConditionMode.IfNot, 0f, "Grounded");
         transition.AddCondition(rising ? AnimatorConditionMode.Greater : AnimatorConditionMode.Less,
@@ -982,7 +982,7 @@ public static class DrogozAssetBuilder
     {
         AnimatorStateTransition transition = air.AddTransition(land);
         transition.hasExitTime = false;
-        transition.duration = 0.05f;
+        transition.duration = 0.1f;
         transition.AddCondition(AnimatorConditionMode.If, 0f, "Grounded");
     }
 
@@ -1395,11 +1395,15 @@ public static class DrogozAssetBuilder
     {
         public string StateName;
         public string ClipName;
+        public float ExitTime;
+        public float ExitDuration;
 
-        public ClipState(string stateName, string clipName)
+        public ClipState(string stateName, string clipName, float exitTime = 0.9f, float exitDuration = 0.05f)
         {
             StateName = stateName;
             ClipName = clipName;
+            ExitTime = exitTime;
+            ExitDuration = exitDuration;
         }
     }
 }

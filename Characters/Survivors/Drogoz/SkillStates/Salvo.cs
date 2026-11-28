@@ -17,7 +17,7 @@ namespace DrogozSurvivor.SkillStates
         public override void OnEnter()
         {
             base.OnEnter();
-            PlayAnimation("FullBody, Override", "SalvoArm");
+            PlayCrossfade("FullBody, Override", "SalvoArm", 0.10f);
             StartAimMode(GetAimRay(), 1f);
             DrogozSounds.PlaySalvoArm(characterBody ? characterBody.corePosition : transform.position);
 
@@ -59,7 +59,6 @@ namespace DrogozSurvivor.SkillStates
             if (fixedAge < armDuration)
                 return;
 
-            PlayAnimation("FullBody, Override", "BufferEmpty");
             if (!isAuthority)
                 return;
 

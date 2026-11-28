@@ -31,6 +31,8 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> FireSpitDirectDamage;
         internal static ConfigEntry<float> FireSpitDetonationDamage;
         internal static ConfigEntry<float> FireSpitDetonationRadius;
+        internal static ConfigEntry<float> FireSpitRocketDetonationRadius;
+        internal static ConfigEntry<float> FireSpitRocketProximityRadius;
         internal static ConfigEntry<bool> FireSpitUseFalloff;
         internal static ConfigEntry<float> FireSpitSpeed;
         internal static ConfigEntry<float> FireSpitGravityScale;
@@ -125,6 +127,10 @@ namespace DrogozSurvivor.Modules
                 "Detonation damage coefficient. 5.4 is 540%.");
             FireSpitDetonationRadius = Config.BindAndOptions("FireSpit", "DetonationRadius", 12f,
                 "Fire Spit detonation radius in meters.");
+            FireSpitRocketDetonationRadius = Config.BindAndOptions("FireSpit", "RocketDetonationRadius", 12f,
+                "Radius around a rocket explosion that detonates Fire Spit. This can be larger than the damage radius.");
+            FireSpitRocketProximityRadius = Config.BindAndOptions("FireSpit", "RocketProximityRadius", 2.5f,
+                "Radius around a flying rocket that detonates nearby Fire Spit before impact.");
             FireSpitUseFalloff = Config.BindAndOptions("FireSpit", "UseFalloff", true,
                 "Use gradual HalfLinear damage falloff for Fire Spit detonation.");
             FireSpitSpeed = Config.BindAndOptions("FireSpit", "Speed", 20f,

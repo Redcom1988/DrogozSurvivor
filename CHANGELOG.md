@@ -22,14 +22,16 @@
 - Animation logs now show state names and report active attack timers without repeated idle logs.
 - Added a silent Body compatibility layer for the game's main-state animation calls.
 - Override layers now drop to zero weight in BufferEmpty so attack poses cannot freeze.
-- Drogoz now faces the camera direction every frame. The Aim layer controls vertical pitch with a 6 degree dead zone and a 70 degree full-blend range.
+- Drogoz now faces the camera direction every frame. Side and back input drives the directional locomotion clips. The Aim layer controls vertical pitch with a 6 degree dead zone and a 70 degree full-blend range.
 - Thrust force is now 30% stronger.
 - Each Thrust activation restores 25% of maximum booster fuel.
 - Fire Spit ground impacts now play a burst and disappear at once, with no damage.
-- Normal reload now plays the full reload animation while vanilla recharge runs.
+- Fire Spit detonation VFX now has a larger guaranteed flash and a debug spawn line.
+- Rockets now detonate nearby Fire Spit with a 2.5m proximity assist and a 12m splash assist radius.
+- Normal reload now plays the full reload animation while vanilla recharge runs. It blends in over 0.15s and out over 0.02s.
 - Airborne primary shots now use the booster fire animation.
 - The Gesture mask lets the Aim layer control the spine and launcher during shots.
-- Thrust and Fire Spit now reset their override layers on every exit.
+- Thrust now blends into booster flight over 0.18s. Fire Spit still resets its override layer on exit.
 - Close-range rocket and Fire Spit impact audio now has a hard Wwise volume cap and a stronger near-character fade.
 - Removed the body scale config. The scale is fixed at 2.0.
 - Updated Drogoz's overview with the `< ! >` skill summaries in Rocket Survivor style. The individual skill descriptions use the original concise text.

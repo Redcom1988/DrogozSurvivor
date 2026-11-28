@@ -243,8 +243,8 @@ namespace DrogozSurvivor.Components
             Vector3 position = transform.position;
             DrogozSounds.PlayFireSpitExplosion(position);
             float radius = Mathf.Max(0.5f, DrogozConfig.FireSpitDetonationRadius.Value);
-            float effectScale = radius / 12f *
-                Mathf.Max(0.1f, DrogozConfig.FireSpitExplosionScale.Value);
+            float effectScale = Mathf.Max(2.5f, radius / 12f *
+                Mathf.Max(0.1f, DrogozConfig.FireSpitExplosionScale.Value));
             if (vanillaExplosionEffect)
             {
                 EffectManager.SpawnEffect(vanillaExplosionEffect, new EffectData
@@ -261,6 +261,7 @@ namespace DrogozSurvivor.Components
                     scale = effectScale
                 };
                 EffectManager.SpawnEffect(explosionEffect, effectData, true);
+                Log.Debug($"Drogoz Fire Spit detonation VFX spawned at {position}, scale={effectScale:0.00}.");
             }
 
             if (damage && controller)
@@ -298,7 +299,9 @@ namespace DrogozSurvivor.Components
         {
             if (!NetworkServer.active)
                 return;
-            float radiusSqr = Mathf.Max(0f, radius) * Mathf.Max(0f, radius);
+            float detonationRadius = Mathf.Max(radius,
+                Mathf.Max(0f, DrogozConfig.FireSpitRocketDetonationRadius.Value));
+            float radiusSqr = detonationRadius * detonationRadius;
             for (int i = liveSpits.Count - 1; i >= 0; i--)
             {
                 DrogozFireSpitComponent spit = liveSpits[i];
@@ -323,6 +326,7 @@ namespace DrogozSurvivor.Components
             }
             if (float.IsPositiveInfinity(nearestSqr))
                 nearestSqr = (transform.position - position).sqrMagnitude;
+            nearestSqr = Mathf.Min(nearestSqr, (transform.position - position).sqrMagnitude);
             return nearestSqr <= radiusSqr;
         }
     }
