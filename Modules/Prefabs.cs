@@ -8,6 +8,7 @@ using static RoR2.CharacterAI.AISkillDriver;
 using RoR2.Skills;
 using System;
 using System.Linq;
+using System.Reflection;
 
 namespace DrogozSurvivor.Modules
 {
@@ -18,6 +19,8 @@ namespace DrogozSurvivor.Modules
     {
         // cache this just to give our ragdolls the same physic material as vanilla stuff
         private static PhysicMaterial ragdollMaterial;
+        static readonly FieldInfo NetworkStateMachinesField = typeof(NetworkStateMachine).GetField(
+            "stateMachines", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
 
         public static GameObject CreateDisplayPrefab(AssetBundle assetBundle, string displayPrefabName, GameObject prefab)
         {
@@ -596,7 +599,7 @@ namespace DrogozSurvivor.Modules
             }
 
             NetworkStateMachine networkMachine = bodyPrefab.GetComponent<NetworkStateMachine>();
-            networkMachine.stateMachines = Array.Empty<EntityStateMachine>();
+            SetNetworkStateMachines(networkMachine, Array.Empty<EntityStateMachine>());
 
             CharacterDeathBehavior deathBehavior = bodyPrefab.GetComponent<CharacterDeathBehavior>();
             if (deathBehavior)
@@ -622,6 +625,24 @@ namespace DrogozSurvivor.Modules
         /// Creates an EntityStateMachine, and adds it to the NetworkStateMachine, CharacterDeathBehavior, and SetStateOnHurt components. 
         /// <para>See AddMainEntityStateMachine for typically your "Body" state machine.</para>
         /// </summary>
+        static EntityStateMachine[] GetNetworkStateMachines(NetworkStateMachine networkMachine)
+        {
+            if (!networkMachine)
+                return Array.Empty<EntityStateMachine>();
+            if (NetworkStateMachinesField == null)
+                throw new InvalidOperationException("NetworkStateMachine.stateMachines was not found.");
+            return (EntityStateMachine[])NetworkStateMachinesField.GetValue(networkMachine) ?? Array.Empty<EntityStateMachine>();
+        }
+
+        static void SetNetworkStateMachines(NetworkStateMachine networkMachine, EntityStateMachine[] machines)
+        {
+            if (!networkMachine)
+                return;
+            if (NetworkStateMachinesField == null)
+                throw new InvalidOperationException("NetworkStateMachine.stateMachines was not found.");
+            NetworkStateMachinesField.SetValue(networkMachine, machines);
+        }
+
         public static EntityStateMachine AddEntityStateMachine(GameObject prefab, string machineName, Type mainStateType = null, Type initalStateType = null, bool addToHurt = true, bool addToDeath = true)
         {
             EntityStateMachine entityStateMachine = EntityStateMachine.FindByCustomName(prefab, machineName);
@@ -652,7 +673,8 @@ namespace DrogozSurvivor.Modules
             NetworkStateMachine networkMachine = prefab.GetComponent<NetworkStateMachine>();
             if (networkMachine)
             {
-                networkMachine.stateMachines = networkMachine.stateMachines.Append(entityStateMachine).ToArray();
+                EntityStateMachine[] machines = GetNetworkStateMachines(networkMachine);
+                SetNetworkStateMachines(networkMachine, machines.Append(entityStateMachine).ToArray());
             }
 
             //Add to the array of "idle" StateMachines. For when the character dies.
@@ -718,7 +740,8 @@ namespace DrogozSurvivor.Modules
             NetworkStateMachine networkMachine = bodyPrefab.GetComponent<NetworkStateMachine>();
             if (networkMachine)
             {
-                networkMachine.stateMachines = networkMachine.stateMachines.Append(entityStateMachine).ToArray();
+                EntityStateMachine[] machines = GetNetworkStateMachines(networkMachine);
+                SetNetworkStateMachines(networkMachine, machines.Append(entityStateMachine).ToArray());
             }
 
             //Add to the main state machine field of CharacterDeathBehavior for when the character dies.

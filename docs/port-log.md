@@ -378,4 +378,33 @@ Restart and verify that character creation completes.
 
 - No game was launched by the assistant.
 
+## Round 10 — NetworkStateMachine private-field crash
+
+### What I changed
+
+- Replaced direct `NetworkStateMachine.stateMachines` access with cached reflection helpers.
+- Audited the remaining game-type member accesses for private fields.
+
+### Measurement
+
+The live log showed:
+
+```text
+FieldAccessException: NetworkStateMachine.stateMachines is inaccessible
+```
+
+The C# build has zero warnings and zero errors.
+
+### Conclusion
+
+The live game blocks direct access to the private state-machine array. Controlled reflection is required because no public setter exists.
+
+### Next step
+
+Restart and verify that character creation completes.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

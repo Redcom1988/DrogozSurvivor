@@ -11,6 +11,7 @@
 - Fixed a startup crash caused by internal DamageTypeCombo fields.
 - Fixed startup access to the default crosshair and skill family fields.
 - Replaced private ChildLocator transform-pair access with public lookup methods.
+- Replaced private NetworkStateMachine state-machine access with controlled reflection.
 - Added a Wwise bank version check and a Unity audio fallback.
 - Removed all C# build warnings. One targeted suppress remains for a runtime-created projectile ghost.
 
