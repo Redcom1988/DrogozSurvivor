@@ -760,4 +760,40 @@ Install the DLL and compare Rocket Launcher and Salvo at the edge of their AOE.
 
 - No game was launched by the assistant.
 
+## Round 20 — Overview text and Draconic Brand
+
+### What I changed
+
+- Replaced the survivor overview and all five skill descriptions with the requested text.
+- Added `PERSONAL_DROGOZ_KEYWORD_DRACONIC_BRAND` to Fire Spit.
+- Added the Draconic Brand keyword text and buff name token.
+- Replaced the direct vanilla buff reference with a custom Draconic Brand BuffDef.
+- Copied the vanilla Soul Branded icon and color to the custom buff.
+- Kept the same 30% damage increase, 4s duration, and per-source tracking.
+- Updated the README and changelog names.
+
+### Measurement
+
+The custom buff uses `DLC4Content.Buffs.SoulBranded.iconSprite`. The damage hook still checks the mod's buff index, so the gameplay effect is unchanged.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+716a9009f2e679fb8820ad0af4165c15fcf6a84fa7c76447eed2f87200ca14d8
+```
+
+### Conclusion
+
+Drogoz now has the requested overview and skill text. Fire Spit shows Draconic Brand in text and uses a keyword entry. The status icon stays the same.
+
+### Next step
+
+Install the DLL and check the survivor select overview, skill descriptions, keyword panel, and debuff icon.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 

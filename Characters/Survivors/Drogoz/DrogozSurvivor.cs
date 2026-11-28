@@ -66,27 +66,36 @@ namespace DrogozSurvivor.Survivors.Drogoz
         {
             Modules.Language.Add(TokenPrefix + "NAME", "Drogoz");
             Modules.Language.Add(TokenPrefix + "SUBTITLE", "Dragon Rocketman");
-            Modules.Language.Add(TokenPrefix + "DESCRIPTION", "A flying rocket soldier.");
+            Modules.Language.Add(TokenPrefix + "DESCRIPTION",
+                "Drogoz is an agile survivor capable of flying and dealing high damage. " +
+                "He excels at fighting large groups of enemies due to his abundance of area-of-effect attacks, " +
+                "although his aerial playstyle leaves him more exposed and vulnerable to incoming damage, " +
+                "making him an easier target for enemies to track and hit.");
             Modules.Language.Add(TokenPrefix + "OUTRO_FLAVOR", "The dragon takes flight.");
             Modules.Language.Add(TokenPrefix + "OUTRO_FAILURE", "The dragon falls.");
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Booster");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
-                "Hold jump in the air to fly. Booster uses fuel. Fuel refills after a short delay from the last use.");
+                "Booster is a pair of crystal-fueled mechanical wings that allow Drogoz to fly and maneuver through the air while retaining his momentum.");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Rocket Launcher");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
-                "Fire a rocket for <style=cIsDamage>480% damage</style>. Hold up to 6.");
+                "Rocket Launcher fires high-damage explosive projectiles that can also be used to propel yourself through the air using their blast. " +
+                "It is more ammo-limited in the sense that it only reloads after emptying the entire magazine.");
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Fire Spit");
             Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
-                "Spit a flammable orb for <style=cIsDamage>60% damage</style>. Direct hits apply Soul Branded for 4 seconds, " +
-                "causing enemies to take <style=cIsDamage>30% more damage</style> from all sources. " +
-                "Shoot the orb to detonate it for <style=cIsDamage>540% damage</style>.");
+                "Fire Spit launches a glob of draconic mucus that debuffs enemies hit, causing them to take increased damage. " +
+                "Alternatively, it can be detonated by shooting it with an explosive projectile, dealing damage in a large area.");
+            Modules.Language.Add(TokenPrefix + "DRACONIC_BRAND", "Draconic Brand");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_DRACONIC_BRAND",
+                "<style=cKeywordName>Draconic Brand</style><style=cSub>Enemies hit by Fire Spit take " +
+                "<style=cIsDamage>30% more damage</style> from all sources for <style=cIsUtility>4 seconds</style>.</style>");
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Thrust");
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
-                "Launch into the air. Reduce this cooldown by 1.5s for each enemy hit by Fire Spit.");
+                "Thrust activates a set of jets that propel Drogoz upwards and forwards, providing a powerful burst of vertical and horizontal momentum.");
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Salvo");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
-                "Arm all loaded rockets over 1 second. Press Primary to fire them in a rapid barrage for " +
-                "<style=cIsDamage>250% damage</style> each. Salvo deals double damage to shields and barriers.");
+                "Salvo loads your entire magazine into a single payload of rockets that are rapidly fired, dealing high burst damage over an area. " +
+                "Salvo deals additional damage to barriers and shields and, just like Rocket Launcher, can be used to propel yourself using its explosions, " +
+                "allowing you to achieve exceptionally high speeds.");
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_NAME", "Combustible");
             Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_DESCRIPTION",
@@ -299,6 +308,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
             FireSpitDef = CreateSkill("DrogozFireSpit",
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
                 typeof(FireSpit), 1, Modules.DrogozConfig.FireSpitCooldown.Value, 1, 1, true);
+            FireSpitDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_DRACONIC_BRAND" };
             ThrustDef = CreateSkill("DrogozThrust",
                 TokenPrefix + "UTILITY_NAME", TokenPrefix + "UTILITY_DESCRIPTION",
                 typeof(Thrust), 1, Modules.DrogozConfig.ThrustCooldown.Value, 1, 1, false);

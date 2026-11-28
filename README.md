@@ -49,9 +49,9 @@ All players in a network session must use the same mod version.
 - Fuel refill starts 0.75 seconds after the last Booster use.
 - Fuel refill works in the air and is 1.5 times faster on the ground.
 - Thrust launches Drogoz up and forward.
-- Fire Spit direct hit: 60% damage and Soul Branded.
+- Fire Spit direct hit: 60% damage and Draconic Brand.
 - Fire Spit projectile speed: 20m/s.
-- Soul Branded gives 30% extra damage from all sources for 4 seconds.
+- Draconic Brand gives 30% extra damage from all sources for 4 seconds.
 - Fire Spit detonation: 540% damage in a 12m radius.
 - Fire Spit uses a custom Paladins-style explosion effect at 2x scale with an expanding blast flash.
 - Fire Spit splash uses gradual falloff. Splash keeps 50% damage at the edge.
@@ -65,7 +65,7 @@ All players in a network session must use the same mod version.
 - Wyrm Jets doubles Booster vertical speed and raises vertical acceleration by 57%.
 - Reign of Terror makes Salvo instant, refills 6 rockets, transforms Primary into a six-rocket barrage, and reduces Salvo cooldown by 5 seconds.
 - All four options are in the Talent row.
-- Vanilla Soul Branded debuff with per-source tracking.
+- Draconic Brand uses the vanilla Soul Branded icon with per-source tracking.
 - Test console commands for Thrust refunds and Booster fuel.
 
 ## Controls
@@ -73,7 +73,7 @@ All players in a network session must use the same mod version.
 - Hold jump in the air to use Booster.
 - Release jump after fuel runs out before Booster can start again.
 - Fire Spit is consumed by a direct hit.
-- Ground hits settle Fire Spit without detonating it. Only rockets and rocket splash detonate it.
+- A surface hit consumes Fire Spit and shows an impact burst with no damage.
 - An untouched Fire Spit expires after 5 seconds without exploding.
 
 ## Test commands
@@ -139,7 +139,7 @@ The body scale is fixed at `2.0`.
 | BoosterRefillPercent | 0.25 (25%) |
 | Duration | 0.25s |
 
-### Fire Spit and Soul Branded
+### Fire Spit and Draconic Brand
 
 | Setting | Default |
 | --- | --- |

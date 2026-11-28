@@ -140,7 +140,7 @@ namespace DrogozSurvivor.Modules
             FireSpitCastDuration = Config.BindAndOptions("FireSpit", "CastDuration", 0.35f,
                 "Fire Spit cast time in seconds before attack speed.");
             MarkDamageBonus = Config.BindAndOptions("FireSpit", "MarkDamageBonus", 0.3f,
-                "Extra damage from all sources while Soul Branded is active. 0.3 is 30%.");
+                "Extra damage from all sources while Draconic Brand is active. 0.3 is 30%.");
             MarkDuration = Config.BindAndOptions("FireSpit", "MarkDuration", 4f,
                 "Mark duration in seconds.");
 

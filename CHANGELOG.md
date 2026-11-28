@@ -31,6 +31,8 @@
 - Thrust and Fire Spit now reset their override layers on every exit.
 - Close-range rocket and Fire Spit impact audio now fades in over the first few meters.
 - Removed the body scale config. The scale is fixed at 2.0.
+- Updated Drogoz's overview and all skill descriptions.
+- Renamed the Fire Spit debuff to Draconic Brand and added its skill keyword. The status icon is unchanged.
 - Added a Wwise bank version check and a Unity audio fallback.
 - Removed all C# build warnings. One targeted suppress remains for a runtime-created projectile ghost.
 
@@ -66,7 +68,7 @@
 - Set Rocket Launcher damage to 480%, Salvo damage to 250%, and Fire Spit detonation damage to 540%.
 - Set full reload time to 2.5 seconds and rocket self-damage to 15%.
 - Doubled Fire Spit explosion effect scale.
-- Fire Spit direct hits now apply vanilla Soul Branded for 4 seconds and increase all incoming damage by 30%.
+- Fire Spit direct hits now apply Draconic Brand for 4 seconds and increase all incoming damage by 30%.
 - Normal Salvo now arms over 1 second. Reign of Terror stays instant.
 - Salvo rockets now use a 9.5m AOE with QuarterLinear falloff. Rocket Launcher keeps its 8m HalfLinear AOE.
 - Salvo now uses its preload, repeating rocket, and final rocket clips.

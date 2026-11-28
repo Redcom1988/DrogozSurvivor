@@ -15,10 +15,12 @@ namespace DrogozSurvivor.Modules
             if (buffDef)
                 return;
 
-            buffDef = DLC4Content.Buffs.SoulBranded;
-            if (!buffDef)
-                buffDef = Content.CreateAndAddBuff("DrogozSoulBranded", null,
-                    new Color(1f, 0.35f, 0.1f), false, true);
+            BuffDef soulBranded = DLC4Content.Buffs.SoulBranded;
+            buffDef = Content.CreateAndAddBuff(
+                Survivors.Drogoz.DrogozSurvivor.TokenPrefix + "DRACONIC_BRAND",
+                soulBranded ? soulBranded.iconSprite : null,
+                soulBranded ? soulBranded.buffColor : new Color(1f, 0.35f, 0.1f),
+                false, true);
             if (!hooked)
             {
                 On.RoR2.HealthComponent.TakeDamage += HandleTakeDamage;
