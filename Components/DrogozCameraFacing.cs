@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace DrogozSurvivor.Components
 {
-    [DefaultExecutionOrder(-100)]
+    [DefaultExecutionOrder(100)]
     public class DrogozCameraFacing : MonoBehaviour
     {
         CharacterBody body;

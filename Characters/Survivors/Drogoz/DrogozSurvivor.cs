@@ -538,6 +538,9 @@ namespace DrogozSurvivor.Survivors.Drogoz
             characterModel.autoPopulateLightInfos = true;
             characterModel.baseLightInfos = Array.Empty<CharacterModel.LightInfo>();
 
+            if (!modelRoot.GetComponent<Components.DrogozDisplayAnimation>())
+                modelRoot.AddComponent<Components.DrogozDisplayAnimation>();
+
             Animator animator = displayPrefab.GetComponentInChildren<Animator>();
             ModelSkinController skinController = characterModel.GetComponent<ModelSkinController>();
             if (!skinController)

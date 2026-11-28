@@ -1820,4 +1820,42 @@ Install the DLL and bundle, then test direct hits, splash combos, VFX size, and 
 
 - No game was launched by the assistant.
 
+## Round 49 — Late crosshair lock and loadout Intro
+
+### What I changed
+
+- Moved camera-facing execution from order -100 to order 100.
+- The model yaw is now corrected after normal movement and animation updates.
+- Added a final LateUpdate correction.
+- Added `DrogozDisplayAnimation`.
+- The loadout display now plays Intro on the FullBody layer when enabled.
+- The Base layer stays on Idle under the Intro.
+- Intro uses the controller's existing exit transition back to BufferEmpty.
+
+### Measurement
+
+The previous early correction could be followed by another movement turn later in the frame. The new late order removes that overwrite window.
+
+The display setup previously forced Idle and disabled the Animator. The new component re-enables it and starts Intro each time the display is enabled.
+
+The C# build has zero warnings and zero errors.
+
+Installed DLL SHA-256:
+
+```text
+1551eaa9111aa0e5005ff1a377091f1df0c861dd1449adb7e0e0752078847c0f
+```
+
+### Conclusion
+
+Crosshair-facing now applies after movement updates. The loadout preview plays Intro and then idles.
+
+### Next step
+
+Install the DLL and test diagonal facing plus the loadout Intro transition.
+
+### Doubts
+
+- No game was launched by the assistant.
+
 
