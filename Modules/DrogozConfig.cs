@@ -38,6 +38,9 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> ThrustMomentumOverride;
         internal static ConfigEntry<float> ThrustBoosterRefillPercent;
         internal static ConfigEntry<float> ThrustDuration;
+        internal static ConfigEntry<float> ThrustMoveSpeedBonus;
+        internal static ConfigEntry<float> ThrustFuelEfficiencyReduction;
+        internal static ConfigEntry<float> ThrustFuelEfficiencyDuration;
 
         internal static ConfigEntry<float> FireSpitCooldown;
         internal static ConfigEntry<float> FireSpitDirectDamage;
@@ -50,6 +53,7 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> FireSpitHitboxScale;
         internal static ConfigEntry<float> FireSpitVisualScale;
         internal static ConfigEntry<float> FireSpitExplosionScale;
+        internal static ConfigEntry<bool> FireSpitTerrormorphParticles;
         internal static ConfigEntry<float> FireSpitLifetime;
         internal static ConfigEntry<float> FireSpitForce;
         internal static ConfigEntry<float> FireSpitCastDuration;
@@ -66,6 +70,7 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> CombustibleBurnDuration;
         internal static ConfigEntry<float> CombustibleBurnDamageMultiplier;
         internal static ConfigEntry<float> CombustibleKnockbackForce;
+        internal static ConfigEntry<float> CombustibleAirKnockbackForce;
         internal static ConfigEntry<float> FusilladeDirectBonus;
 
         internal static ConfigEntry<float> WyrmJetsVerticalSpeedMultiplier;
@@ -95,6 +100,12 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> BoosterMaxHorizontalSpeed;
         internal static ConfigEntry<bool> BoosterShowFuelHud;
 
+        internal static ConfigEntry<bool> AirAggroEnabled;
+        internal static ConfigEntry<float> AirAggroChance;
+        internal static ConfigEntry<float> AirAggroRadius;
+        internal static ConfigEntry<float> AirAggroAttentionDuration;
+        internal static ConfigEntry<float> AirAggroCheckInterval;
+
         internal static void Init()
         {
             UseRoR2Facing = Config.BindAndOptions("General", "UseRoR2Facing", false,
@@ -121,8 +132,8 @@ namespace DrogozSurvivor.Modules
                 "Proc coefficient for Fire Spit detonation splash.");
             RocketDamage = Config.BindAndOptions("RocketLauncher", "Damage", 4.8f,
                 "Rocket damage coefficient. 4.8 is 480%.");
-            RocketRadius = Config.BindAndOptions("RocketLauncher", "Radius", 8f,
-                "Rocket explosion radius in meters.");
+            RocketRadius = Config.BindAndOptions("RocketLauncher", "Radius", 6f,
+                "Rocket explosion radius in meters. The explosion VFX uses the same scale.");
             RocketSpeed = Config.BindAndOptions("RocketLauncher", "Speed", 75f,
                 "Rocket forward speed in meters per second.");
             RocketForce = Config.BindAndOptions("RocketLauncher", "Force", 600f,
@@ -147,7 +158,7 @@ namespace DrogozSurvivor.Modules
             ThrustCooldown = Config.BindAndOptions("Thrust", "Cooldown", 11f,
                 "Seconds for Thrust cooldown.");
             ThrustRefundPerEnemy = Config.BindAndOptions("Thrust", "RefundPerEnemy", 1.5f,
-                "Seconds removed from Thrust cooldown for each Fire Spit hit.");
+                "Seconds removed from Thrust cooldown for each enemy hit by a Fire Spit detonation.");
             ThrustUpwardVelocity = Config.BindAndOptions("Thrust", "UpwardVelocity", 22f,
                 "Minimum upward speed in meters per second.");
             ThrustForwardVelocity = Config.BindAndOptions("Thrust", "ForwardVelocity", 6f,
@@ -160,16 +171,22 @@ namespace DrogozSurvivor.Modules
                 "Fraction of maximum booster fuel restored on each Thrust activation. 0.25 is 25%.");
             ThrustDuration = Config.BindAndOptions("Thrust", "Duration", 0.25f,
                 "Seconds before Thrust returns to the main state.");
+            ThrustMoveSpeedBonus = Config.BindAndOptions("Thrust", "MoveSpeedBonus", 0.2f,
+                "Extra movement speed from Afterburner. 0.2 is 20% faster movement.");
+            ThrustFuelEfficiencyReduction = Config.BindAndOptions("Thrust", "FuelEfficiencyReduction", 0.2f,
+                "Fraction of Booster fuel drain removed by Afterburner. 0.2 is 20% less fuel use.");
+            ThrustFuelEfficiencyDuration = Config.BindAndOptions("Thrust", "FuelEfficiencyDuration", 5f,
+                "Seconds of Afterburner movement speed and reduced Booster fuel drain.");
 
             FireSpitCooldown = Config.BindAndOptions("FireSpit", "Cooldown", 8f,
                 "Seconds for Fire Spit cooldown.");
             FireSpitDirectDamage = Config.BindAndOptions("FireSpit", "DirectDamage", 0.6f,
                 "Direct-hit damage coefficient. 0.6 is 60%.");
-            FireSpitDetonationDamage = Config.BindAndOptions("FireSpit", "DetonationDamage", 5.4f,
-                "Detonation damage coefficient. 5.4 is 540%.");
-            FireSpitDetonationRadius = Config.BindAndOptions("FireSpit", "DetonationRadius", 20f,
+            FireSpitDetonationDamage = Config.BindAndOptions("FireSpit", "DetonationDamage", 12f,
+                "Detonation damage coefficient. 12 is 1200%.");
+            FireSpitDetonationRadius = Config.BindAndOptions("FireSpit", "DetonationRadius", 15f,
                 "Fire Spit detonation radius in meters.");
-            FireSpitRocketDetonationRadius = Config.BindAndOptions("FireSpit", "RocketDetonationRadius", 20f,
+            FireSpitRocketDetonationRadius = Config.BindAndOptions("FireSpit", "RocketDetonationRadius", 15f,
                 "Radius around a rocket explosion that detonates Fire Spit. This can be larger than the damage radius.");
             FireSpitUseFalloff = Config.BindAndOptions("FireSpit", "UseFalloff", true,
                 "Use gradual HalfLinear damage falloff for Fire Spit detonation.");
@@ -177,12 +194,14 @@ namespace DrogozSurvivor.Modules
                 "Fire Spit projectile speed in meters per second.");
             FireSpitGravityScale = Config.BindAndOptions("FireSpit", "GravityScale", 0f,
                 "Fire Spit gravity scale. Default 0 keeps it straight. Paladins stores 0.7.");
-            FireSpitHitboxScale = Config.BindAndOptions("FireSpit", "HitboxScale", 1.5f,
-                "Fire Spit collider size multiplier.");
+            FireSpitHitboxScale = Config.BindAndOptions("FireSpit", "HitboxScale", 1f,
+                "Fire Spit collider size multiplier. 1 keeps the collider smaller than the visible blob.");
             FireSpitVisualScale = Config.BindAndOptions("FireSpit", "VisualScale", 1.75f,
                 "Fire Spit model size multiplier.");
             FireSpitExplosionScale = Config.BindAndOptions("FireSpit", "ExplosionScale", 2f,
                 "Fire Spit explosion effect size multiplier. 2 is 100% bigger.");
+            FireSpitTerrormorphParticles = Config.BindAndOptions("FireSpit", "TerrormorphParticles", true,
+                "Show the green particle layer for Terrormorph explosions. Disable it to keep only the green flash.");
             FireSpitLifetime = Config.BindAndOptions("FireSpit", "Lifetime", 5f,
                 "Seconds before an untouched Fire Spit expires without detonating.");
             FireSpitForce = Config.BindAndOptions("FireSpit", "Force", 600f,
@@ -196,8 +215,8 @@ namespace DrogozSurvivor.Modules
 
             SalvoCooldown = Config.BindAndOptions("Salvo", "Cooldown", 20f,
                 "Seconds for Salvo cooldown.");
-            SalvoDamage = Config.BindAndOptions("Salvo", "Damage", 2.5f,
-                "Damage coefficient per Salvo rocket. 2.5 is 250%.");
+            SalvoDamage = Config.BindAndOptions("Salvo", "Damage", 3.3f,
+                "Damage coefficient per Salvo rocket. 3.3 is 330%.");
             SalvoRadius = Config.BindAndOptions("Salvo", "Radius", 9.5f,
                 "Salvo rocket explosion radius in meters. Slightly larger than Rocket Launcher.");
             SalvoShotInterval = Config.BindAndOptions("Salvo", "ShotInterval", 0.08f,
@@ -212,8 +231,10 @@ namespace DrogozSurvivor.Modules
                 "Duration of each vanilla Burn stack in seconds.");
             CombustibleBurnDamageMultiplier = Config.BindAndOptions("Combustible", "BurnDamageMultiplier", 0.25f,
                 "Vanilla Burn damage multiplier per stack.");
-            CombustibleKnockbackForce = Config.BindAndOptions("Combustible", "KnockbackForce", 1200f,
-                "Extra upward Fire Spit detonation knockback force.");
+            CombustibleKnockbackForce = Config.BindAndOptions("Combustible", "KnockbackForce", 1800f,
+                "Extra upward Fire Spit detonation knockback force for grounded targets.");
+            CombustibleAirKnockbackForce = Config.BindAndOptions("Combustible", "AirKnockbackForce", 1200f,
+                "Extra upward Fire Spit detonation knockback force for airborne targets.");
             FusilladeDirectBonus = Config.BindAndOptions("Fusillade", "DirectBonus", 0.25f,
                 "Extra direct rocket damage. 0.25 is 25%.");
             WyrmJetsVerticalSpeedMultiplier = Config.BindAndOptions("WyrmJets", "VerticalSpeedMultiplier", 2f,
@@ -267,6 +288,17 @@ namespace DrogozSurvivor.Modules
                 "Base maximum total horizontal speed for Booster. This scales with body move speed bonuses. Existing momentum above the cap is reduced by overspeed drag.");
             BoosterShowFuelHud = Config.BindAndOptions("Booster", "ShowFuelHud", true,
                 "Show the local player Booster fuel meter.");
+
+            AirAggroEnabled = Config.BindAndOptions("AirAggro", "Enabled", true,
+                "Give airborne Drogoz a small chance to be targeted by nearby enemies.");
+            AirAggroChance = Config.BindAndOptions("AirAggro", "Chance", 0.15f,
+                "Chance per nearby enemy check to target airborne Drogoz. 0.15 is 15%.");
+            AirAggroRadius = Config.BindAndOptions("AirAggro", "Radius", 25f,
+                "Maximum distance in meters for the airborne target bias.");
+            AirAggroAttentionDuration = Config.BindAndOptions("AirAggro", "AttentionDuration", 2f,
+                "Seconds an enemy keeps Drogoz as its attack target after a successful bias.");
+            AirAggroCheckInterval = Config.BindAndOptions("AirAggro", "CheckInterval", 0.5f,
+                "Seconds between airborne target checks.");
         }
     }
 }

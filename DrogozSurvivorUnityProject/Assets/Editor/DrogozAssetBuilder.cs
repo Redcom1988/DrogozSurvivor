@@ -29,11 +29,19 @@ public static class DrogozAssetBuilder
     const string FireSpitFbxPath = AssetsFolder + "/drogoz_firespit.fbx";
     const string FireSpitTexturePath = AssetsFolder + "/Textures/drogoz_firespit.png";
     const string FireSpitBlobTexturePath = AssetsFolder + "/Textures/drogoz_firespit_blob.png";
+    const string FireSpitDefaultTexturePath = AssetsFolder + "/Textures/drogoz_firespit_default.png";
+    const string FireSpitDefaultMaterialPath = AssetsFolder + "/matDrogozFireSpitDefault.mat";
     const string FireSpitMaterialPath = AssetsFolder + "/matDrogozFireSpit.mat";
     const string FireSpitPrefabPath = AssetsFolder + "/mdlDrogozFireSpit.prefab";
     const string FireSpitExplosionMaterialPath = AssetsFolder + "/matDrogozFireSpitExplosion.mat";
     const string FireSpitExplosionFlashMaterialPath = AssetsFolder + "/matDrogozFireSpitExplosionFlash.mat";
     const string FireSpitExplosionPrefabPath = AssetsFolder + "/fxDrogozFireSpitExplosion.prefab";
+    const string FireSpitOrangeExplosionMaterialPath = AssetsFolder + "/matDrogozFireSpitOrangeExplosion.mat";
+    const string FireSpitOrangeExplosionFlashMaterialPath = AssetsFolder + "/matDrogozFireSpitOrangeExplosionFlash.mat";
+    const string FireSpitOrangeExplosionPrefabPath = AssetsFolder + "/fxDrogozFireSpitOrangeExplosion.prefab";
+    const string FlashGradientTexturePath = AssetsFolder + "/Textures/drogoz_flash_gradient.png";
+    const string TerrormorphFlashMaterialPath = AssetsFolder + "/matDrogozTerrormorphFlashGradient.mat";
+    const string DefaultFlashMaterialPath = AssetsFolder + "/matDrogozDefaultFlashGradient.mat";
     const string FireSpitImpactPrefabPath = AssetsFolder + "/fxDrogozFireSpitImpact.prefab";
     const string AudioFolder = AssetsFolder + "/Audio";
     const string RocketFbxPath = AssetsFolder + "/drogoz_rocket.fbx";
@@ -115,6 +123,8 @@ public static class DrogozAssetBuilder
         ConfigureTexture(WeaponNormalPath, true);
         ConfigureTexture(FireSpitTexturePath, false);
         ConfigureTexture(FireSpitBlobTexturePath, false);
+        ConfigureTexture(FireSpitDefaultTexturePath, false);
+        ConfigureTexture(FlashGradientTexturePath, false);
         ConfigureTexture(RocketTexturePath, false);
         ConfigureTexture(RocketNormalPath, true);
         ConfigureTexture(RocketLauncherIconPath, false);
@@ -152,10 +162,20 @@ public static class DrogozAssetBuilder
         ConfigureCharacterMaterial(weaponMaterial, WeaponTexturePath, 1.12f, 0.06f);
         Material fireSpitMaterial = CreateBlobMaterial(FireSpitMaterialPath, "matDrogozFireSpit",
             FireSpitBlobTexturePath);
+        Material fireSpitDefaultMaterial = CreateBlobMaterial(FireSpitDefaultMaterialPath,
+            "matDrogozFireSpitDefault", FireSpitDefaultTexturePath);
         Material explosionMaterial = CreateParticleMaterial(FireSpitExplosionMaterialPath,
             "matDrogozFireSpitExplosion", FireSpitBlobTexturePath);
-        Material explosionFlashMaterial = CreateExplosionFlashMaterial(FireSpitExplosionFlashMaterialPath,
-            "matDrogozFireSpitExplosionFlash");
+        Material orangeExplosionMaterial = CreateParticleMaterial(FireSpitOrangeExplosionMaterialPath,
+            "matDrogozFireSpitOrangeExplosion", FireSpitDefaultTexturePath);
+        Material terrormorphFlashMaterial = CreateParticleMaterial(TerrormorphFlashMaterialPath,
+            "matDrogozTerrormorphFlashGradient", FlashGradientTexturePath);
+        terrormorphFlashMaterial.SetColor("_Color", new Color(0.35f, 1f, 0.08f, 0.70f));
+        Material defaultFlashMaterial = CreateParticleMaterial(DefaultFlashMaterialPath,
+            "matDrogozDefaultFlashGradient", FlashGradientTexturePath);
+        defaultFlashMaterial.SetColor("_Color", new Color(1f, 0.45f, 0.12f, 0.70f));
+        EditorUtility.SetDirty(terrormorphFlashMaterial);
+        EditorUtility.SetDirty(defaultFlashMaterial);
         Material rocketMaterial = CreateMaterial(RocketMaterialPath, "matDrogozRocket",
             RocketTexturePath, RocketNormalPath, 0.4f);
         Material terrormorphBodyMaterial = CreateMaterial(TerrormorphBodyMaterialPath,
@@ -175,7 +195,10 @@ public static class DrogozAssetBuilder
             weaponMaterial, glassMaterial);
         CreateDisplayPrefab(modelPrefab);
         GameObject fireSpitPrefab = CreateFireSpitPrefab(fireSpitMaterial);
-        GameObject explosionPrefab = CreateFireSpitExplosionPrefab(explosionMaterial, explosionFlashMaterial);
+        GameObject explosionPrefab = CreateFireSpitExplosionPrefab(explosionMaterial, terrormorphFlashMaterial,
+            FireSpitExplosionPrefabPath);
+        GameObject orangeExplosionPrefab = CreateFireSpitExplosionPrefab(orangeExplosionMaterial,
+            defaultFlashMaterial, FireSpitOrangeExplosionPrefabPath);
         GameObject impactPrefab = CreateFireSpitImpactPrefab(explosionMaterial);
         GameObject rocketPrefab = CreateRocketPrefab(rocketMaterial);
         GameObject terrormorphPrefab = CreateTerrormorphPrefab(terrormorphBodyMaterial,
@@ -202,11 +225,19 @@ public static class DrogozAssetBuilder
         SetBundleName(FireSpitFbxPath, BundleName);
         SetBundleName(FireSpitTexturePath, BundleName);
         SetBundleName(FireSpitBlobTexturePath, BundleName);
+        SetBundleName(FireSpitDefaultTexturePath, BundleName);
         SetBundleName(FireSpitMaterialPath, BundleName);
+        SetBundleName(FireSpitDefaultMaterialPath, BundleName);
         SetBundleName(FireSpitPrefabPath, BundleName);
         SetBundleName(FireSpitExplosionMaterialPath, BundleName);
         SetBundleName(FireSpitExplosionFlashMaterialPath, BundleName);
         SetBundleName(FireSpitExplosionPrefabPath, BundleName);
+        SetBundleName(FireSpitOrangeExplosionMaterialPath, BundleName);
+        SetBundleName(FireSpitOrangeExplosionFlashMaterialPath, BundleName);
+        SetBundleName(FireSpitOrangeExplosionPrefabPath, BundleName);
+        SetBundleName(FlashGradientTexturePath, BundleName);
+        SetBundleName(TerrormorphFlashMaterialPath, BundleName);
+        SetBundleName(DefaultFlashMaterialPath, BundleName);
         SetBundleName(FireSpitImpactPrefabPath, BundleName);
 
         for (int i = 0; i < audioPaths.Length; i++)
@@ -461,14 +492,15 @@ public static class DrogozAssetBuilder
         material.SetFloat("_ZWrite", 0f);
         material.SetFloat("_Metallic", 0f);
         material.SetFloat("_Glossiness", 0f);
-        material.SetColor("_Color", new Color(0.72f, 1f, 0.12f, 0.18f));
+        material.SetColor("_Color", new Color(0.72f, 1f, 0.12f, 0.10f));
         material.EnableKeyword("_EMISSION");
         material.SetColor("_EmissionColor", new Color(1f, 0.9f, 0.15f, 1f));
         EditorUtility.SetDirty(material);
         return material;
     }
 
-    static GameObject CreateFireSpitExplosionPrefab(Material material, Material flashMaterial)
+    static GameObject CreateFireSpitExplosionPrefab(Material material, Material flashMaterial,
+        string prefabPath)
     {
         GameObject root = new GameObject("fxDrogozFireSpitExplosion");
         ConfigureExplosionParticles(root, material, false);
@@ -476,16 +508,16 @@ public static class DrogozAssetBuilder
         smoke.transform.SetParent(root.transform, false);
         ConfigureExplosionParticles(smoke, material, true);
 
-        GameObject flash = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        GameObject flash = GameObject.CreatePrimitive(PrimitiveType.Quad);
         flash.name = "Flash";
         flash.transform.SetParent(root.transform, false);
-        flash.transform.localScale = Vector3.one * 0.8f;
+        flash.transform.localScale = Vector3.one * 1.2f;
         Collider collider = flash.GetComponent<Collider>();
         if (collider)
             UnityEngine.Object.DestroyImmediate(collider);
         flash.GetComponent<MeshRenderer>().sharedMaterial = flashMaterial;
 
-        GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, FireSpitExplosionPrefabPath);
+        GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
         UnityEngine.Object.DestroyImmediate(root);
         return prefab;
     }

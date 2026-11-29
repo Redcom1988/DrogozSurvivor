@@ -15,6 +15,9 @@ namespace DrogozSurvivor.Components
         public bool allowSelfDamage;
         public float selfDamageMultiplier = 0.25f;
         public bool salvo;
+        public GameObject explosionEffect;
+        public GameObject terrormorphExplosionEffect;
+        public GameObject defaultExplosionEffect;
 
         ProjectileImpactExplosion explosion;
         ProjectileController controller;
@@ -115,6 +118,27 @@ namespace DrogozSurvivor.Components
             if (handled)
                 return;
             handled = true;
+            CharacterBody ownerBody = controller && controller.owner ?
+                controller.owner.GetComponent<CharacterBody>() : null;
+            float explosionScale = Mathf.Max(0.1f, explosion ? explosion.blastRadius : 1f);
+            GameObject skinExplosionEffect = ownerBody && ownerBody.skinIndex == 1 ?
+                terrormorphExplosionEffect : defaultExplosionEffect;
+            if (skinExplosionEffect)
+            {
+                EffectManager.SpawnEffect(skinExplosionEffect, new EffectData
+                {
+                    origin = transform.position,
+                    scale = explosionScale * 0.95f
+                }, true);
+            }
+            if (explosionEffect)
+            {
+                EffectManager.SpawnEffect(explosionEffect, new EffectData
+                {
+                    origin = transform.position,
+                    scale = explosionScale
+                }, true);
+            }
             DrogozSounds.PlayRocketExplosion(transform.position);
             if (!NetworkServer.active || !controller || !controller.owner)
                 return;
@@ -123,7 +147,7 @@ namespace DrogozSurvivor.Components
                 explosion ? explosion.blastRadius : 0f, controller.owner,
                 controller.teamFilter.teamIndex);
 
-            CharacterBody body = controller.owner.GetComponent<CharacterBody>();
+            CharacterBody body = ownerBody;
             if (!body || !body.healthComponent || !body.characterMotor)
                 return;
 

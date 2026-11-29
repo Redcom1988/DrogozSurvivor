@@ -19,11 +19,14 @@ namespace DrogozSurvivor.SkillStates
 
             if (isAuthority)
             {
+                DrogozAfterburner.Apply(characterBody, DrogozConfig.ThrustFuelEfficiencyDuration.Value);
                 DrogozBooster booster = GetComponent<DrogozBooster>();
                 if (booster)
                 {
                     booster.ForceFlightAnimation();
                     booster.PulseThrustVFX(Mathf.Max(duration, 1f));
+                    booster.PulseFuelEfficiency(DrogozConfig.ThrustFuelEfficiencyDuration.Value,
+                        DrogozConfig.ThrustFuelEfficiencyReduction.Value);
                     float refillPercent = Mathf.Clamp01(DrogozConfig.ThrustBoosterRefillPercent.Value);
                     booster.SetFuel(booster.Fuel + booster.FuelCapacity * refillPercent);
                 }

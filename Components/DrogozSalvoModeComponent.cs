@@ -11,10 +11,37 @@ namespace DrogozSurvivor.Components
         SkillTransformationController transformation;
         bool manualOverride;
         bool active;
+        GenericSkill cooldownSkill;
+        bool cooldownDeferred;
 
         public SkillDef primarySkillOverride;
 
         public bool IsActive => active;
+
+        public void DeferCooldown(GenericSkill skill)
+        {
+            if (!skill || !skill.skillDef || skill.skillDef.skillName != "DrogozSalvo")
+                return;
+            cooldownSkill = skill;
+            cooldownDeferred = true;
+            cooldownSkill.rechargeStopwatch = 0f;
+        }
+
+        public void StartCooldown()
+        {
+            if (!cooldownDeferred)
+                return;
+            cooldownDeferred = false;
+            if (cooldownSkill)
+                cooldownSkill.rechargeStopwatch = 0f;
+            cooldownSkill = null;
+        }
+
+        void FixedUpdate()
+        {
+            if (cooldownDeferred && cooldownSkill)
+                cooldownSkill.rechargeStopwatch = 0f;
+        }
 
         SkillDef BarrageSkill => primarySkillOverride ?
             primarySkillOverride : Survivors.Drogoz.DrogozSurvivor.instance?.SalvoBarrageDef;
@@ -60,6 +87,8 @@ namespace DrogozSurvivor.Components
 
         public void End()
         {
+            if (cooldownDeferred)
+                StartCooldown();
             if (!active)
             {
                 CharacterBody body = GetComponent<CharacterBody>();

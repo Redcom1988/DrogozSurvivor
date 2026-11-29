@@ -2,6 +2,22 @@
 
 ## 0.1.12
 
+- Rocket Launcher radius and explosion VFX scale are now both 6m. The VFX scale is 1:1 with the radius.
+- Fire Spit detonation now deals 1200% damage in a 15m radius and uses a smaller hitbox.
+- Fire Spit now shows the vanilla omni explosion with a skin-specific gradient flash. Default uses muted orange; Terrormorph uses green. The flash starts first, has a bright center and transparent edges, fades over 0.15 seconds, and is 5% smaller than the omni effect. Terrormorph particles are tighter and can be disabled with `FireSpit -> TerrormorphParticles`.
+- Salvo now deals 330% damage per rocket.
+- Salvo cooldown now starts when the barrage is released, not when Salvo is activated.
+- Combustible knockback is now 1800 for grounded targets and stays 1200 for airborne targets.
+- Combustible now shows the Ignite keyword and states that Fire Spit detonations ignite hit enemies.
+- Thrust now grants Afterburner for 5 seconds. Afterburner uses the CloakSpeed icon, increases movement speed by 20%, and keeps the 20% Booster fuel-drain reduction.
+- Only enemies hit by a Fire Spit detonation now refund 1.5 seconds of Thrust cooldown each.
+- Wyrm Jets now uses the description "Booster overall speed and thrust is increased".
+- Agile now appears at the start of Rocket Launcher, Fire Spit, Thrust, and Salvo barrage descriptions.
+- Booster now shows the Easy Target tag. Airborne player Drogoz gets the Easy Target debuff with the MercExpose icon.
+- Fixed flash shader errors when a material does not have `_EmissionColor`.
+- Airborne Drogoz now has a subtle configurable target bias. TauntAggroFix is not required.
+- The main hurtbox is now centered on the body and head, not the launcher bounds.
+
 - Fixed the alternate FBX scale. Unity imported the armature at 100x, which made the player gigantic.
 - Normalized the model prefab to meters before the fixed runtime scale of 2.0.
 - Moved all Drogoz sound effects to Wwise and R2API SoundAPI.

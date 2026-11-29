@@ -41,8 +41,12 @@ namespace DrogozSurvivor.SkillStates
             Ray aim = GetAimRay();
             DrogozProjectileAim.GetHeadAim(gameObject, aim, out Vector3 origin, out Vector3 direction);
             DrogozSounds.PlayFireSpitShoot(origin);
+            GameObject projectilePrefab = characterBody && characterBody.skinIndex == 1 ?
+                Projectiles.FireSpitPrefab : Projectiles.FireSpitPrefabDefault;
+            if (!projectilePrefab)
+                projectilePrefab = Projectiles.FireSpitPrefab;
             ProjectileManager.instance.FireProjectile(
-                Projectiles.FireSpitPrefab,
+                projectilePrefab,
                 origin,
                 Util.QuaternionSafeLookRotation(direction),
                 gameObject,

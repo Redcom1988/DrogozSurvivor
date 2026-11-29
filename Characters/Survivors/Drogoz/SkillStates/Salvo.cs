@@ -24,22 +24,29 @@ namespace DrogozSurvivor.SkillStates
             DrogozMiscComponent misc = GetComponent<DrogozMiscComponent>();
             bool reignOfTerror = misc && misc.HasReignOfTerror;
             armDuration = reignOfTerror ? 0.15f : 1f;
+            mode = GetComponent<DrogozSalvoModeComponent>();
+            if (!mode)
+                mode = gameObject.AddComponent<DrogozSalvoModeComponent>();
+            GenericSkill special = skillLocator ? skillLocator.special : null;
+            if (special && special.skillDef && special.skillDef.skillName == "DrogozSalvo")
+                mode.DeferCooldown(special);
             if (!isAuthority)
                 return;
 
             GenericSkill primary = skillLocator ? skillLocator.primary : null;
             if (!primary)
+            {
+                mode.StartCooldown();
                 return;
+            }
             if (!reignOfTerror && primary.stock <= 0)
             {
                 if (activatorSkillSlot)
                     activatorSkillSlot.AddOneStock();
+                mode.StartCooldown();
                 return;
             }
 
-            mode = GetComponent<DrogozSalvoModeComponent>();
-            if (!mode)
-                mode = gameObject.AddComponent<DrogozSalvoModeComponent>();
             armedAmmo = reignOfTerror ? (int?)null : primary.stock;
             canArm = true;
             if (reignOfTerror)

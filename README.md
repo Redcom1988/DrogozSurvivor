@@ -20,6 +20,7 @@ If Hi-Rez Studios or another rights holder asks for this mod to be removed, the 
 - R2API Prefab
 - R2API Language
 - R2API DamageType
+- R2API RecalculateStats
 - R2API Networking
 - R2API Sound
 
@@ -44,7 +45,7 @@ All players in a network session must use the same mod version.
 - Model size is 100% bigger than the original model.
 - Rocket Launcher with 6 stocks.
 - Rocket damage: 480% for direct hits and splash.
-- Rocket splash radius: 8m.
+- Rocket splash radius: 6m.
 - Rocket splash uses gradual falloff. Splash keeps 50% damage at the edge.
 - Direct rocket hits keep full damage.
 - Fire interval: 0.85 seconds.
@@ -62,21 +63,23 @@ All players in a network session must use the same mod version.
 - After the tank reaches zero, Booster restarts only after fuel reaches 15%.
 - Feather and Earthbound Vessel add 25 Booster fuel per converted extra jump instead of extra jumps.
 - Rocket Launcher, Fire Spit, Thrust, and the Salvo barrage can be used while sprinting.
-- Thrust launches Drogoz up and forward.
+- Thrust launches Drogoz up and forward and grants Afterburner for 5 seconds.
+- Afterburner uses the CloakSpeed icon, increases movement speed by 20%, and reduces Booster fuel drain by 20%.
+- Easy Target uses the MercExpose icon and is active whenever player Drogoz is mid-air, not only while Booster is firing.
 - Fire Spit direct hit: 60% damage and Draconic Brand.
 - Fire Spit projectile speed: 20m/s.
 - Draconic Brand gives 30% extra damage from all sources for 4 seconds.
-- Fire Spit detonation: 540% damage in a 12m radius.
-- Fire Spit uses a custom Paladins-style explosion effect at 2x scale with an expanding blast flash.
+- Fire Spit detonation: 1200% damage in a 15m radius.
+- Fire Spit uses a scaled vanilla omni explosion effect.
 - Fire Spit splash uses gradual falloff. Splash keeps 50% damage at the edge.
 - Your rockets and Salvo rockets detonate nearby Fire Spit.
-- Each enemy hit by Fire Spit reduces Thrust cooldown by 1.5 seconds.
+- Each enemy hit by a Fire Spit detonation reduces Thrust cooldown by 1.5 seconds.
 - Salvo arms the rockets currently in the magazine over 1 second. Press Primary to fire the armed barrage.
-- Salvo deals 250% damage per rocket and double damage to shields and barriers.
-- Salvo has a 20 second cooldown. Reload starts after the barrage.
-- Combustible applies vanilla Burn and strong upward knockback to Fire Spit detonations only.
+- Salvo deals 330% damage per rocket and double damage to shields and barriers.
+- Salvo has a 20 second cooldown. The cooldown starts when the barrage is released. Reload starts after the barrage.
+- Combustible ignites hit enemies and applies strong upward knockback to Fire Spit detonations only.
 - Fusillade gives 25% extra direct rocket damage.
-- Wyrm Jets doubles Booster vertical speed and raises vertical acceleration by 57%.
+- Wyrm Jets increases Booster overall speed and thrust.
 - Reign of Terror makes Salvo instant, refills 6 rockets, transforms Primary into a six-rocket barrage, and reduces Salvo cooldown by 5 seconds.
 - All four options are in the Talent row.
 - Draconic Brand uses the vanilla Soul Branded icon with per-source tracking.
@@ -136,7 +139,7 @@ Example:
 | Setting | Default |
 | --- | --- |
 | Damage | 4.8 (480%) |
-| Radius | 8m |
+| Radius | 6m |
 | Speed | 75m/s |
 | Force | 600 |
 | FireInterval | 0.85s |
@@ -186,6 +189,19 @@ The body scale is fixed at `2.0`.
 | ForceMultiplier | 1.3 (30% stronger) |
 | BoosterRefillPercent | 0.25 (25%) |
 | Duration | 0.25s |
+| MoveSpeedBonus | 0.2 (20% faster movement) |
+| FuelEfficiencyReduction | 0.2 (20% less fuel use) |
+| FuelEfficiencyDuration | 5s for both Afterburner effects |
+
+### Air Aggro
+
+| Setting | Default |
+| --- | --- |
+| Enabled | true |
+| Chance | 0.15 (15%) |
+| Radius | 25m |
+| AttentionDuration | 2s |
+| CheckInterval | 0.5s |
 
 ### Fire Spit and Draconic Brand
 
@@ -193,15 +209,16 @@ The body scale is fixed at `2.0`.
 | --- | --- |
 | Cooldown | 8s |
 | DirectDamage | 0.6 (60%) |
-| DetonationDamage | 5.4 (540%) |
-| DetonationRadius | 20m |
-| RocketDetonationRadius | 20m |
+| DetonationDamage | 12 (1200%) |
+| DetonationRadius | 15m |
+| RocketDetonationRadius | 15m |
 | UseFalloff | true |
 | Speed | 20m/s |
 | GravityScale | 0 (straight flight) |
-| HitboxScale | 1.5 |
+| HitboxScale | 1.0 |
 | VisualScale | 1.75 |
 | ExplosionScale | 2.0 |
+| TerrormorphParticles | true |
 | Lifetime | 5s |
 | Force | 600 |
 | CastDuration | 0.35s |
@@ -213,7 +230,7 @@ The body scale is fixed at `2.0`.
 | Setting | Default |
 | --- | --- |
 | Cooldown | 20s |
-| Damage | 2.5 (250%) |
+| Damage | 3.3 (330%) |
 | Radius | 9.5m |
 | ShotInterval | 0.08s |
 | ReloadDelay | 0.5s |
@@ -228,7 +245,7 @@ The body scale is fixed at `2.0`.
 | BurnStacks | 8 |
 | BurnDuration | 4s |
 | BurnDamageMultiplier | 0.25 |
-| KnockbackForce | 1200 |
+| KnockbackForce | 1800 grounded / 1200 airborne |
 | DirectBonus | 0.25 (25%) |
 
 ### Wyrm Jets

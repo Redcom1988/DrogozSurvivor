@@ -17,6 +17,7 @@ namespace DrogozSurvivor
     [BepInDependency("com.bepis.r2api.language")]
     [BepInDependency("com.bepis.r2api.networking")]
     [BepInDependency("com.bepis.r2api.damagetype")]
+    [BepInDependency(R2API.RecalculateStatsAPI.PluginGUID)]
     [BepInDependency(R2API.SoundAPI.PluginGUID)]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.EveryoneNeedSameModVersion)]
     [BepInPlugin(MODUID, MODNAME, MODVERSION)]
@@ -43,6 +44,8 @@ namespace DrogozSurvivor
 
             Modules.DrogozConfig.Init();
             Modules.DrogozDamageTypes.Init();
+            Modules.DrogozAfterburner.Init();
+            Modules.DrogozEasyTarget.Init();
             Modules.DrogozMark.Init();
             Modules.DrogozTalents.Init();
             R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.SyncThrustRefund>();

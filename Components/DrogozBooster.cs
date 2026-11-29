@@ -30,6 +30,8 @@ namespace DrogozSurvivor.Components
         int lastExtraJumps = -1;
         float nextSpeedReport;
         float thrustActiveUntil;
+        float fuelEfficiencyUntil;
+        float fuelEfficiencyReduction;
 
         void Awake()
         {
@@ -100,7 +102,10 @@ namespace DrogozSurvivor.Components
             if (canBoost)
             {
                 IsBoosting = true;
-                Fuel = Mathf.Max(0f, Fuel - Mathf.Max(0f, DrogozConfig.BoosterFuelDrainRate.Value) * deltaTime);
+                float drainMultiplier = Time.time < fuelEfficiencyUntil ?
+                    1f - Mathf.Clamp01(fuelEfficiencyReduction) : 1f;
+                Fuel = Mathf.Max(0f, Fuel - Mathf.Max(0f, DrogozConfig.BoosterFuelDrainRate.Value) *
+                    drainMultiplier * deltaTime);
                 lastFuelUseTime = Time.time;
 
                 DrogozMiscComponent misc = GetComponent<DrogozMiscComponent>();
@@ -323,6 +328,12 @@ namespace DrogozSurvivor.Components
         public void PulseThrustVFX(float duration)
         {
             thrustActiveUntil = Time.time + Mathf.Max(0f, duration);
+        }
+
+        public void PulseFuelEfficiency(float duration, float reduction)
+        {
+            fuelEfficiencyUntil = Time.time + Mathf.Max(0f, duration);
+            fuelEfficiencyReduction = Mathf.Clamp01(reduction);
         }
 
         public void SetFuel(float fuel)

@@ -85,41 +85,48 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Language.Add(TokenPrefix + "SKIN_DEFAULT", "Default");
             Modules.Language.Add(TokenPrefix + "SKIN_TERRORMORPH", "Terrormorph");
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Booster");
+            Modules.Language.Add(TokenPrefix + "EASY_TARGET", "Easy Target");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
+                "<style=cIsDamage>Easy Target</style>. While airborne, enemies are more likely to target Drogoz. " +
                 "Hold jump in the air to fly. Booster uses fuel. Fuel refills after a short delay from the last use.");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Rocket Launcher");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
-                "Fire a rocket for <style=cIsDamage>480% damage</style>. Hold up to 6.");
+                "<style=cIsUtility>Agile</style>. Fire a rocket for <style=cIsDamage>480% damage</style>. Hold up to 6.");
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Fire Spit");
             Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
-                "Spit a flammable orb for <style=cIsDamage>60% damage</style>. Direct hits apply " +
+                "<style=cIsUtility>Agile</style>. Spit a flammable orb for <style=cIsDamage>60% damage</style>. Direct hits apply " +
                 "<style=cIsHealth>Draconic Brand</style> for 4 seconds, causing enemies to take " +
                 "<style=cIsDamage>30% more damage</style> from all sources. " +
-                "Shoot the orb to detonate it for <style=cIsDamage>540% damage</style>.");
+                "Shoot the orb to detonate it for <style=cIsDamage>1200% damage</style>.");
             Modules.Language.Add(TokenPrefix + "DRACONIC_BRAND", "Draconic Brand");
             Modules.Language.Add(TokenPrefix + "KEYWORD_DRACONIC_BRAND",
                 "<style=cKeywordName>Draconic Brand</style><style=cSub>Enemies hit by Fire Spit take " +
                 "<style=cIsDamage>30% more damage</style> from all sources for <style=cIsUtility>4 seconds</style>.</style>");
+            Modules.Language.Add(TokenPrefix + "AFTERBURNER", "Afterburner");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_AFTERBURNER",
+                "<style=cKeywordName>Afterburner</style><style=cSub>Move <style=cIsUtility>20% faster</style> " +
+                "and use <style=cIsUtility>20% less Booster fuel</style> for <style=cIsUtility>5 seconds</style>.</style>");
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Thrust");
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
-                "Launch into the air. Reduce this cooldown by 1.5s for each enemy hit by Fire Spit.");
+                "<style=cIsUtility>Agile</style>. Launch into the air, granting <style=cIsUtility>Afterburner</style>. " +
+                "Hitting enemies with Fire Spit detonation reduces its cooldown by 1.5s each.");
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Salvo");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
                 "Arm all loaded rockets over 1 second. Press Primary to fire them in a rapid barrage for " +
-                "<style=cIsDamage>250% damage</style> each. Salvo deals double damage to shields and barriers.");
+                "<style=cIsDamage>330% damage</style> each. Salvo deals double damage to shields and barriers.");
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "TALENT_2", "Talent 2");
             Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_NAME", "Combustible");
             Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_DESCRIPTION",
-                "Fire Spit detonations knock enemies up and apply Burn.");
+                "Fire Spit detonations apply knockback and <style=cIsDamage>Ignites enemies</style> hit.");
             Modules.Language.Add(TokenPrefix + "TALENT_FUSILLADE_NAME", "Fusillade");
             Modules.Language.Add(TokenPrefix + "TALENT_FUSILLADE_DESCRIPTION",
                 "Direct hits with Rocket Launcher and Salvo deal 25% more damage.");
             Modules.Language.Add(TokenPrefix + "SALVO_BARRAGE_DESCRIPTION",
-                "Fire the armed Salvo barrage. Reload starts after the barrage.");
+                "<style=cIsUtility>Agile</style>. Fire the armed Salvo barrage. Reload starts after the barrage.");
             Modules.Language.Add(TokenPrefix + "MISC_WYRM_JETS_NAME", "Wyrm Jets");
             Modules.Language.Add(TokenPrefix + "MISC_WYRM_JETS_DESCRIPTION",
-                "Booster maximum vertical speed is doubled. Vertical acceleration is increased by 57%. Fuel use is unchanged.");
+                "Booster overall speed and thrust is increased");
             Modules.Language.Add(TokenPrefix + "MISC_REIGN_OF_TERROR_NAME", "Reign of Terror");
             Modules.Language.Add(TokenPrefix + "MISC_REIGN_OF_TERROR_DESCRIPTION",
                 "Salvo activates instantly, refills 6 rockets, turns Primary into a six-rocket barrage, and reduces Salvo cooldown by 5 seconds. Reload starts after the barrage.");
@@ -416,6 +423,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
             boosterAudio.unityClips = Modules.DrogozSounds.BoosterLoop;
             if (!bodyPrefab.GetComponent<Components.DrogozMiscComponent>())
                 bodyPrefab.AddComponent<Components.DrogozMiscComponent>();
+            if (!bodyPrefab.GetComponent<Components.DrogozAirAggroComponent>())
+                bodyPrefab.AddComponent<Components.DrogozAirAggroComponent>();
 
             GameObject thrusterEffect = assetBundle ?
                 assetBundle.LoadAsset<GameObject>("fxDrogozThrust") : null;
@@ -439,13 +448,26 @@ namespace DrogozSurvivor.Survivors.Drogoz
             SkinnedMeshRenderer[] renderers = modelRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true);
             if (renderers.Length == 0)
                 throw new InvalidOperationException("Drogoz model has no SkinnedMeshRenderer.");
-            Bounds bounds = renderers[0].bounds;
+            Bounds bounds = new Bounds();
+            bool hasBodyBounds = false;
             for (int i = 0; i < renderers.Length; i++)
             {
                 locator.AddChild(renderers[i].gameObject.name, renderers[i].transform);
-                if (i > 0)
+                if (renderers[i].gameObject.name != "DrogozBody" &&
+                    renderers[i].gameObject.name != "DrogozHead")
+                    continue;
+                if (!hasBodyBounds)
+                {
+                    bounds = renderers[i].bounds;
+                    hasBodyBounds = true;
+                }
+                else
+                {
                     bounds.Encapsulate(renderers[i].bounds);
+                }
             }
+            if (!hasBodyBounds)
+                throw new InvalidOperationException("Drogoz body bounds are missing.");
 
             GameObject hurtboxObject = new GameObject("MainHurtbox");
             hurtboxObject.transform.SetParent(modelRoot.transform, false);
@@ -552,7 +574,11 @@ namespace DrogozSurvivor.Survivors.Drogoz
             RocketLauncherDef.keywordTokens = new[] { "KEYWORD_AGILE" };
             FireSpitDef.cancelSprintingOnActivation = false;
             ThrustDef.cancelSprintingOnActivation = false;
-            ThrustDef.keywordTokens = new[] { "KEYWORD_AGILE" };
+            ThrustDef.keywordTokens = new[]
+            {
+                "KEYWORD_AGILE",
+                TokenPrefix + "KEYWORD_AFTERBURNER"
+            };
             SalvoBarrageDef.cancelSprintingOnActivation = false;
             SalvoBarrageDef.keywordTokens = new[] { "KEYWORD_AGILE" };
 
@@ -577,6 +603,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 TokenPrefix + "TALENT_FUSILLADE_DESCRIPTION",
                 typeof(TalentState), 0, 0f, 0, 0, false);
             CombustibleDef.icon = LoadBundleSprite("talent_combustible");
+            CombustibleDef.keywordTokens = new[] { "KEYWORD_IGNITE" };
             FusilladeDef.icon = LoadBundleSprite("talent_fusillade");
             WyrmJetsDef = CreateSkill("DrogozWyrmJets",
                 TokenPrefix + "MISC_WYRM_JETS_NAME",

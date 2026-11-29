@@ -10,12 +10,14 @@ namespace DrogozSurvivor.SkillStates
     {
         public override bool CanExecute(GenericSkill skillSlot)
         {
-            return base.CanExecute(skillSlot) && HasPrimaryAmmoOrReign(skillSlot);
+            return !HasActiveSalvoMode(skillSlot) &&
+                base.CanExecute(skillSlot) && HasPrimaryAmmoOrReign(skillSlot);
         }
 
         public override bool IsReady(GenericSkill skillSlot)
         {
-            return base.IsReady(skillSlot) && HasPrimaryAmmoOrReign(skillSlot);
+            return !HasActiveSalvoMode(skillSlot) &&
+                base.IsReady(skillSlot) && HasPrimaryAmmoOrReign(skillSlot);
         }
 
         public override float GetRechargeInterval(GenericSkill skillSlot)
@@ -26,6 +28,13 @@ namespace DrogozSurvivor.SkillStates
             if (misc && misc.HasReignOfTerror)
                 interval -= Mathf.Max(0f, DrogozConfig.ReignOfTerrorCooldownReduction.Value);
             return Mathf.Max(0.5f, interval);
+        }
+
+        static bool HasActiveSalvoMode(GenericSkill skillSlot)
+        {
+            CharacterBody body = skillSlot.characterBody;
+            DrogozSalvoModeComponent mode = body ? body.GetComponent<DrogozSalvoModeComponent>() : null;
+            return mode && mode.IsActive;
         }
 
         static bool HasPrimaryAmmoOrReign(GenericSkill skillSlot)

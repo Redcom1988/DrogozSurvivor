@@ -19,6 +19,8 @@ namespace DrogozSurvivor.Components
         readonly HashSet<HealthComponent> reportedEnemies = new HashSet<HealthComponent>();
 
         public GameObject explosionEffect;
+        public GameObject terrormorphExplosionEffect;
+        public GameObject defaultExplosionEffect;
         public GameObject impactEffect;
         public GameObject vanillaExplosionEffect;
         ProjectileController controller;
@@ -172,7 +174,7 @@ namespace DrogozSurvivor.Components
                     ApplyCombustible(victim, owner);
             }
 
-            if (owner && owner.skillLocator)
+            if (!directHit && owner && owner.skillLocator)
                 RefundThrust(owner, Mathf.Max(0f, DrogozConfig.ThrustRefundPerEnemy.Value));
         }
 
@@ -184,8 +186,14 @@ namespace DrogozSurvivor.Components
             direction.y = Mathf.Max(direction.y, 0.6f);
             direction.Normalize();
             if (victim.characterMotor)
+            {
+                bool airborne = !victim.characterMotor.isGrounded;
+                float force = airborne ?
+                    DrogozConfig.CombustibleAirKnockbackForce.Value :
+                    DrogozConfig.CombustibleKnockbackForce.Value;
                 victim.characterMotor.ApplyForce(
-                    direction * Mathf.Max(0f, DrogozConfig.CombustibleKnockbackForce.Value), true, false);
+                    direction * Mathf.Max(0f, force), true, false);
+            }
 
             int stacks = Mathf.Clamp(DrogozConfig.CombustibleBurnStacks.Value, 0, 20);
             float duration = Mathf.Max(0.1f, DrogozConfig.CombustibleBurnDuration.Value);
@@ -244,8 +252,20 @@ namespace DrogozSurvivor.Components
             Vector3 position = transform.position;
             DrogozSounds.PlayFireSpitExplosion(position);
             float radius = Mathf.Max(0.5f, DrogozConfig.FireSpitDetonationRadius.Value);
-            float effectScale = Mathf.Max(3f, radius / 8f *
+            float effectScale = Mathf.Max(3f, radius * 0.5f *
                 Mathf.Max(0.1f, DrogozConfig.FireSpitExplosionScale.Value));
+            CharacterBody ownerBody = controller && controller.owner ?
+                controller.owner.GetComponent<CharacterBody>() : null;
+            GameObject skinExplosionEffect = ownerBody && ownerBody.skinIndex == 1 ?
+                terrormorphExplosionEffect : defaultExplosionEffect;
+            if (skinExplosionEffect)
+            {
+                EffectManager.SpawnEffect(skinExplosionEffect, new EffectData
+                {
+                    origin = position,
+                    scale = effectScale * 0.95f
+                }, true);
+            }
             GameObject selectedEffect = explosionEffect ? explosionEffect : vanillaExplosionEffect;
             if (selectedEffect)
             {

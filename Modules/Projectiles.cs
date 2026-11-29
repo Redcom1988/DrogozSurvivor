@@ -13,6 +13,7 @@ namespace DrogozSurvivor.Modules
         internal static GameObject RocketPrefab;
         internal static GameObject SalvoRocketPrefab;
         internal static GameObject FireSpitPrefab;
+        internal static GameObject FireSpitPrefabDefault;
 
         internal static void Init()
         {
@@ -60,8 +61,10 @@ namespace DrogozSurvivor.Modules
             explosion.lifetimeAfterImpact = 0f;
             explosion.timerAfterImpact = false;
             explosion.lifetimeExpiredSound = null;
-            explosion.impactEffect = Addressables.LoadAssetAsync<GameObject>(
+            GameObject rocketExplosionEffect = Addressables.LoadAssetAsync<GameObject>(
                 "RoR2/Base/Common/VFX/OmniExplosionVFXQuick.prefab").WaitForCompletion();
+            explosion.impactEffect = null;
+            explosion.explosionEffect = null;
             explosion.blastAttackerFiltering = AttackerFiltering.NeverHitSelf;
             explosion.falloffModel = DrogozConfig.RocketUseFalloff.Value ?
                 BlastAttack.FalloffModel.HalfLinear : BlastAttack.FalloffModel.None;
@@ -72,6 +75,7 @@ namespace DrogozSurvivor.Modules
             rocket.selfKnockbackRadius = explosion.blastRadius;
             rocket.allowSelfDamage = DrogozConfig.RocketSelfDamage.Value;
             rocket.selfDamageMultiplier = Mathf.Max(0f, DrogozConfig.RocketSelfDamageMultiplier.Value);
+            rocket.explosionEffect = rocketExplosionEffect;
 
             Content.AddProjectilePrefab(RocketPrefab);
             Log.Message("Created the Drogoz rocket projectile.");
@@ -162,38 +166,108 @@ namespace DrogozSurvivor.Modules
             GameObject omniExplosion = Addressables.LoadAssetAsync<GameObject>(
                 "RoR2/Base/Common/VFX/OmniExplosionVFXQuick.prefab").WaitForCompletion();
             spit.vanillaExplosionEffect = omniExplosion;
-            if (omniExplosion)
+            spit.explosionEffect = omniExplosion;
+            GameObject terrormorphExplosion = bundle ?
+                bundle.LoadAsset<GameObject>("fxDrogozFireSpitExplosion") : null;
+            if (terrormorphExplosion)
             {
-                GameObject greenExplosion = PrefabAPI.InstantiateClone(omniExplosion,
-                    "DrogozFireSpitOmniExplosion", true);
-                try
+                if (!terrormorphExplosion.GetComponent<DestroyOnTimer>())
+                    terrormorphExplosion.AddComponent<DestroyOnTimer>().duration = 1.5f;
+                EffectComponent greenEffectComponent = terrormorphExplosion.GetComponent<EffectComponent>();
+                if (!greenEffectComponent)
+                    greenEffectComponent = terrormorphExplosion.AddComponent<EffectComponent>();
+                greenEffectComponent.applyScale = true;
+                if (!terrormorphExplosion.GetComponent<NetworkIdentity>())
+                    terrormorphExplosion.AddComponent<NetworkIdentity>();
+                if (!terrormorphExplosion.GetComponent<VFXAttributes>())
                 {
-                    TintExplosionGreen(greenExplosion);
-                }
-                catch (System.Exception exception)
-                {
-                    Log.Warning("Drogoz Fire Spit explosion tint failed: " + exception);
-                }
-
-                if (!greenExplosion.GetComponent<DestroyOnTimer>())
-                    greenExplosion.AddComponent<DestroyOnTimer>().duration = 1.5f;
-                EffectComponent effectComponent = greenExplosion.GetComponent<EffectComponent>();
-                if (!effectComponent)
-                    effectComponent = greenExplosion.AddComponent<EffectComponent>();
-                effectComponent.applyScale = true;
-                if (!greenExplosion.GetComponent<NetworkIdentity>())
-                    greenExplosion.AddComponent<NetworkIdentity>();
-                if (!greenExplosion.GetComponent<VFXAttributes>())
-                {
-                    VFXAttributes attributes = greenExplosion.AddComponent<VFXAttributes>();
+                    VFXAttributes attributes = terrormorphExplosion.AddComponent<VFXAttributes>();
                     attributes.vfxPriority = VFXAttributes.VFXPriority.Always;
                 }
-                Content.CreateAndAddEffectDef(greenExplosion);
-                spit.explosionEffect = greenExplosion;
+                bool showGreenParticles = DrogozConfig.FireSpitTerrormorphParticles.Value;
+                ParticleSystem[] greenParticles = terrormorphExplosion.GetComponentsInChildren<ParticleSystem>(true);
+                for (int i = 0; i < greenParticles.Length; i++)
+                {
+                    ParticleSystem.MainModule main = greenParticles[i].main;
+                    main.playOnAwake = showGreenParticles;
+                    if (showGreenParticles)
+                    {
+                        main.startSize = ScaleMinMaxCurve(main.startSize, 0.35f);
+                        main.startSpeed = ScaleMinMaxCurve(main.startSpeed, 0.25f);
+                        ParticleSystem.ShapeModule shape = greenParticles[i].shape;
+                        shape.radius = shape.radius * 0.2f;
+                    }
+                    else
+                    {
+                        greenParticles[i].Clear();
+                    }
+                }
+                ParticleSystemRenderer[] greenRenderers =
+                    terrormorphExplosion.GetComponentsInChildren<ParticleSystemRenderer>(true);
+                for (int i = 0; i < greenRenderers.Length; i++)
+                    greenRenderers[i].enabled = showGreenParticles;
+
+                Transform flash = terrormorphExplosion.transform.Find("Flash");
+                if (flash)
+                {
+                    DrogozExplosionFlash flashEffect = flash.GetComponent<DrogozExplosionFlash>();
+                    if (!flashEffect)
+                        flashEffect = flash.gameObject.AddComponent<DrogozExplosionFlash>();
+                    flashEffect.duration = 0.15f;
+                }
+                Content.CreateAndAddEffectDef(terrormorphExplosion);
+                spit.terrormorphExplosionEffect = terrormorphExplosion;
+                DrogozRocketComponent rocketVfx = RocketPrefab.GetComponent<DrogozRocketComponent>();
+                if (rocketVfx)
+                    rocketVfx.terrormorphExplosionEffect = terrormorphExplosion;
+                DrogozRocketComponent salvoVfx = SalvoRocketPrefab.GetComponent<DrogozRocketComponent>();
+                if (salvoVfx)
+                    salvoVfx.terrormorphExplosionEffect = terrormorphExplosion;
             }
-            else
+            GameObject defaultExplosion = bundle ?
+                bundle.LoadAsset<GameObject>("fxDrogozFireSpitOrangeExplosion") : null;
+            if (defaultExplosion)
             {
-                spit.explosionEffect = null;
+                if (!defaultExplosion.GetComponent<DestroyOnTimer>())
+                    defaultExplosion.AddComponent<DestroyOnTimer>().duration = 0.6f;
+                EffectComponent defaultEffectComponent = defaultExplosion.GetComponent<EffectComponent>();
+                if (!defaultEffectComponent)
+                    defaultEffectComponent = defaultExplosion.AddComponent<EffectComponent>();
+                defaultEffectComponent.applyScale = true;
+                if (!defaultExplosion.GetComponent<NetworkIdentity>())
+                    defaultExplosion.AddComponent<NetworkIdentity>();
+                if (!defaultExplosion.GetComponent<VFXAttributes>())
+                {
+                    VFXAttributes attributes = defaultExplosion.AddComponent<VFXAttributes>();
+                    attributes.vfxPriority = VFXAttributes.VFXPriority.Always;
+                }
+                ParticleSystem[] defaultParticles = defaultExplosion.GetComponentsInChildren<ParticleSystem>(true);
+                for (int i = 0; i < defaultParticles.Length; i++)
+                {
+                    ParticleSystem.MainModule main = defaultParticles[i].main;
+                    main.playOnAwake = false;
+                    defaultParticles[i].Clear();
+                }
+                ParticleSystemRenderer[] defaultRenderers =
+                    defaultExplosion.GetComponentsInChildren<ParticleSystemRenderer>(true);
+                for (int i = 0; i < defaultRenderers.Length; i++)
+                    defaultRenderers[i].enabled = false;
+                Transform flash = defaultExplosion.transform.Find("Flash");
+                if (flash)
+                {
+                    DrogozExplosionFlash flashEffect = flash.GetComponent<DrogozExplosionFlash>();
+                    if (!flashEffect)
+                        flashEffect = flash.gameObject.AddComponent<DrogozExplosionFlash>();
+                    flashEffect.duration = 0.15f;
+                }
+                Content.CreateAndAddEffectDef(defaultExplosion);
+                spit.defaultExplosionEffect = defaultExplosion;
+                DrogozRocketComponent rocketVfx = RocketPrefab.GetComponent<DrogozRocketComponent>();
+                if (rocketVfx)
+                    rocketVfx.defaultExplosionEffect = defaultExplosion;
+                DrogozRocketComponent salvoVfx = SalvoRocketPrefab.GetComponent<DrogozRocketComponent>();
+                if (salvoVfx)
+                    salvoVfx.defaultExplosionEffect = defaultExplosion;
             }
             GameObject impactEffect = bundle ?
                 bundle.LoadAsset<GameObject>("fxDrogozFireSpitImpact") : null;
@@ -229,101 +303,54 @@ namespace DrogozSurvivor.Modules
                 }
             }
 
-            Content.AddProjectilePrefab(FireSpitPrefab);
-            Log.Message("Created the Drogoz Fire Spit projectile.");
-        }
-
-        static void TintExplosionGreen(GameObject effect)
-        {
-            Color tint = new Color(0.35f, 1f, 0.08f);
-            Renderer[] renderers = effect.GetComponentsInChildren<Renderer>(true);
-            for (int i = 0; i < renderers.Length; i++)
+            Material defaultFireSpitMaterial = bundle ?
+                bundle.LoadAsset<Material>("matDrogozFireSpitDefault") : null;
+            if (defaultFireSpitMaterial)
             {
-                Material[] sourceMaterials = renderers[i].sharedMaterials;
-                Material[] tintedMaterials = new Material[sourceMaterials.Length];
-                for (int materialIndex = 0; materialIndex < sourceMaterials.Length; materialIndex++)
+                FireSpitPrefabDefault = PrefabAPI.InstantiateClone(FireSpitPrefab,
+                    "DrogozFireSpitDefaultProjectile", true);
+                Renderer[] defaultRenderers = FireSpitPrefabDefault.GetComponentsInChildren<Renderer>(true);
+                for (int i = 0; i < defaultRenderers.Length; i++)
                 {
-                    Material sourceMaterial = sourceMaterials[materialIndex];
-                    if (!sourceMaterial)
-                        continue;
-                    Material material = new Material(sourceMaterial);
-                    if (material.HasProperty("_Color"))
-                        material.SetColor("_Color", MakeGreen(material.GetColor("_Color"), tint));
-                    if (material.HasProperty("_EmissionColor"))
-                        material.SetColor("_EmissionColor", MakeGreen(material.GetColor("_EmissionColor"), tint));
-                    if (material.HasProperty("_TintColor"))
-                        material.SetColor("_TintColor", MakeGreen(material.GetColor("_TintColor"), tint));
-                    tintedMaterials[materialIndex] = material;
+                    if (defaultRenderers[i].enabled)
+                        defaultRenderers[i].sharedMaterial = defaultFireSpitMaterial;
                 }
-                renderers[i].sharedMaterials = tintedMaterials;
+                ProjectileController defaultController = FireSpitPrefabDefault.GetComponent<ProjectileController>();
+#pragma warning disable CS0618 // Runtime-created ghosts cannot use an addressable asset reference.
+                if (defaultController && spitController && spitController.ghostPrefab)
+                {
+                    GameObject defaultGhost = PrefabAPI.InstantiateClone(spitController.ghostPrefab,
+                        "DrogozFireSpitDefaultGhost", true);
+                    Renderer[] ghostRenderers = defaultGhost.GetComponentsInChildren<Renderer>(true);
+                    for (int i = 0; i < ghostRenderers.Length; i++)
+                        ghostRenderers[i].sharedMaterial = defaultFireSpitMaterial;
+                    defaultController.ghostPrefabAddress = new AssetReferenceT<GameObject>("");
+                    defaultController.ghostPrefab = defaultGhost;
+                }
+#pragma warning restore CS0618
+                Content.AddProjectilePrefab(FireSpitPrefabDefault);
             }
 
-            ParticleSystem[] systems = effect.GetComponentsInChildren<ParticleSystem>(true);
-            for (int i = 0; i < systems.Length; i++)
-            {
-                ParticleSystem.MainModule main = systems[i].main;
-                main.startColor = TintMinMaxGradient(main.startColor, tint);
-
-                ParticleSystem.ColorOverLifetimeModule color = systems[i].colorOverLifetime;
-                if (color.enabled)
-                    color.color = TintMinMaxGradient(color.color, tint);
-            }
-
-            Light[] lights = effect.GetComponentsInChildren<Light>(true);
-            for (int i = 0; i < lights.Length; i++)
-                lights[i].color = MakeGreen(lights[i].color, tint);
+            Content.AddProjectilePrefab(FireSpitPrefab);
+            Log.Message("Created the Drogoz Fire Spit projectiles.");
         }
 
-        static ParticleSystem.MinMaxGradient TintMinMaxGradient(ParticleSystem.MinMaxGradient source, Color tint)
+        static ParticleSystem.MinMaxCurve ScaleMinMaxCurve(ParticleSystem.MinMaxCurve source, float scale)
         {
             switch (source.mode)
             {
-                case ParticleSystemGradientMode.TwoColors:
-                    return new ParticleSystem.MinMaxGradient(
-                        MakeGreen(source.colorMin, tint), MakeGreen(source.colorMax, tint));
-                case ParticleSystemGradientMode.Gradient:
-                    return new ParticleSystem.MinMaxGradient(TintGradient(source.gradientMin, tint));
-                case ParticleSystemGradientMode.TwoGradients:
-                    return new ParticleSystem.MinMaxGradient(
-                        TintGradient(source.gradientMin, tint), TintGradient(source.gradientMax, tint));
+                case ParticleSystemCurveMode.Constant:
+                    return new ParticleSystem.MinMaxCurve(source.constant * scale);
+                case ParticleSystemCurveMode.TwoConstants:
+                    return new ParticleSystem.MinMaxCurve(
+                        source.constantMin * scale, source.constantMax * scale);
+                case ParticleSystemCurveMode.Curve:
+                    return new ParticleSystem.MinMaxCurve(scale, source.curve);
+                case ParticleSystemCurveMode.TwoCurves:
+                    return new ParticleSystem.MinMaxCurve(scale, source.curveMin, source.curveMax);
                 default:
-                    return new ParticleSystem.MinMaxGradient(MakeGreen(source.color, tint));
+                    return source;
             }
-        }
-
-        static Gradient TintGradient(Gradient source, Color tint)
-        {
-            if (source == null)
-            {
-                return new Gradient
-                {
-                    colorKeys = new[]
-                    {
-                        new GradientColorKey(MakeGreen(Color.white, tint), 0f),
-                        new GradientColorKey(MakeGreen(Color.white, tint), 1f)
-                    },
-                    alphaKeys = new[]
-                    {
-                        new GradientAlphaKey(1f, 0f),
-                        new GradientAlphaKey(0f, 1f)
-                    }
-                };
-            }
-
-            GradientColorKey[] colorKeys = source.colorKeys;
-            for (int i = 0; i < colorKeys.Length; i++)
-                colorKeys[i].color = MakeGreen(colorKeys[i].color, tint);
-            return new Gradient
-            {
-                colorKeys = colorKeys,
-                alphaKeys = source.alphaKeys
-            };
-        }
-
-        static Color MakeGreen(Color color, Color tint)
-        {
-            float intensity = Mathf.Max(color.r, Mathf.Max(color.g, color.b));
-            return new Color(tint.r * intensity, tint.g * intensity, tint.b * intensity, color.a);
         }
 
         static void ConfigureFireSpitVisual(GameObject visual)

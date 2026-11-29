@@ -24,6 +24,7 @@ namespace DrogozSurvivor.SkillStates
             mode = GetComponent<DrogozSalvoModeComponent>();
             if (!mode)
                 mode = gameObject.AddComponent<DrogozSalvoModeComponent>();
+            mode.StartCooldown();
             nextShotTime = FirstShotDelay;
         }
 
