@@ -26,6 +26,7 @@ namespace DrogozSurvivor.Components
         bool handled;
         bool impactSoundPlayed;
         bool salvoRocketUnregistered;
+        float nextContactCheck;
 
         void Awake()
         {
@@ -65,8 +66,10 @@ namespace DrogozSurvivor.Components
 
         void FixedUpdate()
         {
-            if (!NetworkServer.active || handled || !controller || !controller.owner || !controller.teamFilter)
+            if (!NetworkServer.active || handled || !controller || !controller.owner || !controller.teamFilter ||
+                Time.time < nextContactCheck)
                 return;
+            nextContactCheck = Time.time + 0.05f;
             DrogozFireSpitComponent.DetonateOnRocketContact(transform.position, 0.75f,
                 controller.owner, controller.teamFilter.teamIndex, gameObject);
         }

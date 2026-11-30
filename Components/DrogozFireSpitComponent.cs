@@ -230,9 +230,19 @@ namespace DrogozSurvivor.Components
             ProcChainMask procChainMask = controller ? controller.procChainMask : default;
             for (int i = 0; i < stacks; i++)
             {
-                DotController.InflictDot(victim.gameObject, owner.gameObject,
-                    victim.mainHurtBox, procChainMask, DotController.DotIndex.Burn,
-                    duration, multiplier, null);
+                InflictDotInfo dotInfo = new InflictDotInfo
+                {
+                    victimObject = victim.gameObject,
+                    attackerObject = owner.gameObject,
+                    dotIndex = DotController.DotIndex.Burn,
+                    duration = duration,
+                    damageMultiplier = multiplier,
+                    hitHurtBox = victim.mainHurtBox,
+                    procChainMask = procChainMask
+                };
+                if (owner.inventory)
+                    StrengthenBurnUtils.CheckDotForUpgrade(owner.inventory, ref dotInfo);
+                DotController.InflictDot(ref dotInfo);
             }
         }
 
@@ -309,12 +319,15 @@ namespace DrogozSurvivor.Components
             if (damage && controller)
             {
                 float directCoefficient = Mathf.Max(0.01f, DrogozConfig.FireSpitDirectDamage.Value);
-                float baseDamage = shotBaseDamage > 0f ? shotBaseDamage : damage.damage / directCoefficient;
+                float baseDamage = damage.damage > 0f ? damage.damage / directCoefficient :
+                    (shotBaseDamage > 0f ? shotBaseDamage : 1f);
+                float finalBaseDamage = baseDamage * Mathf.Max(0f, DrogozConfig.FireSpitDetonationDamage.Value);
+                Log.Debug("Abilities", $"Fire Spit detonation baseDamage={baseDamage:0.###} projectileDamage={damage.damage:0.###} shotBaseDamage={shotBaseDamage:0.###} directCoefficient={directCoefficient:0.###} detonationCoefficient={DrogozConfig.FireSpitDetonationDamage.Value:0.###} finalBaseDamage={finalBaseDamage:0.###} falloff={(DrogozConfig.FireSpitUseFalloff.Value ? "HalfLinear" : "None")} crit={damage.crit}");
                 BlastAttack attack = new BlastAttack
                 {
                     position = position,
                     radius = radius,
-                    baseDamage = baseDamage * Mathf.Max(0f, DrogozConfig.FireSpitDetonationDamage.Value),
+                    baseDamage = finalBaseDamage,
                     baseForce = damage.force,
                     attacker = controller.owner,
                     inflictor = gameObject,

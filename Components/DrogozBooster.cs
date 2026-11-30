@@ -97,7 +97,7 @@ namespace DrogozSurvivor.Components
 
             bool canBoost = canControl && jumpDown && !jumpReleaseRequired && !fuelLockout &&
                 !grounded && Fuel > 0.001f && Time.time >= boosterDelayUntil;
-            SetMomentumMode(!grounded);
+            SetMomentumMode(!grounded, canBoost);
 
             if (canBoost)
             {
@@ -284,26 +284,35 @@ namespace DrogozSurvivor.Components
                 Fuel = Mathf.Min(Fuel, FuelCapacity);
         }
 
-        void SetMomentumMode(bool active)
+        void SetMomentumMode(bool active, bool boosting)
         {
             if (!motor)
                 return;
-            if (!motor.isGrounded)
+            if (active)
             {
                 if (!momentumMode)
                 {
                     originalAirControl = motor.airControl;
                     momentumMode = true;
                 }
-                // Vanilla air control pulls speed toward walk speed. Keep it off while airborne.
-                // Booster acceleration and steering above provide control without draining momentum.
-                motor.airControl = active ? 0f : originalAirControl;
+                float multiplier = boosting ?
+                    DrogozConfig.BoosterAirControlMultiplier.Value :
+                    DrogozConfig.NormalAirControlMultiplier.Value;
+                motor.airControl = Mathf.Clamp01(multiplier * GetSpeedBonusDampeningScale());
             }
             else if (momentumMode)
             {
                 motor.airControl = originalAirControl;
                 momentumMode = false;
             }
+        }
+
+        float GetSpeedBonusDampeningScale()
+        {
+            if (!body || body.baseMoveSpeed <= 0.0001f)
+                return 1f;
+            float speedRatio = Mathf.Max(1f, body.moveSpeed / body.baseMoveSpeed);
+            return 1f / speedRatio;
         }
 
         void OnDisable()
@@ -325,6 +334,20 @@ namespace DrogozSurvivor.Components
         {
             forceFlightAnimation = true;
             forceFlightAnimationAirborne = false;
+        }
+
+        public void StopForDeath()
+        {
+            IsBoosting = false;
+            forceFlightAnimation = false;
+            forceFlightAnimationAirborne = false;
+            if (animator)
+                animator.SetBool("Boosting", false);
+            if (motor && momentumMode)
+            {
+                motor.airControl = originalAirControl;
+                momentumMode = false;
+            }
         }
 
         public void PulseThrustVFX(float duration)

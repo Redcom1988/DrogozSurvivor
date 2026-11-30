@@ -13,6 +13,8 @@ namespace DrogozSurvivor.Modules
     internal static class DrogozCards
     {
         internal const float SalvoRefundCap = 5f;
+        internal const float SalvoBaseRefundCap = 4.5f;
+        internal const float SalvoBaseRefundPerHit = 0.225f;
         internal const float ScentTrailRefundCap = 5f;
         internal const float ScentTrailCooldown = 6f;
         internal const float ConcussiveCooldown = 5f;
@@ -22,6 +24,7 @@ namespace DrogozSurvivor.Modules
         internal static BuffDef thrustPlatingBuff;
         internal static BuffDef baskBuff;
         internal static BuffDef adrenalineBuff;
+        internal static BuffDef wyrmJetsAirBuff;
         static bool hooked;
 
         internal static void Init()
@@ -47,6 +50,12 @@ namespace DrogozSurvivor.Modules
                 null, new Color(1f, 0.65f, 0.2f), false, false);
             adrenalineBuff.isCooldown = false;
             adrenalineBuff.isHidden = false;
+            wyrmJetsAirBuff = Content.CreateAndAddBuff(
+                Survivors.Drogoz.DrogozSurvivor.TokenPrefix + "WYRM_JETS_AIR",
+                DrogozIcons.LoadEmbeddedSprite("thermalshielding.png"),
+                new Color(1f, 0.55f, 0.15f), false, false);
+            wyrmJetsAirBuff.isCooldown = false;
+            wyrmJetsAirBuff.isHidden = false;
 
             if (!hooked)
             {
@@ -234,6 +243,7 @@ namespace DrogozSurvivor.Modules
             if (!salvo)
                 return;
 
+            RefundBaseSalvo(owner);
             RefundSalvo(owner);
             HealFromSalvo(owner);
             RestoreSalvoFuel(owner);
@@ -305,6 +315,30 @@ namespace DrogozSurvivor.Modules
             primary.AddOneStock();
             Log.Debug("Loadouts", $"Hot Swap refunded Primary ammo body={owner.name} stock={primary.stock}/{primary.maxStock}");
             return true;
+        }
+
+        static void RefundBaseSalvo(CharacterBody owner)
+        {
+            DrogozSalvoModeComponent mode = owner.GetComponent<DrogozSalvoModeComponent>();
+            if (!mode || !mode.CardBarrageActive)
+                return;
+
+            float amount = Mathf.Min(SalvoBaseRefundPerHit,
+                Mathf.Max(0f, SalvoBaseRefundCap - mode.BaseRefundUsed));
+            if (amount <= 0f)
+                return;
+            mode.AddBaseRefund(amount);
+            Log.Debug("Abilities", $"Salvo base refund body={owner.name} amount={amount:0.00} used={mode.BaseRefundUsed:0.00}/{SalvoBaseRefundCap:0.00}");
+
+            if (owner.hasEffectiveAuthority)
+            {
+                ReduceSalvoCooldown(owner, amount);
+                return;
+            }
+
+            NetworkIdentity identity = owner.GetComponent<NetworkIdentity>();
+            if (identity && identity.connectionToClient != null)
+                new SyncSalvoRefund(identity.netId, amount).Send(identity.connectionToClient);
         }
 
         static void RefundSalvo(CharacterBody owner)
@@ -396,6 +430,23 @@ namespace DrogozSurvivor.Modules
         static void HandleTakeDamage(On.RoR2.HealthComponent.orig_TakeDamage orig,
             HealthComponent self, DamageInfo damageInfo)
         {
+            if (NetworkServer.active && damageInfo.damage > 0f && self.body &&
+                self.body.characterMotor && !self.body.characterMotor.isGrounded)
+            {
+                DrogozMiscComponent talents = self.body.GetComponent<DrogozMiscComponent>();
+                bool hasWyrmJetsAirBuff = wyrmJetsAirBuff && self.body.GetBuffCount(wyrmJetsAirBuff.buffIndex) > 0;
+                if (hasWyrmJetsAirBuff || (talents && talents.HasWyrmJets))
+                {
+                    float reduction = Mathf.Clamp01(DrogozConfig.WyrmJetsAirDamageReduction.Value);
+                    if (reduction > 0f)
+                    {
+                        float before = damageInfo.damage;
+                        damageInfo.damage *= 1f - reduction;
+                        Log.Debug("Talents", $"Wyrm Jets reduced airborne damage body={self.body.name} reduction={reduction:0.00} before={before:0.0} after={damageInfo.damage:0.0}");
+                    }
+                }
+            }
+
             int rank = GetRank(self.body, "thrust_plating");
             if (NetworkServer.active && damageInfo.damage > 0f && self.body && thrustPlatingBuff &&
                 self.body.GetBuffCount(thrustPlatingBuff.buffIndex) > 0 && rank > 0)

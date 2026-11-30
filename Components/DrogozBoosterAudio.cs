@@ -17,6 +17,8 @@ namespace DrogozSurvivor.Components
         AudioSource source;
         uint playingId;
         bool playing;
+        float cachedVolumeScale = 1f;
+        float nextVolumeUpdate;
 
         void Start()
         {
@@ -40,8 +42,13 @@ namespace DrogozSurvivor.Components
 
         void Update()
         {
+            if (Time.unscaledTime >= nextVolumeUpdate)
+            {
+                cachedVolumeScale = DrogozSounds.GetVolumeScale();
+                nextVolumeUpdate = Time.unscaledTime + 0.25f;
+            }
             if (source)
-                source.volume = Mathf.Max(0f, volume) * DrogozSounds.GetVolumeScale();
+                source.volume = Mathf.Max(0f, volume) * cachedVolumeScale;
 
             bool active = body && body.isPlayerControlled && body.inputBank &&
                 body.healthComponent && body.healthComponent.alive && motor && booster &&
@@ -81,6 +88,12 @@ namespace DrogozSurvivor.Components
             if (source)
                 source.Stop();
             Log.Debug("Audio", "Drogoz booster loop stopped.");
+        }
+
+        public void StopForDeath()
+        {
+            Stop();
+            playing = false;
         }
 
         void OnDisable()

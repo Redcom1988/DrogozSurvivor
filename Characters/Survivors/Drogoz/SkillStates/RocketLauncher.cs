@@ -20,7 +20,10 @@ namespace DrogozSurvivor.SkillStates
                 Mathf.Max(0.01f, attackSpeedStat);
             Components.DrogozMagazineRechargeComponent reload = GetComponent<Components.DrogozMagazineRechargeComponent>();
             if (reload)
+            {
                 reload.InterruptReload(duration);
+                reload.NotifyPrimaryShot();
+            }
             Ray aim = GetAimRay();
             StartAimMode(aim, 1f);
             string animationState = characterMotor && !characterMotor.isGrounded ? "BoosterShoot" : "Shoot";

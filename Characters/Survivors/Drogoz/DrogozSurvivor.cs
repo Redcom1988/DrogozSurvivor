@@ -87,37 +87,51 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Booster");
             Modules.Language.Add(TokenPrefix + "EASY_TARGET", "Easy Target");
             string easyTargetKeyword = "<style=cKeywordName>Easy Target</style><style=cSub>While airborne, " +
-                "enemies are more likely to target Drogoz.</style>";
+                "enemies are more likely to target you.</style>";
             Modules.Language.Add(TokenPrefix + "KEYWORD_EASY_TARGET", easyTargetKeyword);
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
                 "<style=cIsDamage>Easy Target</style>. Hold jump in the air to fly. Booster uses fuel. " +
-                "Fuel refills after a short delay from the last use.");
+                $"Fuel refills after {Number(Modules.DrogozConfig.BoosterFuelRefillDelay.Value)} seconds from the last use.");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Rocket Launcher");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
-                "<style=cIsUtility>Agile</style>. Fire a rocket for <style=cIsDamage>480% damage</style>. Hold up to 6.");
+                "<style=cIsUtility>Agile</style>. Fire a rocket for <style=cIsDamage>" +
+                Percent(Modules.DrogozConfig.RocketDamage.Value) + " damage</style>. Attack speed improves fire rate and reload speed. Hold up to " +
+                Modules.DrogozConfig.RocketMaxStock.Value + ".");
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Fire Spit");
             Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
-                "<style=cIsUtility>Agile</style>. Spit a flammable orb for <style=cIsDamage>60% damage</style>. Direct hits apply " +
-                "<style=cIsHealth>Draconic Brand</style> for 4 seconds, causing enemies to take " +
-                "<style=cIsDamage>30% more damage</style> from all sources. " +
-                "Shoot the orb to detonate it for <style=cIsDamage>1200% damage</style>.");
+                "<style=cIsUtility>Agile</style>. Spit a flammable orb for <style=cIsDamage>" +
+                Percent(Modules.DrogozConfig.FireSpitDirectDamage.Value) + " damage</style>. Direct hits apply " +
+                "<style=cIsHealth>Draconic Brand</style> for " + Number(Modules.DrogozConfig.MarkDuration.Value) +
+                " seconds, causing enemies to take <style=cIsDamage>" +
+                Percent(Modules.DrogozConfig.MarkDamageBonus.Value) + " more damage</style> from all sources. " +
+                "Shoot the orb to detonate it for <style=cIsDamage>" +
+                Percent(Modules.DrogozConfig.FireSpitDetonationDamage.Value) + " damage</style>.");
             Modules.Language.Add(TokenPrefix + "DRACONIC_BRAND", "Draconic Brand");
             Modules.Language.Add(TokenPrefix + "KEYWORD_DRACONIC_BRAND",
                 "<style=cKeywordName>Draconic Brand</style><style=cSub>Enemies hit by Fire Spit take " +
-                "<style=cIsDamage>30% more damage</style> from all sources for <style=cIsUtility>4 seconds</style>.</style>");
+                "<style=cIsDamage>" + Percent(Modules.DrogozConfig.MarkDamageBonus.Value) +
+                " more damage</style> from all sources for <style=cIsUtility>" +
+                Number(Modules.DrogozConfig.MarkDuration.Value) + " seconds</style>.</style>");
             Modules.Language.Add(TokenPrefix + "AFTERBURNER", "Afterburner");
             Modules.Language.Add(TokenPrefix + "THRUST_PLATING", "Thrust Plating");
             Modules.Language.Add(TokenPrefix + "KEYWORD_AFTERBURNER",
-                "<style=cKeywordName>Afterburner</style><style=cSub>Move <style=cIsUtility>20% faster</style> " +
-                "and use <style=cIsUtility>20% less Booster fuel</style> for <style=cIsUtility>5 seconds</style>.</style>");
+                "<style=cKeywordName>Afterburner</style><style=cSub>Move <style=cIsUtility>" +
+                Percent(Modules.DrogozConfig.ThrustMoveSpeedBonus.Value) + " faster</style> and use <style=cIsUtility>" +
+                Percent(Modules.DrogozConfig.ThrustFuelEfficiencyReduction.Value) + " less Booster fuel</style> for <style=cIsUtility>" +
+                Number(Modules.DrogozConfig.ThrustFuelEfficiencyDuration.Value) + " seconds</style>.</style>");
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Thrust");
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
                 "<style=cIsUtility>Agile</style>. Launch into the air, granting <style=cIsUtility>Afterburner</style>. " +
-                "Hitting enemies with Fire Spit detonation reduces its cooldown by 1.5s each.");
+                "Hitting enemies with Fire Spit detonation reduces its cooldown by " +
+                Number(Modules.DrogozConfig.ThrustRefundPerEnemy.Value) + "s each.");
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Salvo");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
                 "Arm all loaded rockets over 1 second. Press Primary to fire them in a rapid barrage for " +
-                "<style=cIsDamage>330% damage</style> each. Salvo deals double damage to shields and barriers.");
+                "<style=cIsDamage>" + Percent(Modules.DrogozConfig.SalvoDamage.Value) + " damage</style> each. " +
+                "Salvo deals " + Percent(Modules.DrogozConfig.SalvoShieldBonus.Value) +
+                " extra damage to shields and barriers. Every Salvo hit reduces cooldown by " +
+                Number(Modules.DrogozCards.SalvoBaseRefundPerHit) + "s, capped at " +
+                Number(Modules.DrogozCards.SalvoBaseRefundCap) + "s per barrage.");
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "TALENT_2", "Talent 2");
             Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_NAME", "Combustible");
@@ -125,15 +139,33 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 "Fire Spit detonations apply knockback and <style=cIsDamage>Ignites enemies</style> hit.");
             Modules.Language.Add(TokenPrefix + "TALENT_FUSILLADE_NAME", "Fusillade");
             Modules.Language.Add(TokenPrefix + "TALENT_FUSILLADE_DESCRIPTION",
-                "Direct hits with Rocket Launcher and Salvo deal 25% more damage.");
+                "Direct hits with Rocket Launcher and Salvo are critical hits.");
             Modules.Language.Add(TokenPrefix + "SALVO_BARRAGE_DESCRIPTION",
-                "<style=cIsUtility>Agile</style>. Fire the armed Salvo barrage. Reload starts after the barrage.");
+                "<style=cIsUtility>Agile</style>. Fire the armed Salvo barrage for <style=cIsDamage>" +
+                Percent(Modules.DrogozConfig.SalvoDamage.Value) + " damage</style> each. Every hit reduces Salvo cooldown by " +
+                Number(Modules.DrogozCards.SalvoBaseRefundPerHit) + "s, capped at " +
+                Number(Modules.DrogozCards.SalvoBaseRefundCap) + "s. Reload starts after the barrage.");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_HEAT_SHIELDING",
+                "<style=cKeywordName>Heat Shielding</style><style=cSub>Gain " +
+                Percent(Modules.DrogozConfig.WyrmJetsAirDamageReduction.Value) + " damage reduction from to your booster plumes</style>");
             Modules.Language.Add(TokenPrefix + "MISC_WYRM_JETS_NAME", "Wyrm Jets");
             Modules.Language.Add(TokenPrefix + "MISC_WYRM_JETS_DESCRIPTION",
-                "Booster overall speed and thrust is increased");
+                "Booster overall speed and thrust is increased. Provides <style=cIsHealing>Heat Shielding</style> while airborne.");
             Modules.Language.Add(TokenPrefix + "MISC_REIGN_OF_TERROR_NAME", "Reign of Terror");
             Modules.Language.Add(TokenPrefix + "MISC_REIGN_OF_TERROR_DESCRIPTION",
-                "Salvo activates instantly, refills 6 rockets, turns Primary into a six-rocket barrage, and reduces Salvo cooldown by 5 seconds. Reload starts after the barrage.");
+                "Salvo activates instantly, refills " + Modules.DrogozConfig.ReignOfTerrorAmmo.Value +
+                " rockets, turns Primary into a barrage, and reduces Salvo cooldown by " +
+                Number(Modules.DrogozConfig.ReignOfTerrorCooldownReduction.Value) + " seconds. Reload starts after the barrage.");
+        }
+
+        static string Percent(float value)
+        {
+            return Number(value * 100f) + "%";
+        }
+
+        static string Number(float value)
+        {
+            return value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
         }
 
         void RegisterStates()
@@ -145,6 +177,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Content.AddEntityState(typeof(Salvo));
             Modules.Content.AddEntityState(typeof(SalvoBarrage));
             Modules.Content.AddEntityState(typeof(TalentState));
+            Modules.Content.AddEntityState(typeof(DrogozDeathState));
         }
 
         BodyInfo CreateBodyInfo()
@@ -170,7 +203,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 moveSpeed = 7f,
                 acceleration = 80f,
                 jumpPower = 15f,
-                jumpCount = 1
+                jumpCount = 1,
+                cameraParamsDepth = -11f
             };
         }
 
@@ -195,6 +229,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 }
             }
             SetupBodySkin();
+            ForceCoreTransform(prefabCharacterBody, modelTransform);
+            Log.Message($"Drogoz core transform={prefabCharacterBody.coreTransform.name}, model={modelTransform.name}, hurtbox={(prefabCharacterBody.mainHurtBox ? prefabCharacterBody.mainHurtBox.name : "none")}.");
             Log.Message("Created the Drogoz body from the asset bundle.");
         }
 
@@ -208,16 +244,23 @@ namespace DrogozSurvivor.Survivors.Drogoz
             SkinnedMeshRenderer[] renderers = modelTransform.GetComponentsInChildren<SkinnedMeshRenderer>(true);
             if (renderers.Length == 0)
                 return;
+            Physics.SyncTransforms();
             Bounds bounds = renderers[0].bounds;
             for (int i = 1; i < renderers.Length; i++)
                 bounds.Encapsulate(renderers[i].bounds);
 
-            // Scale around the feet, not around an offset FBX root.
+            // Ground to the model base, then center horizontally on the body root.
             Vector3 position = modelTransform.localPosition;
             position.y += (modelBase.position.y - bounds.min.y) /
                 Mathf.Max(0.01f, modelBase.lossyScale.y);
+            Vector3 worldDelta = modelBase.position - bounds.center;
+            Vector3 localDelta = modelBase.InverseTransformDirection(worldDelta);
+            Vector3 modelBaseScale = modelBase.lossyScale;
+            position.x += localDelta.x / Mathf.Max(0.0001f, Mathf.Abs(modelBaseScale.x));
+            position.z += localDelta.z / Mathf.Max(0.0001f, Mathf.Abs(modelBaseScale.z));
             modelTransform.localPosition = position;
-            Log.Message($"Grounded Drogoz model at scale {modelTransform.localScale.y:0.###}.");
+            Physics.SyncTransforms();
+            Log.Message($"Grounded and centered Drogoz model at scale {modelTransform.localScale.y:0.###}, center offset={modelTransform.localPosition}.");
         }
 
         Modules.CustomRendererInfo[] CreateRendererInfos()
@@ -226,7 +269,11 @@ namespace DrogozSurvivor.Survivors.Drogoz
             SkinnedMeshRenderer[] renderers = modelRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true);
             Modules.CustomRendererInfo[] infos = new Modules.CustomRendererInfo[renderers.Length];
             for (int i = 0; i < renderers.Length; i++)
-                infos[i] = new Modules.CustomRendererInfo { childName = renderers[i].gameObject.name };
+                infos[i] = new Modules.CustomRendererInfo
+                {
+                    childName = renderers[i].gameObject.name,
+                    ignoreOverlays = false
+                };
             return infos;
         }
 
@@ -427,6 +474,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
             boosterAudio.unityClips = Modules.DrogozSounds.BoosterLoop;
             if (!bodyPrefab.GetComponent<Components.DrogozMiscComponent>())
                 bodyPrefab.AddComponent<Components.DrogozMiscComponent>();
+            if (!bodyPrefab.GetComponent<Components.DrogozWyrmJetsComponent>())
+                bodyPrefab.AddComponent<Components.DrogozWyrmJetsComponent>();
             if (!bodyPrefab.GetComponent<Components.DrogozCardLoadoutComponent>())
                 bodyPrefab.AddComponent<Components.DrogozCardLoadoutComponent>();
             if (!bodyPrefab.GetComponent<Components.DrogozAirAggroComponent>())
@@ -447,6 +496,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
         void SetupModelAttachments()
         {
             GameObject modelRoot = bodyPrefab.GetComponent<ModelLocator>().modelTransform.gameObject;
+            Physics.SyncTransforms();
             ChildLocator locator = modelRoot.GetComponent<ChildLocator>();
             if (!locator)
                 locator = modelRoot.AddComponent<ChildLocator>();
@@ -476,13 +526,32 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 throw new InvalidOperationException("Drogoz body bounds are missing.");
 
             GameObject hurtboxObject = new GameObject("MainHurtbox");
-            hurtboxObject.transform.SetParent(modelRoot.transform, false);
-            hurtboxObject.transform.position = bounds.center;
+            Transform bodyRoot = bodyPrefab.transform;
+            hurtboxObject.transform.SetParent(bodyRoot, false);
+            Vector3 localCenter = bodyRoot.InverseTransformPoint(bounds.center);
+            hurtboxObject.transform.localPosition = localCenter;
+            hurtboxObject.transform.localRotation = Quaternion.identity;
+            hurtboxObject.transform.localScale = Vector3.one;
             CapsuleCollider capsule = hurtboxObject.AddComponent<CapsuleCollider>();
-            capsule.height = Mathf.Max(0.2f, bounds.size.y);
-            capsule.radius = Mathf.Max(0.1f, Mathf.Min(bounds.size.x, bounds.size.z) * 0.3f);
+            Vector3 bodyScale = bodyRoot.lossyScale;
+            float horizontalScale = Mathf.Max(0.0001f,
+                Mathf.Max(Mathf.Abs(bodyScale.x), Mathf.Abs(bodyScale.z)));
+            float verticalScale = Mathf.Max(0.0001f, Mathf.Abs(bodyScale.y));
+            capsule.height = Mathf.Max(0.2f, bounds.size.y / verticalScale);
+            capsule.radius = Mathf.Max(0.1f,
+                Mathf.Min(bounds.size.x, bounds.size.z) * 0.3f / horizontalScale);
+            capsule.direction = 1;
+            capsule.center = Vector3.zero;
             capsule.isTrigger = true;
-            locator.AddChild("MainHurtbox", hurtboxObject.transform);
+
+            ChildLocator bodyRootLocator = bodyPrefab.GetComponent<ChildLocator>();
+            if (!bodyRootLocator)
+                bodyRootLocator = bodyPrefab.AddComponent<ChildLocator>();
+            bodyRootLocator.AddChild("MainHurtbox", hurtboxObject.transform);
+
+            CharacterBody body = bodyPrefab.GetComponent<CharacterBody>();
+            if (body)
+                body.overrideCoreTransform = hurtboxObject.transform;
 
             string[] thrusterBones =
             {
@@ -494,6 +563,24 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 Transform bone = FindTransform(modelRoot.transform, thrusterBones[i]);
                 if (bone)
                     locator.AddChild(thrusterBones[i], bone);
+            }
+        }
+
+        static void ForceCoreTransform(CharacterBody body, Transform modelTransform)
+        {
+            if (!body)
+                return;
+            System.Reflection.MethodInfo method = typeof(CharacterBody).GetMethod("OnModelChanged",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            if (method == null)
+                return;
+            try
+            {
+                method.Invoke(body, new object[] { modelTransform });
+            }
+            catch (Exception exception)
+            {
+                Log.Warning($"Failed to refresh Drogoz core transform: {exception.Message}");
             }
         }
 
@@ -533,6 +620,9 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Prefabs.AddMainEntityStateMachine(bodyPrefab, "Body",
                 typeof(DrogozMainState), typeof(SpawnTeleporterState));
             Modules.Prefabs.AddEntityStateMachine(bodyPrefab, "Weapon");
+            CharacterDeathBehavior deathBehavior = bodyPrefab.GetComponent<CharacterDeathBehavior>();
+            if (deathBehavior)
+                deathBehavior.deathState = new EntityStates.SerializableEntityStateType(typeof(DrogozDeathState));
         }
 
         void InitializeSkills()
@@ -555,10 +645,11 @@ namespace DrogozSurvivor.Survivors.Drogoz
             RocketLauncherDef = CreateSkill("DrogozRocketLauncher",
                 TokenPrefix + "PRIMARY_NAME", TokenPrefix + "PRIMARY_DESCRIPTION",
                 typeof(RocketLauncher), Mathf.Max(1, Modules.DrogozConfig.RocketMaxStock.Value),
-                Modules.DrogozConfig.RocketReloadDuration.Value, 1, 1, true);
+                Modules.DrogozConfig.RocketReloadDuration.Value, 1, 1, true, lysateReloadScaling: true);
             FireSpitDef = CreateSkill("DrogozFireSpit",
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
                 typeof(FireSpit), 1, Modules.DrogozConfig.FireSpitCooldown.Value, 1, 1, true);
+            FireSpitDef.dontAllowPastMaxStocks = false;
             FireSpitDef.keywordTokens = new[]
             {
                 "KEYWORD_AGILE",
@@ -570,6 +661,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
             SalvoDef = CreateSkill("DrogozSalvo",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
                 typeof(Salvo), 1, Modules.DrogozConfig.SalvoCooldown.Value, 1, 1, true, true);
+            SalvoDef.dontAllowPastMaxStocks = false;
             SalvoBarrageDef = CreateSkill("DrogozSalvoBarrage",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SALVO_BARRAGE_DESCRIPTION",
                 typeof(SalvoBarrage), Mathf.Max(1, Modules.DrogozConfig.ReignOfTerrorAmmo.Value),
@@ -577,6 +669,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
             SalvoBarrageDef.rechargeStock = 0;
 
             RocketLauncherDef.cancelSprintingOnActivation = false;
+            RocketLauncherDef.attackSpeedBuffsRestockSpeed = true;
+            RocketLauncherDef.attackSpeedBuffsRestockSpeed_Multiplier = 1f;
             RocketLauncherDef.keywordTokens = new[] { "KEYWORD_AGILE" };
             FireSpitDef.cancelSprintingOnActivation = false;
             ThrustDef.cancelSprintingOnActivation = false;
@@ -619,6 +713,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 TokenPrefix + "MISC_REIGN_OF_TERROR_NAME",
                 TokenPrefix + "MISC_REIGN_OF_TERROR_DESCRIPTION",
                 typeof(TalentState), 0, 0f, 0, 0, false);
+            WyrmJetsDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_HEAT_SHIELDING" };
             WyrmJetsDef.icon = LoadBundleSprite("talent_wyrmjets");
             ReignOfTerrorDef.icon = LoadBundleSprite("talent_reign_of_terror");
             if (Modules.DrogozConfig.AllowTwoTalents.Value && talent2)
@@ -657,7 +752,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
         SkillDef CreateSkill(string name, string nameToken, string descriptionToken,
             Type stateType, int maxStock, float cooldown, int requiredStock,
             int stockToConsume, bool combatSkill, bool requirePrimaryStock = false,
-            bool salvoBarrage = false)
+            bool salvoBarrage = false, bool lysateReloadScaling = false)
         {
             Modules.SkillDefInfo info = new Modules.SkillDefInfo
             {
@@ -686,6 +781,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 return Modules.Skills.CreateSkillDef<SalvoSkillDef>(info);
             if (salvoBarrage)
                 return Modules.Skills.CreateSkillDef<SalvoBarrageSkillDef>(info);
+            if (lysateReloadScaling)
+                return Modules.Skills.CreateSkillDef<DrogozRocketLauncherSkillDef>(info);
             return Modules.Skills.CreateSkillDef(info);
         }
 

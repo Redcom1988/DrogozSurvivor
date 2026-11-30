@@ -34,6 +34,7 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> RocketForce;
         internal static ConfigEntry<float> RocketFireInterval;
         internal static ConfigEntry<float> RocketReloadDuration;
+        internal static ConfigEntry<float> RocketAutoReloadDelay;
         internal static ConfigEntry<int> RocketMaxStock;
         internal static ConfigEntry<float> RocketSelfKnockback;
         internal static ConfigEntry<float> RocketSelfKnockbackHorizontal;
@@ -47,6 +48,7 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> ThrustForwardVelocity;
         internal static ConfigEntry<float> ThrustForceMultiplier;
         internal static ConfigEntry<float> ThrustMomentumOverride;
+        internal static ConfigEntry<float> ThrustRedirectMaxTurnAngle;
         internal static ConfigEntry<float> ThrustBoosterRefillPercent;
         internal static ConfigEntry<float> ThrustDuration;
         internal static ConfigEntry<float> ThrustMoveSpeedBonus;
@@ -82,12 +84,12 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> CombustibleBurnDamageMultiplier;
         internal static ConfigEntry<float> CombustibleKnockbackForce;
         internal static ConfigEntry<float> CombustibleAirKnockbackForce;
-        internal static ConfigEntry<float> FusilladeDirectBonus;
 
         internal static ConfigEntry<float> WyrmJetsVerticalSpeedMultiplier;
         internal static ConfigEntry<float> WyrmJetsVerticalAccelerationMultiplier;
         internal static ConfigEntry<float> WyrmJetsHorizontalSpeedMultiplier;
         internal static ConfigEntry<float> WyrmJetsSteeringMultiplier;
+        internal static ConfigEntry<float> WyrmJetsAirDamageReduction;
         internal static ConfigEntry<int> ReignOfTerrorAmmo;
         internal static ConfigEntry<float> ReignOfTerrorCooldownReduction;
 
@@ -109,6 +111,8 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> BoosterSteeringSpeed;
         internal static ConfigEntry<float> BoosterMaxHorizontalSpeed;
         internal static ConfigEntry<float> BoosterMoveSpeedBonusEffectiveness;
+        internal static ConfigEntry<float> BoosterAirControlMultiplier;
+        internal static ConfigEntry<float> NormalAirControlMultiplier;
         internal static ConfigEntry<bool> BoosterShowFuelHud;
 
         internal static ConfigEntry<bool> AirAggroEnabled;
@@ -169,15 +173,15 @@ namespace DrogozSurvivor.Modules
                 "Allow two talent rows so one talent from each pair can be active. Restart required.", true);
             LoadoutCardsEnabled = Config.BindAndOptions("General", "LoadoutCardsEnabled", false,
                 "Show the loadout-card screen and apply card effects. Restart required.", true);
-            AudioVolumeScale = Config.BindAndOptions("Audio", "VolumeScale", 0.75f,
-                "Multiplier for all Drogoz custom audio. 0.75 is 25% quieter.");
+            AudioVolumeScale = Config.BindAndOptions("Audio", "VolumeScale", 1.0f,
+                "Multiplier for all Drogoz custom audio. 1.0 uses the authored level.");
             RocketDirectProc = Config.BindAndOptions("ProcCoefficients", "RocketDirect", 1f,
                 "Proc coefficient for a direct Rocket Launcher hit.");
             RocketSplashProc = Config.BindAndOptions("ProcCoefficients", "RocketSplash", 0.5f,
                 "Proc coefficient for Rocket Launcher splash hits.");
-            SalvoDirectProc = Config.BindAndOptions("ProcCoefficients", "SalvoDirect", 0.4f,
+            SalvoDirectProc = Config.BindAndOptions("ProcCoefficients", "SalvoDirect", 0.65f,
                 "Proc coefficient for direct Salvo rocket hits.");
-            SalvoSplashProc = Config.BindAndOptions("ProcCoefficients", "SalvoSplash", 0.4f,
+            SalvoSplashProc = Config.BindAndOptions("ProcCoefficients", "SalvoSplash", 0.5f,
                 "Proc coefficient for Salvo rocket splash hits.");
             FireSpitDirectProc = Config.BindAndOptions("ProcCoefficients", "FireSpitDirect", 1f,
                 "Proc coefficient for a direct Fire Spit hit.");
@@ -195,6 +199,8 @@ namespace DrogozSurvivor.Modules
                 "Seconds between rockets before attack speed.");
             RocketReloadDuration = Config.BindAndOptions("RocketLauncher", "ReloadDuration", 2.5f,
                 "Seconds for a full reload before attack speed.");
+            RocketAutoReloadDelay = Config.BindAndOptions("RocketLauncher", "AutoReloadDelay", 1.5f,
+                "Seconds after not shooting before a partial magazine auto reloads. Auto reload can be interrupted by Primary, Fire Spit, Salvo, and Salvo barrage.");
             RocketMaxStock = Config.BindAndOptions("RocketLauncher", "MaxStock", 6,
                 "Maximum Rocket Launcher stocks.");
             RocketSelfKnockback = Config.BindAndOptions("RocketLauncher", "SelfKnockback", 720f,
@@ -219,7 +225,9 @@ namespace DrogozSurvivor.Modules
             ThrustForceMultiplier = Config.BindAndOptions("Thrust", "ForceMultiplier", 1.3f,
                 "Multiplier for all Thrust impulse and velocity. 1.3 is 30% stronger.");
             ThrustMomentumOverride = Config.BindAndOptions("Thrust", "MomentumOverride", 0.55f,
-                "Fraction of current velocity removed before Thrust adds its impulse. 0.55 keeps 45% of current momentum. Set 0 for the old additive behavior.");
+                "Legacy additive-mode momentum removal. Thrust now redirects horizontal momentum and no longer uses this value.");
+            ThrustRedirectMaxTurnAngle = Config.BindAndOptions("Thrust", "RedirectMaxTurnAngle", 75f,
+                "Maximum degrees Thrust can turn existing horizontal momentum toward the crosshair in one activation.");
             ThrustBoosterRefillPercent = Config.BindAndOptions("Thrust", "BoosterRefillPercent", 0.25f,
                 "Fraction of maximum booster fuel restored on each Thrust activation. 0.25 is 25%.");
             ThrustDuration = Config.BindAndOptions("Thrust", "Duration", 0.25f,
@@ -233,10 +241,10 @@ namespace DrogozSurvivor.Modules
 
             FireSpitCooldown = Config.BindAndOptions("FireSpit", "Cooldown", 8f,
                 "Seconds for Fire Spit cooldown.");
-            FireSpitDirectDamage = Config.BindAndOptions("FireSpit", "DirectDamage", 0.6f,
-                "Direct-hit damage coefficient. 0.6 is 60%.");
-            FireSpitDetonationDamage = Config.BindAndOptions("FireSpit", "DetonationDamage", 12f,
-                "Detonation damage coefficient. 12 is 1200%.");
+            FireSpitDirectDamage = Config.BindAndOptions("FireSpit", "DirectDamage", 1.2f,
+                "Direct-hit damage coefficient. 1.2 is 120%.");
+            FireSpitDetonationDamage = Config.BindAndOptions("FireSpit", "DetonationDamage", 15f,
+                "Detonation damage coefficient. 15 is 1500%.");
             FireSpitDetonationRadius = Config.BindAndOptions("FireSpit", "DetonationRadius", 15f,
                 "Fire Spit detonation radius in meters.");
             FireSpitRocketDetonationRadius = Config.BindAndOptions("FireSpit", "RocketDetonationRadius", 15f,
@@ -268,8 +276,8 @@ namespace DrogozSurvivor.Modules
 
             SalvoCooldown = Config.BindAndOptions("Salvo", "Cooldown", 20f,
                 "Seconds for Salvo cooldown.");
-            SalvoDamage = Config.BindAndOptions("Salvo", "Damage", 3.3f,
-                "Damage coefficient per Salvo rocket. 3.3 is 330%.");
+            SalvoDamage = Config.BindAndOptions("Salvo", "Damage", 3.5f,
+                "Damage coefficient per Salvo rocket. 3.5 is 350%.");
             SalvoRadius = Config.BindAndOptions("Salvo", "Radius", 9.5f,
                 "Salvo rocket explosion radius in meters. Slightly larger than Rocket Launcher.");
             SalvoShotInterval = Config.BindAndOptions("Salvo", "ShotInterval", 0.08f,
@@ -288,8 +296,6 @@ namespace DrogozSurvivor.Modules
                 "Extra upward Fire Spit detonation knockback force for grounded targets.");
             CombustibleAirKnockbackForce = Config.BindAndOptions("Combustible", "AirKnockbackForce", 1200f,
                 "Extra upward Fire Spit detonation knockback force for airborne targets.");
-            FusilladeDirectBonus = Config.BindAndOptions("Fusillade", "DirectBonus", 0.25f,
-                "Extra direct rocket damage. 0.25 is 25%.");
             WyrmJetsVerticalSpeedMultiplier = Config.BindAndOptions("WyrmJets", "VerticalSpeedMultiplier", 2f,
                 "Booster maximum vertical speed multiplier per Wyrm Jets stack.");
             WyrmJetsVerticalAccelerationMultiplier = Config.BindAndOptions("WyrmJets", "VerticalAccelerationMultiplier", 1.57f,
@@ -298,6 +304,8 @@ namespace DrogozSurvivor.Modules
                 "Booster maximum horizontal speed multiplier with Wyrm Jets.");
             WyrmJetsSteeringMultiplier = Config.BindAndOptions("WyrmJets", "SteeringMultiplier", 1.3f,
                 "Booster steering speed multiplier with Wyrm Jets.");
+            WyrmJetsAirDamageReduction = Config.BindAndOptions("WyrmJets", "AirDamageReduction", 0.15f,
+                "Fraction of incoming damage reduced while airborne with Wyrm Jets.");
             ReignOfTerrorAmmo = Config.BindAndOptions("ReignOfTerror", "Ammo", 6,
                 "Primary ammo granted when Reign of Terror starts Salvo mode.");
             ReignOfTerrorCooldownReduction = Config.BindAndOptions("ReignOfTerror", "CooldownReduction", 5f,
@@ -339,6 +347,10 @@ namespace DrogozSurvivor.Modules
                 "Base maximum total horizontal speed Booster can accelerate toward. Body movement-speed bonuses use MoveSpeedBonusEffectiveness. Wyrm Jets keeps its full effect. Existing momentum above the cap is kept and reduced by drag.");
             BoosterMoveSpeedBonusEffectiveness = Config.BindAndOptions("Booster", "MoveSpeedBonusEffectiveness", 0.25f,
                 "Fraction of body movement-speed bonuses applied to the Booster cap. 0.25 uses one quarter of each bonus.");
+            BoosterAirControlMultiplier = Config.BindAndOptions("Booster", "AirControlMultiplier", 0.054f,
+                "Air control used while Booster is active. Lower this to reduce vanilla speed dampening. Movement-speed bonuses reduce this dampening further. The original value is restored on landing.");
+            NormalAirControlMultiplier = Config.BindAndOptions("Booster", "NormalAirControlMultiplier", 0.036f,
+                "Air control used while airborne without Booster. Lower this to reduce vanilla speed dampening. Movement-speed bonuses reduce this dampening further. The original value is restored on landing.");
             BoosterShowFuelHud = Config.BindAndOptions("Booster", "ShowFuelHud", true,
                 "Show the local player Booster fuel meter.");
 

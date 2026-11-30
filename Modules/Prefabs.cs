@@ -421,7 +421,12 @@ namespace DrogozSurvivor.Modules
             }
 
             ChildLocator childLocator = model.GetComponent<ChildLocator>();
-            GameObject mainHurtboxObject = childLocator.FindChildGameObject("MainHurtbox");
+            GameObject mainHurtboxObject = childLocator ? childLocator.FindChildGameObject("MainHurtbox") : null;
+            if (!mainHurtboxObject)
+            {
+                ChildLocator bodyRootLocator = bodyPrefab.GetComponent<ChildLocator>();
+                mainHurtboxObject = bodyRootLocator ? bodyRootLocator.FindChildGameObject("MainHurtbox") : null;
+            }
             if (!mainHurtboxObject)
             {
                 Log.Error("Could not set up main hurtbox: make sure you have a transform pair in your prefab's ChildLocator called 'MainHurtbox'");

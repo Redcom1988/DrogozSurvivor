@@ -102,7 +102,7 @@ namespace DrogozSurvivor.Modules
             return sprite;
         }
 
-        static Sprite LoadEmbeddedSprite(string fileName)
+        internal static Sprite LoadEmbeddedSprite(string fileName)
         {
             Assembly assembly = typeof(DrogozIcons).Assembly;
             string[] resources = assembly.GetManifestResourceNames();

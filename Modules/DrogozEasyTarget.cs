@@ -1,7 +1,6 @@
 using R2API;
 using RoR2;
 using UnityEngine;
-using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
 
 namespace DrogozSurvivor.Modules
@@ -26,28 +25,6 @@ namespace DrogozSurvivor.Modules
                     iconSource = mercExpose.iconPath;
             }
 #pragma warning restore CS0618
-            if (!icon)
-            {
-                string[] variants =
-                {
-                    "RoR2/Base/Characters/Merc/texBuffMercExposeIcon.tif",
-                    "RoR2/Base/Characters/Merc/texBuffMercExposeIcon.png",
-                    "Assets/RoR2/Base/Characters/Merc/texBuffMercExposeIcon.tif"
-                };
-                for (int i = 0; i < variants.Length && !icon; i++)
-                {
-                    try
-                    {
-                        icon = Addressables.LoadAssetAsync<Sprite>(variants[i]).WaitForCompletion();
-                        if (icon)
-                            iconSource = variants[i];
-                    }
-                    catch
-                    {
-                        icon = null;
-                    }
-                }
-            }
             if (!icon)
             {
                 icon = LegacyResourcesAPI.Load<Sprite>("Textures/BuffIcons/texBuffMercExposeIcon");

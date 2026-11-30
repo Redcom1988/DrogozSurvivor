@@ -14,6 +14,7 @@ namespace DrogozSurvivor.Components
         GenericSkill cooldownSkill;
         bool cooldownDeferred;
         bool cardBarrageActive;
+        float baseRefundUsed;
         float cardRefundUsed;
         float cardHealPercentUsed;
         float cardFuelPercentUsed;
@@ -24,6 +25,7 @@ namespace DrogozSurvivor.Components
 
         public bool IsActive => active;
         public bool CardBarrageActive => cardBarrageActive;
+        public float BaseRefundUsed => baseRefundUsed;
         public float CardRefundUsed => cardRefundUsed;
         public float CardHealPercentUsed => cardHealPercentUsed;
         public float CardFuelPercentUsed => cardFuelPercentUsed;
@@ -34,6 +36,7 @@ namespace DrogozSurvivor.Components
         public void BeginCardBarrage()
         {
             cardBarrageActive = true;
+            baseRefundUsed = 0f;
             cardRefundUsed = 0f;
             cardHealPercentUsed = 0f;
             cardFuelPercentUsed = 0f;
@@ -44,11 +47,17 @@ namespace DrogozSurvivor.Components
         public void EndCardBarrage()
         {
             cardBarrageActive = false;
+            baseRefundUsed = 0f;
             cardRefundUsed = 0f;
             cardHealPercentUsed = 0f;
             cardFuelPercentUsed = 0f;
             cardAmmo = 0;
             pendingRockets = 0;
+        }
+
+        public void AddBaseRefund(float amount)
+        {
+            baseRefundUsed += Mathf.Max(0f, amount);
         }
 
         public void AddCardRefund(float amount)

@@ -857,7 +857,8 @@ public static class DrogozAssetBuilder
                 state.speedParameter = "Reload.playbackRate";
             if (first == null)
                 first = state;
-            else if (!string.IsNullOrEmpty(item.ClipName) && !IsLoopingClip(item.ClipName))
+            else if (!string.IsNullOrEmpty(item.ClipName) && item.StateName != "Death" &&
+                !IsLoopingClip(item.ClipName))
                 AddClipExitTransition(state, first, item.ExitTime, item.ExitDuration);
         }
         machine.defaultState = first;

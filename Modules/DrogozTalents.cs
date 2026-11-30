@@ -32,7 +32,7 @@ namespace DrogozSurvivor.Modules
                     DrogozMiscComponent talents = attacker.GetComponent<DrogozMiscComponent>();
                     bool directHit = !damageInfo.HasModdedDamageType(DrogozDamageTypes.RocketSplash);
                     if (directHit && talents && talents.HasFusillade)
-                        damageInfo.damage *= 1f + Mathf.Max(0f, DrogozConfig.FusilladeDirectBonus.Value);
+                        damageInfo.crit = true;
 
                     if (damageInfo.HasModdedDamageType(DrogozDamageTypes.SalvoRocket) &&
                         (self.shield > 0f || self.barrier > 0f))

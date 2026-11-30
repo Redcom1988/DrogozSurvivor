@@ -4,13 +4,7 @@ A work-in-progress fan port of Drogoz from Paladins to Risk of Rain 2.
 
 Dragon Punch is not implemented.
 
-## Asset ownership and takedown
-
-Drogoz, Paladins, and all related character models, rigs, animations, textures, icons, audio, VFX, and other game assets used by this mod are owned by Hi-Rez Studios.
-
-This is a non-commercial fan project. It is not affiliated with, endorsed by, sponsored by, or approved by Hi-Rez Studios. No ownership of these assets is claimed.
-
-If Hi-Rez Studios or another rights holder asks for this mod to be removed, the maintainer will comply promptly and stop distribution.
+Third-party asset notices and license information are in `THIRD_PARTY_NOTICES.md`.
 
 ## Requirements
 
@@ -49,16 +43,17 @@ All players in a network session must use the same mod version.
 - Rocket splash uses gradual falloff. Splash keeps 50% damage at the edge.
 - Direct rocket hits keep full damage.
 - Fire interval: 0.85 seconds.
-- Full reload: 2.5 seconds. The six stocks refill together after the magazine is empty. Rocket Launcher, Fire Spit, and Salvo can interrupt reload. Thrust and Booster do not interrupt it.
+- Full reload: 2.5 seconds. Attack speed improves Rocket Launcher fire rate and recharge speed. The six stocks refill together after the magazine is empty. Rocket Launcher, Fire Spit, and Salvo can interrupt reload. Thrust and Booster do not interrupt it.
+- A partial magazine auto reloads after 1.5 seconds without shooting. Auto reload uses vanilla recharge and can be interrupted by Primary, Fire Spit, Salvo, or Salvo barrage. If interrupted while ammo remains, it stops and waits for the next auto-reload timer.
 - Rocket-jump self-knockback: 720 force.
 - Rockets deal 15% self damage by default.
 - Booster flight with a fuel meter.
 - Booster keeps horizontal momentum while flying.
-- Vanilla air control is disabled while Drogoz is airborne. Normal movement and Booster no longer pull speed toward walk speed.
+- Drogoz keeps 0.036 vanilla air control while airborne without Booster. Booster uses 0.054. Lower values reduce vanilla speed dampening, and movement-speed bonuses reduce dampening further.
 - Booster uses custom acceleration and steering. Altitude increases this custom steering.
 - Booster has a 20m/s base cap. Body movement-speed bonuses affect it at 25% effectiveness, so sprint raises the cap to about 22.3m/s. Mixed inputs cannot add extra speed. Above the cap, input adds speed-neutral strafing and uses a 30 degree-per-second turn assist. Existing momentum above the cap is kept and reduced by drag.
 - Overspeed drag above 26m/s is stronger than the original default.
-- Fuel refill starts 0.75 seconds after the last Booster use.
+- Fuel refill starts immediately after Booster use by default.
 - Fuel refills in the air and on the ground at the same default rate.
 - Fuel refill delay defaults to 0. The config remains available.
 - After the tank reaches zero, Booster restarts only after fuel reaches 15%.
@@ -68,20 +63,20 @@ All players in a network session must use the same mod version.
 - Afterburner uses its custom icon, increases movement speed by 20%, and reduces Booster fuel drain by 20%.
 - Sixteen loadout cards add cooldown, healing, defense, fuel, mobility, radius, and Booster control upgrades.
 - Easy Target uses the MercExpose icon and is active whenever player Drogoz is mid-air, not only while Booster is firing.
-- Fire Spit direct hit: 60% damage and Draconic Brand.
+- Fire Spit direct hit: 120% damage and Draconic Brand.
 - Fire Spit projectile speed: 20m/s.
 - Draconic Brand gives 30% extra damage from all sources for 4 seconds.
-- Fire Spit detonation: 1200% damage in a 15m radius.
+- Fire Spit detonation: 1500% damage in a 15m radius.
 - Fire Spit uses a scaled vanilla omni explosion effect.
 - Fire Spit splash uses gradual falloff. Splash keeps 50% damage at the edge.
 - Your rockets and Salvo rockets detonate nearby Fire Spit.
 - Each enemy hit by a Fire Spit detonation reduces Thrust cooldown by 1.5 seconds.
 - Salvo arms the rockets currently in the magazine over 1 second. Press Primary to fire the armed barrage.
-- Salvo deals 330% damage per rocket and double damage to shields and barriers.
-- Salvo has a 20 second cooldown. The cooldown starts when the barrage is released. Reload starts after the barrage.
+- Salvo deals 350% damage per rocket and double damage to shields and barriers.
+- Salvo has a 20 second cooldown. The cooldown starts when the barrage is released. Every Salvo hit reduces cooldown by 0.15s, capped at 3s per barrage. Reload starts after the barrage.
 - Combustible ignites hit enemies and applies strong upward knockback to Fire Spit detonations only.
-- Fusillade gives 25% extra direct rocket damage.
-- Wyrm Jets increases Booster overall speed and thrust.
+- Fusillade makes direct rocket hits critical hits.
+- Wyrm Jets increases Booster overall speed and thrust and provides Heat Shielding (15% damage reduction) while airborne.
 - Reign of Terror makes Salvo instant, refills 6 rockets, transforms Primary into a six-rocket barrage, and reduces Salvo cooldown by 5 seconds.
 - All four options are in the Talent row.
 - Draconic Brand uses its custom status icon with per-source tracking.
@@ -143,7 +138,7 @@ Example:
 
 | Setting | Default |
 | --- | --- |
-| VolumeScale | 0.75 (25% quieter) |
+| VolumeScale | 1.0 |
 
 ### ProcCoefficients
 
@@ -151,8 +146,8 @@ Example:
 | --- | --- |
 | RocketDirect | 1.0 |
 | RocketSplash | 0.5 |
-| SalvoDirect | 0.4 |
-| SalvoSplash | 0.4 |
+| SalvoDirect | 0.65 |
+| SalvoSplash | 0.5 |
 | FireSpitDirect | 1.0 |
 | FireSpitDetonation | 0.5 |
 
@@ -166,6 +161,7 @@ Example:
 | Force | 600 |
 | FireInterval | 0.85s |
 | ReloadDuration | 2.5s |
+| AutoReloadDelay | 1.5s |
 | MaxStock | 6 |
 | SelfKnockback | 720 |
 | SelfKnockbackHorizontal | 1.15 |
@@ -198,6 +194,8 @@ The body scale is fixed at `2.0`.
 | HorizontalAcceleration | 11.9m/s² |
 | MaxHorizontalSpeed | 20m/s |
 | MoveSpeedBonusEffectiveness | 0.25 (25%) |
+| AirControlMultiplier | 0.054 |
+| NormalAirControlMultiplier | 0.036 |
 | ShowFuelHud | true |
 
 ### Thrust
@@ -214,6 +212,7 @@ The body scale is fixed at `2.0`.
 | MoveSpeedBonus | 0.2 (20% faster movement) |
 | FuelEfficiencyReduction | 0.2 (20% less fuel use) |
 | FuelEfficiencyDuration | 5s for both Afterburner effects |
+| RedirectMaxTurnAngle | 75 degrees per Thrust |
 
 ### Loadout Cards
 
@@ -233,7 +232,7 @@ Click a slot to open the card picker. The picker shows all cards, point cost, ra
 | Survival | Gain 5% damage reduction for 3 seconds after Thrust. |
 | Propel | Increase Thrust impulse and velocity by 10% per rank. |
 | Emergency Flare | Heal 2% max health immediately after Thrust. |
-| Spitfire | Gain 0.2s Salvo cooldown refund per unique enemy hit per rank. Cap: 5s. |
+| Spitfire | Gain 0.15s Salvo cooldown refund per unique enemy hit. Cap: 3s per barrage. |
 | Bask | Heal 1% max health per unique Salvo enemy hit over 0.5s. Cap: 10%. |
 | Hyper Boost | Restore 1% Booster fuel per unique Salvo enemy hit. Cap: 20%. |
 | Altitude | Add 5% custom Booster strafing and steering per rank while flying. Uses the Fuel Tank art. |
@@ -262,8 +261,8 @@ Loadout Cards are off by default. Set `General -> LoadoutCardsEnabled = true` to
 | Setting | Default |
 | --- | --- |
 | Cooldown | 8s |
-| DirectDamage | 0.6 (60%) |
-| DetonationDamage | 12 (1200%) |
+| DirectDamage | 1.2 (120%) |
+| DetonationDamage | 15 (1500%) |
 | DetonationRadius | 15m |
 | RocketDetonationRadius | 15m |
 | UseFalloff | true |
@@ -284,7 +283,7 @@ Loadout Cards are off by default. Set `General -> LoadoutCardsEnabled = true` to
 | Setting | Default |
 | --- | --- |
 | Cooldown | 20s |
-| Damage | 3.3 (330%) |
+| Damage | 3.5 (350%) |
 | Radius | 9.5m |
 | ShotInterval | 0.08s |
 | ReloadDelay | 0.5s |
@@ -300,7 +299,6 @@ Loadout Cards are off by default. Set `General -> LoadoutCardsEnabled = true` to
 | BurnDuration | 4s |
 | BurnDamageMultiplier | 0.25 |
 | KnockbackForce | 1800 grounded / 1200 airborne |
-| DirectBonus | 0.25 (25%) |
 
 ### Wyrm Jets
 
@@ -308,6 +306,7 @@ Loadout Cards are off by default. Set `General -> LoadoutCardsEnabled = true` to
 | --- | --- |
 | VerticalSpeedMultiplier | 2.0 |
 | VerticalAccelerationMultiplier | 1.57 |
+| AirDamageReduction | 0.15 (15%) |
 
 ### Reign of Terror
 

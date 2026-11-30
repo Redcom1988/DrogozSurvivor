@@ -15,6 +15,8 @@ namespace DrogozSurvivor.Components
         int lastPrimaryStock = -1;
         bool reloadAnimationActive;
         bool rechargeBlocked;
+        bool autoReloadActive;
+        float nextAutoReloadTime;
 
         void Awake()
         {
@@ -22,6 +24,7 @@ namespace DrogozSurvivor.Components
             Refresh();
             FindAnimator();
             FindReloadClipLength();
+            nextAutoReloadTime = Time.time + GetAutoReloadDelay();
         }
 
         public void Refresh()
@@ -54,11 +57,14 @@ namespace DrogozSurvivor.Components
             if (survivor == null || !survivor.RocketLauncherDef)
                 return;
 
-            // Rocket Launcher uses a full-magazine reload.
-            // Block vanilla recharge while ammo remains. An infinite timer can trigger a refill.
-            if (primary.skillDef == survivor.RocketLauncherDef)
+            bool rocketLauncher = primary.skillDef == survivor.RocketLauncherDef;
+            if (rocketLauncher)
             {
-                if (primary.stock > 0)
+                if (autoReloadActive)
+                {
+                    // Leave vanilla recharge active. It restores stock at the recharge interval.
+                }
+                else if (primary.stock > 0)
                 {
                     SuppressPrimaryRecharge();
                 }
@@ -76,9 +82,17 @@ namespace DrogozSurvivor.Components
                 SuppressPrimaryRecharge();
             }
 
-            bool reloading = primary.skillDef == survivor.RocketLauncherDef &&
+            bool mandatoryReloading = rocketLauncher &&
                 primary.stock <= 0 && primary.rechargeStock > 0 &&
                 (primary.cooldownRemaining > 0f || primary.rechargeStopwatch > 0f);
+
+            if (autoReloadActive && primary.stock >= primary.maxStock)
+                FinishAutoReload();
+            else if (!autoReloadActive && rocketLauncher && primary.stock > 0 &&
+                primary.stock < primary.maxStock && !mandatoryReloading && Time.time >= nextAutoReloadTime)
+                StartAutoReload();
+
+            bool reloading = mandatoryReloading || autoReloadActive;
             if (reloading && !reloadAnimationActive)
                 StartReloadAnimation();
             else if (!reloading)
@@ -116,12 +130,58 @@ namespace DrogozSurvivor.Components
                 return;
             animator.SetLayerWeight(layerIndex, 1f);
 
-            float attackSpeed = body ? Mathf.Max(0.01f, body.attackSpeed) : 1f;
-            float duration = Mathf.Max(0.1f, DrogozConfig.RocketReloadDuration.Value) / attackSpeed;
+            float duration = GetReloadDuration();
             float playbackRate = reloadClipLength > 0f ? reloadClipLength / duration : 1f;
             animator.SetFloat("Reload.playbackRate", playbackRate);
             animator.CrossFadeInFixedTime("Reload", 0.15f, layerIndex);
             Log.Debug("Animation", $"Drogoz reload animation started. duration={duration:0.00}s rate={playbackRate:0.00}.");
+        }
+
+        void StartAutoReload()
+        {
+            autoReloadActive = true;
+            primary.SetBlockedCooldownSkillState(false);
+            rechargeBlocked = false;
+            primary.rechargeStopwatch = 0f;
+            reloadAnimationActive = false;
+            Log.Debug("Animation", $"Drogoz auto reload started. stock={primary.stock}/{primary.maxStock} duration={GetReloadDuration():0.00}s.");
+        }
+
+        void FinishAutoReload()
+        {
+            autoReloadActive = false;
+            nextAutoReloadTime = Time.time + GetAutoReloadDelay();
+            reloadAnimationActive = false;
+            Log.Debug("Animation", $"Drogoz auto reload complete. stock={primary.stock}/{primary.maxStock}.");
+        }
+
+        void CancelAutoReload()
+        {
+            if (!autoReloadActive)
+                return;
+            autoReloadActive = false;
+            nextAutoReloadTime = Time.time + GetAutoReloadDelay();
+            reloadAnimationActive = false;
+            Log.Debug("Animation", "Drogoz auto reload interrupted. Waiting for next auto reload timer.");
+        }
+
+        public void NotifyPrimaryShot()
+        {
+            nextAutoReloadTime = Time.time + GetAutoReloadDelay();
+        }
+
+        float GetAutoReloadDelay()
+        {
+            return Mathf.Max(0.1f, DrogozConfig.RocketAutoReloadDelay.Value);
+        }
+
+        float GetReloadDuration()
+        {
+            if (!primary || !primary.skillDef)
+                return Mathf.Max(0.1f, DrogozConfig.RocketReloadDuration.Value);
+            float interval = Mathf.Max(0.1f, primary.GetFinalRechargeInterval());
+            float rechargeRate = Mathf.Max(0.01f, primary.skillDef.GetRechargeRate(primary));
+            return Mathf.Max(0.1f, interval / rechargeRate);
         }
 
         void SuppressPrimaryRecharge()
@@ -139,6 +199,7 @@ namespace DrogozSurvivor.Components
 
         public void InterruptReload(float suppressSeconds)
         {
+            CancelAutoReload();
             SuppressPrimaryRecharge();
             reloadSuppressedUntil = Time.time + Mathf.Max(0.1f, suppressSeconds);
             if (reloadAnimationActive && animator)
@@ -153,6 +214,7 @@ namespace DrogozSurvivor.Components
 
         void OnDisable()
         {
+            autoReloadActive = false;
             if (!primary)
                 return;
             primary.SetBlockedCooldownSkillState(false);

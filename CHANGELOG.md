@@ -1,5 +1,67 @@
 # Changelog
 
+## 0.1.35
+
+- Attack speed now improves Rocket Launcher recharge speed. It also affects Rocket Launcher reload animation and auto reload timing.
+- Updated Rocket Launcher descriptions to use actual config values.
+- Reduced vanilla airborne speed dampening by another 50%, then 10% more. Normal air control is 0.036; Booster air control is 0.054. Movement-speed bonuses reduce the remaining dampening further.
+- Increased base Salvo cooldown refund and cap by 50%: 0.225s per hit and 4.5s per barrage.
+- Death animation now plays fully and fades the model before cleanup.
+- Fixed a body-root relative `MainHurtbox` so shield bubbles and effects no longer lag behind or beside Drogoz.
+
+## 0.1.34
+
+- Partial magazines auto reload after `RocketLauncher -> AutoReloadDelay` (1.5s without shooting). Auto reload uses vanilla `GenericSkill` recharge. Primary, Fire Spit, Salvo, and Salvo barrage can interrupt it. If interrupted with ammo remaining, it stops and waits for the next auto-reload timer.
+- Wyrm Jets keeps its talent icon. A separate airborne Heat Shielding buff uses `thermalshielding.png`. It provides 15% damage reduction while airborne.
+- Fire Spit detonation damage is toned down to 1500%.
+- Salvo proc coefficient is 0.5 for splash hits and 0.65 for direct hits.
+
+## 0.1.32
+
+- Fire Spit direct hit damage increased from 60% to 120%.
+- Fire Spit detonation damage increased from 1200% to 1800%.
+- Salvo damage increased from 330% to 350% per rocket.
+- Base Salvo cooldown refund: every Salvo hit reduces cooldown by 0.15s, capped at 3s per barrage. This is separate from, and adds to, Spitfire.
+- Wyrm Jets now gives 15% damage reduction while airborne. `WyrmJets -> AirDamageReduction` controls it and uses `Assets/Icons/thermalshielding.png`, embedded in the DLL.
+
+## 0.1.31
+
+- Added death-state debug logs. After the death clip, the mod hides every model renderer, disables `CharacterModel`, and cleans up the body.
+
+## 0.1.30
+
+- Set normal airborne air control directly to 0.08 and Booster air control directly to 0.12. The original value is restored on landing.
+
+## 0.1.29
+
+- Separated airborne control. Normal airborne air control is 0.08. Booster air control is 0.12. `Booster -> NormalAirControlMultiplier` and `Booster -> AirControlMultiplier` control them.
+
+## 0.1.28
+
+- Removed the inaccessible `CharacterBody.OnModelChanged` call. `overrideCoreTransform` remains set.
+- Removed known-bad MercExpose `.tif` and addressables fallback attempts. Easy Target uses the bundled PNG first where available and otherwise uses `drogozassetbundle:texBuffMercExposeIcon`.
+
+## 0.1.27
+
+- Restored 0.12 airborne air control. Added `Booster -> AirControlMultiplier`, defaulting to 0.12.
+- Raised custom audio output. `Audio -> VolumeScale` defaults to 1.0. Louder Wwise close-range behavior uses 0.12-0.5 scaling.
+- Moved Drogoz camera 1m farther back with `cameraParamsDepth = -11`.
+- Added Drogoz death animation, a dedicated death state, stopped death animation drivers, and preserved body preservation before destruction.
+- Reduced host-side cost. Local-only debug animation logging, early-outs, no allocations before reports, soundbank fallback, cached audio volume, cached projectile aim bones, throttled rocket-to-spit checks, and safer air-aggro checks.
+- Added fallback for flat Aryax soundbank installs.
+- Added Ignition Tank support through vanilla `StrengthenBurnUtils.CheckDotForUpgrade`.
+- Backup Magazine can now add Fire Spit stocks.
+- Lysate Cell can now add Special stocks and reduce Primary reload time by 33%.
+- Changed Thrust to redirect existing horizontal momentum toward the crosshair while preserving speed. Added `Thrust -> RedirectMaxTurnAngle`, default 75 degrees.
+- Changed Fusillade to make direct Rocket Launcher and Salvo hits critical hits instead of adding 25% damage.
+- Fire Spit detonation now logs and uses actual firing damage to recover the base for 1200% detonation damage.
+- Fixed barrier and shield alignment. Model scaling, `MainHurtbox`, inherited collider scale, `coreTransform`, renderer overlays, and renderer bounds are now aligned.
+
+## 0.1.26
+
+- Replaced the package icon with the Drogoz portrait and resized it to the Thunderstore limit of 256x256.
+- Added `THIRD_PARTY_NOTICES.md` as a separate ZIP document. The README now links to it instead of repeating the notice text.
+
 ## 0.1.25
 
 - Loadout Cards are now disabled by default. The card row is hidden and all card effects are off until `General -> LoadoutCardsEnabled` is set to true.

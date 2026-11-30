@@ -103,7 +103,7 @@ namespace DrogozSurvivor.Modules
             {
                 Id = "salvo_recycling",
                 Name = "Spitfire",
-                Description = "Each rank reduces Salvo cooldown by 0.2s per unique enemy hit. Refund is capped at 5s per barrage.",
+                Description = "Each rank reduces Salvo cooldown by 0.2s per unique enemy hit. Refund is capped at 5s per barrage and adds to base Salvo refund.",
                 IconTexture = "card_fire_spit_reach"
             },
             new CardDefinition

@@ -77,6 +77,8 @@ namespace DrogozSurvivor.Modules
             string pluginDirectory = System.IO.Path.GetDirectoryName(DrogozSurvivorPlugin.instance.Info.Location);
             string bankPath = System.IO.Path.Combine(pluginDirectory, "SoundBanks", "DrogozSoundbank.bnk");
             if (!File.Exists(bankPath))
+                bankPath = System.IO.Path.Combine(pluginDirectory, "DrogozSoundbank.bnk");
+            if (!File.Exists(bankPath))
             {
                 Log.Warning("Drogoz Wwise soundbank is missing. Using Unity audio fallback.");
                 return false;
@@ -148,8 +150,8 @@ namespace DrogozSurvivor.Modules
             return Mathf.Clamp01(percent / 100f);
         }
 
-        const float WwiseOneShotMaxVolume = 0.25f;
-        const float WwiseCloseMinVolume = 0.01f;
+        const float WwiseOneShotMaxVolume = 0.5f;
+        const float WwiseCloseMinVolume = 0.12f;
 
         static void Play(AudioClip[] clips, string[] events, Vector3 position, float volume, float maxDistance,
             float closeRangeDistance = 0f)

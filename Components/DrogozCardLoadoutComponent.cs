@@ -44,6 +44,7 @@ namespace DrogozSurvivor.Components
         {
             bool valid = value != null && value.IsComplete();
             loadout = valid ? value.Clone() : new CardLoadout();
+            initialized = true;
             Log.Debug("Loadouts", $"{name} loadout accepted={valid} requestedPoints={(value != null ? value.TotalPoints() : 0)}/{DrogozCardCatalog.PointLimit} requested={Describe(value)} active={Describe(loadout)}");
         }
 

@@ -42,8 +42,15 @@ namespace DrogozSurvivor.Components
 
         void Update()
         {
-            if (!body)
+            if (!body || !body.healthComponent || !body.healthComponent.alive)
+            {
+                if (forcedAim)
+                {
+                    body.alwaysAim = originalAlwaysAim;
+                    forcedAim = false;
+                }
                 return;
+            }
 
             bool forceCameraFacing = !DrogozConfig.UseRoR2Facing.Value &&
                 Util.HasEffectiveAuthority(body.gameObject);
@@ -63,8 +70,9 @@ namespace DrogozSurvivor.Components
 
         void LateUpdate()
         {
-            if (!body || !locator || !locator.modelTransform ||
-                DrogozConfig.UseRoR2Facing.Value || !Util.HasEffectiveAuthority(body.gameObject))
+            if (!body || !body.healthComponent || !body.healthComponent.alive ||
+                !locator || !locator.modelTransform || DrogozConfig.UseRoR2Facing.Value ||
+                !Util.HasEffectiveAuthority(body.gameObject))
                 return;
 
             CorrectLocomotionPelvisYaw();

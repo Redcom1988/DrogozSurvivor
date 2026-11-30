@@ -36,18 +36,42 @@ namespace DrogozSurvivor.SkillStates
                 if (characterMotor)
                 {
                     float forceMultiplier = DrogozCards.GetThrustForceMultiplier(characterBody);
-                    float momentumOverride = Mathf.Clamp01(DrogozConfig.ThrustMomentumOverride.Value);
-                    Vector3 retainedVelocity = characterMotor.velocity * (1f - momentumOverride);
-                    characterMotor.velocity = retainedVelocity;
                     characterMotor.ApplyForce(Vector3.up * 6f * forceMultiplier, true, false);
 
                     Vector3 direction = inputBank ? inputBank.aimDirection : transform.forward;
                     direction.y = 0f;
-                    if (direction.sqrMagnitude > 0.0001f)
-                        direction.Normalize();
+                    if (direction.sqrMagnitude <= 0.0001f && inputBank)
+                    {
+                        direction = inputBank.moveVector;
+                        direction.y = 0f;
+                    }
+                    if (direction.sqrMagnitude <= 0.0001f)
+                        direction = transform.forward;
+                    direction.y = 0f;
+                    direction.Normalize();
 
                     Vector3 velocity = characterMotor.velocity;
-                    velocity += direction * Mathf.Max(0f, DrogozConfig.ThrustForwardVelocity.Value) * forceMultiplier;
+                    Vector3 horizontalVelocity = velocity;
+                    horizontalVelocity.y = 0f;
+                    float horizontalSpeed = horizontalVelocity.magnitude;
+                    float minimumForwardSpeed = Mathf.Max(0f,
+                        DrogozConfig.ThrustForwardVelocity.Value) * forceMultiplier;
+                    if (horizontalSpeed > 0.01f)
+                    {
+                        float maxTurnAngle = Mathf.Max(0f,
+                            DrogozConfig.ThrustRedirectMaxTurnAngle.Value) * Mathf.Deg2Rad;
+                        horizontalVelocity = Vector3.RotateTowards(horizontalVelocity,
+                            direction * horizontalSpeed, maxTurnAngle, 0f);
+                        if (horizontalVelocity.magnitude < minimumForwardSpeed)
+                            horizontalVelocity = direction * minimumForwardSpeed;
+                    }
+                    else
+                    {
+                        horizontalVelocity = direction * minimumForwardSpeed;
+                    }
+
+                    velocity.x = horizontalVelocity.x;
+                    velocity.z = horizontalVelocity.z;
                     velocity.y = Mathf.Max(velocity.y,
                         Mathf.Max(0f, DrogozConfig.ThrustUpwardVelocity.Value) * forceMultiplier);
                     characterMotor.velocity = velocity;

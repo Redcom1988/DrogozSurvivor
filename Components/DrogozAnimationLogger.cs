@@ -32,7 +32,7 @@ namespace DrogozSurvivor.Components
         CharacterDirection direction;
         Transform rootBone;
         Transform pelvisBone;
-        string[] lastStates;
+        int[] lastStateHashes;
         string lastBaseClips;
         float nextAttackReport;
         float nextFacingReport;
@@ -51,34 +51,47 @@ namespace DrogozSurvivor.Components
             rootBone = animator ? FindTransform(animator.transform, "root") : null;
             pelvisBone = animator ? FindTransform(animator.transform, "pelvis") : null;
             if (animator)
-                lastStates = new string[animator.layerCount];
+                lastStateHashes = new int[animator.layerCount];
         }
 
         void LateUpdate()
         {
-            if (!animator || !animator.enabled || lastStates == null || !DrogozConfig.IsDebugTagEnabled("Animation"))
+            if (!animator || !animator.enabled || lastStateHashes == null ||
+                !DrogozConfig.IsDebugTagEnabled("Animation"))
+                return;
+            if (!body || !body.isPlayerControlled || !body.hasEffectiveAuthority ||
+                !body.healthComponent || !body.healthComponent.alive)
                 return;
             if (!input && body)
                 input = body.inputBank;
 
             bool changed = false;
             bool attackActive = false;
+            for (int i = 0; i < animator.layerCount; i++)
+            {
+                AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(i);
+                if (lastStateHashes[i] != state.fullPathHash)
+                {
+                    lastStateHashes[i] = state.fullPathHash;
+                    changed = true;
+                }
+                attackActive |= attackStates.Contains(state.shortNameHash);
+            }
+
+            bool facingReportDue = Time.unscaledTime >= nextFacingReport;
+            bool attackReportDue = attackActive && Time.unscaledTime >= nextAttackReport;
+            if (!changed && !facingReportDue && !attackReportDue)
+                return;
+
             string message = "Drogoz animation:";
             for (int i = 0; i < animator.layerCount; i++)
             {
                 AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(i);
                 string layerName = animator.GetLayerName(i);
-                string stateKey = layerName + "=" + state.fullPathHash;
                 string stateName = GetStateName(state.shortNameHash);
                 message += " [" + layerName + ":" + stateName + "(" + state.fullPathHash +
                     ") t=" + state.normalizedTime.ToString("0.00") + " w=" +
                     animator.GetLayerWeight(i).ToString("0.00") + "]";
-                if (lastStates[i] != stateKey)
-                {
-                    lastStates[i] = stateKey;
-                    changed = true;
-                }
-                attackActive |= attackStates.Contains(state.shortNameHash);
             }
 
             string baseClips = GetBaseClipLog();
@@ -125,7 +138,7 @@ namespace DrogozSurvivor.Components
                 }
                 message += " sprinting=" + body.isSprinting;
             }
-            if (body && body.characterMotor)
+            if (body.characterMotor)
                 message += " velocity=" + body.characterMotor.velocity +
                     " grounded=" + body.characterMotor.isGrounded;
             message += " MoveX=" + animator.GetFloat("MoveX") +
@@ -134,15 +147,11 @@ namespace DrogozSurvivor.Components
                 " AimY=" + animator.GetFloat("AimY") +
                 " Boosting=" + animator.GetBool("Boosting");
 
-            bool facingReportDue = Time.unscaledTime >= nextFacingReport;
-            if (changed || facingReportDue || (attackActive && Time.unscaledTime >= nextAttackReport))
-            {
-                Log.Debug("Animation", message);
-                if (facingReportDue)
-                    nextFacingReport = Time.unscaledTime + 0.25f;
-                if (attackActive)
-                    nextAttackReport = Time.unscaledTime + 1f;
-            }
+            Log.Debug("Animation", message);
+            if (facingReportDue)
+                nextFacingReport = Time.unscaledTime + 0.25f;
+            if (attackReportDue)
+                nextAttackReport = Time.unscaledTime + 1f;
         }
 
         string GetBaseClipLog()

@@ -9,6 +9,7 @@
     <Compile Remove="DrogozSurvivorUnityProject/**/*.cs" />
     <EmbeddedResource Include="Assets/Icons/afterburner.png" LogicalName="DrogozSurvivor.afterburner.png" />
     <EmbeddedResource Include="Assets/Icons/draconicbrand.png" LogicalName="DrogozSurvivor.draconicbrand.png" />
+    <EmbeddedResource Include="Assets/Icons/thermalshielding.png" LogicalName="DrogozSurvivor.thermalshielding.png" />
   </ItemGroup>
 
   <ItemGroup>
