@@ -49,22 +49,24 @@ All players in a network session must use the same mod version.
 - Rocket splash uses gradual falloff. Splash keeps 50% damage at the edge.
 - Direct rocket hits keep full damage.
 - Fire interval: 0.85 seconds.
-- Full reload: 2.5 seconds. The six stocks refill together with the vanilla recharge bar only after the magazine is empty.
-- Rocket-jump self-knockback: 600 force.
+- Full reload: 2.5 seconds. The six stocks refill together after the magazine is empty. Rocket Launcher, Fire Spit, and Salvo can interrupt reload. Thrust and Booster do not interrupt it.
+- Rocket-jump self-knockback: 720 force.
 - Rockets deal 15% self damage by default.
 - Booster flight with a fuel meter.
 - Booster keeps horizontal momentum while flying.
-- Normal mid-air movement conserves momentum. Booster keeps 10% air control for a small momentum loss.
-- Booster adds controlled horizontal acceleration up to 24m/s, then only maintains speed.
+- Vanilla air control is disabled while Drogoz is airborne. Normal movement and Booster no longer pull speed toward walk speed.
+- Booster uses custom acceleration and steering. Altitude increases this custom steering.
+- Booster has a 20m/s base cap. Body movement-speed bonuses affect it at 25% effectiveness, so sprint raises the cap to about 22.3m/s. Mixed inputs cannot add extra speed. Above the cap, input adds speed-neutral strafing and uses a 30 degree-per-second turn assist. Existing momentum above the cap is kept and reduced by drag.
+- Overspeed drag above 26m/s is stronger than the original default.
 - Fuel refill starts 0.75 seconds after the last Booster use.
 - Fuel refills in the air and on the ground at the same default rate.
 - Fuel refill delay defaults to 0. The config remains available.
-- Booster keeps 10% air control while active, so it loses only a small amount of momentum.
 - After the tank reaches zero, Booster restarts only after fuel reaches 15%.
 - Feather and Earthbound Vessel add 25 Booster fuel per converted extra jump instead of extra jumps.
 - Rocket Launcher, Fire Spit, Thrust, and the Salvo barrage can be used while sprinting.
 - Thrust launches Drogoz up and forward and grants Afterburner for 5 seconds.
-- Afterburner uses the CloakSpeed icon, increases movement speed by 20%, and reduces Booster fuel drain by 20%.
+- Afterburner uses its custom icon, increases movement speed by 20%, and reduces Booster fuel drain by 20%.
+- Sixteen loadout cards add cooldown, healing, defense, fuel, mobility, radius, and Booster control upgrades.
 - Easy Target uses the MercExpose icon and is active whenever player Drogoz is mid-air, not only while Booster is firing.
 - Fire Spit direct hit: 60% damage and Draconic Brand.
 - Fire Spit projectile speed: 20m/s.
@@ -82,7 +84,7 @@ All players in a network session must use the same mod version.
 - Wyrm Jets increases Booster overall speed and thrust.
 - Reign of Terror makes Salvo instant, refills 6 rockets, transforms Primary into a six-rocket barrage, and reduces Salvo cooldown by 5 seconds.
 - All four options are in the Talent row.
-- Draconic Brand uses the vanilla Soul Branded icon with per-source tracking.
+- Draconic Brand uses its custom status icon with per-source tracking.
 - Test console commands for Thrust refunds and Booster fuel.
 
 ## Controls
@@ -101,11 +103,14 @@ Enable cheats in the game console, then use:
 
 - `drogoz_thrust_refund [seconds]`
 - `drogoz_booster_fuel [percent]`
+- `drogoz_test_cards`
 
 Example:
 
 - `drogoz_thrust_refund 1.5`
 - `drogoz_booster_fuel 25`
+
+`drogoz_test_cards` checks every selected card in one run. It uses a nearby enemy for direct-hit cards and restores health, fuel, ammo, and cooldowns afterward.
 
 ## Config defaults
 
@@ -113,9 +118,26 @@ Example:
 
 | Setting | Default |
 | --- | --- |
-| DebugLogging | false |
 | UseRoR2Facing | false |
 | AllowTwoTalents | false |
+| LoadoutCardsEnabled | false |
+
+### Debug
+
+`Debug -> Enabled` is the master switch. Each tag can be turned on separately.
+
+| Setting | Default |
+| --- | --- |
+| Enabled | false |
+| Abilities | false |
+| Buffs | false |
+| Loadouts | false |
+| Networking | false |
+| Animation | false |
+| Talents | false |
+| Booster | false |
+| Audio | false |
+| Vfx | false |
 
 ### Audio
 
@@ -145,7 +167,7 @@ Example:
 | FireInterval | 0.85s |
 | ReloadDuration | 2.5s |
 | MaxStock | 6 |
-| SelfKnockback | 600 |
+| SelfKnockback | 720 |
 | SelfKnockbackHorizontal | 1.15 |
 | SelfDamage | true |
 | SelfDamageMultiplier | 0.15 (15%) |
@@ -167,15 +189,15 @@ The body scale is fixed at `2.0`.
 | FuelRefillRate | 34.2/s |
 | GroundRefillMultiplier | 1.0 |
 | AirRefillMultiplier | 1.0 |
-| OverspeedDrag | 0.5m/s² |
-| OverspeedDragMax | 12m/s² |
-| OverspeedDragFullSpeed | 48m/s |
-| AirControlMultiplier | 0.1 |
+| OverspeedDrag | 0.75m/s² |
+| OverspeedDragMax | 15m/s² |
+| OverspeedDragFullSpeed | 45m/s |
 | ReactivationPercent | 0.15 (15%) |
 | LiftAcceleration | 40m/s² |
 | MaxLiftSpeed | 7m/s |
 | HorizontalAcceleration | 11.9m/s² |
-| MaxHorizontalSpeed | 24m/s |
+| MaxHorizontalSpeed | 20m/s |
+| MoveSpeedBonusEffectiveness | 0.25 (25%) |
 | ShowFuelHud | true |
 
 ### Thrust
@@ -193,6 +215,37 @@ The body scale is fixed at `2.0`.
 | FuelEfficiencyReduction | 0.2 (20% less fuel use) |
 | FuelEfficiencyDuration | 5s for both Afterburner effects |
 
+### Loadout Cards
+
+The loadout screen has five card slots and a 15-point limit. Each card can reach rank 5. A card can occupy only one slot. The row shows only selected cards and their ranks.
+
+Click a slot to open the card picker. The picker shows all cards, point cost, rank controls, and the current point total.
+
+| Card | Effect per rank |
+| --- | --- |
+| Wide Blast | Add 0.25m to Rocket Launcher explosion radius. |
+| Rocket Jump | Increase rocket self-knockback by 15% per rank. |
+| Hot Swap | 6% chance per rank to refund one Primary rocket on a rocket hit. Failed attempts build toward a guaranteed refund. Salvo waits up to 4s for in-flight refunds. Cap: 6 extra rockets. |
+| Lung Capacity | Heal 1% max health per unique Fire Spit detonation enemy hit. Cap: 10%. |
+| Scent Trail | Reduce Fire Spit cooldown by 0.25s per unique detonation enemy hit. Cap: 5s per detonation. Cooldown: 6s. |
+| Expanded Blast | Add 0.7m to Fire Spit detonation radius per rank. |
+| Lasting Brand | Direct Fire Spit hits add 0.5s to Draconic Brand duration per rank. |
+| Survival | Gain 5% damage reduction for 3 seconds after Thrust. |
+| Propel | Increase Thrust impulse and velocity by 10% per rank. |
+| Emergency Flare | Heal 2% max health immediately after Thrust. |
+| Spitfire | Gain 0.2s Salvo cooldown refund per unique enemy hit per rank. Cap: 5s. |
+| Bask | Heal 1% max health per unique Salvo enemy hit over 0.5s. Cap: 10%. |
+| Hyper Boost | Restore 1% Booster fuel per unique Salvo enemy hit. Cap: 20%. |
+| Altitude | Add 5% custom Booster strafing and steering per rank while flying. Uses the Fuel Tank art. |
+| Adrenaline | Below 30% health, gain 10% movement speed per rank for 2s (10 second cooldown). Uses the Altitude art. |
+| Concussive Round | Direct Rocket Launcher hits have an 8% chance per rank to stun the enemy for 0.5s (5 second cooldown). |
+
+The selected slots and ranks save in `com.Personal.DrogozSurvivor.cards.json`. Each player sends this loadout to the server at spawn. The server checks the 15-point limit and applies the effects for that player.
+
+To edit cards, open the normal loadout screen and click the Loadout Cards row. Select a slot, select a card, then set its rank. A loadout is valid only when all five slots are filled and exactly 15 points are used. Close cancels without saving. Save appears only for a valid loadout and saves it. Changes apply on the next run.
+
+Loadout Cards are off by default. Set `General -> LoadoutCardsEnabled = true` to show the card row and enable all card effects. Restart is required.
+
 ### Air Aggro
 
 | Setting | Default |
@@ -200,6 +253,7 @@ The body scale is fixed at `2.0`.
 | Enabled | true |
 | Chance | 0.15 (15%) |
 | Radius | 25m |
+| MaxDistanceRatio | 1.5 |
 | AttentionDuration | 2s |
 | CheckInterval | 0.5s |
 

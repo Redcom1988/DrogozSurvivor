@@ -1,5 +1,101 @@
 # Changelog
 
+## 0.1.25
+
+- Loadout Cards are now disabled by default. The card row is hidden and all card effects are off until `General -> LoadoutCardsEnabled` is set to true.
+- Afterburner now uses the custom `afterburner.png` buff icon.
+- Draconic Brand now uses the custom `draconicbrand.png` status icon.
+
+## 0.1.24
+
+- Fixed the Afterburner buff icon. It now loads the CloakSpeed icon with Addressables and Legacy Resources fallbacks, plus an embedded copy.
+- Fixed Draconic Brand status icon. It now uses the vanilla MalignantAttraction buff, which is the current internal name for the Soul Branded status effect. A bundled card-icon fallback is used only if the vanilla buff is unavailable.
+- Added buff-icon source and hasIcon debug logs for Afterburner and Draconic Brand.
+
+## 0.1.23
+
+- Lowered the base Booster horizontal speed cap from 26m/s to 20m/s. Sprint now raises it to about 22.3m/s with 25% movement-speed scaling.
+
+## 0.1.22
+
+- Body movement-speed bonuses now affect the Booster cap at 25% effectiveness. Sprint raises the 26m/s base cap to about 28.9m/s. Wyrm Jets keeps its full effect.
+- Fixed the internal BepInEx plugin version label. It now matches the release version.
+- Added body move speed, base move speed, air control, and card control values to Booster debug logs.
+
+## 0.1.21
+
+- Lowered Booster maximum horizontal speed from 30m/s to 26m/s.
+- Increased overspeed drag above the old default: 0.75-15m/s², with full drag at 45m/s.
+- Lowered the above-cap turn assist from 120 degrees per second to 30 degrees per second. Speed-neutral strafing remains active.
+
+## 0.1.20
+
+- Added speed-neutral Booster strafing at and above the horizontal speed cap. Side input now adds lateral velocity without raising total speed. The turn assist remains active.
+- Altitude now boosts both custom strafing and steering by 5% per rank.
+
+## 0.1.19
+
+- Booster acceleration now uses a total-speed budget. Mixing directional inputs can no longer add speed above the cap. Existing momentum above the cap is still preserved and reduced only by overspeed drag.
+
+## 0.1.18
+
+- Booster horizontal acceleration now caps speed along the current input direction instead of capping the whole velocity vector. Repeated taps cannot add unlimited speed in one direction, and other momentum is preserved.
+
+## 0.1.17
+
+- Rocket Jump now adds 15% self-knockback per rank. Propel now adds 10% Thrust force per rank.
+- Default rocket self-knockback increased by 20%, from 600 to 720.
+- Spitfire now refunds 0.2s of Salvo cooldown per rank per unique enemy hit.
+- Expanded Blast now adds 0.7m per rank. Hot Swap now has a 6% chance per rank.
+- Scent Trail now caps refunds at 5s per detonation and has a 6 second cooldown.
+- Adrenaline now gives 10% movement speed per rank. Its description now states the 10 second cooldown in parentheses.
+- Concussive Round now has a 5 second cooldown between successful stuns.
+- Disabled vanilla air control for all airborne time. It no longer pulls Drogoz toward walk speed. Booster uses custom acceleration and steering instead.
+- Altitude now adds 5% custom Booster steering per rank.
+- Restored overspeed drag at 75% of its original strength: 0.375-9m/s², with full drag at 48m/s. The Booster speed cap remains 30m/s.
+
+## 0.1.16
+
+- Fixed infinite Primary ammo after the reload-interrupt change. Recharge now uses a safe cooldown block while ammo remains and starts only when the magazine is empty.
+- Kept the Primary recharge bar hidden while ammo remains.
+- Raised the Booster horizontal speed cap from 24m/s to 30m/s.
+- Reduced Booster overspeed drag from 0.5-12m/s² to 0.15-3m/s². Full drag now starts at 55m/s.
+
+## 0.1.15
+
+- Easy Target now stays active during all airborne time and is removed on landing.
+- Easy Target now respects target distance. A much closer teammate keeps priority, and the switch chance falls as Drogoz gets farther away.
+- The Loadout Cards row uses the short label and sits directly below the talent row.
+- A loadout is valid only when all five slots are filled and exactly 15 points are used.
+- Close cancels without saving. Save appears only for a valid loadout. Status text shows the missing card and point counts.
+- The card picker uses the stable loadout canvas, shows 16 cards in two rows of eight, and keeps the grid inside the panel.
+- Equipped slot buttons are larger. Empty gray frames, overlapping labels, and wrong rank-button text are fixed.
+- Easy Target now also applies on the owning client, so its HUD icon appears reliably. It still uses the MercExpose icon, with an Addressables fallback for `texBuffMercExposeIcon`.
+- Fixed card loadout timing. Ranks now initialize on the first valid player-body update, not only on body awake.
+- Survival and Bask now use their loadout-card art as buff icons.
+- Fixed card loadout persistence. Saves now write to the BepInEx config directory instead of trying to overwrite `BepInEx.cfg`.
+- Added tagged debug logs under the `Debug` config section: Abilities, Buffs, Loadouts, Networking, Animation, Talents, Booster, Audio, and Vfx.
+- Added `drogoz_test_cards`. It tests every selected card in one command and restores health, fuel, ammo, and cooldowns afterward.
+- Rocket Launcher, Fire Spit, and Salvo can now interrupt reload. Reload progress stops and restarts after the ability. Thrust and Booster do not interrupt reload.
+- Fixed the primary recharge bar appearing on weapon use while ammo remains. Recharge now stays disabled until the magazine is empty.
+- Fixed flash shader errors when a material does not have `_EmissionColor`.
+
+## 0.1.14
+
+- Added a custom five-slot loadout-card picker with a 15-point limit and card ranks up to 5.
+- Added 16 real card icons. Talent icons are excluded.
+- The loadout row shows only selected cards and their ranks.
+- Added card tooltips, point displays, rank controls, mouse support, and basic controller navigation.
+
+## 0.1.13
+
+- Added 16 non-damage cards across Rocket Launcher, Fire Spit, Thrust, Salvo, and Booster. Fire Spit Reach is now named Expanded Blast. Overdrive is replaced by direct-hit Concussive Round. Altitude and Fuel Tank art are swapped, and Fuel Tank becomes the low-health Adrenaline speed card.
+- Fire Spit cards separate direct-hit effects from detonation effects. Lasting Brand extends Draconic Brand duration on direct Fire Spit hits.
+- Hot Swap can refund Primary ammo on rocket hits. During Salvo, refunded rockets join the barrage, up to 6 extra rockets. Failed attempts now build toward a guaranteed refund. Salvo tracks in-flight rockets and waits up to 4 seconds for refunds.
+- Draconic Brand now uses the vanilla Soul Branded buff, so enemies show the correct status icon.
+- Card loadouts save in `com.Personal.DrogozSurvivor.cards.json` and sync to the server per player.
+- Added `General -> LoadoutCardsEnabled`. Set it to false to hide the card row and disable all card effects.
+
 ## 0.1.12
 
 - Rocket Launcher radius and explosion VFX scale are now both 6m. The VFX scale is 1:1 with the radius.
@@ -13,8 +109,7 @@
 - Only enemies hit by a Fire Spit detonation now refund 1.5 seconds of Thrust cooldown each.
 - Wyrm Jets now uses the description "Booster overall speed and thrust is increased".
 - Agile now appears at the start of Rocket Launcher, Fire Spit, Thrust, and Salvo barrage descriptions.
-- Booster now shows the Easy Target tag. Airborne player Drogoz gets the Easy Target debuff with the MercExpose icon.
-- Fixed flash shader errors when a material does not have `_EmissionColor`.
+- Booster now shows the Easy Target keyword. Airborne player Drogoz gets the Easy Target debuff with the MercExpose icon.
 - Airborne Drogoz now has a subtle configurable target bias. TauntAggroFix is not required.
 - The main hurtbox is now centered on the body and head, not the launcher bounds.
 

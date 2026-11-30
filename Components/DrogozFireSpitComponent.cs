@@ -17,6 +17,9 @@ namespace DrogozSurvivor.Components
         static HitBoxGroup directHitBoxGroup;
 
         readonly HashSet<HealthComponent> reportedEnemies = new HashSet<HealthComponent>();
+        float sustainHealPercent;
+        float cooldownRefundUsed;
+        bool scentTrailActive;
 
         public GameObject explosionEffect;
         public GameObject terrormorphExplosionEffect;
@@ -24,6 +27,7 @@ namespace DrogozSurvivor.Components
         public GameObject impactEffect;
         public GameObject vanillaExplosionEffect;
         ProjectileController controller;
+        CharacterBody ownerBody;
         ProjectileDamage damage;
         Rigidbody rigidbody;
         Collider[] colliders;
@@ -41,10 +45,10 @@ namespace DrogozSurvivor.Components
 
         void Start()
         {
-            CharacterBody owner = controller && controller.owner ?
+            ownerBody = controller && controller.owner ?
                 controller.owner.GetComponent<CharacterBody>() : null;
-            if (owner)
-                shotBaseDamage = owner.damage;
+            if (ownerBody)
+                shotBaseDamage = ownerBody.damage;
         }
 
         void OnEnable()
@@ -166,12 +170,37 @@ namespace DrogozSurvivor.Components
             CharacterBody owner = controller && controller.owner ?
                 controller.owner.GetComponent<CharacterBody>() : null;
             if (directHit && victim && owner)
-                DrogozMark.Apply(victim, owner.gameObject);
-            if (victim && owner)
+            {
+                float bonusDuration = 0.5f * DrogozCards.GetRank(owner, "masterful");
+                DrogozMark.Apply(victim, owner.gameObject, bonusDuration);
+            }
+
+            if (!directHit && victim && owner)
             {
                 DrogozMiscComponent talents = owner.GetComponent<DrogozMiscComponent>();
-                if (talents && talents.HasCombustible && !directHit)
+                if (talents && talents.HasCombustible)
                     ApplyCombustible(victim, owner);
+
+                float healPercent = Mathf.Min(0.01f * DrogozCards.GetRank(owner, "fire_spit_sustain"),
+                    Mathf.Max(0f, 0.10f - sustainHealPercent));
+                if (healPercent > 0f)
+                {
+                    sustainHealPercent += healPercent;
+                    DrogozCards.HealFireSpitSustain(owner, healPercent);
+                }
+
+                if (!scentTrailActive)
+                    scentTrailActive = DrogozCards.TryBeginScentTrailDetonation(owner);
+                if (scentTrailActive)
+                {
+                    float refund = Mathf.Min(0.25f * DrogozCards.GetRank(owner, "scent_trail"),
+                        Mathf.Max(0f, DrogozCards.ScentTrailRefundCap - cooldownRefundUsed));
+                    if (refund > 0f)
+                    {
+                        cooldownRefundUsed += refund;
+                        DrogozCards.RefundFireSpit(owner, refund);
+                    }
+                }
             }
 
             if (!directHit && owner && owner.skillLocator)
@@ -251,11 +280,11 @@ namespace DrogozSurvivor.Components
 
             Vector3 position = transform.position;
             DrogozSounds.PlayFireSpitExplosion(position);
-            float radius = Mathf.Max(0.5f, DrogozConfig.FireSpitDetonationRadius.Value);
-            float effectScale = Mathf.Max(3f, radius * 0.5f *
-                Mathf.Max(0.1f, DrogozConfig.FireSpitExplosionScale.Value));
             CharacterBody ownerBody = controller && controller.owner ?
                 controller.owner.GetComponent<CharacterBody>() : null;
+            float radius = DrogozCards.GetFireSpitRadius(ownerBody);
+            float effectScale = Mathf.Max(3f, radius * 0.5f *
+                Mathf.Max(0.1f, DrogozConfig.FireSpitExplosionScale.Value));
             GameObject skinExplosionEffect = ownerBody && ownerBody.skinIndex == 1 ?
                 terrormorphExplosionEffect : defaultExplosionEffect;
             if (skinExplosionEffect)
@@ -274,7 +303,7 @@ namespace DrogozSurvivor.Components
                     origin = position,
                     scale = effectScale
                 }, true);
-                Log.Debug($"Drogoz Fire Spit detonation VFX spawned at {position}, effect={selectedEffect.name}, scale={effectScale:0.00}.");
+                Log.Debug("Vfx", $"Drogoz Fire Spit detonation VFX spawned at {position}, effect={selectedEffect.name}, scale={effectScale:0.00}.");
             }
 
             if (damage && controller)

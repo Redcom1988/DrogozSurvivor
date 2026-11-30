@@ -11,7 +11,6 @@ using System.Security;
 //rename this namespace
 namespace DrogozSurvivor
 {
-    //[BepInDependency("com.rune580.riskofoptions", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.bepis.r2api")]
     [BepInDependency("com.bepis.r2api.prefab")]
     [BepInDependency("com.bepis.r2api.language")]
@@ -28,7 +27,7 @@ namespace DrogozSurvivor
         //   this shouldn't even have to be said
         public const string MODUID = "com.Personal.DrogozSurvivor";
         public const string MODNAME = "DrogozSurvivor";
-        public const string MODVERSION = "0.1.12";
+        public const string MODVERSION = "0.1.25";
 
         // A prefix for name tokens to prevent conflicts.
         public const string DEVELOPER_PREFIX = "PERSONAL";
@@ -44,11 +43,15 @@ namespace DrogozSurvivor
 
             Modules.DrogozConfig.Init();
             Modules.DrogozDamageTypes.Init();
+            Modules.DrogozCards.Init();
             Modules.DrogozAfterburner.Init();
             Modules.DrogozEasyTarget.Init();
             Modules.DrogozMark.Init();
             Modules.DrogozTalents.Init();
             R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.SyncThrustRefund>();
+            R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.SyncFireSpitRefund>();
+            R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.SyncSalvoRefund>();
+            R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.SyncDrogozCards>();
             Modules.Projectiles.Init();
 
             // used when you want to properly set up language folders
@@ -56,9 +59,13 @@ namespace DrogozSurvivor
 
             // character initialization
             new Survivors.Drogoz.DrogozSurvivor().Initialize();
+            Modules.DrogozCardCatalog.InitIcons();
+            Modules.DrogozCards.RefreshBuffIcons();
+            Components.DrogozCardLoadoutRows.Init();
 
             // make a content pack and add it. this has to be last
             new Modules.ContentPacks().Initialize();
         }
+
     }
 }

@@ -76,6 +76,8 @@ namespace DrogozSurvivor.Modules
             rocket.allowSelfDamage = DrogozConfig.RocketSelfDamage.Value;
             rocket.selfDamageMultiplier = Mathf.Max(0f, DrogozConfig.RocketSelfDamageMultiplier.Value);
             rocket.explosionEffect = rocketExplosionEffect;
+            if (!RocketPrefab.GetComponent<DrogozSalvoCardTracker>())
+                RocketPrefab.AddComponent<DrogozSalvoCardTracker>();
 
             Content.AddProjectilePrefab(RocketPrefab);
             Log.Message("Created the Drogoz rocket projectile.");
@@ -90,6 +92,8 @@ namespace DrogozSurvivor.Modules
                 salvoRocket.selfKnockbackRadius = salvoExplosion.blastRadius;
                 salvoRocket.salvo = true;
             }
+            if (!SalvoRocketPrefab.GetComponent<DrogozSalvoCardTracker>())
+                SalvoRocketPrefab.AddComponent<DrogozSalvoCardTracker>();
             Content.AddProjectilePrefab(SalvoRocketPrefab);
             Log.Message("Created the Drogoz Salvo rocket projectile.");
 

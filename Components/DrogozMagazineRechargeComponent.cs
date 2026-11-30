@@ -11,7 +11,10 @@ namespace DrogozSurvivor.Components
         CharacterBody body;
         Animator animator;
         float reloadClipLength;
+        float reloadSuppressedUntil;
+        int lastPrimaryStock = -1;
         bool reloadAnimationActive;
+        bool rechargeBlocked;
 
         void Awake()
         {
@@ -40,16 +43,38 @@ namespace DrogozSurvivor.Components
                 FindAnimator();
                 FindReloadClipLength();
             }
+            if (Time.time < reloadSuppressedUntil)
+            {
+                SuppressPrimaryRecharge();
+                reloadAnimationActive = false;
+                return;
+            }
 
             Survivors.Drogoz.DrogozSurvivor survivor = Survivors.Drogoz.DrogozSurvivor.instance;
             if (survivor == null || !survivor.RocketLauncherDef)
                 return;
 
-            // Rocket Launcher uses a six-round magazine.
-            // Hold the vanilla recharge timer until the magazine is empty.
-            // At zero stock, vanilla recharge runs and refills the full magazine.
-            if (primary.skillDef == survivor.RocketLauncherDef && primary.stock > 0)
-                primary.rechargeStopwatch = 0f;
+            // Rocket Launcher uses a full-magazine reload.
+            // Block vanilla recharge while ammo remains. An infinite timer can trigger a refill.
+            if (primary.skillDef == survivor.RocketLauncherDef)
+            {
+                if (primary.stock > 0)
+                {
+                    SuppressPrimaryRecharge();
+                }
+                else if (lastPrimaryStock != 0 || rechargeBlocked)
+                {
+                    primary.SetBlockedCooldownSkillState(false);
+                    rechargeBlocked = false;
+                    primary.rechargeStopwatch = 0f;
+                    lastPrimaryStock = 0;
+                    Log.Debug("Animation", "Drogoz magazine is empty. Reload recharge started.");
+                }
+            }
+            else
+            {
+                SuppressPrimaryRecharge();
+            }
 
             bool reloading = primary.skillDef == survivor.RocketLauncherDef &&
                 primary.stock <= 0 && primary.rechargeStock > 0 &&
@@ -89,13 +114,50 @@ namespace DrogozSurvivor.Components
             int layerIndex = animator.GetLayerIndex("FullBody, Override");
             if (layerIndex < 0)
                 return;
+            animator.SetLayerWeight(layerIndex, 1f);
 
             float attackSpeed = body ? Mathf.Max(0.01f, body.attackSpeed) : 1f;
             float duration = Mathf.Max(0.1f, DrogozConfig.RocketReloadDuration.Value) / attackSpeed;
             float playbackRate = reloadClipLength > 0f ? reloadClipLength / duration : 1f;
             animator.SetFloat("Reload.playbackRate", playbackRate);
             animator.CrossFadeInFixedTime("Reload", 0.15f, layerIndex);
-            Log.Debug($"Drogoz reload animation started. duration={duration:0.00}s rate={playbackRate:0.00}.");
+            Log.Debug("Animation", $"Drogoz reload animation started. duration={duration:0.00}s rate={playbackRate:0.00}.");
+        }
+
+        void SuppressPrimaryRecharge()
+        {
+            if (!primary)
+                return;
+            if (!rechargeBlocked)
+            {
+                primary.SetBlockedCooldownSkillState(true);
+                rechargeBlocked = true;
+            }
+            primary.rechargeStopwatch = Mathf.Max(0f, primary.GetFinalRechargeInterval());
+            lastPrimaryStock = primary.stock;
+        }
+
+        public void InterruptReload(float suppressSeconds)
+        {
+            SuppressPrimaryRecharge();
+            reloadSuppressedUntil = Time.time + Mathf.Max(0.1f, suppressSeconds);
+            if (reloadAnimationActive && animator)
+            {
+                int layerIndex = animator.GetLayerIndex("FullBody, Override");
+                if (layerIndex >= 0)
+                    animator.SetLayerWeight(layerIndex, 0f);
+            }
+            reloadAnimationActive = false;
+            Log.Debug("Animation", $"Drogoz reload interrupted. Recharge restarts after {Mathf.Max(0.1f, suppressSeconds):0.00}s.");
+        }
+
+        void OnDisable()
+        {
+            if (!primary)
+                return;
+            primary.SetBlockedCooldownSkillState(false);
+            primary.rechargeStopwatch = 0f;
+            rechargeBlocked = false;
         }
     }
 }

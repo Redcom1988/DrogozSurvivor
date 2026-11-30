@@ -59,6 +59,19 @@ namespace DrogozSurvivor.Modules
             args.Log("Booster fuel: " + Mathf.RoundToInt(booster.FuelPercent * 100f) + "%");
         }
 
+        [ConCommand(commandName = "drogoz_test_cards", flags = ConVarFlags.Cheat,
+            helpText = "Tests every selected loadout card and restores health, fuel, ammo, and cooldowns.")]
+        private static void CCTestCards(ConCommandArgs args)
+        {
+            CharacterBody body = args.TryGetSenderBody();
+            if (!IsDrogoz(body))
+            {
+                args.Log("The sender must be Drogoz.");
+                return;
+            }
+            DrogozCardSelfTest.Run(body, args.Log);
+        }
+
         static bool IsDrogoz(CharacterBody body)
         {
             return body && body.gameObject.name == DrogozSurvivorCharacter.BodyName;

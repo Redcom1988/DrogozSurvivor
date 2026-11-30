@@ -13,10 +13,101 @@ namespace DrogozSurvivor.Components
         bool active;
         GenericSkill cooldownSkill;
         bool cooldownDeferred;
+        bool cardBarrageActive;
+        float cardRefundUsed;
+        float cardHealPercentUsed;
+        float cardFuelPercentUsed;
+        int cardAmmo;
+        int pendingRockets;
 
         public SkillDef primarySkillOverride;
 
         public bool IsActive => active;
+        public bool CardBarrageActive => cardBarrageActive;
+        public float CardRefundUsed => cardRefundUsed;
+        public float CardHealPercentUsed => cardHealPercentUsed;
+        public float CardFuelPercentUsed => cardFuelPercentUsed;
+        public int CardAmmo => cardAmmo;
+        public bool HasPendingRockets => pendingRockets > 0;
+        public int PendingRocketCount => pendingRockets;
+
+        public void BeginCardBarrage()
+        {
+            cardBarrageActive = true;
+            cardRefundUsed = 0f;
+            cardHealPercentUsed = 0f;
+            cardFuelPercentUsed = 0f;
+            cardAmmo = 0;
+            pendingRockets = 0;
+        }
+
+        public void EndCardBarrage()
+        {
+            cardBarrageActive = false;
+            cardRefundUsed = 0f;
+            cardHealPercentUsed = 0f;
+            cardFuelPercentUsed = 0f;
+            cardAmmo = 0;
+            pendingRockets = 0;
+        }
+
+        public void AddCardRefund(float amount)
+        {
+            cardRefundUsed += Mathf.Max(0f, amount);
+        }
+
+        public void AddCardHealPercent(float amount)
+        {
+            cardHealPercentUsed += Mathf.Max(0f, amount);
+        }
+
+        public void AddCardFuelPercent(float amount)
+        {
+            cardFuelPercentUsed += Mathf.Max(0f, amount);
+        }
+
+        public bool AddCardAmmo(int amount)
+        {
+            if (!cardBarrageActive || amount <= 0 || cardAmmo >= DrogozCards.HotSwapSalvoExtraCap)
+                return false;
+            cardAmmo = Mathf.Min(cardAmmo + amount, DrogozCards.HotSwapSalvoExtraCap);
+            return true;
+        }
+
+        public bool ConsumeCardAmmo()
+        {
+            if (cardAmmo <= 0)
+                return false;
+            cardAmmo--;
+            return true;
+        }
+
+        internal void DebugBeginCardBarrage()
+        {
+            BeginCardBarrage();
+        }
+
+        internal void DebugEndCardBarrage()
+        {
+            EndCardBarrage();
+        }
+
+        public void RegisterRocket()
+        {
+            if (cardBarrageActive)
+                pendingRockets++;
+        }
+
+        public void UnregisterRocket()
+        {
+            if (pendingRockets > 0)
+                pendingRockets--;
+        }
+
+        public int TotalAmmo(GenericSkill slot)
+        {
+            return Mathf.Max(0, slot ? slot.stock : 0) + cardAmmo;
+        }
 
         public void DeferCooldown(GenericSkill skill)
         {
@@ -87,6 +178,7 @@ namespace DrogozSurvivor.Components
 
         public void End()
         {
+            EndCardBarrage();
             if (cooldownDeferred)
                 StartCooldown();
             if (!active)

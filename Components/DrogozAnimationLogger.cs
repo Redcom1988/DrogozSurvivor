@@ -56,7 +56,7 @@ namespace DrogozSurvivor.Components
 
         void LateUpdate()
         {
-            if (!animator || !animator.enabled || lastStates == null || !DrogozConfig.DebugLogging.Value)
+            if (!animator || !animator.enabled || lastStates == null || !DrogozConfig.IsDebugTagEnabled("Animation"))
                 return;
             if (!input && body)
                 input = body.inputBank;
@@ -137,7 +137,7 @@ namespace DrogozSurvivor.Components
             bool facingReportDue = Time.unscaledTime >= nextFacingReport;
             if (changed || facingReportDue || (attackActive && Time.unscaledTime >= nextAttackReport))
             {
-                Log.Debug(message);
+                Log.Debug("Animation", message);
                 if (facingReportDue)
                     nextFacingReport = Time.unscaledTime + 0.25f;
                 if (attackActive)

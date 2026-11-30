@@ -25,12 +25,14 @@ namespace DrogozSurvivor.Components
         HealthComponent directTarget;
         bool handled;
         bool impactSoundPlayed;
+        bool salvoRocketUnregistered;
 
         void Awake()
         {
             explosion = GetComponent<ProjectileImpactExplosion>();
             controller = GetComponent<ProjectileController>();
             damage = GetComponent<ProjectileDamage>();
+            salvoRocketUnregistered = false;
             if (explosion)
             {
                 explosion.OnModifyBlastAttack += ConfigureBlastDamage;
@@ -82,6 +84,11 @@ namespace DrogozSurvivor.Components
 
         void ConfigureBlastDamage(BlastAttack attack)
         {
+            CharacterBody owner = controller && controller.owner ?
+                controller.owner.GetComponent<CharacterBody>() : null;
+            if (owner && !salvo)
+                attack.radius = DrogozCards.GetRocketRadius(owner, attack.radius);
+
             BlastAttack.ModifyBlastInfoCallback previous = attack.modifyOutgoingBlastInfoCallback;
             attack.modifyOutgoingBlastInfoCallback = (ref BlastAttack.BlastAttackDamageInfo blastInfo,
                 BlastAttack.HitPoint hitPoint) =>
@@ -94,9 +101,9 @@ namespace DrogozSurvivor.Components
         void MarkBlastHit(ref BlastAttack.BlastAttackDamageInfo blastInfo, BlastAttack.HitPoint hitPoint)
         {
             bool directHit = directTarget && blastInfo.hitHealthComponent == directTarget;
-            blastInfo.procCoefficient = Mathf.Clamp01(directHit ?
-                (salvo ? DrogozConfig.SalvoDirectProc.Value : DrogozConfig.RocketDirectProc.Value) :
-                (salvo ? DrogozConfig.SalvoSplashProc.Value : DrogozConfig.RocketSplashProc.Value));
+            blastInfo.procCoefficient = Mathf.Clamp01(directHit
+                ? (salvo ? DrogozConfig.SalvoDirectProc.Value : DrogozConfig.RocketDirectProc.Value)
+                : (salvo ? DrogozConfig.SalvoSplashProc.Value : DrogozConfig.RocketSplashProc.Value));
             if (directHit)
             {
                 DamageAPI.RemoveModdedDamageType(ref blastInfo.damageType,
@@ -118,9 +125,10 @@ namespace DrogozSurvivor.Components
             if (handled)
                 return;
             handled = true;
+            UnregisterSalvoRocket();
             CharacterBody ownerBody = controller && controller.owner ?
                 controller.owner.GetComponent<CharacterBody>() : null;
-            float explosionScale = Mathf.Max(0.1f, explosion ? explosion.blastRadius : 1f);
+            float explosionScale = Mathf.Max(0.1f, attack.radius);
             GameObject skinExplosionEffect = ownerBody && ownerBody.skinIndex == 1 ?
                 terrormorphExplosionEffect : defaultExplosionEffect;
             if (skinExplosionEffect)
@@ -144,7 +152,7 @@ namespace DrogozSurvivor.Components
                 return;
 
             DrogozFireSpitComponent.DetonateSpitsInRadius(transform.position,
-                explosion ? explosion.blastRadius : 0f, controller.owner,
+                attack.radius, controller.owner,
                 controller.teamFilter.teamIndex);
 
             CharacterBody body = ownerBody;
@@ -152,8 +160,9 @@ namespace DrogozSurvivor.Components
                 return;
 
             Vector3 bodyPosition = body.corePosition + Vector3.up * 0.5f;
-            if (selfKnockbackRadius <= 0f ||
-                Vector3.Distance(bodyPosition, transform.position) > selfKnockbackRadius)
+            float knockbackRadius = Mathf.Max(selfKnockbackRadius, attack.radius);
+            if (knockbackRadius <= 0f ||
+                Vector3.Distance(bodyPosition, transform.position) > knockbackRadius)
                 return;
 
             CharacterMotor motor = body.characterMotor;
@@ -170,7 +179,9 @@ namespace DrogozSurvivor.Components
             }
             direction.x *= selfKnockbackHorizontal;
             direction.z *= selfKnockbackHorizontal;
-            motor.ApplyForce(direction * Mathf.Max(0f, selfKnockbackForce), true, false);
+            float knockbackForce = Mathf.Max(0f, selfKnockbackForce) *
+                (salvo ? 1f : DrogozCards.GetRocketSelfKnockbackMultiplier(body));
+            motor.ApplyForce(direction * knockbackForce, true, false);
 
             if (allowSelfDamage && damage)
             {
@@ -188,6 +199,23 @@ namespace DrogozSurvivor.Components
                 selfDamage.damageType.damageSource = DamageSource.Primary;
                 body.healthComponent.TakeDamage(selfDamage);
             }
+        }
+
+        void UnregisterSalvoRocket()
+        {
+            if (!salvo || salvoRocketUnregistered)
+                return;
+            salvoRocketUnregistered = true;
+            if (!NetworkServer.active || !controller || !controller.owner)
+                return;
+            DrogozSalvoModeComponent mode = controller.owner.GetComponent<DrogozSalvoModeComponent>();
+            if (mode)
+                mode.UnregisterRocket();
+        }
+
+        void OnDestroy()
+        {
+            UnregisterSalvoRocket();
         }
     }
 }

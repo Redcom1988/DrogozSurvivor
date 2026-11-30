@@ -18,10 +18,13 @@ namespace DrogozSurvivor.SkillStates
             base.OnEnter();
             duration = Mathf.Max(0.05f, DrogozConfig.RocketFireInterval.Value) /
                 Mathf.Max(0.01f, attackSpeedStat);
+            Components.DrogozMagazineRechargeComponent reload = GetComponent<Components.DrogozMagazineRechargeComponent>();
+            if (reload)
+                reload.InterruptReload(duration);
             Ray aim = GetAimRay();
             StartAimMode(aim, 1f);
             string animationState = characterMotor && !characterMotor.isGrounded ? "BoosterShoot" : "Shoot";
-            Log.Debug("Drogoz animation request: Gesture, Override -> " + animationState);
+            Log.Debug("Animation", "Drogoz animation request: Gesture, Override -> " + animationState);
             PlayCrossfade("Gesture, Override", animationState, 0.10f);
         }
 

@@ -15,12 +15,13 @@ namespace DrogozSurvivor.Modules
             if (buffDef)
                 return;
 
-            BuffDef soulBranded = DLC4Content.Buffs.SoulBranded;
+            BuffDef branded = DLC4Content.Buffs.MalignantAttraction;
+            Sprite icon = DrogozIcons.LoadBuffIcon(null, null, null,
+                "draconicbrand.png", out string iconSource);
             buffDef = Content.CreateAndAddBuff(
                 Survivors.Drogoz.DrogozSurvivor.TokenPrefix + "DRACONIC_BRAND",
-                soulBranded ? soulBranded.iconSprite : null,
-                soulBranded ? soulBranded.buffColor : new Color(1f, 0.35f, 0.1f),
-                false, true);
+                icon, branded ? branded.buffColor : new Color(1f, 0.35f, 0.1f), false, true);
+            Log.Debug("Buffs", $"Draconic Brand custom buff hasIcon={buffDef != null && buffDef.iconSprite != null} source={iconSource}");
             if (!hooked)
             {
                 On.RoR2.HealthComponent.TakeDamage += HandleTakeDamage;
@@ -28,7 +29,7 @@ namespace DrogozSurvivor.Modules
             }
         }
 
-        internal static void Apply(CharacterBody victim, GameObject source)
+        internal static void Apply(CharacterBody victim, GameObject source, float bonusDuration = 0f)
         {
             if (!NetworkServer.active || !victim || !source)
                 return;
@@ -36,8 +37,9 @@ namespace DrogozSurvivor.Modules
             DrogozMarkComponent mark = victim.GetComponent<DrogozMarkComponent>();
             if (!mark)
                 mark = victim.gameObject.AddComponent<DrogozMarkComponent>();
-            float duration = Mathf.Max(0.1f, DrogozConfig.MarkDuration.Value);
+            float duration = Mathf.Max(0.1f, DrogozConfig.MarkDuration.Value + Mathf.Max(0f, bonusDuration));
             mark.AddSource(source, Time.time + duration);
+            Log.Debug("Abilities", $"Draconic Brand applied target={victim.name} duration={duration:0.00}s bonus={bonusDuration:0.00}s hasIcon={buffDef != null && buffDef.iconSprite != null}");
             victim.AddTimedBuff(buffDef, duration);
         }
 

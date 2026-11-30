@@ -20,6 +20,8 @@ namespace DrogozSurvivor.SkillStates
             if (isAuthority)
             {
                 DrogozAfterburner.Apply(characterBody, DrogozConfig.ThrustFuelEfficiencyDuration.Value);
+                DrogozCards.ApplyThrustPlating(characterBody);
+                DrogozCards.HealEmergencyFlare(characterBody);
                 DrogozBooster booster = GetComponent<DrogozBooster>();
                 if (booster)
                 {
@@ -33,7 +35,7 @@ namespace DrogozSurvivor.SkillStates
 
                 if (characterMotor)
                 {
-                    float forceMultiplier = Mathf.Max(0f, DrogozConfig.ThrustForceMultiplier.Value);
+                    float forceMultiplier = DrogozCards.GetThrustForceMultiplier(characterBody);
                     float momentumOverride = Mathf.Clamp01(DrogozConfig.ThrustMomentumOverride.Value);
                     Vector3 retainedVelocity = characterMotor.velocity * (1f - momentumOverride);
                     characterMotor.velocity = retainedVelocity;

@@ -56,13 +56,13 @@ namespace DrogozSurvivor.Components
                     string eventName = clips[Random.Range(0, clips.Length)];
                     DrogozSounds.ApplyWwiseDefaultVolume(gameObject);
                     playingId = Util.PlaySound(eventName, gameObject);
-                    Log.Debug("Drogoz booster loop started: " + eventName);
+                    Log.Debug("Audio", "Drogoz booster loop started: " + eventName);
                 }
                 else if (unityClips != null && unityClips.Length > 0)
                 {
                     source.clip = unityClips[Random.Range(0, unityClips.Length)];
                     source.Play();
-                    Log.Debug("Drogoz booster loop started: " + source.clip.name);
+                    Log.Debug("Audio", "Drogoz booster loop started: " + source.clip.name);
                 }
             }
             else
@@ -80,7 +80,7 @@ namespace DrogozSurvivor.Components
             }
             if (source)
                 source.Stop();
-            Log.Debug("Drogoz booster loop stopped.");
+            Log.Debug("Audio", "Drogoz booster loop stopped.");
         }
 
         void OnDisable()

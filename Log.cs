@@ -13,7 +13,13 @@ namespace DrogozSurvivor
             _logSource = logSource;
         }
 
-        internal static void Debug(object data) => _logSource.LogDebug(data);
+        internal static void Debug(object data) => Debug("General", data);
+
+        internal static void Debug(string tag, object data)
+        {
+            if (_logSource != null && Modules.DrogozConfig.IsDebugTagEnabled(tag))
+                _logSource.LogDebug("[" + tag + "] " + data);
+        }
         internal static void Error(object data) => _logSource.LogError(data);
         internal static void ErrorAssetBundle(string assetName, string bundleName) =>
             Log.Error($"failed to load asset, {assetName}, because it does not exist in asset bundle, {bundleName}");        

@@ -11,10 +11,13 @@ namespace DrogozSurvivor.SkillStates
     public class SalvoBarrage : BaseSkillState
     {
         const float FirstShotDelay = 0.12f;
+        const float AmmoRefundGrace = 4f;
 
         DrogozSalvoModeComponent mode;
         float nextShotTime;
         int shotIndex;
+        bool waitingForRefund;
+        float refundDeadline;
 
         public override void OnEnter()
         {
@@ -25,6 +28,12 @@ namespace DrogozSurvivor.SkillStates
             if (!mode)
                 mode = gameObject.AddComponent<DrogozSalvoModeComponent>();
             mode.StartCooldown();
+            DrogozMagazineRechargeComponent reload = GetComponent<DrogozMagazineRechargeComponent>();
+            if (reload)
+                reload.InterruptReload(1f);
+            if (isAuthority)
+                mode.BeginCardBarrage();
+            Log.Debug("Abilities", $"Salvo started body={characterBody.name} primaryStock={(skillLocator && skillLocator.primary ? skillLocator.primary.stock : 0)} hotSwapRank={DrogozCards.GetRank(characterBody, "hot_swap")} spitfireRank={DrogozCards.GetRank(characterBody, "salvo_recycling")} baskRank={DrogozCards.GetRank(characterBody, "bask")} hyperRank={DrogozCards.GetRank(characterBody, "hyper_boost")}");
             nextShotTime = FirstShotDelay;
         }
 
@@ -33,23 +42,48 @@ namespace DrogozSurvivor.SkillStates
             base.FixedUpdate();
             if (!isAuthority)
                 return;
-            if (!skillLocator || !skillLocator.primary || skillLocator.primary.stock <= 0)
+            if (!skillLocator || !skillLocator.primary)
             {
                 outer.SetNextStateToMain();
                 return;
             }
+
+            int ammo = mode ? mode.TotalAmmo(skillLocator.primary) : skillLocator.primary.stock;
+            if (ammo <= 0)
+            {
+                if (DrogozCards.GetRank(characterBody, "hot_swap") <= 0)
+                {
+                    outer.SetNextStateToMain();
+                    return;
+                }
+                if (!waitingForRefund)
+                {
+                    waitingForRefund = true;
+                    refundDeadline = fixedAge + AmmoRefundGrace;
+                }
+                if (mode && mode.HasPendingRockets && fixedAge < refundDeadline)
+                    return;
+                Log.Debug("Abilities", $"Salvo ended body={characterBody.name} primaryStock={skillLocator.primary.stock} bonusAmmo={(mode ? mode.CardAmmo : 0)} pending={(mode ? mode.PendingRocketCount : 0)} refundUsed={(mode ? mode.CardRefundUsed : 0f):0.00}");
+                outer.SetNextStateToMain();
+                return;
+            }
+
+            waitingForRefund = false;
             if (fixedAge < nextShotTime)
                 return;
 
-            FireRocket();
-            skillLocator.primary.stock--;
+            Log.Debug("Abilities", $"Salvo fired body={characterBody.name} shot={shotIndex + 1} totalAmmo={ammo} primaryStock={skillLocator.primary.stock} bonusAmmo={(mode ? mode.CardAmmo : 0)} pending={(mode ? mode.PendingRocketCount : 0)}");
+            FireRocket(ammo);
+            if (skillLocator.primary.stock > 0)
+                skillLocator.primary.stock--;
+            else if (mode)
+                mode.ConsumeCardAmmo();
             nextShotTime = fixedAge + Mathf.Max(0.02f, DrogozConfig.SalvoShotInterval.Value);
         }
 
-        void FireRocket()
+        void FireRocket(int remaining)
         {
             Ray aim = GetAimRay();
-            int remaining = skillLocator.primary.stock;
             string animationState = remaining <= 1 ? "SalvoLast" :
                 (shotIndex % 2 == 0 ? "Salvo" : "SalvoAlt");
             PlayCrossfade("Gesture, Override", animationState, 0.05f);
@@ -59,6 +93,8 @@ namespace DrogozSurvivor.SkillStates
             DamageTypeCombo damageType = new DamageTypeCombo(DamageType.Generic,
                 DamageTypeExtended.Generic, DamageSource.Primary);
             DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.SalvoRocket);
+            if (remaining <= 1)
+                DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.SalvoLastRocket);
             ProjectileManager.instance.FireProjectile(
                 Projectiles.SalvoRocketPrefab,
                 origin,
@@ -71,6 +107,8 @@ namespace DrogozSurvivor.SkillStates
                 null,
                 -1f,
                 damageType);
+            if (mode)
+                mode.RegisterRocket();
         }
 
         public override void OnExit()

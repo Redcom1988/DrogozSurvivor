@@ -18,6 +18,9 @@ namespace DrogozSurvivor.SkillStates
             base.OnEnter();
             duration = Mathf.Max(0.1f, DrogozConfig.FireSpitCastDuration.Value) /
                 Mathf.Max(0.01f, attackSpeedStat);
+            Components.DrogozMagazineRechargeComponent reload = GetComponent<Components.DrogozMagazineRechargeComponent>();
+            if (reload)
+                reload.InterruptReload(duration);
             StartAimMode(GetAimRay(), 1f);
             PlayCrossfade("Gesture, Override", "FireSpit", 0.10f);
         }
@@ -58,6 +61,25 @@ namespace DrogozSurvivor.SkillStates
                 -1f,
                 new DamageTypeCombo(DamageType.Generic,
                     DamageTypeExtended.Generic, DamageSource.Secondary));
+        }
+
+        public static bool ReduceCooldown(CharacterBody body, float seconds)
+        {
+            if (!body || seconds <= 0f || !body.skillLocator)
+                return false;
+
+            GenericSkill secondary = body.skillLocator.secondary;
+            if (!secondary || !secondary.skillDef || secondary.skillDef.skillName != "DrogozFireSpit")
+                return false;
+            if (secondary.stock >= secondary.maxStock || secondary.rechargeStock <= 0 ||
+                secondary.cooldownRemaining <= 0f)
+                return false;
+
+            float oldRemaining = secondary.cooldownRemaining;
+            float interval = secondary.GetFinalRechargeInterval();
+            secondary.rechargeStopwatch = Mathf.Min(interval,
+                secondary.rechargeStopwatch + Mathf.Max(0f, seconds));
+            return secondary.cooldownRemaining < oldRemaining - 0.0001f;
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

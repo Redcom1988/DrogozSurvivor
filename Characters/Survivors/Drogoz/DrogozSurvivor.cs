@@ -86,9 +86,12 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Language.Add(TokenPrefix + "SKIN_TERRORMORPH", "Terrormorph");
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Booster");
             Modules.Language.Add(TokenPrefix + "EASY_TARGET", "Easy Target");
+            string easyTargetKeyword = "<style=cKeywordName>Easy Target</style><style=cSub>While airborne, " +
+                "enemies are more likely to target Drogoz.</style>";
+            Modules.Language.Add(TokenPrefix + "KEYWORD_EASY_TARGET", easyTargetKeyword);
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
-                "<style=cIsDamage>Easy Target</style>. While airborne, enemies are more likely to target Drogoz. " +
-                "Hold jump in the air to fly. Booster uses fuel. Fuel refills after a short delay from the last use.");
+                "<style=cIsDamage>Easy Target</style>. Hold jump in the air to fly. Booster uses fuel. " +
+                "Fuel refills after a short delay from the last use.");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Rocket Launcher");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
                 "<style=cIsUtility>Agile</style>. Fire a rocket for <style=cIsDamage>480% damage</style>. Hold up to 6.");
@@ -103,6 +106,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 "<style=cKeywordName>Draconic Brand</style><style=cSub>Enemies hit by Fire Spit take " +
                 "<style=cIsDamage>30% more damage</style> from all sources for <style=cIsUtility>4 seconds</style>.</style>");
             Modules.Language.Add(TokenPrefix + "AFTERBURNER", "Afterburner");
+            Modules.Language.Add(TokenPrefix + "THRUST_PLATING", "Thrust Plating");
             Modules.Language.Add(TokenPrefix + "KEYWORD_AFTERBURNER",
                 "<style=cKeywordName>Afterburner</style><style=cSub>Move <style=cIsUtility>20% faster</style> " +
                 "and use <style=cIsUtility>20% less Booster fuel</style> for <style=cIsUtility>5 seconds</style>.</style>");
@@ -423,6 +427,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
             boosterAudio.unityClips = Modules.DrogozSounds.BoosterLoop;
             if (!bodyPrefab.GetComponent<Components.DrogozMiscComponent>())
                 bodyPrefab.AddComponent<Components.DrogozMiscComponent>();
+            if (!bodyPrefab.GetComponent<Components.DrogozCardLoadoutComponent>())
+                bodyPrefab.AddComponent<Components.DrogozCardLoadoutComponent>();
             if (!bodyPrefab.GetComponent<Components.DrogozAirAggroComponent>())
                 bodyPrefab.AddComponent<Components.DrogozAirAggroComponent>();
 
@@ -634,6 +640,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 enabled = true,
                 skillNameToken = TokenPrefix + "PASSIVE_NAME",
                 skillDescriptionToken = TokenPrefix + "PASSIVE_DESCRIPTION",
+                keywordToken = TokenPrefix + "KEYWORD_EASY_TARGET",
                 icon = LoadBundleSprite("skill_thrust")
             };
         }

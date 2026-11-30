@@ -57,6 +57,7 @@ public static class DrogozAssetBuilder
     const string FusilladeIconPath = AssetsFolder + "/Textures/talent_fusillade.png";
     const string WyrmJetsIconPath = AssetsFolder + "/Textures/talent_wyrmjets.png";
     const string ReignOfTerrorIconPath = AssetsFolder + "/Textures/talent_reign_of_terror.png";
+    const string MercExposeIconPath = AssetsFolder + "/Textures/texBuffMercExposeIcon.png";
     const string PortraitTexturePath = AssetsFolder + "/Textures/drogoz_portrait.png";
     const string LoadoutPortraitTexturePath = AssetsFolder + "/Textures/drogoz_loadout_portrait.png";
     const string TerrormorphFbxPath = AssetsFolder + "/drogoz_terrormorph.fbx";
@@ -75,10 +76,31 @@ public static class DrogozAssetBuilder
     const string BundleOutput = "AssetBundles";
     const string BundleName = "drogozassetbundle";
 
+    static readonly string[] LoadoutCardTexturePaths =
+    {
+        AssetsFolder + "/Textures/LoadoutCards/card_rocket_damage.jpg",
+        AssetsFolder + "/Textures/LoadoutCards/card_last_rocket.jpg",
+        AssetsFolder + "/Textures/LoadoutCards/card_salvo_recycling.jpg",
+        AssetsFolder + "/Textures/LoadoutCards/card_fire_spit_sustain.jpg",
+        AssetsFolder + "/Textures/LoadoutCards/card_draconic_brand.jpg",
+        AssetsFolder + "/Textures/LoadoutCards/card_rocket_radius.jpg",
+        AssetsFolder + "/Textures/LoadoutCards/card_rocket_boss.jpg",
+        AssetsFolder + "/Textures/LoadoutCards/card_thrust_plating.jpg",
+        AssetsFolder + "/Textures/LoadoutCards/card_rocket_jump.jpg",
+        AssetsFolder + "/Textures/LoadoutCards/card_salvo_damage.jpg",
+        AssetsFolder + "/Textures/LoadoutCards/card_fire_spit_reach.jpg",
+        AssetsFolder + "/Textures/LoadoutCards/card_emergency_flare.jpg",
+        AssetsFolder + "/Textures/LoadoutCards/card_overdrive.jpg",
+        AssetsFolder + "/Textures/LoadoutCards/card_booster_control.jpg",
+        AssetsFolder + "/Textures/LoadoutCards/card_booster_reserve.jpg",
+        AssetsFolder + "/Textures/LoadoutCards/card_fire_spit_brand_duration.jpg"
+    };
+
     [MenuItem("Drogoz/Build Asset Bundle")]
     public static void BuildAssetBundle()
     {
         Directory.CreateDirectory(AssetsFolder);
+        Directory.CreateDirectory(AssetsFolder + "/Textures/LoadoutCards");
         Directory.CreateDirectory(BundleOutput);
         AssetDatabase.Refresh();
 
@@ -135,8 +157,11 @@ public static class DrogozAssetBuilder
         ConfigureTexture(FusilladeIconPath, false);
         ConfigureTexture(WyrmJetsIconPath, false);
         ConfigureTexture(ReignOfTerrorIconPath, false);
+        ConfigureTexture(MercExposeIconPath, false);
         ConfigureTexture(PortraitTexturePath, false);
         ConfigureTexture(LoadoutPortraitTexturePath, false);
+        for (int i = 0; i < LoadoutCardTexturePaths.Length; i++)
+            ConfigureTexture(LoadoutCardTexturePaths[i], false);
         ConfigureTexture(TerrormorphBodyTexturePath, false);
         ConfigureTexture(TerrormorphBodyNormalPath, true);
         ConfigureTexture(TerrormorphHeadTexturePath, false);
@@ -255,8 +280,11 @@ public static class DrogozAssetBuilder
         SetBundleName(FusilladeIconPath, BundleName);
         SetBundleName(WyrmJetsIconPath, BundleName);
         SetBundleName(ReignOfTerrorIconPath, BundleName);
+        SetBundleName(MercExposeIconPath, BundleName);
         SetBundleName(PortraitTexturePath, BundleName);
         SetBundleName(LoadoutPortraitTexturePath, BundleName);
+        for (int i = 0; i < LoadoutCardTexturePaths.Length; i++)
+            SetBundleName(LoadoutCardTexturePaths[i], BundleName);
         SetBundleName(TerrormorphFbxPath, BundleName);
         SetBundleName(TerrormorphBodyTexturePath, BundleName);
         SetBundleName(TerrormorphBodyNormalPath, BundleName);

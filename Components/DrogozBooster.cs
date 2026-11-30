@@ -97,7 +97,7 @@ namespace DrogozSurvivor.Components
 
             bool canBoost = canControl && jumpDown && !jumpReleaseRequired && !fuelLockout &&
                 !grounded && Fuel > 0.001f && Time.time >= boosterDelayUntil;
-            SetMomentumMode(canBoost);
+            SetMomentumMode(!grounded);
 
             if (canBoost)
             {
@@ -114,8 +114,9 @@ namespace DrogozSurvivor.Components
                     Mathf.Max(1f, DrogozConfig.WyrmJetsVerticalSpeedMultiplier.Value) : 1f;
                 float verticalAccelerationMultiplier = wyrmJets ?
                     Mathf.Max(1f, DrogozConfig.WyrmJetsVerticalAccelerationMultiplier.Value) : 1f;
-                float steeringMultiplier = wyrmJets ?
-                    Mathf.Max(1f, DrogozConfig.WyrmJetsSteeringMultiplier.Value) : 1f;
+                float controlMultiplier =
+                    (wyrmJets ? Mathf.Max(1f, DrogozConfig.WyrmJetsSteeringMultiplier.Value) : 1f) *
+                    DrogozCards.GetBoosterControlMultiplier(body);
 
                 float maxLiftSpeed = Mathf.Max(0f,
                     DrogozConfig.BoosterMaxLiftSpeed.Value * verticalSpeedMultiplier);
@@ -146,28 +147,27 @@ namespace DrogozSurvivor.Components
                     float currentHorizontalSpeed = horizontalVelocity.magnitude;
                     if (currentHorizontalSpeed < maxHorizontalSpeed)
                     {
+                        // Use a total-speed budget so mixed inputs cannot add extra speed.
+                        // Do not clamp the velocity vector. Keep momentum that came from Thrust or rockets.
                         float horizontalDelta = Mathf.Min(
                             Mathf.Max(0f, DrogozConfig.BoosterHorizontalAcceleration.Value) * deltaTime,
                             maxHorizontalSpeed - currentHorizontalSpeed);
                         motor.ApplyForce(moveDirection * horizontalDelta * Mathf.Max(0.01f, motor.mass),
                             true, false);
-
-                        Vector3 correctedHorizontalVelocity = motor.velocity;
-                        float verticalSpeed = correctedHorizontalVelocity.y;
-                        correctedHorizontalVelocity.y = 0f;
-                        float correctedHorizontalSpeed = correctedHorizontalVelocity.magnitude;
-                        if (correctedHorizontalSpeed > maxHorizontalSpeed)
-                        {
-                            correctedHorizontalVelocity = correctedHorizontalVelocity.normalized * maxHorizontalSpeed;
-                            correctedHorizontalVelocity.y = verticalSpeed;
-                            motor.velocity = correctedHorizontalVelocity;
-                        }
                     }
                     else if (currentHorizontalSpeed > 0.0001f)
                     {
+                        // Add lateral control without raising total speed.
+                        float strafeDelta = Mathf.Max(0f, DrogozConfig.BoosterHorizontalAcceleration.Value) *
+                            controlMultiplier * deltaTime;
+                        Vector3 strafedVelocity = horizontalVelocity + moveDirection * strafeDelta;
+                        float speedBudget = Mathf.Max(maxHorizontalSpeed, currentHorizontalSpeed);
+                        if (strafedVelocity.magnitude > speedBudget)
+                            strafedVelocity = strafedVelocity.normalized * speedBudget;
+
                         float maxSteerAngle = Mathf.Max(0f, DrogozConfig.BoosterSteeringSpeed.Value) *
-                            steeringMultiplier * Mathf.Deg2Rad * deltaTime;
-                        Vector3 steeredVelocity = Vector3.RotateTowards(horizontalVelocity,
+                            controlMultiplier * Mathf.Deg2Rad * deltaTime;
+                        Vector3 steeredVelocity = Vector3.RotateTowards(strafedVelocity,
                             moveDirection * currentHorizontalSpeed, maxSteerAngle, 0f);
                         motor.velocity = new Vector3(steeredVelocity.x, motor.velocity.y, steeredVelocity.z);
                     }
@@ -196,7 +196,6 @@ namespace DrogozSurvivor.Components
                     IsBoosting = false;
                     jumpReleaseRequired = true;
                     fuelLockout = true;
-                    SetMomentumMode(false);
                 }
             }
             else
@@ -220,7 +219,7 @@ namespace DrogozSurvivor.Components
 
         void ReportSpeed()
         {
-            if (!DrogozConfig.DebugLogging.Value || !body || !motor ||
+            if (!DrogozConfig.IsDebugTagEnabled("Booster") || !body || !motor ||
                 !body.hasEffectiveAuthority || Time.unscaledTime < nextSpeedReport)
                 return;
             nextSpeedReport = Time.unscaledTime + 0.5f;
@@ -232,10 +231,12 @@ namespace DrogozSurvivor.Components
             float directionalSpeed = moveDirection.sqrMagnitude > 0.0001f ?
                 Vector3.Dot(horizontalVelocity, moveDirection.normalized) : 0f;
             float maxSpeed = GetMaxHorizontalSpeed();
-            Log.Debug($"Drogoz booster: speed={horizontalVelocity.magnitude.ToString("0.0")}" +
+            Log.Debug("Booster", $"Drogoz booster: speed={horizontalVelocity.magnitude.ToString("0.0")}" +
                 $" directional={directionalSpeed.ToString("0.0")} max={maxSpeed.ToString("0.0")}" +
                 $" velocity={motor.velocity} boosting={IsBoosting} fuel={Fuel.ToString("0.0")}" +
-                $" grounded={motor.isGrounded}");
+                $" grounded={motor.isGrounded} moveSpeed={body.moveSpeed.ToString("0.0")}" +
+                $" baseMoveSpeed={body.baseMoveSpeed.ToString("0.0")} airControl={motor.airControl.ToString("0.00")}" +
+                $" control={DrogozCards.GetBoosterControlMultiplier(body).ToString("0.00")}");
         }
 
         float GetMaxHorizontalSpeed()
@@ -244,7 +245,8 @@ namespace DrogozSurvivor.Components
             if (body.baseMoveSpeed > 0.0001f)
             {
                 float speedRatio = Mathf.Max(1f, body.moveSpeed / body.baseMoveSpeed);
-                maxSpeed *= speedRatio;
+                float effectiveness = Mathf.Clamp01(DrogozConfig.BoosterMoveSpeedBonusEffectiveness.Value);
+                maxSpeed *= 1f + (speedRatio - 1f) * effectiveness;
             }
 
             DrogozMiscComponent misc = GetComponent<DrogozMiscComponent>();
@@ -293,9 +295,9 @@ namespace DrogozSurvivor.Components
                     originalAirControl = motor.airControl;
                     momentumMode = true;
                 }
-                float multiplier = active ?
-                    Mathf.Clamp01(DrogozConfig.BoosterAirControlMultiplier.Value) : 1f;
-                motor.airControl = originalAirControl * multiplier;
+                // Vanilla air control pulls speed toward walk speed. Keep it off while airborne.
+                // Booster acceleration and steering above provide control without draining momentum.
+                motor.airControl = active ? 0f : originalAirControl;
             }
             else if (momentumMode)
             {

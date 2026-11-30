@@ -24,6 +24,9 @@ namespace DrogozSurvivor.SkillStates
             DrogozMiscComponent misc = GetComponent<DrogozMiscComponent>();
             bool reignOfTerror = misc && misc.HasReignOfTerror;
             armDuration = reignOfTerror ? 0.15f : 1f;
+            DrogozMagazineRechargeComponent reload = GetComponent<DrogozMagazineRechargeComponent>();
+            if (reload)
+                reload.InterruptReload(armDuration);
             mode = GetComponent<DrogozSalvoModeComponent>();
             if (!mode)
                 mode = gameObject.AddComponent<DrogozSalvoModeComponent>();

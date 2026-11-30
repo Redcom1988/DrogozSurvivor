@@ -6,8 +6,19 @@ namespace DrogozSurvivor.Modules
     {
         internal static ConfigEntry<bool> UseRoR2Facing;
         internal static ConfigEntry<float> AimFacingYawOffset;
-        internal static ConfigEntry<bool> DebugLogging;
+        internal static ConfigEntry<bool> DebugEnabled;
+        internal static ConfigEntry<bool> DebugGeneral;
+        internal static ConfigEntry<bool> DebugAbilities;
+        internal static ConfigEntry<bool> DebugBuffs;
+        internal static ConfigEntry<bool> DebugLoadouts;
+        internal static ConfigEntry<bool> DebugNetworking;
+        internal static ConfigEntry<bool> DebugAnimation;
+        internal static ConfigEntry<bool> DebugTalents;
+        internal static ConfigEntry<bool> DebugBooster;
+        internal static ConfigEntry<bool> DebugAudio;
+        internal static ConfigEntry<bool> DebugVfx;
         internal static ConfigEntry<bool> AllowTwoTalents;
+        internal static ConfigEntry<bool> LoadoutCardsEnabled;
         internal static ConfigEntry<float> AudioVolumeScale;
 
         internal static ConfigEntry<float> RocketDirectProc;
@@ -89,7 +100,6 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> BoosterOverspeedDrag;
         internal static ConfigEntry<float> BoosterOverspeedDragMax;
         internal static ConfigEntry<float> BoosterOverspeedDragFullSpeed;
-        internal static ConfigEntry<float> BoosterAirControlMultiplier;
         internal static ConfigEntry<float> BoosterReactivationPercent;
         internal static ConfigEntry<float> BoosterGroundRefillMultiplier;
         internal static ConfigEntry<float> BoosterAirRefillMultiplier;
@@ -98,13 +108,34 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> BoosterHorizontalAcceleration;
         internal static ConfigEntry<float> BoosterSteeringSpeed;
         internal static ConfigEntry<float> BoosterMaxHorizontalSpeed;
+        internal static ConfigEntry<float> BoosterMoveSpeedBonusEffectiveness;
         internal static ConfigEntry<bool> BoosterShowFuelHud;
 
         internal static ConfigEntry<bool> AirAggroEnabled;
         internal static ConfigEntry<float> AirAggroChance;
         internal static ConfigEntry<float> AirAggroRadius;
+        internal static ConfigEntry<float> AirAggroMaxDistanceRatio;
         internal static ConfigEntry<float> AirAggroAttentionDuration;
         internal static ConfigEntry<float> AirAggroCheckInterval;
+
+        internal static bool IsDebugTagEnabled(string tag)
+        {
+            if (!DebugEnabled.Value)
+                return false;
+            switch (tag)
+            {
+                case "Abilities": return DebugAbilities.Value;
+                case "Buffs": return DebugBuffs.Value;
+                case "Loadouts": return DebugLoadouts.Value;
+                case "Networking": return DebugNetworking.Value;
+                case "Animation": return DebugAnimation.Value;
+                case "Talents": return DebugTalents.Value;
+                case "Booster": return DebugBooster.Value;
+                case "Audio": return DebugAudio.Value;
+                case "Vfx": return DebugVfx.Value;
+                default: return DebugGeneral.Value;
+            }
+        }
 
         internal static void Init()
         {
@@ -112,10 +143,32 @@ namespace DrogozSurvivor.Modules
                 "Use normal Risk of Rain 2 movement-facing instead of forcing the model to face the crosshair.");
             AimFacingYawOffset = Config.BindAndOptions("General", "AimFacingYawOffset", -20f,
                 "Model facing offset in degrees while crosshair-facing is active. Negative values turn the model left. The crosshair and projectiles do not change.");
-            DebugLogging = Config.BindAndOptions("General", "DebugLogging", false,
-                "Enable Drogoz animation debug logs.");
+            DebugEnabled = Config.BindAndOptions("Debug", "Enabled", false,
+                "Master switch for all Drogoz debug logs.");
+            DebugGeneral = Config.BindAndOptions("Debug", "General", false,
+                "General setup and content debug logs.");
+            DebugAbilities = Config.BindAndOptions("Debug", "Abilities", false,
+                "Ability activation, cooldowns, healing, and damage-effect logs.");
+            DebugBuffs = Config.BindAndOptions("Debug", "Buffs", false,
+                "Buff creation, icons, application, Easy Target, and damage-reduction logs.");
+            DebugLoadouts = Config.BindAndOptions("Debug", "Loadouts", false,
+                "Loadout-card rank, save, and validation logs.");
+            DebugNetworking = Config.BindAndOptions("Debug", "Networking", false,
+                "Card loadout network sync logs.");
+            DebugAnimation = Config.BindAndOptions("Debug", "Animation", false,
+                "Animation state and reload logs.");
+            DebugTalents = Config.BindAndOptions("Debug", "Talents", false,
+                "Talent selection and talent-effect logs.");
+            DebugBooster = Config.BindAndOptions("Debug", "Booster", false,
+                "Booster speed, fuel, and movement logs.");
+            DebugAudio = Config.BindAndOptions("Debug", "Audio", false,
+                "Wwise and Unity audio debug logs.");
+            DebugVfx = Config.BindAndOptions("Debug", "Vfx", false,
+                "Explosion and effect debug logs.");
             AllowTwoTalents = Config.BindAndOptions("General", "AllowTwoTalents", false,
                 "Allow two talent rows so one talent from each pair can be active. Restart required.", true);
+            LoadoutCardsEnabled = Config.BindAndOptions("General", "LoadoutCardsEnabled", false,
+                "Show the loadout-card screen and apply card effects. Restart required.", true);
             AudioVolumeScale = Config.BindAndOptions("Audio", "VolumeScale", 0.75f,
                 "Multiplier for all Drogoz custom audio. 0.75 is 25% quieter.");
             RocketDirectProc = Config.BindAndOptions("ProcCoefficients", "RocketDirect", 1f,
@@ -144,7 +197,7 @@ namespace DrogozSurvivor.Modules
                 "Seconds for a full reload before attack speed.");
             RocketMaxStock = Config.BindAndOptions("RocketLauncher", "MaxStock", 6,
                 "Maximum Rocket Launcher stocks.");
-            RocketSelfKnockback = Config.BindAndOptions("RocketLauncher", "SelfKnockback", 600f,
+            RocketSelfKnockback = Config.BindAndOptions("RocketLauncher", "SelfKnockback", 720f,
                 "Rocket jump force applied to Drogoz.");
             RocketSelfKnockbackHorizontal = Config.BindAndOptions("RocketLauncher", "SelfKnockbackHorizontal", 1.15f,
                 "Horizontal multiplier for Drogoz rocket jumps.");
@@ -262,14 +315,12 @@ namespace DrogozSurvivor.Modules
                 "Seconds after the last fuel use before fuel refills. Default 0 starts refill immediately on the ground.");
             BoosterFuelRefillRate = Config.BindAndOptions("Booster", "FuelRefillRate", 34.2f,
                 "Base fuel restored per second after the refill delay. With the 1.5 ground multiplier, max fuel takes 2.7 seconds including delay.");
-            BoosterOverspeedDrag = Config.BindAndOptions("Booster", "OverspeedDrag", 0.5f,
+            BoosterOverspeedDrag = Config.BindAndOptions("Booster", "OverspeedDrag", 0.75f,
                 "Minimum speed reduction per second just above MaxHorizontalSpeed.");
-            BoosterOverspeedDragMax = Config.BindAndOptions("Booster", "OverspeedDragMax", 12f,
+            BoosterOverspeedDragMax = Config.BindAndOptions("Booster", "OverspeedDragMax", 15f,
                 "Maximum speed reduction per second at OverspeedDragFullSpeed.");
-            BoosterOverspeedDragFullSpeed = Config.BindAndOptions("Booster", "OverspeedDragFullSpeed", 48f,
+            BoosterOverspeedDragFullSpeed = Config.BindAndOptions("Booster", "OverspeedDragFullSpeed", 45f,
                 "Total horizontal speed where overspeed drag reaches its maximum.");
-            BoosterAirControlMultiplier = Config.BindAndOptions("Booster", "AirControlMultiplier", 0.35f,
-                "Fraction of normal air control kept while Booster is active. Normal air control is restored when Booster is off.");
             BoosterGroundRefillMultiplier = Config.BindAndOptions("Booster", "GroundRefillMultiplier", 1f,
                 "Fuel refill speed multiplier while grounded.");
             BoosterAirRefillMultiplier = Config.BindAndOptions("Booster", "AirRefillMultiplier", 1f,
@@ -281,11 +332,13 @@ namespace DrogozSurvivor.Modules
             BoosterMaxLiftSpeed = Config.BindAndOptions("Booster", "MaxLiftSpeed", 7f,
                 "Maximum upward speed added by Booster.");
             BoosterHorizontalAcceleration = Config.BindAndOptions("Booster", "HorizontalAcceleration", 11.9f,
-                "Horizontal acceleration while Booster is active. Speed is capped by MaxHorizontalSpeed.");
-            BoosterSteeringSpeed = Config.BindAndOptions("Booster", "SteeringSpeed", 120f,
-                "Degrees per second Booster can turn horizontal velocity while at or above MaxHorizontalSpeed. Steering does not add speed.");
-            BoosterMaxHorizontalSpeed = Config.BindAndOptions("Booster", "MaxHorizontalSpeed", 24f,
-                "Base maximum total horizontal speed for Booster. This scales with body move speed bonuses. Existing momentum above the cap is reduced by overspeed drag.");
+                "Horizontal acceleration while Booster is active. At or above MaxHorizontalSpeed, it adds speed-neutral strafing instead of more speed.");
+            BoosterSteeringSpeed = Config.BindAndOptions("Booster", "SteeringSpeed", 30f,
+                "Degrees per second Booster can turn horizontal velocity while at or above MaxHorizontalSpeed. This turn assist does not add speed.");
+            BoosterMaxHorizontalSpeed = Config.BindAndOptions("Booster", "MaxHorizontalSpeed", 20f,
+                "Base maximum total horizontal speed Booster can accelerate toward. Body movement-speed bonuses use MoveSpeedBonusEffectiveness. Wyrm Jets keeps its full effect. Existing momentum above the cap is kept and reduced by drag.");
+            BoosterMoveSpeedBonusEffectiveness = Config.BindAndOptions("Booster", "MoveSpeedBonusEffectiveness", 0.25f,
+                "Fraction of body movement-speed bonuses applied to the Booster cap. 0.25 uses one quarter of each bonus.");
             BoosterShowFuelHud = Config.BindAndOptions("Booster", "ShowFuelHud", true,
                 "Show the local player Booster fuel meter.");
 
@@ -295,6 +348,8 @@ namespace DrogozSurvivor.Modules
                 "Chance per nearby enemy check to target airborne Drogoz. 0.15 is 15%.");
             AirAggroRadius = Config.BindAndOptions("AirAggro", "Radius", 25f,
                 "Maximum distance in meters for the airborne target bias.");
+            AirAggroMaxDistanceRatio = Config.BindAndOptions("AirAggro", "MaxDistanceRatio", 1.5f,
+                "Maximum Drogoz distance compared with the current target. A closer teammate keeps priority beyond this ratio.");
             AirAggroAttentionDuration = Config.BindAndOptions("AirAggro", "AttentionDuration", 2f,
                 "Seconds an enemy keeps Drogoz as its attack target after a successful bias.");
             AirAggroCheckInterval = Config.BindAndOptions("AirAggro", "CheckInterval", 0.5f,

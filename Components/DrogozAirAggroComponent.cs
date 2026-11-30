@@ -8,12 +8,10 @@ namespace DrogozSurvivor.Components
 {
     public class DrogozAirAggroComponent : MonoBehaviour
     {
-        const float EasyTargetDuration = 0.35f;
-        const float EasyTargetRefreshInterval = 0.25f;
-
         CharacterBody body;
         float nextCheck;
-        float nextEasyTargetRefresh;
+        bool lastEasyTarget;
+        float nextStateLog;
 
         void Awake()
         {
@@ -22,23 +20,27 @@ namespace DrogozSurvivor.Components
 
         void FixedUpdate()
         {
-            if (!NetworkServer.active || !body)
+            if (!body || (!NetworkServer.active && !body.hasEffectiveAuthority))
                 return;
 
             bool canApply = DrogozConfig.AirAggroEnabled.Value && body.isPlayerControlled &&
                 body.healthComponent && body.healthComponent.alive && body.characterMotor &&
                 !body.characterMotor.isGrounded;
+            if (canApply != lastEasyTarget || Time.time >= nextStateLog)
+            {
+                Log.Debug("Buffs", $"Easy Target state body={body.name} airborne={canApply} server={NetworkServer.active} authority={body.hasEffectiveAuthority} player={body.isPlayerControlled} alive={(body.healthComponent && body.healthComponent.alive)} grounded={(body.characterMotor && body.characterMotor.isGrounded)} enabled={DrogozConfig.AirAggroEnabled.Value} buffCount={(DrogozEasyTarget.buffDef ? body.GetBuffCount(DrogozEasyTarget.buffDef.buffIndex) : -1)}");
+                lastEasyTarget = canApply;
+                nextStateLog = Time.time + 2f;
+            }
             if (!canApply)
             {
                 DrogozEasyTarget.Remove(body);
                 return;
             }
 
-            if (Time.time >= nextEasyTargetRefresh)
-            {
-                DrogozEasyTarget.Apply(body, EasyTargetDuration);
-                nextEasyTargetRefresh = Time.time + EasyTargetRefreshInterval;
-            }
+            DrogozEasyTarget.Apply(body);
+            if (!NetworkServer.active)
+                return;
 
             if (Time.time < nextCheck)
                 return;
@@ -51,6 +53,7 @@ namespace DrogozSurvivor.Components
             float radius = Mathf.Max(1f, DrogozConfig.AirAggroRadius.Value);
             float radiusSqr = radius * radius;
             float chance = Mathf.Clamp01(DrogozConfig.AirAggroChance.Value);
+            float maxDistanceRatio = Mathf.Max(1f, DrogozConfig.AirAggroMaxDistanceRatio.Value);
             float attention = Mathf.Max(0.1f, DrogozConfig.AirAggroAttentionDuration.Value);
             TeamIndex team = body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Neutral;
 
@@ -62,18 +65,30 @@ namespace DrogozSurvivor.Components
                 if (!ai || !ai.body || !ai.body.healthComponent || !ai.body.healthComponent.alive ||
                     !ai.currentEnemy.gameObject || ai.currentEnemy.gameObject == body.gameObject)
                     continue;
+                GameObject currentTarget = ai.currentEnemy.gameObject;
                 TeamComponent enemyTeam = ai.body.teamComponent;
                 if (!enemyTeam || enemyTeam.teamIndex == team || enemyTeam.teamIndex == TeamIndex.Neutral)
                     continue;
-                if ((ai.body.corePosition - body.corePosition).sqrMagnitude > radiusSqr)
+                float drogozDistance = Vector3.Distance(ai.body.corePosition, body.corePosition);
+                if (drogozDistance * drogozDistance > radiusSqr)
                     continue;
                 if (!HasLineOfSight(ai.body.corePosition, body.corePosition))
                     continue;
-                if (UnityEngine.Random.value > chance)
+
+                CharacterBody targetBody = currentTarget.GetComponent<CharacterBody>();
+                Vector3 targetPosition = targetBody ? targetBody.corePosition : currentTarget.transform.position;
+                float targetDistance = Vector3.Distance(ai.body.corePosition, targetPosition);
+                float distanceRatio = targetDistance > 0.01f ? drogozDistance / targetDistance : 1f;
+                if (distanceRatio > maxDistanceRatio)
+                    continue;
+                float weightedChance = chance * (1f - Mathf.InverseLerp(1f, maxDistanceRatio,
+                    Mathf.Clamp(distanceRatio, 1f, maxDistanceRatio)));
+                if (UnityEngine.Random.value > weightedChance)
                     continue;
 
                 ai.currentEnemy.gameObject = body.gameObject;
                 ai.enemyAttention = Mathf.Max(ai.enemyAttention, attention);
+                Log.Debug("Buffs", $"Easy Target retarget enemy={ai.body.name} drogozDistance={drogozDistance:0.0} targetDistance={targetDistance:0.0} ratio={distanceRatio:0.00} chance={weightedChance:0.000}");
                 break;
             }
         }

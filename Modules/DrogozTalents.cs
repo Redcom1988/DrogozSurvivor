@@ -39,6 +39,9 @@ namespace DrogozSurvivor.Modules
                     {
                         damageInfo.damage *= 1f + Mathf.Max(0f, DrogozConfig.SalvoShieldBonus.Value);
                     }
+
+                    DrogozCards.OnRocketHit(attacker, self, damageInfo.inflictor,
+                        damageInfo.HasModdedDamageType(DrogozDamageTypes.SalvoRocket), directHit);
                 }
             }
 

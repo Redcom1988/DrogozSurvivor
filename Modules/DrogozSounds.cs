@@ -168,7 +168,7 @@ namespace DrogozSurvivor.Modules
                 sourceObject.AddComponent<AkGameObj>();
                 float wwiseScale = ApplyWwiseCloseRangeScale(sourceObject, position, closeRangeDistance);
                 uint playingId = Util.PlaySound(events[index], sourceObject);
-                Log.Debug($"Drogoz Wwise sound started: {events[index]}, id={playingId}, volumeScale={wwiseScale:0.00}.");
+                Log.Debug("Audio", $"Drogoz Wwise sound started: {events[index]}, id={playingId}, volumeScale={wwiseScale:0.00}.");
                 UnityEngine.Object.Destroy(sourceObject, clip.length + 0.1f);
                 return;
             }
@@ -221,7 +221,7 @@ namespace DrogozSurvivor.Modules
             source.rolloffMode = AudioRolloffMode.Linear;
             source.dopplerLevel = 0f;
             source.Play();
-            Log.Debug($"Drogoz Unity sound started: {clip.name}, global={GetVolumeScale():0.00}.");
+            Log.Debug("Audio", $"Drogoz Unity sound started: {clip.name}, global={GetVolumeScale():0.00}.");
             UnityEngine.Object.Destroy(sourceObject, clip.length + 0.1f);
         }
 

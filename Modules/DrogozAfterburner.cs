@@ -15,12 +15,15 @@ namespace DrogozSurvivor.Modules
                 return;
 
             BuffDef cloakSpeed = RoR2Content.Buffs.CloakSpeed;
+            Sprite icon = DrogozIcons.LoadBuffIcon(null, null, null,
+                "afterburner.png", out string iconSource);
             buffDef = Content.CreateAndAddBuff(
                 Survivors.Drogoz.DrogozSurvivor.TokenPrefix + "AFTERBURNER",
-                cloakSpeed ? cloakSpeed.iconSprite : null,
+                icon,
                 cloakSpeed ? cloakSpeed.buffColor : new Color(0.35f, 0.85f, 1f),
                 false, false);
             buffDef.isCooldown = false;
+            Log.Debug("Buffs", $"Afterburner icon loaded={icon != null} source={iconSource}");
 
             if (!hooked)
             {
@@ -34,6 +37,7 @@ namespace DrogozSurvivor.Modules
             if (!body || !buffDef || duration <= 0f)
                 return;
             body.AddTimedBuff(buffDef, duration);
+            Log.Debug("Buffs", $"Afterburner applied body={body.name} duration={duration:0.0}s hasIcon={buffDef.iconSprite != null}");
         }
 
         static void HandleStatCoefficients(CharacterBody sender,
