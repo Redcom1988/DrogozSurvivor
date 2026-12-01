@@ -174,14 +174,19 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 "Booster overall speed and thrust is increased. Provides <style=cIsHealing>Heat Shielding</style> while airborne.");
             Modules.Language.Add(TokenPrefix + "MISC_REIGN_OF_TERROR_NAME", "Reign of Terror");
             Modules.Language.Add(TokenPrefix + "MISC_REIGN_OF_TERROR_DESCRIPTION",
-                "Salvo activates instantly, refills " + Modules.DrogozConfig.ReignOfTerrorAmmo.Value +
+                "Improves your Special. Grants <style=cIsUtility>Enhanced Salvo</style> or " +
+                "<style=cIsUtility>Enhanced Dragon Punch</style>.");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_ENHANCED_SALVO",
+                "<style=cKeywordName>Enhanced Salvo</style><style=cSub>Salvo activates instantly, refills " +
+                Modules.DrogozConfig.ReignOfTerrorAmmo.Value +
                 " rockets, turns Primary into a barrage, and reduces Salvo cooldown by " +
-                Number(Modules.DrogozConfig.ReignOfTerrorCooldownReduction.Value) + " seconds. Reload starts after the barrage.");
-            Modules.Language.Add(TokenPrefix + "MISC_REIGN_OF_TERROR_DESCRIPTION_DRAGON_PUNCH",
-                "Dragon Punch becomes a <style=cIsDamage>" +
-                Percent(Modules.DrogozConfig.DragonPunchReignDamage.Value) + " base damage</style> cone blast. " +
-                "It no longer executes. Each kill reduces Dragon Punch cooldown by " +
-                Number(Modules.DrogozConfig.DragonPunchReignCooldownReductionPerKill.Value) + "s.");
+                Number(Modules.DrogozConfig.ReignOfTerrorCooldownReduction.Value) +
+                " seconds. Reload starts after the barrage.</style>");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_ENHANCED_DRAGON_PUNCH",
+                "<style=cKeywordName>Enhanced Dragon Punch</style><style=cSub>Dragon Punch becomes a ram that does not end on hit. " +
+                "It deals <style=cIsDamage>" + Percent(Modules.DrogozConfig.DragonPunchReignDamage.Value) +
+                " base damage</style>, grows stronger and larger with each hit, and each kill extends its duration and reduces its cooldown by " +
+                Number(Modules.DrogozConfig.DragonPunchReignCooldownReductionPerKill.Value) + " seconds.</style>");
         }
 
         static string Percent(float value)
@@ -802,6 +807,11 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 TokenPrefix + "MISC_REIGN_OF_TERROR_DESCRIPTION",
                 typeof(TalentState), 0, 0f, 0, 0, false);
             WyrmJetsDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_HEAT_SHIELDING" };
+            ReignOfTerrorDef.keywordTokens = new[]
+            {
+                TokenPrefix + "KEYWORD_ENHANCED_SALVO",
+                TokenPrefix + "KEYWORD_ENHANCED_DRAGON_PUNCH"
+            };
             WyrmJetsDef.icon = LoadBundleSprite("talent_wyrmjets");
             ReignOfTerrorDef.icon = LoadBundleSprite("talent_reign_of_terror");
             if (Modules.DrogozConfig.AllowTwoTalents.Value && talent2)

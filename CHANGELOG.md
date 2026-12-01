@@ -29,6 +29,8 @@
 - Reign ram starts at 0.75x speed and speeds up with each hit, using the same 15% growth as damage, capped at 1.5x base speed.
 - Reign ram hit radius grows with each hit, up to 2.5x base radius, and the impact explosion scales with it.
 - Dragon Punch flight now uses a full-body `ability_01_aim_*` layer. All other aim layers and the moving base are off during the punch, so the full-body aim pose drives the model.
+- Reign of Terror now uses a generic description and two keywords: `Enhanced Salvo` and `Enhanced Dragon Punch`. Removed the conditional description hook that showed the wrong text in character select.
+- Salvo loadout cards now have Dragon Punch effects: Spitfire grants movement speed after Dragon Punch ends, Bask heals per Dragon Punch kill, and Hyper Boost grants damage reduction while channeling.
 - Dragon Punch flight now uses the Aim layer for vertical aim (`ability_01_aim_*`) over the `ability_01_moving` base.
 - Added the missing `Sitting Duck` buff name token. Easy Target uses the blue icon; Sitting Duck uses the red icon.
 - Dragon Punch impact and Reign cone now use the visible Omni explosion VFX instead of the mostly-hidden custom flash.

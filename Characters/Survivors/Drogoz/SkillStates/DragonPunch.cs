@@ -24,6 +24,7 @@ namespace DrogozSurvivor.SkillStates
         float flightSpeed;
         float flightTime;
         float hitStopTimer;
+        float cardHealPercentUsed;
         float recoveryStart;
         float recoveryDuration = 0.35f;
         Vector3 flightDirection;
@@ -60,6 +61,7 @@ namespace DrogozSurvivor.SkillStates
             reignKills = 0;
             reignDamageMultiplier = 1f;
             hitStopTimer = 0f;
+            cardHealPercentUsed = 0f;
             punchComponent = GetComponent<DrogozDragonPunchComponent>();
             if (!punchComponent)
                 punchComponent = gameObject.AddComponent<DrogozDragonPunchComponent>();
@@ -319,6 +321,7 @@ namespace DrogozSurvivor.SkillStates
                 Log.Debug("Abilities", $"DragonPunch ram kill duration bonus=+{bonus:0.00}s newMax={flightMaxTime:0.00}");
                 reignKills++;
                 ReduceCooldownForKills(1);
+                DrogozCards.ApplyDragonPunchKillCards(characterBody, ref cardHealPercentUsed);
             }
             float growth = Mathf.Max(1f, DrogozConfig.DragonPunchReignDamageGrowthPerHit.Value);
             float max = Mathf.Max(1f, DrogozConfig.DragonPunchReignMaxDamageMultiplier.Value);
@@ -376,7 +379,10 @@ namespace DrogozSurvivor.SkillStates
             GlobalEventManager.instance.OnHitEnemy(info, victim.gameObject);
             GlobalEventManager.instance.OnHitAll(info, victim.gameObject);
             if (!victim.alive || victim.health <= 0f)
+            {
                 ReduceCooldownForKills(1);
+                DrogozCards.ApplyDragonPunchKillCards(characterBody, ref cardHealPercentUsed);
+            }
         }
 
         void FireReignCone(HealthComponent primaryVictim)
@@ -718,6 +724,7 @@ namespace DrogozSurvivor.SkillStates
             if (cachedAnimator)
                 cachedAnimator.SetBool("DragonPunchAiming", false);
             reignHitTimes.Clear();
+            DrogozCards.ApplyDragonPunchEndCards(characterBody);
             base.OnExit();
         }
 

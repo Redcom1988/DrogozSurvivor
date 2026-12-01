@@ -2,7 +2,7 @@
 
 A work-in-progress fan port of Drogoz from Paladins to Risk of Rain 2.
 
-Dragon Punch is not implemented.
+Dragon Punch is implemented as an alternate Special. Reign of Terror turns it into a ram.
 
 Third-party asset notices and license information are in `THIRD_PARTY_NOTICES.md`.
 
@@ -77,7 +77,7 @@ All players in a network session must use the same mod version.
 - Combustible ignites hit enemies and applies strong upward knockback to Fire Spit detonations only.
 - Fusillade makes direct rocket hits critical hits.
 - Wyrm Jets increases Booster overall speed and thrust and provides Heat Shielding (15% damage reduction) while airborne.
-- Reign of Terror makes Salvo instant, refills 6 rockets, transforms Primary into a six-rocket barrage, and reduces Salvo cooldown by 5 seconds.
+- Reign of Terror makes Salvo instant, refills 6 rockets, transforms Primary into a six-rocket barrage, and reduces Salvo cooldown by 5 seconds. With Dragon Punch, it becomes a ram that does not end on hit. It flies for 6s, deals 2200% base damage, and grows stronger and larger with each hit. Kills extend the duration and refund 3s cooldown.
 - All four options are in the Talent row.
 - Draconic Brand uses its custom status icon with per-source tracking.
 - Test console commands for Thrust refunds and Booster fuel.
@@ -232,9 +232,9 @@ Click a slot to open the card picker. The picker shows all cards, point cost, ra
 | Survival | Gain 5% damage reduction for 3 seconds after Thrust. |
 | Propel | Increase Thrust impulse and velocity by 10% per rank. |
 | Emergency Flare | Heal 2% max health immediately after Thrust. |
-| Spitfire | Gain 0.15s Salvo cooldown refund per unique enemy hit. Cap: 3s per barrage. |
-| Bask | Heal 1% max health per unique Salvo enemy hit over 0.5s. Cap: 10%. |
-| Hyper Boost | Restore 1% Booster fuel per unique Salvo enemy hit. Cap: 20%. |
+| Spitfire | Gain 0.15s Salvo cooldown refund per unique enemy hit. Cap: 3s per barrage. Dragon Punch: after it ends, gain 10% movement speed per rank for 3s (cap 50%). |
+| Bask | Heal 1% max health per unique Salvo enemy hit over 0.5s. Cap: 10%. Dragon Punch: heal 2% max health per kill (cap 10% per punch). |
+| Hyper Boost | Restore 1% Booster fuel per unique Salvo enemy hit. Cap: 20%. Dragon Punch: gain 10% damage reduction per rank while channeling (cap 50%). |
 | Altitude | Add 5% custom Booster strafing and steering per rank while flying. Uses the Fuel Tank art. |
 | Adrenaline | Below 30% health, gain 10% movement speed per rank for 2s (10 second cooldown). Uses the Altitude art. |
 | Concussive Round | Direct Rocket Launcher hits have an 8% chance per rank to stun the enemy for 0.5s (5 second cooldown). |

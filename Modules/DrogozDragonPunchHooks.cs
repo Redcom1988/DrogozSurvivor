@@ -7,20 +7,15 @@ namespace DrogozSurvivor.Modules
     internal static class DrogozDragonPunchHooks
     {
         static bool hooked;
-        static string reignToken;
-        static string reignDragonPunchToken;
 
         internal static void Init()
         {
             if (hooked)
                 return;
-            reignToken = Survivors.Drogoz.DrogozSurvivor.TokenPrefix + "MISC_REIGN_OF_TERROR_DESCRIPTION";
-            reignDragonPunchToken = Survivors.Drogoz.DrogozSurvivor.TokenPrefix + "MISC_REIGN_OF_TERROR_DESCRIPTION_DRAGON_PUNCH";
             On.RoR2.SetStateOnHurt.SetStun += OnSetStun;
             On.RoR2.SetStateOnHurt.SetFrozen += OnSetFrozen;
             On.RoR2.SetStateOnHurt.SetShock += OnSetShock;
             On.RoR2.HealthComponent.TakeDamage += OnTakeDamage;
-            On.RoR2.Language.GetString_string += OnGetString;
             hooked = true;
         }
 
@@ -75,22 +70,6 @@ namespace DrogozSurvivor.Modules
             orig(self, damageInfo);
         }
 
-        static string OnGetString(On.RoR2.Language.orig_GetString_string orig, string token)
-        {
-            if (token == reignToken && IsLocalDragonPunchSelected())
-                return orig(reignDragonPunchToken);
-            return orig(token);
-        }
 
-        static bool IsLocalDragonPunchSelected()
-        {
-            foreach (LocalUser user in LocalUserManager.readOnlyLocalUsersList)
-            {
-                CharacterBody body = user?.cachedBody;
-                if (body && DrogozSpecial.GetSpecial(body) == DrogozSpecialKind.DragonPunch)
-                    return true;
-            }
-            return false;
-        }
     }
 }

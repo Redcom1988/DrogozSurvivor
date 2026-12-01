@@ -103,21 +103,21 @@ namespace DrogozSurvivor.Modules
             {
                 Id = "salvo_recycling",
                 Name = "Spitfire",
-                Description = "Each rank reduces Salvo cooldown by 0.2s per unique enemy hit. Refund is capped at 5s per barrage and adds to base Salvo refund.",
+                Description = "Salvo: each rank reduces Salvo cooldown by 0.2s per unique enemy hit (cap 5s per barrage). Dragon Punch: after Dragon Punch ends, gain 10% movement speed per rank for 3s (cap 50%).",
                 IconTexture = "card_fire_spit_reach"
             },
             new CardDefinition
             {
                 Id = "bask",
                 Name = "Bask",
-                Description = "Each rank heals 1% max health per unique Salvo enemy hit over 0.5s. Healing is capped at 10% per barrage.",
+                Description = "Salvo: each rank heals 1% max health per unique Salvo enemy hit (cap 10% per barrage). Dragon Punch: each rank heals 2% max health per Dragon Punch kill (cap 10% per punch).",
                 IconTexture = "card_emergency_flare"
             },
             new CardDefinition
             {
                 Id = "hyper_boost",
                 Name = "Hyper Boost",
-                Description = "Each rank restores 1% Booster fuel per unique Salvo enemy hit. Fuel is capped at 20% per barrage.",
+                Description = "Salvo: each rank restores 1% Booster fuel per unique Salvo enemy hit (cap 20% per barrage). Dragon Punch: each rank grants 10% damage reduction while channeling (cap 50%).",
                 IconTexture = "card_overdrive"
             },
 

@@ -20,11 +20,14 @@ namespace DrogozSurvivor.Modules
         internal const float ConcussiveCooldown = 5f;
         internal const float HotSwapChancePerRank = 0.06f;
         internal const int HotSwapSalvoExtraCap = 6;
+        internal const float SpitfireSpeedDuration = 3f;
+        internal const float SpitfireSpeedPerRank = 0.1f;
 
         internal static BuffDef thrustPlatingBuff;
         internal static BuffDef baskBuff;
         internal static BuffDef adrenalineBuff;
         internal static BuffDef wyrmJetsAirBuff;
+        internal static BuffDef spitfireBuff;
         static bool hooked;
 
         internal static void Init()
@@ -56,6 +59,11 @@ namespace DrogozSurvivor.Modules
                 new Color(1f, 0.55f, 0.15f), false, false);
             wyrmJetsAirBuff.isCooldown = false;
             wyrmJetsAirBuff.isHidden = false;
+            spitfireBuff = Content.CreateAndAddBuff(
+                Survivors.Drogoz.DrogozSurvivor.TokenPrefix + "SPITFIRE_SPEED",
+                null, new Color(1f, 0.6f, 0.2f), false, false);
+            spitfireBuff.isCooldown = false;
+            spitfireBuff.isHidden = false;
 
             if (!hooked)
             {
@@ -71,12 +79,15 @@ namespace DrogozSurvivor.Modules
             CardDefinition survival = DrogozCardCatalog.Find("thrust_plating");
             CardDefinition bask = DrogozCardCatalog.Find("bask");
             CardDefinition adrenaline = DrogozCardCatalog.Find("booster_capacity");
+            CardDefinition spitfire = DrogozCardCatalog.Find("salvo_recycling");
             if (survival != null && survival.Icon && thrustPlatingBuff)
                 thrustPlatingBuff.iconSprite = survival.Icon;
             if (bask != null && bask.Icon && baskBuff)
                 baskBuff.iconSprite = bask.Icon;
             if (adrenaline != null && adrenaline.Icon && adrenalineBuff)
                 adrenalineBuff.iconSprite = adrenaline.Icon;
+            if (spitfire != null && spitfire.Icon && spitfireBuff)
+                spitfireBuff.iconSprite = spitfire.Icon;
             Log.Debug("Buffs", $"Card buff icons: Survival={(survival != null && survival.Icon != null)} Bask={(bask != null && bask.Icon != null)} Adrenaline={(adrenaline != null && adrenaline.Icon != null)}");
         }
 
@@ -90,11 +101,20 @@ namespace DrogozSurvivor.Modules
 
         static void HandleStatCoefficients(CharacterBody body, RecalculateStatsAPI.StatHookEventArgs args)
         {
-            if (!body || !adrenalineBuff || !body.HasBuff(adrenalineBuff))
+            if (!body)
                 return;
-            int rank = GetRank(body, "booster_capacity");
-            if (rank > 0)
-                args.moveSpeedMultAdd += 0.10f * rank;
+            if (adrenalineBuff && body.HasBuff(adrenalineBuff))
+            {
+                int rank = GetRank(body, "booster_capacity");
+                if (rank > 0)
+                    args.moveSpeedMultAdd += 0.10f * rank;
+            }
+            if (spitfireBuff && body.HasBuff(spitfireBuff))
+            {
+                int rank = GetRank(body, "salvo_recycling");
+                if (rank > 0)
+                    args.moveSpeedMultAdd += SpitfireSpeedPerRank * rank;
+            }
         }
 
         static void HandleBodyAwake(CharacterBody body)
@@ -387,6 +407,43 @@ namespace DrogozSurvivor.Modules
             return special.cooldownRemaining < oldRemaining - 0.0001f;
         }
 
+        internal static void ApplyDragonPunchKillCards(CharacterBody owner, ref float healPercentUsed)
+        {
+            if (!owner || !owner.healthComponent || !owner.healthComponent.alive)
+                return;
+
+            int baskRank = GetRank(owner, "bask");
+            if (baskRank > 0)
+            {
+                float healPercent = Mathf.Min(0.02f * baskRank,
+                    Mathf.Max(0f, 0.10f - healPercentUsed));
+                if (healPercent > 0f)
+                {
+                    healPercentUsed += healPercent;
+                    if (baskBuff)
+                        owner.AddTimedBuff(baskBuff, 0.5f);
+                    DrogozHealOverTime heal = owner.gameObject.GetComponent<DrogozHealOverTime>();
+                    if (!heal)
+                        heal = owner.gameObject.AddComponent<DrogozHealOverTime>();
+                    heal.AddHeal(owner.maxHealth * healPercent, 0.5f);
+                    Log.Debug("Buffs", $"Bask Dragon Punch heal body={owner.name} rank={baskRank} percent={healPercent:0.00} used={healPercentUsed:0.00}/0.10");
+                }
+            }
+        }
+
+        internal static void ApplyDragonPunchEndCards(CharacterBody owner)
+        {
+            if (!owner || !spitfireBuff)
+                return;
+            int rank = GetRank(owner, "salvo_recycling");
+            if (rank <= 0)
+                return;
+            if (!NetworkServer.active && !owner.hasEffectiveAuthority)
+                return;
+            owner.AddTimedBuff(spitfireBuff, SpitfireSpeedDuration);
+            Log.Debug("Buffs", $"Spitfire Dragon Punch aftermath speed body={owner.name} rank={rank} bonus={SpitfireSpeedPerRank * rank:0.00} duration={SpitfireSpeedDuration:0.0}s");
+        }
+
         internal static void HealFromSalvo(CharacterBody owner)
         {
             int rank = GetRank(owner, "bask");
@@ -443,6 +500,22 @@ namespace DrogozSurvivor.Modules
                         float before = damageInfo.damage;
                         damageInfo.damage *= 1f - reduction;
                         Log.Debug("Talents", $"Wyrm Jets reduced airborne damage body={self.body.name} reduction={reduction:0.00} before={before:0.0} after={damageInfo.damage:0.0}");
+                    }
+                }
+            }
+
+            if (NetworkServer.active && damageInfo.damage > 0f && self.body)
+            {
+                DrogozDragonPunchComponent punch = self.body.GetComponent<DrogozDragonPunchComponent>();
+                if (punch && punch.IsActive && !punch.IsFlying)
+                {
+                    int hyperBoostRank = GetRank(self.body, "hyper_boost");
+                    if (hyperBoostRank > 0)
+                    {
+                        float reduction = Mathf.Min(0.5f, 0.1f * hyperBoostRank);
+                        float before = damageInfo.damage;
+                        damageInfo.damage *= 1f - reduction;
+                        Log.Debug("Buffs", $"Hyper Boost channel damage reduction body={self.body.name} rank={hyperBoostRank} reduction={reduction:0.00} before={before:0.0} after={damageInfo.damage:0.0}");
                     }
                 }
             }
