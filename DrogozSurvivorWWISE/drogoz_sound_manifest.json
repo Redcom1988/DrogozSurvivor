@@ -185,5 +185,40 @@
     "volume": 0.09,
     "max_distance": 22,
     "loop": true
+  },
+  "DragonPunchLaunch": {
+    "events": [
+      "Play_drogoz_dragonpunch_launch_1p",
+      "Play_drogoz_dragonpunch_launch_3p"
+    ],
+    "volume": 0.45,
+    "max_distance": 60,
+    "loop": false
+  },
+  "DragonPunchLoop": {
+    "events": [
+      "Play_drogoz_dragonpunch_loop"
+    ],
+    "volume": 0.5,
+    "max_distance": 60,
+    "loop": true
+  },
+  "DragonPunchImpact": {
+    "events": [
+      "Play_drogoz_dragonpunch_impact_1p",
+      "Play_drogoz_dragonpunch_impact_3p"
+    ],
+    "volume": 0.65,
+    "max_distance": 80,
+    "loop": false
+  },
+  "DragonPunchShutdown": {
+    "events": [
+      "Play_drogoz_dragonpunch_shutdown_1p",
+      "Play_drogoz_dragonpunch_shutdown_3p"
+    ],
+    "volume": 0.3,
+    "max_distance": 40,
+    "loop": false
   }
 }

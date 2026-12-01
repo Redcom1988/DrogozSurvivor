@@ -151,8 +151,10 @@ namespace DrogozSurvivor.SkillStates
             animator.SetFloat("AimX", smoothedAim.x);
             animator.SetFloat("AimY", smoothedAim.y);
             animator.SetFloat("AimWeight", aimWeight);
+
+            bool dragonPunchActive = characterBody && characterBody.GetComponent<DrogozSurvivor.Components.DrogozDragonPunchComponent>()?.IsActive == true;
             if (aimLayerIndex >= 0)
-                animator.SetLayerWeight(aimLayerIndex, aimWeight);
+                animator.SetLayerWeight(aimLayerIndex, dragonPunchActive ? 0f : aimWeight);
         }
 
         Transform GetFacingTransform()

@@ -20,7 +20,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -52,7 +52,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -84,7 +84,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -116,7 +116,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -148,7 +148,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -180,7 +180,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -212,7 +212,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -244,7 +244,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -276,7 +276,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -308,7 +308,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -340,7 +340,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -372,7 +372,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -404,7 +404,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -436,7 +436,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -468,7 +468,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -500,7 +500,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -532,7 +532,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -564,7 +564,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -600,7 +600,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -632,7 +632,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -664,7 +664,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -696,7 +696,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -732,7 +732,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -764,7 +764,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -796,7 +796,7 @@
 											<ObjectRef Name="DrogozWeaponAttenuation" ID="{8AE9926D-2C2F-403D-9309-D000174469B3}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -832,7 +832,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -864,7 +864,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -896,7 +896,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -932,7 +932,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -964,7 +964,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -996,7 +996,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1028,7 +1028,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1060,7 +1060,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1096,7 +1096,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1132,7 +1132,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1164,7 +1164,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1196,7 +1196,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1228,7 +1228,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1260,7 +1260,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1292,7 +1292,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1324,7 +1324,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1356,7 +1356,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1388,7 +1388,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1424,7 +1424,7 @@
 											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1460,7 +1460,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1492,7 +1492,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1524,7 +1524,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1556,7 +1556,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1588,7 +1588,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1620,7 +1620,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1652,7 +1652,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1684,7 +1684,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1716,7 +1716,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1748,7 +1748,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1780,7 +1780,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1812,7 +1812,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1844,7 +1844,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1876,7 +1876,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1908,7 +1908,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1940,7 +1940,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -1972,7 +1972,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2004,7 +2004,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2036,7 +2036,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2068,7 +2068,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2100,7 +2100,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2132,7 +2132,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2164,7 +2164,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2196,7 +2196,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2228,7 +2228,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2260,7 +2260,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2292,7 +2292,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2324,7 +2324,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2356,7 +2356,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2388,7 +2388,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2420,7 +2420,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2452,7 +2452,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2484,7 +2484,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2516,7 +2516,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2548,7 +2548,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2580,7 +2580,7 @@
 											<ObjectRef Name="DrogozFootstepAttenuation" ID="{02B9B64E-334C-4933-A483-1DA29BADFFC1}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2617,7 +2617,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2650,7 +2650,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2683,7 +2683,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2716,7 +2716,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2749,7 +2749,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2782,7 +2782,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2815,7 +2815,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2848,7 +2848,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2881,7 +2881,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2914,7 +2914,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2947,7 +2947,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -2980,7 +2980,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3013,7 +3013,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3046,7 +3046,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3079,7 +3079,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3112,7 +3112,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3145,7 +3145,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3178,7 +3178,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3211,7 +3211,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3244,7 +3244,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3277,7 +3277,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3310,7 +3310,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3343,7 +3343,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3376,7 +3376,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3409,7 +3409,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3442,7 +3442,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3475,7 +3475,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3508,7 +3508,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3541,7 +3541,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3574,7 +3574,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3607,7 +3607,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3640,7 +3640,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3673,7 +3673,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3706,7 +3706,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3739,7 +3739,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3772,7 +3772,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3805,7 +3805,7 @@
 											<ObjectRef Name="DrogozBoosterAttenuation" ID="{B55D5CD1-4FCF-45A3-B63F-2D5215A5C66B}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
 										</Reference>
 										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CB23D983-21EA-419B-A91F-4D9242D37D78}"/>
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
@@ -3822,6 +3822,247 @@
 									</ChildrenList>
 									<ActiveSourceList>
 										<ActiveSource Name="drogoz_booster_loop_3p_36" ID="{32719FCC-B38D-4733-8745-1D430E14820D}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="DragonPunchLaunch" ID="{91ABF846-17CF-44E7-984F-AD1545339BD5}" ShortID="478078106">
+							<ChildrenList>
+								<Sound Name="drogoz_dragonpunch_launch_1p" ID="{ED862315-2631-49C4-B96D-61CA4C2A61F8}" ShortID="934341412">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozUltimateAttenuation" ID="{59A0DD06-4353-4C88-9782-A564EB9F1B90}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_dragonpunch_launch_1p" ID="{2035B934-3BCA-400C-9589-8C293F4A38B8}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_dragonpunch_launch_1p.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="319932200"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_dragonpunch_launch_1p" ID="{2035B934-3BCA-400C-9589-8C293F4A38B8}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_dragonpunch_launch_3p" ID="{AC52A887-82B4-449C-8D52-9532E5630C99}" ShortID="170928072">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozUltimateAttenuation" ID="{59A0DD06-4353-4C88-9782-A564EB9F1B90}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_dragonpunch_launch_3p" ID="{C2B6ABBF-0C1B-4223-BC73-B131CD7C4995}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_dragonpunch_launch_3p.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="512621246"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_dragonpunch_launch_3p" ID="{C2B6ABBF-0C1B-4223-BC73-B131CD7C4995}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="DragonPunchLoop" ID="{5F408D92-296A-4730-9FB9-90D7DBFBFA67}" ShortID="685628380">
+							<ChildrenList>
+								<Sound Name="drogoz_dragonpunch_loop" ID="{318F8590-C65A-436F-99E5-95CA22C61B3F}" ShortID="95834404">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.02059991327962</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozUltimateAttenuation" ID="{59A0DD06-4353-4C88-9782-A564EB9F1B90}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_dragonpunch_loop" ID="{848FCD30-4EC2-4F71-AD6D-F87F8370366A}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_dragonpunch_loop.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="702938107"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_dragonpunch_loop" ID="{848FCD30-4EC2-4F71-AD6D-F87F8370366A}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="DragonPunchImpact" ID="{3776C17E-0E60-46B1-9344-C8982904F388}" ShortID="1051297195">
+							<ChildrenList>
+								<Sound Name="drogoz_dragonpunch_impact_1p" ID="{4B386A7F-1C27-4996-B59B-824AECD87131}" ShortID="974798025">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-3.74173286714289</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozUltimateAttenuation" ID="{59A0DD06-4353-4C88-9782-A564EB9F1B90}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_dragonpunch_impact_1p" ID="{D9F1D6E4-ACE7-4A7E-8B05-5778F0C1705E}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_dragonpunch_impact_1p.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="118138241"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_dragonpunch_impact_1p" ID="{D9F1D6E4-ACE7-4A7E-8B05-5778F0C1705E}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_dragonpunch_impact_3p" ID="{3A70710F-1D28-4A99-80B3-2052ECA696D6}" ShortID="479474439">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-3.74173286714289</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozUltimateAttenuation" ID="{59A0DD06-4353-4C88-9782-A564EB9F1B90}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_dragonpunch_impact_3p" ID="{17BFB6B4-6BA4-4DD7-A742-4D2613AD126E}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_dragonpunch_impact_3p.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="359007346"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_dragonpunch_impact_3p" ID="{17BFB6B4-6BA4-4DD7-A742-4D2613AD126E}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="DragonPunchShutdown" ID="{04BCBD75-B920-46EB-9D0F-A1672DDA3906}" ShortID="318528545">
+							<ChildrenList>
+								<Sound Name="drogoz_dragonpunch_shutdown_1p" ID="{02667EC0-38B9-4156-8540-7BF73BCB0C3F}" ShortID="954264674">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-10.4575749056068</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_dragonpunch_shutdown_1p" ID="{FD5D74C5-678A-487D-9AA8-CB8D19CDE017}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_dragonpunch_shutdown_1p.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="464110294"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_dragonpunch_shutdown_1p" ID="{FD5D74C5-678A-487D-9AA8-CB8D19CDE017}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="drogoz_dragonpunch_shutdown_3p" ID="{4C486933-1759-4D64-8F2E-FC6534DDEEBF}" ShortID="162110299">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-10.4575749056068</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="DrogozAbilityAttenuation" ID="{B42139F3-2415-4847-92FE-9230C0961856}" WorkUnitID="{3603A163-D3A7-48F8-84FB-510F3F89B218}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="drogoz_dragonpunch_shutdown_3p" ID="{DFB967C4-8760-4E25-96BA-96EBDA9B8B58}">
+											<Language>SFX</Language>
+											<AudioFile>drogoz_dragonpunch_shutdown_3p.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="400408348"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="drogoz_dragonpunch_shutdown_3p" ID="{DFB967C4-8760-4E25-96BA-96EBDA9B8B58}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
 							</ChildrenList>

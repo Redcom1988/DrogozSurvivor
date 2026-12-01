@@ -313,6 +313,8 @@ The `0.08f` is a small smoothing time. Without it, the pose snaps between grid c
 | Unity FBX | `AltAssets/drogoz_unity.fbx` |
 | Textures (external) | `AltAssets/Textures/*.png` |
 | Clip names | `AltAssets/ANIMATION_BINDINGS.md` |
+| Transition timings and evidence | `AltAssets/TRANSITIONS_AND_STATE_FLOW.md` |
+| Rocket, Fire Spit, thruster FX | `AltAssets/VFX_AND_PROJECTILES.md` |
 | This guide | `AltAssets/UNITY_ANIMATION_SETUP.md` |
 
 ### What is inside `drogoz_unity.fbx`

@@ -1,0 +1,25 @@
+{
+  "source_blend": "C:\\Personal\\projects\\DrogozSurvivor\\AltAssets\\drogoz_terrormorph.blend",
+  "fbx": "C:\\Personal\\projects\\DrogozSurvivor\\AltAssets\\drogoz_terrormorph_ror2.fbx",
+  "unity_fbx": "C:\\Personal\\projects\\DrogozSurvivor\\DrogozSurvivorUnityProject\\Assets\\DrogozAssets\\drogoz_terrormorph.fbx",
+  "meshes": [
+    "40_MICWEPDrogozV2_1_0_0",
+    "7_MICGlass_1_0_0",
+    "DrogozBody",
+    "DrogozHead"
+  ],
+  "bones": 254,
+  "actions": 0,
+  "copies": [
+    {
+      "path": "C:\\Personal\\projects\\DrogozSurvivor\\AltAssets\\drogoz_terrormorph_ror2.fbx",
+      "sha256": "eb728767358553ff13fb4961ccaf965bc183638cd477e6b370117d45e485a6ca",
+      "bytes": 2741788
+    },
+    {
+      "path": "C:\\Personal\\projects\\DrogozSurvivor\\DrogozSurvivorUnityProject\\Assets\\DrogozAssets\\drogoz_terrormorph.fbx",
+      "sha256": "eb728767358553ff13fb4961ccaf965bc183638cd477e6b370117d45e485a6ca",
+      "bytes": 2741788
+    }
+  ]
+}

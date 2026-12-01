@@ -14,39 +14,12 @@ namespace DrogozSurvivor.Modules
             if (buffDef)
                 return;
 
-            BuffDef mercExpose = RoR2Content.Buffs.MercExpose;
-            Sprite icon = mercExpose ? mercExpose.iconSprite : null;
-            string iconSource = icon ? "BuffDef.iconSprite" : "none";
-#pragma warning disable CS0618
-            if (!icon && mercExpose && !string.IsNullOrEmpty(mercExpose.iconPath))
-            {
-                icon = LegacyResourcesAPI.Load<Sprite>(mercExpose.iconPath);
-                if (icon)
-                    iconSource = mercExpose.iconPath;
-            }
-#pragma warning restore CS0618
-            if (!icon)
-            {
-                icon = LegacyResourcesAPI.Load<Sprite>("Textures/BuffIcons/texBuffMercExposeIcon");
-                if (icon)
-                    iconSource = "Textures/BuffIcons/texBuffMercExposeIcon";
-            }
-            if (!icon)
-            {
-                AssetBundle bundle = Asset.LoadAssetBundle("drogozassetbundle");
-                Texture2D texture = bundle ? bundle.LoadAsset<Texture2D>("texBuffMercExposeIcon") : null;
-                if (texture)
-                {
-                    icon = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height),
-                        new Vector2(0.5f, 0.5f), 100f);
-                    icon.name = "texBuffMercExposeIcon";
-                    iconSource = "drogozassetbundle:texBuffMercExposeIcon";
-                }
-            }
+            Sprite icon = DrogozIcons.LoadEmbeddedSprite("easytargetdebuff.png");
+            string iconSource = icon ? "embedded:easytargetdebuff.png" : "none";
             buffDef = Content.CreateAndAddBuff(
                 Survivors.Drogoz.DrogozSurvivor.TokenPrefix + "EASY_TARGET",
                 icon,
-                mercExpose ? mercExpose.buffColor : new Color(1f, 0.3f, 0.1f),
+                Color.white,
                 false, true);
             Log.Debug("Buffs", $"Easy Target icon loaded={icon != null} source={iconSource}");
             buffDef.isCooldown = false;

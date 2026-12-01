@@ -46,6 +46,8 @@ Use these 8 run clips in one blend tree. See `UNITY_ANIMATION_SETUP.md`.
 
 There are **no walk clips** in this animset.
 
+While airborne the game switches to the `booster_*` set in section 2, not this one. See `TRANSITIONS_AND_STATE_FLOW.md`.
+
 ---
 
 ## 2. Thrust flight — while airborne (`booster_*`)

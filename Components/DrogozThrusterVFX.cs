@@ -15,6 +15,7 @@ namespace DrogozSurvivor.Components
 
         CharacterBody body;
         DrogozBooster booster;
+        DrogozDragonPunchComponent dragonPunch;
         GameObject[] effects;
         ParticleSystem[][] particles;
         bool active;
@@ -24,6 +25,7 @@ namespace DrogozSurvivor.Components
         {
             body = GetComponent<CharacterBody>();
             booster = GetComponent<DrogozBooster>();
+            dragonPunch = GetComponent<DrogozDragonPunchComponent>();
             if (!body || !booster || !effectPrefab || !body.modelLocator || !body.modelLocator.modelTransform)
                 return;
 
@@ -61,7 +63,7 @@ namespace DrogozSurvivor.Components
                 return;
 
             bool shouldPlay = body.healthComponent && body.healthComponent.alive &&
-                (booster.IsBoosting || booster.IsThrustActive);
+                (booster.IsBoosting || booster.IsThrustActive || (dragonPunch && dragonPunch.IsActive));
             if (shouldPlay)
             {
                 if (!active || stopping)

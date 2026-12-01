@@ -40,7 +40,10 @@ for obj in list(bpy.data.objects):
 for obj in bpy.data.objects:
     if obj.name.endswith(".smd"):
         obj.name = obj.name[:-4]
-    obj.scale *= SCALE_FACTOR
+    # SourceIO already scales weapon meshes to 0.320238.
+    # Only normalize the armature; scaling the meshes again makes the weapon 3.125x too small.
+    if obj.type == "ARMATURE":
+        obj.scale = (SCALE_FACTOR, SCALE_FACTOR, SCALE_FACTOR)
 
 bpy.context.view_layer.update()
 summary = {

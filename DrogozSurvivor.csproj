@@ -10,6 +10,10 @@
     <EmbeddedResource Include="Assets/Icons/afterburner.png" LogicalName="DrogozSurvivor.afterburner.png" />
     <EmbeddedResource Include="Assets/Icons/draconicbrand.png" LogicalName="DrogozSurvivor.draconicbrand.png" />
     <EmbeddedResource Include="Assets/Icons/thermalshielding.png" LogicalName="DrogozSurvivor.thermalshielding.png" />
+    <EmbeddedResource Include="Assets/Icons/sittingduckdebuff.png" LogicalName="DrogozSurvivor.sittingduckdebuff.png" />
+    <EmbeddedResource Include="Assets/Icons/easytargetdebuff.png" LogicalName="DrogozSurvivor.easytargetdebuff.png" />
+    <EmbeddedResource Include="Assets/Icons/ccimmune.png" LogicalName="DrogozSurvivor.ccimmune.png" />
+    <EmbeddedResource Include="Assets/Icons/dragonpunch.png" LogicalName="DrogozSurvivor.dragonpunch.png" />
   </ItemGroup>
 
   <ItemGroup>

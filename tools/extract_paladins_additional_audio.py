@@ -212,6 +212,7 @@ def add_event(
 def build_plan() -> list[dict]:
     pc = TOOLS / "paladins_additional_txtp_pc"
     wep = TOOLS / "paladins_additional_txtp_wep"
+    dp = TOOLS / "paladins_dragonpunch_txtp_pc"
     plan: list[dict] = []
 
     add_event(
@@ -335,6 +336,70 @@ def build_plan() -> list[dict]:
         bank=BANK_PC,
         bank_id=BANK_PC_ID,
         output_stem="drogoz_firespit_shoot_02",
+    )
+    # Dragon Punch. IDs are the FNV-1 32-bit hash of the event name.
+    add_event(
+        plan,
+        recipe=dp / "drogoz_sp_dragonpunch_launch_play.txtp",
+        event_name="drogoz_sp_dragonpunch_launch_play",
+        event_id=281945785,
+        bank=BANK_PC,
+        bank_id=BANK_PC_ID,
+        output_stem="drogoz_dragonpunch_launch_3p",
+    )
+    add_event(
+        plan,
+        recipe=dp / "drogoz_sp_dragonpunch_launch_1p_play.txtp",
+        event_name="drogoz_sp_dragonpunch_launch_1p_play",
+        event_id=739477653,
+        bank=BANK_PC,
+        bank_id=BANK_PC_ID,
+        output_stem="drogoz_dragonpunch_launch_1p",
+    )
+    add_event(
+        plan,
+        recipe=dp / "drogoz_sp_dragonpunch_lp_play.txtp",
+        event_name="drogoz_sp_dragonpunch_lp_play",
+        event_id=1211470466,
+        bank=BANK_PC,
+        bank_id=BANK_PC_ID,
+        output_stem="drogoz_dragonpunch_loop",
+    )
+    add_event(
+        plan,
+        recipe=dp / "drogoz_sp_dragonpunch_impact_play.txtp",
+        event_name="drogoz_sp_dragonpunch_impact_play",
+        event_id=2528685296,
+        bank=BANK_PC,
+        bank_id=BANK_PC_ID,
+        output_stem="drogoz_dragonpunch_impact_3p",
+    )
+    add_event(
+        plan,
+        recipe=dp / "drogoz_sp_dragonpunch_impact_1p_play.txtp",
+        event_name="drogoz_sp_dragonpunch_impact_1p_play",
+        event_id=3139391902,
+        bank=BANK_PC,
+        bank_id=BANK_PC_ID,
+        output_stem="drogoz_dragonpunch_impact_1p",
+    )
+    add_event(
+        plan,
+        recipe=dp / "drogoz_sp_dragonpunch_shutdown_play.txtp",
+        event_name="drogoz_sp_dragonpunch_shutdown_play",
+        event_id=1287547120,
+        bank=BANK_PC,
+        bank_id=BANK_PC_ID,
+        output_stem="drogoz_dragonpunch_shutdown_3p",
+    )
+    add_event(
+        plan,
+        recipe=dp / "drogoz_sp_dragonpunch_shutdown_1p_play.txtp",
+        event_name="drogoz_sp_dragonpunch_shutdown_1p_play",
+        event_id=4181812638,
+        bank=BANK_PC,
+        bank_id=BANK_PC_ID,
+        output_stem="drogoz_dragonpunch_shutdown_1p",
     )
     return plan
 

@@ -2,12 +2,16 @@ using DrogozSurvivor.Components;
 using DrogozSurvivor.Modules;
 using EntityStates;
 using RoR2;
+using RoR2.Skills;
 using UnityEngine;
 
 namespace DrogozSurvivor.SkillStates
 {
     public class Salvo : BaseSkillState
     {
+        // SubSkillsDisplay reads this to link the Salvo Barrage transformation to the Salvo special.
+        public static SkillDef barrageSkillDef;
+
         bool canArm;
         bool began;
         float armDuration;

@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.1.36
+
+- Added Dragon Punch as an alternate Special: 2s channel, 4s flight, 35 m/s speed, 8000% base damage, executes below 35% health, cancel/timeout refunds 30% cooldown.
+- Added Sitting Duck during Dragon Punch: enemies strongly retarget Drogoz while channeling or flying.
+- Reign of Terror now adapts to the equipped Special: Salvo keeps its old behavior; Dragon Punch becomes a 3000% base-damage cone blast with no execute and full cooldown reset on kill.
+- Added Dragon Punch/Sitting Duck config entries and embedded buff icons (`sittingduck.png`, `easytarget.png`, `ccimmune.png`, `dragonpunch.png`).
+- Fixed Dragon Punch cooldown/refund reset to use `GetFinalRechargeInterval()`.
+- Dragon Punch now uses a forward flight loop animation.
+- Wired Dragon Punch audio hooks: launch on channel, loop during flight, impact on hit, shutdown on cancel/timeout. Added Wwise missing-event fallback to Unity audio.
+- Dragon Punch flight now uses `ability_01_aim_*` aim blend on FullBody Override so aiming works during the punch.
+- Dragon Punch cancel now also checks direct Special input and no longer uses a cancel override that can interrupt the punch state.
+- Dragon Punch now enables thruster VFX for the full ability duration.
+- Removed Dragon Punch runtime skill override swapping that caused the base Special to restock immediately after the punch. Reign of Terror cone now spawns visible blast VFX.
+- Dragon Punch now grants <style=cIsUtility>Ironclad</style> (CC immunity) and shows a gold shield overlay while Ironclad is active.
+- Easy Target and Sitting Duck now use only their embedded debuff icons (`easytargetdebuff.png`, `sittingduckdebuff.png`) with no fallback.
+- Fixed Easy Target / Sitting Duck icons being tinted by their buff color. Both buff colors are now white, so the blue Easy Target icon and red Sitting Duck icon show their true colors.
+- Dragon Punch cancel is locked during channel and for 0.5s after channeling (`DragonPunchCancelLockout`, default 0.5).
+- Dragon Punch now force-updates aim during channel/flight and disables the Aim layer while active to avoid aim-lock/double-aim issues. Added Abilities debug logs for Dragon Punch aim.
+- Rebuilt the asset bundle with the Dragon Punch aim blend tree. Reign of Terror Dragon Punch cone is now 75° / 10m, spawns larger explosion VFX, and each kill reduces Dragon Punch cooldown by 10s (no full reset).
+- Dragon Punch cooldown now starts only after the punch ends (hit, cancel, or timeout) via `beginSkillCooldownOnSkillEnd`.
+- Dragon Punch now turns the model toward the aim direction during channel and flight.
+- Dragon Punch flight now plays a full-body `ability_01_moving` base layer, with the `ability_01_aim_*` poses blended on the upper body.
+- SubSkillsDisplay now shows the Primary-to-Salvo Barrage transformation only when Salvo is the selected Special.
+- Reign of Terror Dragon Punch is now a ram: it no longer ends on hit. Base flight is 6s, and each kill adds 1s with 0.5 diminishing returns.
+- Reign ram hits stop the punch for 0.05s on impact. The same enemy can be hit again after 0.5s, so bosses can be hit multiple times.
+- Reign ram damage starts at 2200% and grows 15% per hit, up to 3x. Each hit spawns the normal Dragon Punch impact explosion. Only kills refund cooldown (3s each).
+- Reign ram starts at 0.75x speed and speeds up with each hit, using the same 15% growth as damage, capped at 1.5x base speed.
+- Reign ram hit radius grows with each hit, up to 2.5x base radius, and the impact explosion scales with it.
+- Dragon Punch flight now uses a full-body `ability_01_aim_*` layer. All other aim layers and the moving base are off during the punch, so the full-body aim pose drives the model.
+- Dragon Punch flight now uses the Aim layer for vertical aim (`ability_01_aim_*`) over the `ability_01_moving` base.
+- Added the missing `Sitting Duck` buff name token. Easy Target uses the blue icon; Sitting Duck uses the red icon.
+- Dragon Punch impact and Reign cone now use the visible Omni explosion VFX instead of the mostly-hidden custom flash.
+- Normal Dragon Punch impact now spawns a small single explosion (scale 1.8). Reign of Terror uses only the cone blast.
+- Reign cone VFX now fills the actual cone area: 4 radial rows and 5 lateral explosions per row, out to the configured range and angle.
+
 ## 0.1.35
 
 - Attack speed now improves Rocket Launcher recharge speed. It also affects Rocket Launcher reload animation and auto reload timing.

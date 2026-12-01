@@ -335,7 +335,8 @@ public static class DrogozAssetBuilder
         string name = clipName.ToLowerInvariant();
         if (name == "idle_com" || name == "idle_com_var_01" ||
             name == "booster_idle" || name == "jump_com_upstate" ||
-            name == "jump_com_downstate" || name == "stunned")
+            name == "jump_com_downstate" || name == "stunned" ||
+            name == "ability_01_moving")
             return true;
 
         string[] directions = { "f", "fr", "r", "br", "b", "bl", "l", "fl" };
@@ -650,7 +651,9 @@ public static class DrogozAssetBuilder
             "jump_com_prejump", "jump_com_upstate", "jump_com_downstate", "jump_com_land",
             "booster_idle", "booster_run_f", "booster_run_fr", "booster_run_r",
             "booster_run_br", "booster_run_b", "booster_run_bl", "booster_run_l",
-            "booster_run_fl", "turn_com_l90", "turn_com_r90", "fire", "booster_fire", "reload", "ability_02", "ability_03_jetpack",
+            "booster_run_fl", "turn_com_l90", "turn_com_r90", "fire", "booster_fire", "reload",
+            "ability_01_prehit", "ability_01_prehit_midair", "ability_01_posthit",
+            "ability_02", "ability_03_jetpack",
             "ability_04_preload", "ability_04_fire", "ability_04_fire_last_round",
             "death", "intro", "stunned", "melee", "aim_com_cc", "aim_com_cu", "aim_com_cd",
             "aim_com_lc", "aim_com_rc", "aim_com_lu", "aim_com_ru", "aim_com_ld",
@@ -681,6 +684,8 @@ public static class DrogozAssetBuilder
         AddFloat(controller, "AimX");
         AddFloat(controller, "AimY");
         AddFloat(controller, "AimWeight", 1f);
+        AddBool(controller, "DragonPunchMoving");
+        AddBool(controller, "DragonPunchAiming");
         AddFloat(controller, "Fire.playbackRate", 1f);
         AddFloat(controller, "Reload.playbackRate", 1f);
         AddFloat(controller, "Emote.playbackRate", 1f);
@@ -743,6 +748,7 @@ public static class DrogozAssetBuilder
         AddFlightTransition(fly, fall, false);
         AddLandTransition(fly, land);
 
+        AddDragonPunchBodyLayer(controller, clips);
         AddAimLayer(controller, clips);
         AddBodyCompatibilityLayer(controller);
 
@@ -752,6 +758,10 @@ public static class DrogozAssetBuilder
             new ClipState("Thrust", "ability_03_jetpack", 1f, 0.18f),
             new ClipState("SalvoArm", "ability_04_preload", 1f, 0.02f),
             new ClipState("SalvoFull", "ability_04_fire_last_round", 1f, 0.02f),
+            new ClipState("DragonPunchChannel", "ability_01_prehit", 1f, 0.02f),
+            new ClipState("DragonPunchChannelAir", "ability_01_prehit_midair", 1f, 0.02f),
+            new ClipState("DragonPunchFlight", null),
+            new ClipState("DragonPunchImpact", "ability_01_posthit", 1f, 0.15f),
             new ClipState("Reload", "reload", 1f, 0.02f),
             new ClipState("EnterReload", "reload"),
             new ClipState("Death", "death"),
@@ -814,6 +824,27 @@ public static class DrogozAssetBuilder
         machine.defaultState = idle;
     }
 
+    static void AddDragonPunchBodyLayer(AnimatorController controller, AnimationClip[] clips)
+    {
+        controller.AddLayer("DragonPunchBody");
+        int index = System.Array.FindIndex(controller.layers, item => item.name == "DragonPunchBody");
+        if (index < 0)
+            throw new InvalidOperationException("Could not create the Dragon Punch body layer.");
+
+        ConfigureLayer(controller, index, "DragonPunchBody", 0f, null);
+        AnimatorStateMachine machine = controller.layers[index].stateMachine;
+        machine.name = "DrogozDragonPunchBody";
+        AnimatorState empty = machine.AddState("Empty");
+        empty.motion = null;
+        empty.writeDefaultValues = false;
+        AnimatorState aiming = machine.AddState("DragonPunchAimFull");
+        aiming.motion = CreateAimBlendTree(controller, clips, "DrogozDragonPunchAimFull", "ability_01_aim_");
+        aiming.writeDefaultValues = true;
+        machine.defaultState = empty;
+        AddBoolTransition(empty, aiming, "DragonPunchMoving", true);
+        AddBoolTransition(aiming, empty, "DragonPunchMoving", false);
+    }
+
     static void AddAimLayer(AnimatorController controller, AnimationClip[] clips)
     {
         AvatarMask mask = CreateUpperBodyMask();
@@ -831,9 +862,16 @@ public static class DrogozAssetBuilder
         groundAim.motion = CreateAimBlendTree(controller, clips, "DrogozGroundAim", "aim_com_");
         AnimatorState flightAim = machine.AddState("FlightAim");
         flightAim.motion = CreateAimBlendTree(controller, clips, "DrogozFlightAim", "booster_aim_");
+        AnimatorState punchAim = machine.AddState("DragonPunchAim");
+        // ability_01_aim_* poses carry their aim in the lower body/root, which the
+        // upper-body Aim mask cannot show. booster_aim_* aims with the upper body.
+        punchAim.motion = CreateAimBlendTree(controller, clips, "DrogozDragonPunchAim", "booster_aim_");
         machine.defaultState = groundAim;
         AddBoolTransition(groundAim, flightAim, "Boosting", true);
         AddBoolTransition(flightAim, groundAim, "Boosting", false);
+        AddBoolTransition(groundAim, punchAim, "DragonPunchAiming", true);
+        AddBoolTransition(flightAim, punchAim, "DragonPunchAiming", true);
+        AddBoolTransition(punchAim, groundAim, "DragonPunchAiming", false);
     }
 
     static void AddOverrideLayer(AnimatorController controller, string layerName, ClipState[] states,
@@ -858,6 +896,7 @@ public static class DrogozAssetBuilder
             if (first == null)
                 first = state;
             else if (!string.IsNullOrEmpty(item.ClipName) && item.StateName != "Death" &&
+                item.StateName != "DragonPunchFlight" &&
                 !IsLoopingClip(item.ClipName))
                 AddClipExitTransition(state, first, item.ExitTime, item.ExitDuration);
         }

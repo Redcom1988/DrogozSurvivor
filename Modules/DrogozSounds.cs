@@ -24,6 +24,10 @@ namespace DrogozSurvivor.Modules
         internal static AudioClip[] FireSpitImpact;
         internal static AudioClip[] Walk;
         internal static AudioClip[] BoosterLoop;
+        internal static AudioClip[] DragonPunchLaunch;
+        internal static AudioClip[] DragonPunchLoop;
+        internal static AudioClip[] DragonPunchImpact;
+        internal static AudioClip[] DragonPunchShutdown;
 
         internal static string[] RocketShootEvents;
         internal static string[] RocketImpactEvents;
@@ -35,6 +39,10 @@ namespace DrogozSurvivor.Modules
         internal static string[] FireSpitImpactEvents;
         internal static string[] WalkEvents;
         internal static string[] BoosterLoopEvents;
+        internal static string[] DragonPunchLaunchEvents;
+        internal static string[] DragonPunchLoopEvents;
+        internal static string[] DragonPunchImpactEvents;
+        internal static string[] DragonPunchShutdownEvents;
 
         internal static void Init(AssetBundle bundle)
         {
@@ -53,6 +61,10 @@ namespace DrogozSurvivor.Modules
             FireSpitImpact = Find(all, "drogoz_firespit_impact");
             Walk = Find(all, "drogoz_walk_", "drogoz_walk_1p_");
             BoosterLoop = Find(all, "drogoz_booster_loop_3p");
+            DragonPunchLaunch = Find(all, "drogoz_dragonpunch_launch");
+            DragonPunchLoop = Find(all, "drogoz_dragonpunch_loop");
+            DragonPunchImpact = Find(all, "drogoz_dragonpunch_impact");
+            DragonPunchShutdown = Find(all, "drogoz_dragonpunch_shutdown");
 
             RocketShootEvents = EventNames(RocketShoot);
             RocketImpactEvents = EventNames(RocketImpact);
@@ -64,12 +76,19 @@ namespace DrogozSurvivor.Modules
             FireSpitImpactEvents = EventNames(FireSpitImpact);
             WalkEvents = EventNames(Walk);
             BoosterLoopEvents = EventNames(BoosterLoop);
+            DragonPunchLaunchEvents = EventNames(DragonPunchLaunch);
+            DragonPunchLoopEvents = EventNames(DragonPunchLoop);
+            DragonPunchImpactEvents = EventNames(DragonPunchImpact);
+            DragonPunchShutdownEvents = EventNames(DragonPunchShutdown);
 
             Log.Message($"Drogoz audio mode: {(UseWwise ? "Wwise" : "Unity fallback")}. " +
                 $"shoot={Count(RocketShoot)}, impact={Count(RocketImpact)}, " +
                 $"explosion={Count(RocketExplosion)}, thrust={Count(Thrust)}, salvo={Count(SalvoArm)}, " +
                 $"spitShoot={Count(FireSpitShoot)}, spitBoom={Count(FireSpitExplosion)}, " +
                 $"spitHit={Count(FireSpitImpact)}, walk={Count(Walk)}, booster={Count(BoosterLoop)}.");
+            Log.Message($"Drogoz Dragon Punch audio: launch={Count(DragonPunchLaunch)}, " +
+                $"loop={Count(DragonPunchLoop)}, impact={Count(DragonPunchImpact)}, " +
+                $"shutdown={Count(DragonPunchShutdown)}.");
         }
 
         static bool LoadSoundBank()
@@ -170,9 +189,14 @@ namespace DrogozSurvivor.Modules
                 sourceObject.AddComponent<AkGameObj>();
                 float wwiseScale = ApplyWwiseCloseRangeScale(sourceObject, position, closeRangeDistance);
                 uint playingId = Util.PlaySound(events[index], sourceObject);
-                Log.Debug("Audio", $"Drogoz Wwise sound started: {events[index]}, id={playingId}, volumeScale={wwiseScale:0.00}.");
-                UnityEngine.Object.Destroy(sourceObject, clip.length + 0.1f);
-                return;
+                if (playingId != 0)
+                {
+                    Log.Debug("Audio", $"Drogoz Wwise sound started: {events[index]}, id={playingId}, volumeScale={wwiseScale:0.00}.");
+                    UnityEngine.Object.Destroy(sourceObject, clip.length + 0.1f);
+                    return;
+                }
+                UnityEngine.Object.Destroy(sourceObject);
+                Log.Debug("Audio", $"Drogoz Wwise event missing, falling back to Unity: {events[index]}.");
             }
 
             PlayUnity(clip, position, volume, maxDistance);
@@ -236,5 +260,64 @@ namespace DrogozSurvivor.Modules
         internal static void PlayFireSpitExplosion(Vector3 position) => Play(FireSpitExplosion, FireSpitExplosionEvents, position, 0.45f, 55f, 8f);
         internal static void PlayFireSpitImpact(Vector3 position) => Play(FireSpitImpact, FireSpitImpactEvents, position, 0.3f, 35f, 6f);
         internal static void PlayWalk(Vector3 position) => Play(Walk, WalkEvents, position, 0.15f, 18f);
+
+        internal static void PlayDragonPunchLaunch(Vector3 position) =>
+            Play(DragonPunchLaunch, DragonPunchLaunchEvents, position, 0.45f, 60f);
+
+        internal static void PlayDragonPunchImpact(Vector3 position) =>
+            Play(DragonPunchImpact, DragonPunchImpactEvents, position, 0.65f, 80f, 8f);
+
+        internal static void PlayDragonPunchShutdown(Vector3 position) =>
+            Play(DragonPunchShutdown, DragonPunchShutdownEvents, position, 0.3f, 40f);
+
+        internal static GameObject StartDragonPunchLoop(GameObject owner)
+        {
+            if (!owner || DragonPunchLoop == null || DragonPunchLoop.Length == 0)
+                return null;
+
+            GameObject loopObject = new GameObject("DrogozDragonPunchLoop");
+            loopObject.transform.SetParent(owner.transform, false);
+            loopObject.transform.localPosition = Vector3.zero;
+
+            if (UseWwise && DragonPunchLoopEvents != null &&
+                DragonPunchLoopEvents.Length == DragonPunchLoop.Length)
+            {
+                loopObject.AddComponent<AkGameObj>();
+                ApplyWwiseDefaultVolume(loopObject);
+                int index = UnityEngine.Random.Range(0, DragonPunchLoopEvents.Length);
+                uint playingId = Util.PlaySound(DragonPunchLoopEvents[index], loopObject);
+                if (playingId != 0)
+                {
+                    Log.Debug("Audio", "Drogoz dragon punch loop started: " + DragonPunchLoopEvents[index]);
+                    return loopObject;
+                }
+                StopAll(loopObject);
+                UnityEngine.Object.Destroy(loopObject.GetComponent<AkGameObj>());
+                Log.Debug("Audio", $"Drogoz Wwise loop event missing, falling back to Unity: {DragonPunchLoopEvents[index]}.");
+            }
+
+            AudioSource source = loopObject.AddComponent<AudioSource>();
+            source.clip = DragonPunchLoop[UnityEngine.Random.Range(0, DragonPunchLoop.Length)];
+            source.loop = true;
+            source.volume = 0.5f * GetVolumeScale();
+            source.spatialBlend = 1f;
+            source.minDistance = 2f;
+            source.maxDistance = 60f;
+            source.rolloffMode = AudioRolloffMode.Linear;
+            source.dopplerLevel = 0f;
+            source.Play();
+            Log.Debug("Audio", "Drogoz dragon punch loop started: " + source.clip.name);
+            return loopObject;
+        }
+
+        internal static void StopDragonPunchLoop(GameObject loopObject)
+        {
+            if (!loopObject)
+                return;
+            if (UseWwise)
+                StopAll(loopObject);
+            UnityEngine.Object.Destroy(loopObject);
+            Log.Debug("Audio", "Drogoz dragon punch loop stopped.");
+        }
     }
 }

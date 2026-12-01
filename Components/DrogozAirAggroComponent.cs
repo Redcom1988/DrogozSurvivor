@@ -23,6 +23,13 @@ namespace DrogozSurvivor.Components
             if (!body || (!NetworkServer.active && !body.hasEffectiveAuthority))
                 return;
 
+            DrogozSittingDuckComponent sittingDuck = body.GetComponent<DrogozSittingDuckComponent>();
+            if (sittingDuck && sittingDuck.IsActive)
+            {
+                DrogozEasyTarget.Remove(body);
+                return;
+            }
+
             bool canApply = DrogozConfig.AirAggroEnabled.Value && body.isPlayerControlled &&
                 body.healthComponent && body.healthComponent.alive && body.characterMotor &&
                 !body.characterMotor.isGrounded;

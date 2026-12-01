@@ -93,6 +93,38 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<int> ReignOfTerrorAmmo;
         internal static ConfigEntry<float> ReignOfTerrorCooldownReduction;
 
+        internal static ConfigEntry<float> DragonPunchCooldown;
+        internal static ConfigEntry<float> DragonPunchDamage;
+        internal static ConfigEntry<float> DragonPunchProc;
+        internal static ConfigEntry<float> DragonPunchChannel;
+        internal static ConfigEntry<float> DragonPunchFlightTime;
+        internal static ConfigEntry<float> DragonPunchSpeed;
+        internal static ConfigEntry<float> DragonPunchRadius;
+        internal static ConfigEntry<float> DragonPunchExecuteThreshold;
+        internal static ConfigEntry<float> DragonPunchRefund;
+        internal static ConfigEntry<float> DragonPunchCancelLockout;
+        internal static ConfigEntry<float> DragonPunchKillRadius;
+        internal static ConfigEntry<float> DragonPunchKillDamage;
+        internal static ConfigEntry<float> SittingDuckRadius;
+        internal static ConfigEntry<float> SittingDuckCheckInterval;
+        internal static ConfigEntry<float> SittingDuckAttention;
+        internal static ConfigEntry<bool> SittingDuckAffectsUntargeted;
+        internal static ConfigEntry<float> DragonPunchReignDamage;
+        internal static ConfigEntry<float> DragonPunchReignConeAngle;
+        internal static ConfigEntry<float> DragonPunchReignConeRadius;
+        internal static ConfigEntry<float> DragonPunchReignProc;
+        internal static ConfigEntry<float> DragonPunchReignCooldownReductionPerKill;
+        internal static ConfigEntry<float> DragonPunchReignFlightTime;
+        internal static ConfigEntry<float> DragonPunchReignHitCooldown;
+        internal static ConfigEntry<float> DragonPunchReignDamageGrowthPerHit;
+        internal static ConfigEntry<float> DragonPunchReignMaxDamageMultiplier;
+        internal static ConfigEntry<float> DragonPunchReignKillDurationBonus;
+        internal static ConfigEntry<float> DragonPunchReignKillDurationFalloff;
+        internal static ConfigEntry<float> DragonPunchReignHitStop;
+        internal static ConfigEntry<float> DragonPunchReignStartSpeedFactor;
+        internal static ConfigEntry<float> DragonPunchReignMaxSpeedFactor;
+        internal static ConfigEntry<float> DragonPunchReignMaxRadiusFactor;
+
         internal static ConfigEntry<float> BoosterFuelPerExtraJump;
         internal static ConfigEntry<float> BoosterAimPitchOffset;
         internal static ConfigEntry<float> BoosterFuelCapacity;
@@ -310,6 +342,69 @@ namespace DrogozSurvivor.Modules
                 "Primary ammo granted when Reign of Terror starts Salvo mode.");
             ReignOfTerrorCooldownReduction = Config.BindAndOptions("ReignOfTerror", "CooldownReduction", 5f,
                 "Seconds removed from Salvo cooldown per Reign of Terror stack.");
+
+            DragonPunchCooldown = Config.BindAndOptions("DragonPunch", "DragonPunchCooldown", 30f,
+                "Seconds for Dragon Punch cooldown.");
+            DragonPunchDamage = Config.BindAndOptions("DragonPunch", "DragonPunchDamage", 80f,
+                "Damage multiplier on base damage. 80 is 8000%.");
+            DragonPunchProc = Config.BindAndOptions("DragonPunch", "DragonPunchProc", 3f,
+                "Proc coefficient for Dragon Punch.");
+            DragonPunchChannel = Config.BindAndOptions("DragonPunch", "DragonPunchChannel", 2f,
+                "Seconds Drogoz channels before the punch flight.");
+            DragonPunchFlightTime = Config.BindAndOptions("DragonPunch", "DragonPunchFlightTime", 4f,
+                "Maximum seconds the punch can fly.");
+            DragonPunchSpeed = Config.BindAndOptions("DragonPunch", "DragonPunchSpeed", 35f,
+                "Flight speed in meters per second.");
+            DragonPunchRadius = Config.BindAndOptions("DragonPunch", "DragonPunchRadius", 1.6f,
+                "Sphere radius for enemy hit detection.");
+            DragonPunchExecuteThreshold = Config.BindAndOptions("DragonPunch", "DragonPunchExecuteThreshold", 0.35f,
+                "Health fraction below which Dragon Punch executes.");
+            DragonPunchRefund = Config.BindAndOptions("DragonPunch", "DragonPunchRefund", 0.30f,
+                "Cooldown refund fraction on timeout or cancel.");
+            DragonPunchCancelLockout = Config.BindAndOptions("DragonPunch", "DragonPunchCancelLockout", 0.5f,
+                "Seconds after channeling before Dragon Punch can be canceled. Cancel is not allowed during channel.");
+            DragonPunchKillRadius = Config.BindAndOptions("DragonPunch", "DragonPunchKillRadius", 6f,
+                "Radius of the on-hit bonus payload.");
+            DragonPunchKillDamage = Config.BindAndOptions("DragonPunch", "DragonPunchKillDamage", 4f,
+                "Damage multiplier on base damage for the on-hit bonus payload. 4 is 400%.");
+            SittingDuckRadius = Config.BindAndOptions("DragonPunch", "SittingDuckRadius", 80f,
+                "Retarget radius while Dragon Punch is active.");
+            SittingDuckCheckInterval = Config.BindAndOptions("DragonPunch", "SittingDuckCheckInterval", 0.15f,
+                "Seconds between Sitting Duck retarget sweeps.");
+            SittingDuckAttention = Config.BindAndOptions("DragonPunch", "SittingDuckAttention", 10f,
+                "Seconds an enemy keeps Drogoz as its target after Sitting Duck retargeting.");
+            SittingDuckAffectsUntargeted = Config.BindAndOptions("DragonPunch", "SittingDuckAffectsUntargeted", true,
+                "Allow Sitting Duck to retarget enemies with no current target.");
+            DragonPunchReignDamage = Config.BindAndOptions("DragonPunch", "DragonPunchReignDamage", 22f,
+                "Reign of Terror ram damage multiplier on base damage. 22 is 2200%.");
+            DragonPunchReignConeAngle = Config.BindAndOptions("DragonPunch", "DragonPunchReignConeAngle", 80f,
+                "Full cone angle in degrees for Reign of Terror Dragon Punch.");
+            DragonPunchReignConeRadius = Config.BindAndOptions("DragonPunch", "DragonPunchReignConeRadius", 12f,
+                "Cone length in meters for Reign of Terror Dragon Punch.");
+            DragonPunchReignProc = Config.BindAndOptions("DragonPunch", "DragonPunchReignProc", 1f,
+                "Proc coefficient for each Reign of Terror Dragon Punch cone hit.");
+            DragonPunchReignCooldownReductionPerKill = Config.BindAndOptions("DragonPunch", "DragonPunchReignCooldownReductionPerKill", 3f,
+                "Seconds removed from Dragon Punch cooldown for each enemy killed by the Reign of Terror ram.");
+            DragonPunchReignFlightTime = Config.BindAndOptions("DragonPunch", "DragonPunchReignFlightTime", 6f,
+                "Base maximum seconds the Reign of Terror Dragon Punch ram can fly.");
+            DragonPunchReignHitCooldown = Config.BindAndOptions("DragonPunch", "DragonPunchReignHitCooldown", 0.5f,
+                "Seconds before the same enemy can be hit again by the Reign of Terror ram.");
+            DragonPunchReignDamageGrowthPerHit = Config.BindAndOptions("DragonPunch", "DragonPunchReignDamageGrowthPerHit", 1.15f,
+                "Damage multiplier growth per Reign of Terror ram hit.");
+            DragonPunchReignMaxDamageMultiplier = Config.BindAndOptions("DragonPunch", "DragonPunchReignMaxDamageMultiplier", 3f,
+                "Maximum damage multiplier for the Reign of Terror ram.");
+            DragonPunchReignKillDurationBonus = Config.BindAndOptions("DragonPunch", "DragonPunchReignKillDurationBonus", 1f,
+                "Seconds added to the Reign of Terror ram duration for the first kill.");
+            DragonPunchReignKillDurationFalloff = Config.BindAndOptions("DragonPunch", "DragonPunchReignKillDurationFalloff", 0.5f,
+                "Multiplier applied to the duration bonus for each kill after the first.");
+            DragonPunchReignHitStop = Config.BindAndOptions("DragonPunch", "DragonPunchReignHitStop", 0.05f,
+                "Seconds the Reign of Terror ram stops on each hit.");
+            DragonPunchReignStartSpeedFactor = Config.BindAndOptions("DragonPunch", "DragonPunchReignStartSpeedFactor", 0.75f,
+                "Reign of Terror ram starting speed as a fraction of Dragon Punch speed.");
+            DragonPunchReignMaxSpeedFactor = Config.BindAndOptions("DragonPunch", "DragonPunchReignMaxSpeedFactor", 1.5f,
+                "Maximum Reign of Terror ram speed as a fraction of Dragon Punch speed.");
+            DragonPunchReignMaxRadiusFactor = Config.BindAndOptions("DragonPunch", "DragonPunchReignMaxRadiusFactor", 2.5f,
+                "Maximum Reign of Terror ram hit radius multiplier.");
 
             BoosterFuelPerExtraJump = Config.BindAndOptions("Booster", "FuelPerExtraJump", 25f,
                 "Fuel added for each extra jump granted by Feather or Earthbound Vessel.");

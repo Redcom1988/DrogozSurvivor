@@ -1332,6 +1332,99 @@
 								</Event>
 							</ChildrenList>
 						</Folder>
+						<Folder Name="DragonPunchLaunch" ID="{7823CA47-288D-494E-9D24-B5BA376ECB03}" ShortID="251077858">
+							<ChildrenList>
+								<Event Name="Play_drogoz_dragonpunch_launch_1p" ID="{24FD1372-2B5F-4FF2-9132-6C33C6556C7A}">
+									<ChildrenList>
+										<Action Name="" ID="{75B39281-4373-4745-8ED1-99959D3B903E}" ShortID="412747818">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_dragonpunch_launch_1p" ID="{ED862315-2631-49C4-B96D-61CA4C2A61F8}" WorkUnitID="{C3F36631-1D40-4B73-9493-71BF2542C91B}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_dragonpunch_launch_3p" ID="{246867CE-28AC-40D7-AAFD-4499864AB653}">
+									<ChildrenList>
+										<Action Name="" ID="{F7CFE50B-96E7-4174-8B95-90A5AEE81892}" ShortID="396159601">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_dragonpunch_launch_3p" ID="{AC52A887-82B4-449C-8D52-9532E5630C99}" WorkUnitID="{C3F36631-1D40-4B73-9493-71BF2542C91B}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="DragonPunchLoop" ID="{41E88A93-2880-4B54-AA21-A9227540CE19}" ShortID="1040611642">
+							<ChildrenList>
+								<Event Name="Play_drogoz_dragonpunch_loop" ID="{48305FF0-F422-4B2C-B627-C02CD175AADC}">
+									<ChildrenList>
+										<Action Name="" ID="{C0960980-90F5-4FFC-B821-5ED88224BFD8}" ShortID="253289629">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_dragonpunch_loop" ID="{318F8590-C65A-436F-99E5-95CA22C61B3F}" WorkUnitID="{C3F36631-1D40-4B73-9493-71BF2542C91B}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="DragonPunchImpact" ID="{1B70C47A-8711-43FA-AED5-6F3F0E106987}" ShortID="687760463">
+							<ChildrenList>
+								<Event Name="Play_drogoz_dragonpunch_impact_1p" ID="{F2484E8F-3363-4BE6-A8B7-66DEFDDF6DCE}">
+									<ChildrenList>
+										<Action Name="" ID="{D9BE6715-10C1-414C-AA74-8769F856CE15}" ShortID="576815111">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_dragonpunch_impact_1p" ID="{4B386A7F-1C27-4996-B59B-824AECD87131}" WorkUnitID="{C3F36631-1D40-4B73-9493-71BF2542C91B}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_dragonpunch_impact_3p" ID="{57CA6246-1E87-43B8-9A93-64567D778B87}">
+									<ChildrenList>
+										<Action Name="" ID="{CB1A5FB9-BFA8-4D78-8EF5-B2F721384C4D}" ShortID="855101550">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_dragonpunch_impact_3p" ID="{3A70710F-1D28-4A99-80B3-2052ECA696D6}" WorkUnitID="{C3F36631-1D40-4B73-9493-71BF2542C91B}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="DragonPunchShutdown" ID="{5D8B20B5-BBDA-4CC3-B7A5-57FDA9F844C4}" ShortID="553544222">
+							<ChildrenList>
+								<Event Name="Play_drogoz_dragonpunch_shutdown_1p" ID="{FAFED77C-D525-4F8A-80EA-EAF0EAC25791}">
+									<ChildrenList>
+										<Action Name="" ID="{F5122225-2D6E-4BAF-8CA3-964B8800376D}" ShortID="1038463843">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_dragonpunch_shutdown_1p" ID="{02667EC0-38B9-4156-8540-7BF73BCB0C3F}" WorkUnitID="{C3F36631-1D40-4B73-9493-71BF2542C91B}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_drogoz_dragonpunch_shutdown_3p" ID="{C89C4C87-2A57-4580-8FA7-4E3B7467DB22}">
+									<ChildrenList>
+										<Action Name="" ID="{37C798D7-E77E-4E41-801D-013D75C9560C}" ShortID="301721384">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="drogoz_dragonpunch_shutdown_3p" ID="{4C486933-1759-4D64-8F2E-FC6534DDEEBF}" WorkUnitID="{C3F36631-1D40-4B73-9493-71BF2542C91B}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
 					</ChildrenList>
 				</Folder>
 			</ChildrenList>

@@ -33,6 +33,10 @@ GROUPS = [
     ("FireSpitImpact", "drogoz_firespit_impact", None, 0.30, 35, "DrogozAbilityAttenuation", False),
     ("Walk", "drogoz_walk_", "drogoz_walk_1p_", 0.15, 18, "DrogozFootstepAttenuation", False),
     ("BoosterLoop", "drogoz_booster_loop_3p", None, 0.09, 22, "DrogozBoosterAttenuation", True),
+    ("DragonPunchLaunch", "drogoz_dragonpunch_launch", None, 0.45, 60, "DrogozUltimateAttenuation", False),
+    ("DragonPunchLoop", "drogoz_dragonpunch_loop", None, 0.50, 60, "DrogozUltimateAttenuation", True),
+    ("DragonPunchImpact", "drogoz_dragonpunch_impact", None, 0.65, 80, "DrogozUltimateAttenuation", False),
+    ("DragonPunchShutdown", "drogoz_dragonpunch_shutdown", None, 0.30, 40, "DrogozAbilityAttenuation", False),
 ]
 
 ATTENUATIONS = {
@@ -40,6 +44,7 @@ ATTENUATIONS = {
     "DrogozAbilityAttenuation": 55,
     "DrogozFootstepAttenuation": 18,
     "DrogozBoosterAttenuation": 22,
+    "DrogozUltimateAttenuation": 80,
 }
 
 

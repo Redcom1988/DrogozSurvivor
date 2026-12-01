@@ -8,13 +8,17 @@
 						<ObjectRef Name="BoosterLoop" ID="{C9C8596F-F01A-40B3-BE4B-F2EA71FAF567}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Thrust" ID="{035A3AC9-4C20-42C0-821C-C037B4994D9E}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="FireSpitImpact" ID="{65D894D3-9A1F-42F6-9B0A-1C26CD2363E2}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="DragonPunchImpact" ID="{1B70C47A-8711-43FA-AED5-6F3F0E106987}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="RocketShoot" ID="{14A7F9AB-00C8-44A3-9BDB-BD610BD42CA2}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="RocketImpact" ID="{319153C0-EAEB-472B-ADDC-2B27E11FC8AB}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Walk" ID="{803619FF-637F-4841-8145-54CA9505B048}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="FireSpitExplosion" ID="{B4C9437D-24CC-4889-9048-052E01DC3E42}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="DragonPunchLaunch" ID="{7823CA47-288D-494E-9D24-B5BA376ECB03}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="RocketExplosion" ID="{A71DDDEA-F6E4-49CF-8672-A9A0D2BAFECE}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="FireSpitShoot" ID="{09956757-BE62-49F3-A747-AC8EE571EF9E}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="DragonPunchLoop" ID="{41E88A93-2880-4B54-AA21-A9227540CE19}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="SalvoArm" ID="{2F7A77D7-0A67-4B73-BD12-83AD4EB636E5}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="DragonPunchShutdown" ID="{5D8B20B5-BBDA-4CC3-B7A5-57FDA9F844C4}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
 					</ObjectInclusionList>
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>

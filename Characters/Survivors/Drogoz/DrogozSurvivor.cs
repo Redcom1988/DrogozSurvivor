@@ -35,6 +35,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
         public SkillDef ThrustDef;
         public SkillDef SalvoDef;
         public SkillDef SalvoBarrageDef;
+        public SkillDef DragonPunchDef;
+        public SkillDef DragonPunchCancelDef;
         public SkillDef CombustibleDef;
         public SkillDef FusilladeDef;
         public SkillDef WyrmJetsDef;
@@ -86,9 +88,14 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Language.Add(TokenPrefix + "SKIN_TERRORMORPH", "Terrormorph");
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Booster");
             Modules.Language.Add(TokenPrefix + "EASY_TARGET", "Easy Target");
+            Modules.Language.Add(TokenPrefix + "SITTING_DUCK", "Sitting Duck");
             string easyTargetKeyword = "<style=cKeywordName>Easy Target</style><style=cSub>While airborne, " +
                 "enemies are more likely to target you.</style>";
             Modules.Language.Add(TokenPrefix + "KEYWORD_EASY_TARGET", easyTargetKeyword);
+            Modules.Language.Add(TokenPrefix + "KEYWORD_SITTING_DUCK",
+                "<style=cKeywordName>Sitting Duck</style><style=cSub>Enemies strongly prefer to attack you while you channel Dragon Punch.</style>");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_IRONCLAD",
+                "<style=cKeywordName>Ironclad</style><style=cSub>Immune to crowd control effects.</style>");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
                 "<style=cIsDamage>Easy Target</style>. Hold jump in the air to fly. Booster uses fuel. " +
                 $"Fuel refills after {Number(Modules.DrogozConfig.BoosterFuelRefillDelay.Value)} seconds from the last use.");
@@ -114,6 +121,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 Number(Modules.DrogozConfig.MarkDuration.Value) + " seconds</style>.</style>");
             Modules.Language.Add(TokenPrefix + "AFTERBURNER", "Afterburner");
             Modules.Language.Add(TokenPrefix + "THRUST_PLATING", "Thrust Plating");
+            Modules.Language.Add(TokenPrefix + "IRONCLAD", "Ironclad");
             Modules.Language.Add(TokenPrefix + "KEYWORD_AFTERBURNER",
                 "<style=cKeywordName>Afterburner</style><style=cSub>Move <style=cIsUtility>" +
                 Percent(Modules.DrogozConfig.ThrustMoveSpeedBonus.Value) + " faster</style> and use <style=cIsUtility>" +
@@ -132,6 +140,19 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 " extra damage to shields and barriers. Every Salvo hit reduces cooldown by " +
                 Number(Modules.DrogozCards.SalvoBaseRefundPerHit) + "s, capped at " +
                 Number(Modules.DrogozCards.SalvoBaseRefundCap) + "s per barrage.");
+            Modules.Language.Add(TokenPrefix + "SPECIAL_DRAGON_PUNCH_NAME", "Dragon Punch");
+            Modules.Language.Add(TokenPrefix + "SPECIAL_DRAGON_PUNCH_DESCRIPTION",
+                "Channel for " + Number(Modules.DrogozConfig.DragonPunchChannel.Value) +
+                " seconds, then jet through the air and hunt an enemy for <style=cIsDamage>" +
+                Percent(Modules.DrogozConfig.DragonPunchDamage.Value) + " base damage</style>. " +
+                "<style=cIsDamage>Executes</style> enemies below <style=cIsHealth>" +
+                Percent(Modules.DrogozConfig.DragonPunchExecuteThreshold.Value) + " health</style>. " +
+                "Grants <style=cIsUtility>Ironclad</style>. " +
+                "After channeling, you can cancel. Cancel or timeout refunds <style=cIsUtility>" + Percent(Modules.DrogozConfig.DragonPunchRefund.Value) +
+                " cooldown</style>.");
+            Modules.Language.Add(TokenPrefix + "SPECIAL_DRAGON_PUNCH_CANCEL_DESCRIPTION",
+                "Cancel Dragon Punch, maintain momentum, and refund <style=cIsUtility>" +
+                Percent(Modules.DrogozConfig.DragonPunchRefund.Value) + " cooldown</style>.");
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "TALENT_2", "Talent 2");
             Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_NAME", "Combustible");
@@ -156,6 +177,11 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 "Salvo activates instantly, refills " + Modules.DrogozConfig.ReignOfTerrorAmmo.Value +
                 " rockets, turns Primary into a barrage, and reduces Salvo cooldown by " +
                 Number(Modules.DrogozConfig.ReignOfTerrorCooldownReduction.Value) + " seconds. Reload starts after the barrage.");
+            Modules.Language.Add(TokenPrefix + "MISC_REIGN_OF_TERROR_DESCRIPTION_DRAGON_PUNCH",
+                "Dragon Punch becomes a <style=cIsDamage>" +
+                Percent(Modules.DrogozConfig.DragonPunchReignDamage.Value) + " base damage</style> cone blast. " +
+                "It no longer executes. Each kill reduces Dragon Punch cooldown by " +
+                Number(Modules.DrogozConfig.DragonPunchReignCooldownReductionPerKill.Value) + "s.");
         }
 
         static string Percent(float value)
@@ -176,6 +202,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Content.AddEntityState(typeof(Thrust));
             Modules.Content.AddEntityState(typeof(Salvo));
             Modules.Content.AddEntityState(typeof(SalvoBarrage));
+            Modules.Content.AddEntityState(typeof(DragonPunch));
+            Modules.Content.AddEntityState(typeof(DragonPunchCancel));
             Modules.Content.AddEntityState(typeof(TalentState));
             Modules.Content.AddEntityState(typeof(DrogozDeathState));
         }
@@ -480,6 +508,10 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 bodyPrefab.AddComponent<Components.DrogozCardLoadoutComponent>();
             if (!bodyPrefab.GetComponent<Components.DrogozAirAggroComponent>())
                 bodyPrefab.AddComponent<Components.DrogozAirAggroComponent>();
+            if (!bodyPrefab.GetComponent<Components.DrogozSittingDuckComponent>())
+                bodyPrefab.AddComponent<Components.DrogozSittingDuckComponent>();
+            if (!bodyPrefab.GetComponent<Components.DrogozDragonPunchComponent>())
+                bodyPrefab.AddComponent<Components.DrogozDragonPunchComponent>();
 
             GameObject thrusterEffect = assetBundle ?
                 assetBundle.LoadAsset<GameObject>("fxDrogozThrust") : null;
@@ -667,6 +699,56 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 typeof(SalvoBarrage), Mathf.Max(1, Modules.DrogozConfig.ReignOfTerrorAmmo.Value),
                 0f, 0, 0, true, false, true);
             SalvoBarrageDef.rechargeStock = 0;
+            Salvo.barrageSkillDef = SalvoBarrageDef;
+
+            DragonPunchDef = Modules.Skills.CreateSkillDef<DragonPunchSkillDef>(new Modules.SkillDefInfo
+            {
+                skillName = "DrogozDragonPunch",
+                skillNameToken = TokenPrefix + "SPECIAL_DRAGON_PUNCH_NAME",
+                skillDescriptionToken = TokenPrefix + "SPECIAL_DRAGON_PUNCH_DESCRIPTION",
+                activationState = new SerializableEntityStateType(typeof(DragonPunch)),
+                activationStateMachineName = "Weapon",
+                interruptPriority = InterruptPriority.Skill,
+                baseMaxStock = 1,
+                baseRechargeInterval = Mathf.Max(0.5f, DrogozConfig.DragonPunchCooldown.Value),
+                rechargeStock = 1,
+                requiredStock = 1,
+                stockToConsume = 1,
+                resetCooldownTimerOnUse = true,
+                fullRestockOnAssign = true,
+                dontAllowPastMaxStocks = false,
+                mustKeyPress = false,
+                beginSkillCooldownOnSkillEnd = true,
+                isCombatSkill = true,
+                canceledFromSprinting = false,
+                cancelSprintingOnActivation = false,
+                forceSprintDuringState = false,
+                keywordTokens = new[] { TokenPrefix + "KEYWORD_SITTING_DUCK", TokenPrefix + "KEYWORD_IRONCLAD" }
+            });
+
+            DragonPunchCancelDef = Modules.Skills.CreateSkillDef<DragonPunchCancelSkillDef>(new Modules.SkillDefInfo
+            {
+                skillName = "DrogozDragonPunchCancel",
+                skillNameToken = TokenPrefix + "SPECIAL_DRAGON_PUNCH_NAME",
+                skillDescriptionToken = TokenPrefix + "SPECIAL_DRAGON_PUNCH_CANCEL_DESCRIPTION",
+                activationState = new SerializableEntityStateType(typeof(DragonPunchCancel)),
+                activationStateMachineName = "Weapon",
+                interruptPriority = InterruptPriority.Skill,
+                baseMaxStock = 1,
+                baseRechargeInterval = 0f,
+                rechargeStock = 0,
+                requiredStock = 1,
+                stockToConsume = 0,
+                resetCooldownTimerOnUse = false,
+                fullRestockOnAssign = false,
+                dontAllowPastMaxStocks = true,
+                mustKeyPress = true,
+                beginSkillCooldownOnSkillEnd = false,
+                isCombatSkill = false,
+                canceledFromSprinting = false,
+                cancelSprintingOnActivation = false,
+                forceSprintDuringState = false
+            });
 
             RocketLauncherDef.cancelSprintingOnActivation = false;
             RocketLauncherDef.attackSpeedBuffsRestockSpeed = true;
@@ -687,12 +769,18 @@ namespace DrogozSurvivor.Survivors.Drogoz
             ThrustDef.icon = LoadBundleSprite("skill_thrust");
             SalvoDef.icon = LoadBundleSprite("skill_salvo");
             SalvoBarrageDef.icon = LoadBundleSprite("skill_salvo");
+            DragonPunchDef.icon = DrogozIcons.LoadEmbeddedSprite("dragonpunch.png") ??
+                LoadBundleSprite("skill_dragonpunch") ?? LoadBundleSprite("skill_salvo");
+            DragonPunchCancelDef.icon = DragonPunchDef.icon;
+            Components.DrogozDragonPunchComponent punchComponent = bodyPrefab.GetComponent<Components.DrogozDragonPunchComponent>();
+            if (punchComponent)
+                punchComponent.specialCancelSkillDef = DragonPunchCancelDef;
 
             RocketLauncherDef.rechargeStock = Mathf.Max(1, Modules.DrogozConfig.RocketMaxStock.Value);
             Modules.Skills.AddPrimarySkills(bodyPrefab, RocketLauncherDef);
             Modules.Skills.AddSecondarySkills(bodyPrefab, FireSpitDef);
             Modules.Skills.AddUtilitySkills(bodyPrefab, ThrustDef);
-            Modules.Skills.AddSpecialSkills(bodyPrefab, SalvoDef);
+            Modules.Skills.AddSpecialSkills(bodyPrefab, SalvoDef, DragonPunchDef);
 
             CombustibleDef = CreateSkill("DrogozCombustible",
                 TokenPrefix + "TALENT_COMBUSTIBLE_NAME",
