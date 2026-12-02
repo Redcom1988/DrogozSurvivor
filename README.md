@@ -175,6 +175,7 @@ Example:
 | AutoReloadDelay | 1.5s |
 | ReloadCancelGrace | 0.9 (90%) |
 | DirectHitAssistRadius | 0.5m |
+| DirectHitHitmarker | true |
 | MaxStock | 6 |
 | SelfKnockback | 720 |
 | SelfKnockbackHorizontal | 1.15 |

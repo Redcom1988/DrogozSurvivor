@@ -261,6 +261,15 @@ namespace DrogozSurvivor.Modules
         internal static void PlayFireSpitImpact(Vector3 position) => Play(FireSpitImpact, FireSpitImpactEvents, position, 0.3f, 35f, 6f);
         internal static void PlayWalk(Vector3 position) => Play(Walk, WalkEvents, position, 0.15f, 18f);
 
+        internal static void PlayDirectHitHitmarker()
+        {
+            if (!DrogozConfig.RocketDirectHitHitmarker.Value)
+                return;
+            if (!RoR2Application.instance)
+                return;
+            Util.PlaySound("Play_UI_hit", RoR2Application.instance.gameObject);
+        }
+
         internal static void PlayDragonPunchLaunch(Vector3 position) =>
             Play(DragonPunchLaunch, DragonPunchLaunchEvents, position, 0.45f, 60f);
 

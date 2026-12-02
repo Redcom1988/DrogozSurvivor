@@ -1070,7 +1070,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
 
         void InitializeCharacterMaster()
         {
-            Modules.Prefabs.CloneDopplegangerMaster(bodyPrefab, "DrogozMonsterMaster", "Commando");
+            GameObject master = Modules.Prefabs.CloneDopplegangerMaster(bodyPrefab, "DrogozMonsterMaster", "Commando");
+            Modules.DrogozAI.Configure(master);
         }
 
         public bool ReduceThrustCooldown(CharacterBody body, float seconds)

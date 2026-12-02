@@ -1,5 +1,8 @@
 using DrogozSurvivor.Modules;
+using DrogozSurvivor.Networking;
 using R2API;
+using R2API.Networking;
+using R2API.Networking.Interfaces;
 using RoR2;
 using RoR2.Projectile;
 using System;
@@ -26,6 +29,7 @@ namespace DrogozSurvivor.Components
         HealthComponent directTarget;
         bool handled;
         bool impactSoundPlayed;
+        bool directHitConfirmed;
         bool salvoRocketUnregistered;
         float nextContactCheck;
         Vector3 previousPosition;
@@ -167,6 +171,7 @@ namespace DrogozSurvivor.Components
                 : (salvo ? DrogozConfig.SalvoSplashProc.Value : DrogozConfig.RocketSplashProc.Value));
             if (directHit)
             {
+                directHitConfirmed = true;
                 DamageAPI.RemoveModdedDamageType(ref blastInfo.damageType,
                     Modules.DrogozDamageTypes.RocketSplash);
                 if (damage)
@@ -211,6 +216,20 @@ namespace DrogozSurvivor.Components
             DrogozSounds.PlayRocketExplosion(transform.position);
             if (!NetworkServer.active || !controller || !controller.owner)
                 return;
+
+            if (directHitConfirmed)
+            {
+                NetworkIdentity ownerIdentity = controller.owner.GetComponent<NetworkIdentity>();
+                if (ownerIdentity)
+                {
+                    if (ownerIdentity.connectionToClient != null)
+                        new SyncRocketDirectHit(ownerIdentity.netId).Send(ownerIdentity.connectionToClient);
+                    else if (NetworkServer.active && !NetworkClient.active)
+                    {
+                        // Dedicated server has no local owner UI to notify.
+                    }
+                }
+            }
 
             DrogozFireSpitComponent.DetonateSpitsInRadius(transform.position,
                 attack.radius, controller.owner,

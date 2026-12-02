@@ -57,6 +57,7 @@ namespace DrogozSurvivor
             R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.SyncSalvoRefund>();
             R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.SyncDrogozCards>();
             R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.SyncDragonPunchDamage>();
+            R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.SyncRocketDirectHit>();
             Modules.Projectiles.Init();
 
             // used when you want to properly set up language folders

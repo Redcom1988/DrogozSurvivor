@@ -37,6 +37,7 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> RocketAutoReloadDelay;
         internal static ConfigEntry<float> RocketReloadCancelGrace;
         internal static ConfigEntry<float> RocketDirectHitRadius;
+        internal static ConfigEntry<bool> RocketDirectHitHitmarker;
         internal static ConfigEntry<int> RocketMaxStock;
         internal static ConfigEntry<float> RocketSelfKnockback;
         internal static ConfigEntry<float> RocketSelfKnockbackHorizontal;
@@ -243,6 +244,8 @@ namespace DrogozSurvivor.Modules
                 "Reload progress fraction at or above which an interrupted reload completes instead of resetting. 0.9 is 90%. 0 disables it.");
             RocketDirectHitRadius = Config.BindAndOptions("RocketLauncher", "DirectHitAssistRadius", 0.5f,
                 "Extra radius in meters for direct-hit detection along the rocket path, to catch small targets. 0 disables it.");
+            RocketDirectHitHitmarker = Config.BindAndOptions("RocketLauncher", "DirectHitHitmarker", true,
+                "Play a hitmarker sound for the owner when a Rocket Launcher or Salvo rocket hits a target directly.");
             RocketMaxStock = Config.BindAndOptions("RocketLauncher", "MaxStock", 6,
                 "Maximum Rocket Launcher stocks.");
             RocketSelfKnockback = Config.BindAndOptions("RocketLauncher", "SelfKnockback", 720f,
