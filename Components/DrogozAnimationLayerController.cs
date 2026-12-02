@@ -69,8 +69,8 @@ namespace DrogozSurvivor.Components
 
             // Keep the layer active during a blend. Otherwise Unity can hold
             // the last attack pose after the state changes to BufferEmpty.
-            float targetWeight = 1f;
-            if (!animator.IsInTransition(layerIndex))
+            float targetWeight = allowActive ? 1f : 0f;
+            if (allowActive && !animator.IsInTransition(layerIndex))
             {
                 AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(layerIndex);
                 if (state.shortNameHash == BufferEmptyHash)
@@ -80,7 +80,7 @@ namespace DrogozSurvivor.Components
             if (!Mathf.Approximately(animator.GetLayerWeight(layerIndex), targetWeight))
             {
                 float currentWeight = animator.GetLayerWeight(layerIndex);
-                float fadeSpeed = targetWeight == 0f ? 5.5f : 20f;
+                float fadeSpeed = targetWeight == 0f ? 20f : 20f;
                 float nextWeight = Mathf.MoveTowards(currentWeight, targetWeight, Time.deltaTime * fadeSpeed);
                 animator.SetLayerWeight(layerIndex, nextWeight);
             }
