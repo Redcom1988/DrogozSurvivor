@@ -338,42 +338,26 @@ namespace DrogozSurvivor.SkillStates
             Log.Debug("Abilities", $"DragonPunch ram hit victim={(victim.body ? victim.body.name : victim.name)} killed={killed} hits={reignHits} kills={reignKills} nextMultiplier={reignDamageMultiplier:0.00} nextSpeed={CurrentFlightSpeed():0.0} nextRadius={CurrentRamRadius():0.00}");
         }
 
-        bool ApplyPunchDamage(HealthComponent victim, float coefficient, float proc, bool execute)
+        bool ApplyPunchDamage(HealthComponent victim, float coefficient, float proc, float executeThreshold)
         {
             if (!victim || !victim.alive || !characterBody)
                 return false;
             float baseDamage = Mathf.Max(1f, characterBody.baseDamage);
-            float damage = execute
-                ? victim.combinedHealth + victim.fullCombinedHealth + 1f
-                : baseDamage * Mathf.Max(0f, coefficient);
-            DamageInfo info = new DamageInfo
-            {
-                attacker = gameObject,
-                inflictor = gameObject,
-                damage = damage,
-                position = victim.body ? victim.body.corePosition : victim.transform.position,
-                force = Vector3.zero,
-                crit = RollCrit(),
-                damageColorIndex = DamageColorIndex.Default,
-                procCoefficient = Mathf.Max(0f, proc),
-                damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Special)
-            };
-            Log.Debug("Abilities", $"DragonPunch damage victim={(victim.body ? victim.body.name : victim.name)} execute={execute} damage={damage:0.0} baseDamage={baseDamage:0.00} coefficient={coefficient:0.00} proc={proc:0.00} server={NetworkServer.active}");
+            float damage = baseDamage * Mathf.Max(0f, coefficient);
+            float threshold = Mathf.Clamp01(executeThreshold);
+            bool crit = RollCrit();
+            Vector3 position = victim.body ? victim.body.corePosition : victim.transform.position;
+            Log.Debug("Abilities", $"DragonPunch damage victim={(victim.body ? victim.body.name : victim.name)} damage={damage:0.0} baseDamage={baseDamage:0.00} coefficient={coefficient:0.00} proc={proc:0.00} crit={crit} executeAfter={threshold:0.00} server={NetworkServer.active}");
 
             if (NetworkServer.active)
-            {
-                victim.TakeDamage(info);
-                GlobalEventManager.instance.OnHitEnemy(info, victim.gameObject);
-                GlobalEventManager.instance.OnHitAll(info, victim.gameObject);
-                return !victim.alive || victim.health <= 0f;
-            }
+                return SyncDragonPunchDamage.ApplyDamage(gameObject, victim, damage, proc, position, crit, threshold);
 
             NetworkIdentity victimIdentity = victim.gameObject.GetComponent<NetworkIdentity>();
             NetworkIdentity attackerIdentity = GetComponent<NetworkIdentity>();
             if (victimIdentity && attackerIdentity)
             {
                 new SyncDragonPunchDamage(attackerIdentity.netId, victimIdentity.netId,
-                    info.damage, info.procCoefficient, info.position)
+                    damage, Mathf.Max(0f, proc), position, crit, threshold)
                     .Send(NetworkDestination.Server);
             }
             return false;
@@ -384,19 +368,17 @@ namespace DrogozSurvivor.SkillStates
             return ApplyPunchDamage(victim,
                 Mathf.Max(0f, DrogozConfig.DragonPunchReignDamage.Value) * Mathf.Max(1f, multiplier),
                 DrogozConfig.DragonPunchReignProc.Value,
-                false);
+                0f);
         }
 
         void FireSingleTarget(HealthComponent victim)
         {
             if (!victim || !victim.body)
                 return;
-            bool execute = (victim.body.bodyFlags & CharacterBody.BodyFlags.ImmuneToExecutes) == 0 &&
-                victim.combinedHealth / Mathf.Max(1f, victim.fullCombinedHealth) <= Mathf.Clamp01(DrogozConfig.DragonPunchExecuteThreshold.Value);
             bool killed = ApplyPunchDamage(victim,
                 DrogozConfig.DragonPunchDamage.Value,
                 DrogozConfig.DragonPunchProc.Value,
-                execute);
+                DrogozConfig.DragonPunchExecuteThreshold.Value);
             if (killed)
             {
                 ReduceCooldownForKills(1);

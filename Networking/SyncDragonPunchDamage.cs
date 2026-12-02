@@ -12,19 +12,23 @@ namespace DrogozSurvivor.Networking
         float damage;
         float proc;
         Vector3 position;
+        bool crit;
+        float executeThreshold;
 
         public SyncDragonPunchDamage()
         {
         }
 
         public SyncDragonPunchDamage(NetworkInstanceId attackerNetId, NetworkInstanceId victimNetId,
-            float damage, float proc, Vector3 position)
+            float damage, float proc, Vector3 position, bool crit, float executeThreshold)
         {
             this.attackerNetId = attackerNetId;
             this.victimNetId = victimNetId;
             this.damage = damage;
             this.proc = proc;
             this.position = position;
+            this.crit = crit;
+            this.executeThreshold = executeThreshold;
         }
 
         public void Serialize(NetworkWriter writer)
@@ -36,6 +40,8 @@ namespace DrogozSurvivor.Networking
             writer.Write(position.x);
             writer.Write(position.y);
             writer.Write(position.z);
+            writer.Write(crit);
+            writer.Write(executeThreshold);
         }
 
         public void Deserialize(NetworkReader reader)
@@ -45,6 +51,8 @@ namespace DrogozSurvivor.Networking
             damage = reader.ReadSingle();
             proc = reader.ReadSingle();
             position = new Vector3(reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle());
+            crit = reader.ReadBoolean();
+            executeThreshold = reader.ReadSingle();
         }
 
         public void OnReceived()
@@ -54,8 +62,17 @@ namespace DrogozSurvivor.Networking
             GameObject attackerObject = Util.FindNetworkObject(attackerNetId);
             GameObject victimObject = Util.FindNetworkObject(victimNetId);
             HealthComponent victim = victimObject ? victimObject.GetComponent<HealthComponent>() : null;
+            ApplyDamage(attackerObject, victim, damage, proc, position, crit, executeThreshold);
+        }
+
+        // Server-only. Applies the hit, then executes if the target is at or below
+        // the threshold after the hit. The execute is a zero-proc follow-up, so it
+        // does not double item procs.
+        public static bool ApplyDamage(GameObject attackerObject, HealthComponent victim,
+            float damage, float proc, Vector3 position, bool crit, float executeThreshold)
+        {
             if (!victim || !victim.alive)
-                return;
+                return false;
 
             DamageInfo info = new DamageInfo
             {
@@ -64,14 +81,41 @@ namespace DrogozSurvivor.Networking
                 damage = damage,
                 position = position,
                 force = Vector3.zero,
-                crit = false,
+                crit = crit,
                 damageColorIndex = DamageColorIndex.Default,
-                procCoefficient = proc,
+                procCoefficient = Mathf.Max(0f, proc),
                 damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Special)
             };
             victim.TakeDamage(info);
-            GlobalEventManager.instance.OnHitEnemy(info, victimObject);
-            GlobalEventManager.instance.OnHitAll(info, victimObject);
+            GlobalEventManager.instance.OnHitEnemy(info, victim.gameObject);
+            GlobalEventManager.instance.OnHitAll(info, victim.gameObject);
+
+            if (!victim.alive || victim.health <= 0f)
+                return true;
+
+            float threshold = Mathf.Clamp01(executeThreshold);
+            bool immune = victim.body &&
+                (victim.body.bodyFlags & CharacterBody.BodyFlags.ImmuneToExecutes) != 0;
+            if (threshold > 0f && !immune && victim.combinedHealthFraction <= threshold)
+            {
+                DamageInfo executeInfo = new DamageInfo
+                {
+                    attacker = attackerObject,
+                    inflictor = attackerObject,
+                    damage = victim.combinedHealth + victim.fullCombinedHealth + 1f,
+                    position = position,
+                    force = Vector3.zero,
+                    crit = false,
+                    damageColorIndex = DamageColorIndex.Default,
+                    procCoefficient = 0f,
+                    damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Special)
+                };
+                victim.TakeDamage(executeInfo);
+                GlobalEventManager.instance.OnHitEnemy(executeInfo, victim.gameObject);
+                GlobalEventManager.instance.OnHitAll(executeInfo, victim.gameObject);
+            }
+
+            return !victim.alive || victim.health <= 0f;
         }
     }
 }

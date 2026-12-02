@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Dragon Punch now applies its 8000% damage first, then executes if the target is at or below `DragonPunchExecuteThreshold` after the hit. This matches vanilla execute timing.
+- Dragon Punch execute is a zero-proc follow-up, so it does not double item procs. `ImmuneToExecutes` still blocks it.
+- Dragon Punch critical hits now stay critical in multiplayer.
+- `manifest.json` now links the GitHub repository.
+
 ## 0.1.40
 
 - Reworked Drogoz death to the standard RoR2 death flow, matching RocketSurvivor. Removed the custom `DrogozDeathState`. `GenericCharacterDeath` with `shouldAutoDestroy=true`. No manual model or equipment disabling.

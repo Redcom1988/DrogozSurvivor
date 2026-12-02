@@ -358,7 +358,7 @@ namespace DrogozSurvivor.Modules
             DragonPunchRadius = Config.BindAndOptions("DragonPunch", "DragonPunchRadius", 1.6f,
                 "Sphere radius for enemy hit detection.");
             DragonPunchExecuteThreshold = Config.BindAndOptions("DragonPunch", "DragonPunchExecuteThreshold", 0.35f,
-                "Health fraction below which Dragon Punch executes.");
+                "Health fraction at or below which Dragon Punch executes after its damage.");
             DragonPunchRefund = Config.BindAndOptions("DragonPunch", "DragonPunchRefund", 0.30f,
                 "Cooldown refund fraction on timeout or cancel.");
             DragonPunchCancelLockout = Config.BindAndOptions("DragonPunch", "DragonPunchCancelLockout", 0.5f,
