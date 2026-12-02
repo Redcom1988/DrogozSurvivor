@@ -12,6 +12,7 @@
 - Dragon Punch impact now has hit stop and camera shake. New configs: `DragonPunchImpactHitStop`, `DragonPunchImpactShakeAmplitude`, `DragonPunchImpactShakeDuration`, `DragonPunchImpactShakeRadius`.
 - Added a direct-hit hitmarker sound for the owner when a Rocket Launcher or Salvo rocket hits a target directly. New config: `RocketLauncher -> DirectHitHitmarker` (default true).
 - Added AI Drogoz support. The Vengeance/doppelganger master now uses custom AI drivers for Rocket Launcher, Fire Spit, Thrust, Salvo, chase, and aim.
+- Made Rocket Launcher, Fire Spit, Salvo arm, and Salvo Barrage more snappy. After the shot/action fires, other skills can interrupt them earlier. Rocket Launcher still keeps its fire-rate gate so it cannot fire faster than `RocketFireInterval`.
 - Sitting Duck aggro is now channel-only. It stops when the punch flight starts.
 - Dragon Punch now applies its 8000% damage first, then executes if the target is at or below `DragonPunchExecuteThreshold` after the hit. This matches vanilla execute timing.
 - Dragon Punch execute is a zero-proc follow-up, so it does not double item procs. `ImmuneToExecutes` still blocks it.

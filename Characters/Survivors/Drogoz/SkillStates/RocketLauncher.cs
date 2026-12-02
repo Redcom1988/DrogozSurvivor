@@ -23,6 +23,7 @@ namespace DrogozSurvivor.SkillStates
             {
                 reload.InterruptReload(duration);
                 reload.NotifyPrimaryShot();
+                reload.SetPrimaryFireGate(duration);
             }
             Ray aim = GetAimRay();
             StartAimMode(aim, 1f);
@@ -67,7 +68,7 @@ namespace DrogozSurvivor.SkillStates
 
         public override InterruptPriority GetMinimumInterruptPriority()
         {
-            return InterruptPriority.PrioritySkill;
+            return fired ? InterruptPriority.Skill : InterruptPriority.PrioritySkill;
         }
     }
 }

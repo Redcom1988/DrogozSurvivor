@@ -12,6 +12,7 @@ namespace DrogozSurvivor.Components
         Animator animator;
         float reloadClipLength;
         float reloadSuppressedUntil;
+        float nextPrimaryFireReadyTime;
         int lastPrimaryStock = -1;
         bool reloadAnimationActive;
         bool rechargeBlocked;
@@ -169,6 +170,14 @@ namespace DrogozSurvivor.Components
         {
             nextAutoReloadTime = Time.time + GetAutoReloadDelay();
         }
+
+        public void SetPrimaryFireGate(float seconds)
+        {
+            nextPrimaryFireReadyTime = Mathf.Max(nextPrimaryFireReadyTime,
+                Time.time + Mathf.Max(0f, seconds));
+        }
+
+        public bool IsPrimaryFireReady => Time.time >= nextPrimaryFireReadyTime;
 
         float GetAutoReloadDelay()
         {

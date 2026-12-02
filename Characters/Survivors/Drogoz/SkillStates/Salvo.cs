@@ -80,9 +80,17 @@ namespace DrogozSurvivor.SkillStates
             outer.SetNextStateToMain();
         }
 
+        public override void OnExit()
+        {
+            base.OnExit();
+            if (!isAuthority || began || !canArm || !mode)
+                return;
+            mode.StartCooldown();
+        }
+
         public override InterruptPriority GetMinimumInterruptPriority()
         {
-            return InterruptPriority.PrioritySkill;
+            return fixedAge >= 0.15f ? InterruptPriority.Skill : InterruptPriority.PrioritySkill;
         }
     }
 }
