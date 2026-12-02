@@ -5,6 +5,7 @@ namespace DrogozSurvivor.Components
     public class DrogozAnimationLayerController : MonoBehaviour
     {
         static readonly int BufferEmptyHash = Animator.StringToHash("BufferEmpty");
+        static readonly int ThrustHash = Animator.StringToHash("Thrust");
         Animator animator;
         int fullBodyLayer = -1;
         int gestureLayer = -1;
@@ -24,11 +25,26 @@ namespace DrogozSurvivor.Components
             if (!animator || !animator.enabled)
                 return;
 
-            UpdateOverrideLayer(fullBodyLayer);
-            UpdateOverrideLayer(gestureLayer);
+            bool thrustDominant = IsThrustDominant();
+            UpdateOverrideLayer(fullBodyLayer, true);
+            UpdateOverrideLayer(gestureLayer, !thrustDominant);
         }
 
-        void UpdateOverrideLayer(int layerIndex)
+        bool IsThrustDominant()
+        {
+            if (fullBodyLayer < 0)
+                return false;
+            if (animator.IsInTransition(fullBodyLayer))
+            {
+                AnimatorStateInfo next = animator.GetNextAnimatorStateInfo(fullBodyLayer);
+                if (next.shortNameHash == ThrustHash)
+                    return true;
+            }
+            AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(fullBodyLayer);
+            return current.shortNameHash == ThrustHash;
+        }
+
+        void UpdateOverrideLayer(int layerIndex, bool allowActive)
         {
             if (layerIndex < 0)
                 return;

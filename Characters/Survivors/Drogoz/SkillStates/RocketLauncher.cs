@@ -28,8 +28,11 @@ namespace DrogozSurvivor.SkillStates
             Ray aim = GetAimRay();
             StartAimMode(aim, 1f);
             string animationState = characterMotor && !characterMotor.isGrounded ? "BoosterShoot" : "Shoot";
-            Log.Debug("Animation", "Drogoz animation request: Gesture, Override -> " + animationState);
-            PlayCrossfade("Gesture, Override", animationState, 0.10f);
+            if (!IsHighPriorityGestureActive())
+            {
+                Log.Debug("Animation", "Drogoz animation request: Gesture, Override -> " + animationState);
+                PlayCrossfade("Gesture, Override", animationState, 0.10f);
+            }
         }
 
         public override void FixedUpdate()
@@ -64,6 +67,20 @@ namespace DrogozSurvivor.SkillStates
                 -1f,
                 new DamageTypeCombo(DamageType.Generic,
                     DamageTypeExtended.Generic, DamageSource.Primary));
+        }
+
+        bool IsHighPriorityGestureActive()
+        {
+            Animator animator = GetModelAnimator();
+            if (!animator)
+                return false;
+            int layer = animator.GetLayerIndex("Gesture, Override");
+            if (layer < 0)
+                return false;
+            AnimatorStateInfo state = animator.IsInTransition(layer)
+                ? animator.GetNextAnimatorStateInfo(layer)
+                : animator.GetCurrentAnimatorStateInfo(layer);
+            return state.IsName("FireSpit");
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

@@ -123,12 +123,17 @@ namespace DrogozSurvivor.Components
 
         void StartReloadAnimation()
         {
-            reloadAnimationActive = true;
             if (!animator)
                 return;
             int layerIndex = animator.GetLayerIndex("FullBody, Override");
             if (layerIndex < 0)
                 return;
+            if (IsImportantFullBodyAnimationActive(layerIndex))
+            {
+                Log.Debug("Animation", "Drogoz reload animation deferred because a higher-priority full-body animation is active.");
+                return;
+            }
+            reloadAnimationActive = true;
             animator.SetLayerWeight(layerIndex, 1f);
 
             float duration = GetReloadDuration();
@@ -136,6 +141,23 @@ namespace DrogozSurvivor.Components
             animator.SetFloat("Reload.playbackRate", playbackRate);
             animator.CrossFadeInFixedTime("Reload", 0.15f, layerIndex);
             Log.Debug("Animation", $"Drogoz reload animation started. duration={duration:0.00}s rate={playbackRate:0.00}.");
+        }
+
+        bool IsImportantFullBodyAnimationActive(int layerIndex)
+        {
+            if (!animator || layerIndex < 0)
+                return false;
+            AnimatorStateInfo state = animator.IsInTransition(layerIndex)
+                ? animator.GetNextAnimatorStateInfo(layerIndex)
+                : animator.GetCurrentAnimatorStateInfo(layerIndex);
+            return state.IsName("Thrust") ||
+                state.IsName("SalvoArm") ||
+                state.IsName("SalvoFull") ||
+                state.IsName("DragonPunchChannel") ||
+                state.IsName("DragonPunchChannelAir") ||
+                state.IsName("DragonPunchFlight") ||
+                state.IsName("DragonPunchImpact") ||
+                state.IsName("Death");
         }
 
         void StartAutoReload()
