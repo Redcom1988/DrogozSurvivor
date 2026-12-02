@@ -11,7 +11,7 @@
 - Added a Terrormorph skin unlock achievement, `Apex Predator`. Complete a run as Drogoz on Monsoon or higher, or on Eclipse. It needs the Drogoz unlock first.
 - Dragon Punch impact now has hit stop and camera shake. New configs: `DragonPunchImpactHitStop`, `DragonPunchImpactShakeAmplitude`, `DragonPunchImpactShakeDuration`, `DragonPunchImpactShakeRadius`.
 - Added a direct-hit hitmarker sound for the owner when a Rocket Launcher or Salvo rocket hits a target directly. New config: `RocketLauncher -> DirectHitHitmarker` (default true).
-- Added AI Drogoz support. The Vengeance/doppelganger master now uses custom AI drivers for Rocket Launcher, Fire Spit, Thrust, Salvo, chase, and aim.
+- Added AI Drogoz support. The Vengeance/doppelganger master now uses custom AI drivers for Rocket Launcher, Fire Spit, Thrust, Salvo, Dragon Punch, chase, and aim. Dragon Punch AI triggers when the target is at or below 50% health in range. Added simple projectile lead for AI aim.
 - Made Rocket Launcher and Fire Spit more snappy. After the shot fires, other skills can interrupt them earlier. Rocket Launcher still keeps its fire-rate gate so it cannot fire faster than `RocketFireInterval`. Salvo and Dragon Punch stay non-interruptible.
 - Sitting Duck aggro is now channel-only. It stops when the punch flight starts.
 - Dragon Punch now applies its 8000% damage first, then executes if the target is at or below `DragonPunchExecuteThreshold` after the hit. This matches vanilla execute timing.

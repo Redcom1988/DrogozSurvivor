@@ -531,6 +531,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 bodyPrefab.AddComponent<Components.DrogozSittingDuckComponent>();
             if (!bodyPrefab.GetComponent<Components.DrogozDragonPunchComponent>())
                 bodyPrefab.AddComponent<Components.DrogozDragonPunchComponent>();
+            if (!bodyPrefab.GetComponent<Components.DrogozAIController>())
+                bodyPrefab.AddComponent<Components.DrogozAIController>();
 
             GameObject thrusterEffect = assetBundle ?
                 assetBundle.LoadAsset<GameObject>("fxDrogozThrust") : null;

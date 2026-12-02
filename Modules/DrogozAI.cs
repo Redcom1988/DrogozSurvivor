@@ -27,12 +27,26 @@ namespace DrogozSurvivor.Modules
             baseAI.aimVectorMaxSpeed = 360f;
 
             // Highest priority first. A driver that cannot run falls through to the next.
-            AddDriver(masterPrefab, "DrogozSalvo", SkillSlot.Special,
+            Survivors.Drogoz.DrogozSurvivor survivor = Survivors.Drogoz.DrogozSurvivor.instance;
+
+            AISkillDriver dragonPunch = AddDriver(masterPrefab, "DrogozDragonPunch", SkillSlot.Special,
+                minDistance: 5f, maxDistance: 30f,
+                movement: AISkillDriver.MovementType.ChaseMoveTarget,
+                aim: AISkillDriver.AimType.AtCurrentEnemy,
+                button: AISkillDriver.ButtonPressType.PressOnce,
+                requireReady: true, requiresLoS: true,
+                maxTargetHealthFraction: 0.5f);
+            if (survivor != null && survivor.DragonPunchDef != null)
+                dragonPunch.requiredSkill = survivor.DragonPunchDef;
+
+            AISkillDriver salvo = AddDriver(masterPrefab, "DrogozSalvo", SkillSlot.Special,
                 minDistance: 10f, maxDistance: 55f,
                 movement: AISkillDriver.MovementType.Stop,
                 aim: AISkillDriver.AimType.AtCurrentEnemy,
                 button: AISkillDriver.ButtonPressType.PressOnce,
                 requireReady: true, requiresLoS: true);
+            if (survivor != null && survivor.SalvoDef != null)
+                salvo.requiredSkill = survivor.SalvoDef;
 
             AddDriver(masterPrefab, "DrogozFireSpit", SkillSlot.Secondary,
                 minDistance: 8f, maxDistance: 45f,
@@ -72,7 +86,9 @@ namespace DrogozSurvivor.Modules
             AISkillDriver.AimType aim, AISkillDriver.ButtonPressType button,
             bool requireReady, bool requiresLoS,
             float minHealthFraction = float.NegativeInfinity,
-            float maxHealthFraction = float.PositiveInfinity)
+            float maxHealthFraction = float.PositiveInfinity,
+            float minTargetHealthFraction = float.NegativeInfinity,
+            float maxTargetHealthFraction = float.PositiveInfinity)
         {
             AISkillDriver driver = masterPrefab.AddComponent<AISkillDriver>();
             driver.customName = name;
@@ -87,6 +103,8 @@ namespace DrogozSurvivor.Modules
             driver.activationRequiresTargetLoS = requiresLoS;
             driver.minUserHealthFraction = minHealthFraction;
             driver.maxUserHealthFraction = maxHealthFraction;
+            driver.minTargetHealthFraction = minTargetHealthFraction;
+            driver.maxTargetHealthFraction = maxTargetHealthFraction;
             driver.moveTargetType = AISkillDriver.TargetType.CurrentEnemy;
             driver.minTimeSinceSkillSlotLastActivated = 0f;
             driver.noRepeat = true;
