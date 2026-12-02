@@ -14,6 +14,7 @@
 - Added AI Drogoz support. The Vengeance/doppelganger master now uses custom AI drivers for Rocket Launcher, Fire Spit, Thrust, Salvo, Dragon Punch, chase, and aim. Dragon Punch AI triggers when the target is at or below 50% health in range. Added simple projectile lead for AI aim.
 - Made Rocket Launcher and Fire Spit more snappy. After the shot fires, other skills can interrupt them earlier. Rocket Launcher still keeps its fire-rate gate so it cannot fire faster than `RocketFireInterval`. Salvo and Dragon Punch stay non-interruptible.
 - Rocket shoot and reload animations are lower priority than Fire Spit. Reload animation is deferred while important full-body animations (Thrust, Salvo arm, Dragon Punch) are active, and reload progress can continue during Dragon Punch.
+- Thrust and Dragon Punch suppress `Gesture, Override` and `Aim` while active to reduce other animation influence. Thrust is still limited by the current `FullBody, Override` upper-body mask in the built controller; a true full-body visual override needs a Unity controller/bundle rebuild.
 - Sitting Duck aggro is now channel-only. It stops when the punch flight starts.
 - Dragon Punch now applies its 8000% damage first, then executes if the target is at or below `DragonPunchExecuteThreshold` after the hit. This matches vanilla execute timing.
 - Dragon Punch execute is a zero-proc follow-up, so it does not double item procs. `ImmuneToExecutes` still blocks it.
