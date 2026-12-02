@@ -2,6 +2,7 @@ using DrogozSurvivor.Modules;
 using R2API;
 using RoR2;
 using RoR2.Projectile;
+using System;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -27,6 +28,8 @@ namespace DrogozSurvivor.Components
         bool impactSoundPlayed;
         bool salvoRocketUnregistered;
         float nextContactCheck;
+        Vector3 previousPosition;
+        bool hasPreviousPosition;
 
         void Awake()
         {
@@ -66,12 +69,67 @@ namespace DrogozSurvivor.Components
 
         void FixedUpdate()
         {
-            if (!NetworkServer.active || handled || !controller || !controller.owner || !controller.teamFilter ||
-                Time.time < nextContactCheck)
+            if (!NetworkServer.active || handled || !controller || !controller.owner || !controller.teamFilter)
+                return;
+
+            TrackDirectHitAlongPath();
+
+            if (Time.time < nextContactCheck)
                 return;
             nextContactCheck = Time.time + 0.05f;
             DrogozFireSpitComponent.DetonateOnRocketContact(transform.position, 0.75f,
                 controller.owner, controller.teamFilter.teamIndex, gameObject);
+        }
+
+        // Small targets can be missed when the rocket collider reaches the ground first.
+        // Look along the rocket path and remember the closest enemy as the direct target.
+        void TrackDirectHitAlongPath()
+        {
+            Vector3 current = transform.position;
+            if (!hasPreviousPosition)
+            {
+                hasPreviousPosition = true;
+                previousPosition = current;
+                return;
+            }
+
+            Vector3 from = previousPosition;
+            previousPosition = current;
+            if (directTarget)
+                return;
+
+            float radius = Mathf.Max(0f, DrogozConfig.RocketDirectHitRadius.Value);
+            if (radius <= 0f)
+                return;
+
+            Vector3 delta = current - from;
+            float distance = delta.magnitude;
+            if (distance < 0.001f)
+                return;
+
+            RaycastHit[] hits = Physics.SphereCastAll(from, radius, delta / distance, distance,
+                LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Collide);
+            if (hits == null || hits.Length == 0)
+                return;
+            Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+
+            for (int i = 0; i < hits.Length; i++)
+            {
+                HurtBox hurtBox = hits[i].collider ? hits[i].collider.GetComponent<HurtBox>() : null;
+                if (!hurtBox || !hurtBox.healthComponent || !hurtBox.healthComponent.alive)
+                    continue;
+                CharacterBody body = hurtBox.healthComponent.body;
+                if (!body)
+                    continue;
+                if (controller.owner && body.gameObject == controller.owner)
+                    continue;
+                if (body.teamComponent && body.teamComponent.teamIndex == controller.teamFilter.teamIndex)
+                    continue;
+
+                directTarget = hurtBox.healthComponent;
+                Log.Debug("Abilities", $"Drogoz rocket direct-hit assist target={body.name} radius={radius:0.00}");
+                return;
+            }
         }
 
         public void ExplodeOnFireSpit()

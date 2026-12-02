@@ -158,6 +158,8 @@ namespace DrogozSurvivor.SkillStates
         {
             phase = Phase.Flight;
             flightTime = 0f;
+            // Sitting Duck is channel-only. Drop the extra aggro before the flight starts.
+            sittingDuck?.SetActive(false);
             SetDragonPunchBodyActive(true);
             punchComponent.SetFlying(true);
             flightDirection = inputBank ? inputBank.aimDirection : transform.forward;

@@ -2,6 +2,12 @@
 
 ## 0.2.0
 
+- Thrust now uses its own state machine. It can be used during reloading, firing, Fire Spit, Salvo, and Booster without interrupting them. It cannot start while Dragon Punch is channeling or ongoing.
+- Thrust redirect turn angle default raised from 75 to 135 degrees.
+- Interrupted reloads now finish if the recharge is at least 90% done, instead of resetting from 0. New `RocketLauncher` config `ReloadCancelGrace`.
+- Rocket direct-hit detection now uses a short sphere cast along the rocket path. Small targets no longer fall back to ground splash when the ground collider is hit first. New `RocketLauncher` config `DirectHitAssistRadius`.
+- Dragon Punch damage reduction now applies while channeling, using the same `WyrmJets -> AirDamageReduction` value (15% by default).
+- Sitting Duck aggro is now channel-only. It stops when the punch flight starts.
 - Dragon Punch now applies its 8000% damage first, then executes if the target is at or below `DragonPunchExecuteThreshold` after the hit. This matches vanilla execute timing.
 - Dragon Punch execute is a zero-proc follow-up, so it does not double item procs. `ImmuneToExecutes` still blocks it.
 - Dragon Punch critical hits now stay critical in multiplayer.

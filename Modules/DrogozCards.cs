@@ -509,6 +509,14 @@ namespace DrogozSurvivor.Modules
                 DrogozDragonPunchComponent punch = self.body.GetComponent<DrogozDragonPunchComponent>();
                 if (punch && punch.IsActive && !punch.IsFlying)
                 {
+                    float channelReduction = Mathf.Clamp01(DrogozConfig.WyrmJetsAirDamageReduction.Value);
+                    if (channelReduction > 0f)
+                    {
+                        float before = damageInfo.damage;
+                        damageInfo.damage *= 1f - channelReduction;
+                        Log.Debug("Abilities", $"Dragon Punch channel damage reduction body={self.body.name} reduction={channelReduction:0.00} before={before:0.0} after={damageInfo.damage:0.0}");
+                    }
+
                     int hyperBoostRank = GetRank(self.body, "hyper_boost");
                     if (hyperBoostRank > 0)
                     {

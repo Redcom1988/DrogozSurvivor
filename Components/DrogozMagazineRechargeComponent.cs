@@ -199,6 +199,7 @@ namespace DrogozSurvivor.Components
 
         public void InterruptReload(float suppressSeconds)
         {
+            TryFinishReloadOnInterrupt();
             CancelAutoReload();
             SuppressPrimaryRecharge();
             reloadSuppressedUntil = Time.time + Mathf.Max(0.1f, suppressSeconds);
@@ -210,6 +211,28 @@ namespace DrogozSurvivor.Components
             }
             reloadAnimationActive = false;
             Log.Debug("Animation", $"Drogoz reload interrupted. Recharge restarts after {Mathf.Max(0.1f, suppressSeconds):0.00}s.");
+        }
+
+        bool TryFinishReloadOnInterrupt()
+        {
+            if (!primary || primary.stock >= primary.maxStock)
+                return false;
+
+            bool reloading = autoReloadActive ||
+                (primary.stock <= 0 && !rechargeBlocked && primary.rechargeStock > 0);
+            if (!reloading)
+                return false;
+
+            float interval = Mathf.Max(0.01f, primary.GetFinalRechargeInterval());
+            float progress = Mathf.Clamp01(primary.rechargeStopwatch / interval);
+            float grace = Mathf.Clamp01(DrogozConfig.RocketReloadCancelGrace.Value);
+            if (grace <= 0f || progress < grace)
+                return false;
+
+            primary.stock = Mathf.Min(primary.maxStock, primary.stock + 1);
+            primary.rechargeStopwatch = 0f;
+            Log.Debug("Animation", $"Drogoz reload finished on interrupt. progress={progress:0.00} stock={primary.stock}/{primary.maxStock}.");
+            return true;
         }
 
         void OnDisable()

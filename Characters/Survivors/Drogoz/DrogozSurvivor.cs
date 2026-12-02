@@ -656,6 +656,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Prefabs.AddMainEntityStateMachine(bodyPrefab, "Body",
                 typeof(DrogozMainState), typeof(SpawnTeleporterState));
             Modules.Prefabs.AddEntityStateMachine(bodyPrefab, "Weapon");
+            // Thrust gets its own machine so it never interrupts the Weapon skills.
+            Modules.Prefabs.AddEntityStateMachine(bodyPrefab, "Thrust");
             CharacterDeathBehavior deathBehavior = bodyPrefab.GetComponent<CharacterDeathBehavior>();
             if (deathBehavior)
                 deathBehavior.deathState = new EntityStates.SerializableEntityStateType(typeof(EntityStates.GenericCharacterDeath));
@@ -693,7 +695,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
             };
             ThrustDef = CreateSkill("DrogozThrust",
                 TokenPrefix + "UTILITY_NAME", TokenPrefix + "UTILITY_DESCRIPTION",
-                typeof(Thrust), 1, Modules.DrogozConfig.ThrustCooldown.Value, 1, 1, false);
+                typeof(Thrust), 1, Modules.DrogozConfig.ThrustCooldown.Value, 1, 1, false,
+                thrustSkill: true);
             SalvoDef = CreateSkill("DrogozSalvo",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
                 typeof(Salvo), 1, Modules.DrogozConfig.SalvoCooldown.Value, 1, 1, true, true);
@@ -760,6 +763,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
             RocketLauncherDef.keywordTokens = new[] { "KEYWORD_AGILE" };
             FireSpitDef.cancelSprintingOnActivation = false;
             ThrustDef.cancelSprintingOnActivation = false;
+            ThrustDef.activationStateMachineName = "Thrust";
             ThrustDef.keywordTokens = new[]
             {
                 "KEYWORD_AGILE",
@@ -845,7 +849,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
         SkillDef CreateSkill(string name, string nameToken, string descriptionToken,
             Type stateType, int maxStock, float cooldown, int requiredStock,
             int stockToConsume, bool combatSkill, bool requirePrimaryStock = false,
-            bool salvoBarrage = false, bool lysateReloadScaling = false)
+            bool salvoBarrage = false, bool lysateReloadScaling = false, bool thrustSkill = false)
         {
             Modules.SkillDefInfo info = new Modules.SkillDefInfo
             {
@@ -876,6 +880,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 return Modules.Skills.CreateSkillDef<SalvoBarrageSkillDef>(info);
             if (lysateReloadScaling)
                 return Modules.Skills.CreateSkillDef<DrogozRocketLauncherSkillDef>(info);
+            if (thrustSkill)
+                return Modules.Skills.CreateSkillDef<ThrustSkillDef>(info);
             return Modules.Skills.CreateSkillDef(info);
         }
 

@@ -35,6 +35,8 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> RocketFireInterval;
         internal static ConfigEntry<float> RocketReloadDuration;
         internal static ConfigEntry<float> RocketAutoReloadDelay;
+        internal static ConfigEntry<float> RocketReloadCancelGrace;
+        internal static ConfigEntry<float> RocketDirectHitRadius;
         internal static ConfigEntry<int> RocketMaxStock;
         internal static ConfigEntry<float> RocketSelfKnockback;
         internal static ConfigEntry<float> RocketSelfKnockbackHorizontal;
@@ -233,6 +235,10 @@ namespace DrogozSurvivor.Modules
                 "Seconds for a full reload before attack speed.");
             RocketAutoReloadDelay = Config.BindAndOptions("RocketLauncher", "AutoReloadDelay", 1.5f,
                 "Seconds after not shooting before a partial magazine auto reloads. Auto reload can be interrupted by Primary, Fire Spit, Salvo, and Salvo barrage.");
+            RocketReloadCancelGrace = Config.BindAndOptions("RocketLauncher", "ReloadCancelGrace", 0.9f,
+                "Reload progress fraction at or above which an interrupted reload completes instead of resetting. 0.9 is 90%. 0 disables it.");
+            RocketDirectHitRadius = Config.BindAndOptions("RocketLauncher", "DirectHitAssistRadius", 0.5f,
+                "Extra radius in meters for direct-hit detection along the rocket path, to catch small targets. 0 disables it.");
             RocketMaxStock = Config.BindAndOptions("RocketLauncher", "MaxStock", 6,
                 "Maximum Rocket Launcher stocks.");
             RocketSelfKnockback = Config.BindAndOptions("RocketLauncher", "SelfKnockback", 720f,
@@ -258,7 +264,7 @@ namespace DrogozSurvivor.Modules
                 "Multiplier for all Thrust impulse and velocity. 1.3 is 30% stronger.");
             ThrustMomentumOverride = Config.BindAndOptions("Thrust", "MomentumOverride", 0.55f,
                 "Legacy additive-mode momentum removal. Thrust now redirects horizontal momentum and no longer uses this value.");
-            ThrustRedirectMaxTurnAngle = Config.BindAndOptions("Thrust", "RedirectMaxTurnAngle", 75f,
+            ThrustRedirectMaxTurnAngle = Config.BindAndOptions("Thrust", "RedirectMaxTurnAngle", 135f,
                 "Maximum degrees Thrust can turn existing horizontal momentum toward the crosshair in one activation.");
             ThrustBoosterRefillPercent = Config.BindAndOptions("Thrust", "BoosterRefillPercent", 0.25f,
                 "Fraction of maximum booster fuel restored on each Thrust activation. 0.25 is 25%.");

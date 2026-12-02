@@ -2,7 +2,7 @@
 
 A work-in-progress fan port of Drogoz from Paladins to Risk of Rain 2.
 
-Dragon Punch is implemented as an alternate Special. Reign of Terror turns it into a ram.
+Dragon Punch is implemented as an alternate Special. Reign of Terror turns it into a ram. While channeling, Sitting Duck pulls enemy aggro and Drogoz takes 15% less damage (uses `WyrmJets -> AirDamageReduction`).
 
 Third-party asset notices and license information are in `THIRD_PARTY_NOTICES.md`.
 
@@ -43,7 +43,7 @@ All players in a network session must use the same mod version.
 - Rocket splash uses gradual falloff. Splash keeps 50% damage at the edge.
 - Direct rocket hits keep full damage.
 - Fire interval: 0.85 seconds.
-- Full reload: 2.5 seconds. Attack speed improves Rocket Launcher fire rate and recharge speed. The six stocks refill together after the magazine is empty. Rocket Launcher, Fire Spit, and Salvo can interrupt reload. Thrust and Booster do not interrupt it.
+- Full reload: 2.5 seconds. Attack speed improves Rocket Launcher fire rate and recharge speed. The six stocks refill together after the magazine is empty. Rocket Launcher, Fire Spit, and Salvo can interrupt reload. Thrust and Booster do not interrupt it. If an interrupt happens when the recharge is at least 90% done, the reload finishes instead of resetting. `RocketLauncher -> ReloadCancelGrace` controls this.
 - A partial magazine auto reloads after 1.5 seconds without shooting. Auto reload uses vanilla recharge and can be interrupted by Primary, Fire Spit, Salvo, or Salvo barrage. If interrupted while ammo remains, it stops and waits for the next auto-reload timer.
 - Rocket-jump self-knockback: 720 force.
 - Rockets deal 15% self damage by default.
@@ -60,6 +60,8 @@ All players in a network session must use the same mod version.
 - Feather and Earthbound Vessel add 25 Booster fuel per converted extra jump instead of extra jumps.
 - Rocket Launcher, Fire Spit, Thrust, and the Salvo barrage can be used while sprinting.
 - Thrust launches Drogoz up and forward and grants Afterburner for 5 seconds.
+- Thrust runs on its own state machine, so it can be used during reloading, firing, Fire Spit, Salvo, and Booster without cancelling them. It cannot start while Dragon Punch is channeling or ongoing.
+- Rockets use a short sphere cast along their path to keep small targets as direct hits, so the ground does not win the impact first. `RocketLauncher -> DirectHitAssistRadius` controls the assist radius.
 - Afterburner uses its custom icon, increases movement speed by 20%, and reduces Booster fuel drain by 20%.
 - Sixteen loadout cards add cooldown, healing, defense, fuel, mobility, radius, and Booster control upgrades.
 - Easy Target uses the MercExpose icon and is active whenever player Drogoz is mid-air, not only while Booster is firing.
@@ -162,6 +164,8 @@ Example:
 | FireInterval | 0.85s |
 | ReloadDuration | 2.5s |
 | AutoReloadDelay | 1.5s |
+| ReloadCancelGrace | 0.9 (90%) |
+| DirectHitAssistRadius | 0.5m |
 | MaxStock | 6 |
 | SelfKnockback | 720 |
 | SelfKnockbackHorizontal | 1.15 |
@@ -212,7 +216,7 @@ The body scale is fixed at `2.0`.
 | MoveSpeedBonus | 0.2 (20% faster movement) |
 | FuelEfficiencyReduction | 0.2 (20% less fuel use) |
 | FuelEfficiencyDuration | 5s for both Afterburner effects |
-| RedirectMaxTurnAngle | 75 degrees per Thrust |
+| RedirectMaxTurnAngle | 135 degrees per Thrust |
 
 ### Loadout Cards
 
