@@ -6,9 +6,14 @@ namespace DrogozSurvivor.Components
     {
         static readonly int BufferEmptyHash = Animator.StringToHash("BufferEmpty");
         static readonly int ThrustHash = Animator.StringToHash("Thrust");
+        static readonly int DragonPunchChannelHash = Animator.StringToHash("DragonPunchChannel");
+        static readonly int DragonPunchChannelAirHash = Animator.StringToHash("DragonPunchChannelAir");
+        static readonly int DragonPunchFlightHash = Animator.StringToHash("DragonPunchFlight");
+        static readonly int DragonPunchImpactHash = Animator.StringToHash("DragonPunchImpact");
         Animator animator;
         int fullBodyLayer = -1;
         int gestureLayer = -1;
+        int aimLayer = -1;
 
         void Awake()
         {
@@ -18,6 +23,7 @@ namespace DrogozSurvivor.Components
 
             fullBodyLayer = animator.GetLayerIndex("FullBody, Override");
             gestureLayer = animator.GetLayerIndex("Gesture, Override");
+            aimLayer = animator.GetLayerIndex("Aim");
         }
 
         void LateUpdate()
@@ -25,23 +31,35 @@ namespace DrogozSurvivor.Components
             if (!animator || !animator.enabled)
                 return;
 
-            bool thrustDominant = IsThrustDominant();
+            bool fullBodyDominant = IsDominantFullBodyStateActive();
+            bool thrustDominant = IsStateActive(fullBodyLayer, ThrustHash);
             UpdateOverrideLayer(fullBodyLayer, true);
-            UpdateOverrideLayer(gestureLayer, !thrustDominant);
+            UpdateOverrideLayer(gestureLayer, !fullBodyDominant);
+            if (fullBodyDominant && aimLayer >= 0)
+                animator.SetLayerWeight(aimLayer, 0f);
         }
 
-        bool IsThrustDominant()
+        bool IsDominantFullBodyStateActive()
         {
-            if (fullBodyLayer < 0)
+            return IsStateActive(fullBodyLayer, ThrustHash) ||
+                IsStateActive(fullBodyLayer, DragonPunchChannelHash) ||
+                IsStateActive(fullBodyLayer, DragonPunchChannelAirHash) ||
+                IsStateActive(fullBodyLayer, DragonPunchFlightHash) ||
+                IsStateActive(fullBodyLayer, DragonPunchImpactHash);
+        }
+
+        bool IsStateActive(int layerIndex, int hash)
+        {
+            if (layerIndex < 0)
                 return false;
-            if (animator.IsInTransition(fullBodyLayer))
+            if (animator.IsInTransition(layerIndex))
             {
-                AnimatorStateInfo next = animator.GetNextAnimatorStateInfo(fullBodyLayer);
-                if (next.shortNameHash == ThrustHash)
+                AnimatorStateInfo next = animator.GetNextAnimatorStateInfo(layerIndex);
+                if (next.shortNameHash == hash)
                     return true;
             }
-            AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(fullBodyLayer);
-            return current.shortNameHash == ThrustHash;
+            AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(layerIndex);
+            return current.shortNameHash == hash;
         }
 
         void UpdateOverrideLayer(int layerIndex, bool allowActive)
