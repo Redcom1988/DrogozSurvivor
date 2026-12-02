@@ -312,6 +312,8 @@ namespace DrogozSurvivor.Modules
             characterModel.baseLightInfos = Array.Empty<CharacterModel.LightInfo>();
             characterModel.invisibilityCount = 0;
             characterModel.temporaryOverlays = new List<TemporaryOverlayInstance>();
+            if (!characterModel.GetComponent<DrogozSurvivor.Components.DrogozCharacterModelGuard>())
+                characterModel.gameObject.AddComponent<DrogozSurvivor.Components.DrogozCharacterModelGuard>();
             if (!characterModel.GetComponent<DrogozSurvivor.Components.DrogozAnimationLayerController>())
                 characterModel.gameObject.AddComponent<DrogozSurvivor.Components.DrogozAnimationLayerController>();
             if (!characterModel.GetComponent<DrogozSurvivor.Components.DrogozAnimationLogger>())

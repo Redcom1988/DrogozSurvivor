@@ -1,5 +1,8 @@
 using DrogozSurvivor.Components;
 using DrogozSurvivor.Modules;
+using DrogozSurvivor.Networking;
+using R2API.Networking;
+using R2API.Networking.Interfaces;
 using EntityStates;
 using RoR2;
 using RoR2.Skills;
@@ -56,6 +59,7 @@ namespace DrogozSurvivor.SkillStates
             flightMaxTime = Mathf.Max(0.1f, reign
                 ? DrogozConfig.DragonPunchReignFlightTime.Value
                 : DrogozConfig.DragonPunchFlightTime.Value);
+            damaged.Clear();
             reignHitTimes.Clear();
             reignHits = 0;
             reignKills = 0;
@@ -264,7 +268,12 @@ namespace DrogozSurvivor.SkillStates
                 HurtBox hurtBox = hits[i].collider ? hits[i].collider.GetComponent<HurtBox>() : null;
                 if (!hurtBox || !hurtBox.healthComponent || !hurtBox.healthComponent.alive)
                     continue;
-                if (hurtBox.healthComponent.body == characterBody)
+                if (!hurtBox.healthComponent.body)
+                    continue;
+                CharacterBody victimBody = hurtBox.healthComponent.body;
+                if (victimBody == characterBody)
+                    continue;
+                if (victimBody && victimBody.teamComponent && victimBody.teamComponent.teamIndex == GetTeam())
                     continue;
                 if (reign)
                 {
@@ -329,31 +338,54 @@ namespace DrogozSurvivor.SkillStates
             Log.Debug("Abilities", $"DragonPunch ram hit victim={(victim.body ? victim.body.name : victim.name)} killed={killed} hits={reignHits} kills={reignKills} nextMultiplier={reignDamageMultiplier:0.00} nextSpeed={CurrentFlightSpeed():0.0} nextRadius={CurrentRamRadius():0.00}");
         }
 
-        bool ApplyRamDamage(HealthComponent victim, float multiplier)
+        bool ApplyPunchDamage(HealthComponent victim, float coefficient, float proc, bool execute)
         {
             if (!victim || !victim.alive || !characterBody)
                 return false;
+            float baseDamage = Mathf.Max(1f, characterBody.baseDamage);
+            float damage = execute
+                ? victim.combinedHealth + victim.fullCombinedHealth + 1f
+                : baseDamage * Mathf.Max(0f, coefficient);
             DamageInfo info = new DamageInfo
             {
                 attacker = gameObject,
                 inflictor = gameObject,
-                damage = characterBody.baseDamage *
-                    Mathf.Max(0f, DrogozConfig.DragonPunchReignDamage.Value) *
-                    Mathf.Max(1f, multiplier),
+                damage = damage,
                 position = victim.body ? victim.body.corePosition : victim.transform.position,
                 force = Vector3.zero,
                 crit = RollCrit(),
                 damageColorIndex = DamageColorIndex.Default,
-                procCoefficient = Mathf.Max(0f, DrogozConfig.DragonPunchReignProc.Value),
+                procCoefficient = Mathf.Max(0f, proc),
                 damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Special)
             };
-            victim.TakeDamage(info);
-            GlobalEventManager.instance.OnHitEnemy(info, victim.gameObject);
-            GlobalEventManager.instance.OnHitAll(info, victim.gameObject);
-            return !victim.alive || victim.health <= 0f;
+            Log.Debug("Abilities", $"DragonPunch damage victim={(victim.body ? victim.body.name : victim.name)} execute={execute} damage={damage:0.0} baseDamage={baseDamage:0.00} coefficient={coefficient:0.00} proc={proc:0.00} server={NetworkServer.active}");
+
+            if (NetworkServer.active)
+            {
+                victim.TakeDamage(info);
+                GlobalEventManager.instance.OnHitEnemy(info, victim.gameObject);
+                GlobalEventManager.instance.OnHitAll(info, victim.gameObject);
+                return !victim.alive || victim.health <= 0f;
+            }
+
+            NetworkIdentity victimIdentity = victim.gameObject.GetComponent<NetworkIdentity>();
+            NetworkIdentity attackerIdentity = GetComponent<NetworkIdentity>();
+            if (victimIdentity && attackerIdentity)
+            {
+                new SyncDragonPunchDamage(attackerIdentity.netId, victimIdentity.netId,
+                    info.damage, info.procCoefficient, info.position)
+                    .Send(NetworkDestination.Server);
+            }
+            return false;
         }
 
-
+        bool ApplyRamDamage(HealthComponent victim, float multiplier)
+        {
+            return ApplyPunchDamage(victim,
+                Mathf.Max(0f, DrogozConfig.DragonPunchReignDamage.Value) * Mathf.Max(1f, multiplier),
+                DrogozConfig.DragonPunchReignProc.Value,
+                false);
+        }
 
         void FireSingleTarget(HealthComponent victim)
         {
@@ -361,24 +393,11 @@ namespace DrogozSurvivor.SkillStates
                 return;
             bool execute = (victim.body.bodyFlags & CharacterBody.BodyFlags.ImmuneToExecutes) == 0 &&
                 victim.combinedHealth / Mathf.Max(1f, victim.fullCombinedHealth) <= Mathf.Clamp01(DrogozConfig.DragonPunchExecuteThreshold.Value);
-            float damage = execute ? victim.combinedHealth + victim.fullCombinedHealth + 1f : characterBody.baseDamage * Mathf.Max(0f, DrogozConfig.DragonPunchDamage.Value);
-
-            DamageInfo info = new DamageInfo
-            {
-                attacker = gameObject,
-                inflictor = gameObject,
-                damage = damage,
-                position = victim.body.corePosition,
-                force = Vector3.zero,
-                crit = RollCrit(),
-                damageColorIndex = DamageColorIndex.Default,
-                procCoefficient = Mathf.Max(0f, DrogozConfig.DragonPunchProc.Value),
-                damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Special)
-            };
-            victim.TakeDamage(info);
-            GlobalEventManager.instance.OnHitEnemy(info, victim.gameObject);
-            GlobalEventManager.instance.OnHitAll(info, victim.gameObject);
-            if (!victim.alive || victim.health <= 0f)
+            bool killed = ApplyPunchDamage(victim,
+                DrogozConfig.DragonPunchDamage.Value,
+                DrogozConfig.DragonPunchProc.Value,
+                execute);
+            if (killed)
             {
                 ReduceCooldownForKills(1);
                 DrogozCards.ApplyDragonPunchKillCards(characterBody, ref cardHealPercentUsed);
@@ -435,7 +454,7 @@ namespace DrogozSurvivor.SkillStates
             {
                 attacker = gameObject,
                 inflictor = gameObject,
-                damage = characterBody.baseDamage * Mathf.Max(0f, DrogozConfig.DragonPunchReignDamage.Value),
+                damage = Mathf.Max(1f, characterBody.baseDamage) * Mathf.Max(0f, DrogozConfig.DragonPunchReignDamage.Value),
                 position = victim.body ? victim.body.corePosition : victim.transform.position,
                 force = Vector3.zero,
                 crit = RollCrit(),

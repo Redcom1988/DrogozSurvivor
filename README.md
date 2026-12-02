@@ -332,6 +332,12 @@ Loadout Cards are off by default. Set `General -> LoadoutCardsEnabled = true` to
 
 `OriginalAsset` was moved to `Assets/Source/Paladins/`. It is source material only. The runtime mod does not load it directly.
 
+## License
+
+The source code in this repository is licensed under the MIT License. See `LICENSE`.
+
+The MIT License covers the source code only. It does not cover third-party assets. Drogoz, Paladins, and all related game assets belong to Hi-Rez Studios. See `THIRD_PARTY_NOTICES.md`.
+
 ## Credits
 
 - Rocket projectile and self-knockback code adapted from RocketSurvivor by Moffein.

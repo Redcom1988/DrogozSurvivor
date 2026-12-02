@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.1.40
+
+- Reworked Drogoz death to the standard RoR2 death flow, matching RocketSurvivor. Removed the custom `DrogozDeathState`. `GenericCharacterDeath` with `shouldAutoDestroy=true`. No manual model or equipment disabling.
+- Added `DrogozModelRestorer`. On `CharacterBody.onBodyAwakeGlobal`, restores `mdlDrogoz`, `CharacterModel`, renderers, animator, `invisibilityCount=0`, and `MainHurtbox`. Uses `body.gameObject.transform`, not `body.transform`. Never throws in `CharacterBody.Awake`. Fixes `FieldAccessException`, `KeyNotFoundException`, post-death camera NRE, equipment use while dead, invisible-after-revive, and `TeammateRevival` setup failure.
+- Added `DrogozCharacterModelGuard` on `mdlDrogoz`. On `OnDisable`/`OnDestroy`/`LateUpdate` when body not alive, disables `CharacterModel`, clears private `hurtBoxInfos`, disables renderers. Fixes `CharacterModel.GetNearestHurtBoxDistance` NRE spam from `SceneCamera.OnPreRender`.
+- Dragon Punch damage is now server-authoritative. On a client, the hit is sent to the server as `SyncDragonPunchDamage`; the server applies `TakeDamage`. Fixes `[Server] TakeDamage called on client` in multiplayer.
+
+## 0.1.38
+
+- SubSkillsDisplay no longer lists the internal Cancel Dragon Punch skill as an extra Salvo skill.
+- Dragon Punch hit detection now skips friendly hurtboxes. The normal punch no longer ends on an ally with no damage.
+- Dragon Punch ignores hurtboxes without a CharacterBody (props) and uses at least 1 base damage, so it cannot end on a prop or deal zero damage.
+- Normal Dragon Punch now uses the same damage helper as the Reign ram. It still ends after one hit.
+- Added an Abilities debug line for Dragon Punch damage.
+
+## 0.1.37
+
+- Fixed post-death camera NullReferenceException spam and equipment use while dead.
+
 ## 0.1.36
 
 - Added Dragon Punch as an alternate Special: 2s channel, 4s flight, 35 m/s speed, 8000% base damage, executes below 35% health, cancel/timeout refunds 30% cooldown.

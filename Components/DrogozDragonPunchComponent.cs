@@ -7,7 +7,6 @@ namespace DrogozSurvivor.Components
 {
     public class DrogozDragonPunchComponent : MonoBehaviour
     {
-        public SkillDef specialCancelSkillDef;
         public bool IsActive { get; private set; }
         public bool IsFlying { get; private set; }
         bool cancelRequested;

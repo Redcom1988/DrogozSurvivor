@@ -210,7 +210,6 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Content.AddEntityState(typeof(DragonPunch));
             Modules.Content.AddEntityState(typeof(DragonPunchCancel));
             Modules.Content.AddEntityState(typeof(TalentState));
-            Modules.Content.AddEntityState(typeof(DrogozDeathState));
         }
 
         BodyInfo CreateBodyInfo()
@@ -659,7 +658,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Prefabs.AddEntityStateMachine(bodyPrefab, "Weapon");
             CharacterDeathBehavior deathBehavior = bodyPrefab.GetComponent<CharacterDeathBehavior>();
             if (deathBehavior)
-                deathBehavior.deathState = new EntityStates.SerializableEntityStateType(typeof(DrogozDeathState));
+                deathBehavior.deathState = new EntityStates.SerializableEntityStateType(typeof(EntityStates.GenericCharacterDeath));
         }
 
         void InitializeSkills()
@@ -777,10 +776,6 @@ namespace DrogozSurvivor.Survivors.Drogoz
             DragonPunchDef.icon = DrogozIcons.LoadEmbeddedSprite("dragonpunch.png") ??
                 LoadBundleSprite("skill_dragonpunch") ?? LoadBundleSprite("skill_salvo");
             DragonPunchCancelDef.icon = DragonPunchDef.icon;
-            Components.DrogozDragonPunchComponent punchComponent = bodyPrefab.GetComponent<Components.DrogozDragonPunchComponent>();
-            if (punchComponent)
-                punchComponent.specialCancelSkillDef = DragonPunchCancelDef;
-
             RocketLauncherDef.rechargeStock = Mathf.Max(1, Modules.DrogozConfig.RocketMaxStock.Value);
             Modules.Skills.AddPrimarySkills(bodyPrefab, RocketLauncherDef);
             Modules.Skills.AddSecondarySkills(bodyPrefab, FireSpitDef);

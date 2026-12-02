@@ -27,7 +27,7 @@ namespace DrogozSurvivor
         //   this shouldn't even have to be said
         public const string MODUID = "com.Personal.DrogozSurvivor";
         public const string MODNAME = "DrogozSurvivor";
-        public const string MODVERSION = "0.1.36";
+        public const string MODVERSION = "0.1.40";
 
         // A prefix for name tokens to prevent conflicts.
         public const string DEVELOPER_PREFIX = "PERSONAL";
@@ -51,10 +51,12 @@ namespace DrogozSurvivor
             Modules.DrogozMark.Init();
             Modules.DrogozTalents.Init();
             Modules.DrogozDragonPunchHooks.Init();
+            Components.DrogozModelRestorer.Init();
             R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.SyncThrustRefund>();
             R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.SyncFireSpitRefund>();
             R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.SyncSalvoRefund>();
             R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.SyncDrogozCards>();
+            R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.SyncDragonPunchDamage>();
             Modules.Projectiles.Init();
 
             // used when you want to properly set up language folders

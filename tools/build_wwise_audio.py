@@ -2,7 +2,7 @@
 """Build the Drogoz Wwise project, events, attenuations, and soundbank.
 
 Requirements:
-- Wwise 2026.1 authoring tools.
+- Wwise 2023.1.8.8601 authoring tools.
 - A running WwiseConsole WAAPI server for the Drogoz project.
 - ffmpeg on PATH.
 """
