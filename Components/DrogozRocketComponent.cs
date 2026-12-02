@@ -30,6 +30,7 @@ namespace DrogozSurvivor.Components
         bool handled;
         bool impactSoundPlayed;
         bool directHitConfirmed;
+        bool directHitFromImpact;
         bool salvoRocketUnregistered;
         float nextContactCheck;
         Vector3 previousPosition;
@@ -68,7 +69,10 @@ namespace DrogozSurvivor.Components
                 return;
             }
             if (hurtBox && hurtBox.healthComponent && hurtBox.healthComponent.gameObject != controller.owner)
+            {
                 directTarget = hurtBox.healthComponent;
+                directHitFromImpact = true;
+            }
         }
 
         void FixedUpdate()
@@ -102,7 +106,7 @@ namespace DrogozSurvivor.Components
             if (directTarget)
                 return;
 
-            float radius = Mathf.Max(0f, DrogozConfig.RocketDirectHitRadius.Value);
+            float radius = Mathf.Clamp(DrogozConfig.RocketDirectHitRadius.Value, 0f, 0.35f);
             if (radius <= 0f)
                 return;
 
@@ -166,6 +170,12 @@ namespace DrogozSurvivor.Components
         void MarkBlastHit(ref BlastAttack.BlastAttackDamageInfo blastInfo, BlastAttack.HitPoint hitPoint)
         {
             bool directHit = directTarget && blastInfo.hitHealthComponent == directTarget;
+            if (directHit && !directHitFromImpact)
+            {
+                // Path assist only: require the blast hit to be close to the rocket explosion.
+                float assistRadius = Mathf.Max(0f, DrogozConfig.RocketDirectHitRadius.Value);
+                directHit = Vector3.Distance(hitPoint.hitPosition, transform.position) <= Mathf.Max(1f, assistRadius + 0.75f);
+            }
             blastInfo.procCoefficient = Mathf.Clamp01(directHit
                 ? (salvo ? DrogozConfig.SalvoDirectProc.Value : DrogozConfig.RocketDirectProc.Value)
                 : (salvo ? DrogozConfig.SalvoSplashProc.Value : DrogozConfig.RocketSplashProc.Value));

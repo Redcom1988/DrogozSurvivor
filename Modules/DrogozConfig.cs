@@ -242,8 +242,8 @@ namespace DrogozSurvivor.Modules
                 "Seconds after not shooting before a partial magazine auto reloads. Auto reload can be interrupted by Primary, Fire Spit, Salvo, and Salvo barrage.");
             RocketReloadCancelGrace = Config.BindAndOptions("RocketLauncher", "ReloadCancelGrace", 0.9f,
                 "Reload progress fraction at or above which an interrupted reload completes instead of resetting. 0.9 is 90%. 0 disables it.");
-            RocketDirectHitRadius = Config.BindAndOptions("RocketLauncher", "DirectHitAssistRadius", 0.5f,
-                "Extra radius in meters for direct-hit detection along the rocket path, to catch small targets. 0 disables it.");
+            RocketDirectHitRadius = Config.BindAndOptions("RocketLauncher", "DirectHitAssistRadius", 0.15f,
+                "Extra radius in meters for direct-hit detection along the rocket path, to catch small targets. 0 disables it. Capped at 0.35m.");
             RocketDirectHitHitmarker = Config.BindAndOptions("RocketLauncher", "DirectHitHitmarker", true,
                 "Play a hitmarker sound for the owner when a Rocket Launcher or Salvo rocket hits a target directly.");
             RocketMaxStock = Config.BindAndOptions("RocketLauncher", "MaxStock", 6,
