@@ -126,6 +126,10 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> DragonPunchReignStartSpeedFactor;
         internal static ConfigEntry<float> DragonPunchReignMaxSpeedFactor;
         internal static ConfigEntry<float> DragonPunchReignMaxRadiusFactor;
+        internal static ConfigEntry<float> DragonPunchImpactHitStop;
+        internal static ConfigEntry<float> DragonPunchImpactShakeAmplitude;
+        internal static ConfigEntry<float> DragonPunchImpactShakeDuration;
+        internal static ConfigEntry<float> DragonPunchImpactShakeRadius;
 
         internal static ConfigEntry<float> BoosterFuelPerExtraJump;
         internal static ConfigEntry<float> BoosterAimPitchOffset;
@@ -411,6 +415,14 @@ namespace DrogozSurvivor.Modules
                 "Maximum Reign of Terror ram speed as a fraction of Dragon Punch speed.");
             DragonPunchReignMaxRadiusFactor = Config.BindAndOptions("DragonPunch", "DragonPunchReignMaxRadiusFactor", 2.5f,
                 "Maximum Reign of Terror ram hit radius multiplier.");
+            DragonPunchImpactHitStop = Config.BindAndOptions("DragonPunch", "DragonPunchImpactHitStop", 0.08f,
+                "Seconds the punch freezes after the main impact. 0 disables it.");
+            DragonPunchImpactShakeAmplitude = Config.BindAndOptions("DragonPunch", "DragonPunchImpactShakeAmplitude", 1.2f,
+                "Camera shake amplitude on Dragon Punch impact. 0 disables it.");
+            DragonPunchImpactShakeDuration = Config.BindAndOptions("DragonPunch", "DragonPunchImpactShakeDuration", 0.25f,
+                "Seconds the Dragon Punch impact camera shake lasts.");
+            DragonPunchImpactShakeRadius = Config.BindAndOptions("DragonPunch", "DragonPunchImpactShakeRadius", 30f,
+                "Camera shake reach in meters for the Dragon Punch impact.");
 
             BoosterFuelPerExtraJump = Config.BindAndOptions("Booster", "FuelPerExtraJump", 25f,
                 "Fuel added for each extra jump granted by Feather or Earthbound Vessel.");

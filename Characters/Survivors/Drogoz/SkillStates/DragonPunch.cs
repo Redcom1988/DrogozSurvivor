@@ -300,6 +300,8 @@ namespace DrogozSurvivor.SkillStates
             damaged.Add(victim);
             lastHitPosition = victim.body ? victim.body.corePosition : victim.transform.position;
             FireSingleTarget(victim);
+            hitStopTimer = Mathf.Max(hitStopTimer,
+                Mathf.Max(0f, DrogozConfig.DragonPunchImpactHitStop.Value));
             EndPunch(true, false);
         }
 
@@ -320,6 +322,7 @@ namespace DrogozSurvivor.SkillStates
             lastHitPosition = position;
             bool killed = ApplyRamDamage(victim, reignDamageMultiplier);
             SpawnImpactVfx(position, 1.8f * CurrentRamRadiusFactor());
+            SpawnImpactShake(position, 0.6f);
             reignHits++;
             hitStopTimer = Mathf.Max(hitStopTimer,
                 Mathf.Max(0f, DrogozConfig.DragonPunchReignHitStop.Value));
@@ -509,7 +512,10 @@ namespace DrogozSurvivor.SkillStates
                 Vector3 impactPosition = lastHitPosition != Vector3.zero ? lastHitPosition : soundPosition;
                 DrogozSounds.PlayDragonPunchImpact(impactPosition);
                 if (!(misc && misc.HasReignOfTerror))
+                {
                     SpawnImpactVfx(impactPosition);
+                    SpawnImpactShake(impactPosition, 1f);
+                }
             }
             else
             {
@@ -706,8 +712,39 @@ namespace DrogozSurvivor.SkillStates
 
         void TickRecovery()
         {
+            if (hitStopTimer > 0f)
+            {
+                hitStopTimer -= Time.fixedDeltaTime;
+                recoveryStart += Time.fixedDeltaTime;
+                if (characterMotor)
+                {
+                    characterMotor.velocity = Vector3.zero;
+                    characterMotor.Motor?.ForceUnground();
+                }
+                return;
+            }
+
             if (fixedAge - recoveryStart >= recoveryDuration)
                 outer.SetNextStateToMain();
+        }
+
+        void SpawnImpactShake(Vector3 position, float scale)
+        {
+            float amplitude = Mathf.Max(0f, DrogozConfig.DragonPunchImpactShakeAmplitude.Value) *
+                Mathf.Max(0f, scale);
+            if (amplitude <= 0f)
+                return;
+
+            ShakeEmitter.CreateSimpleShakeEmitter(position,
+                new Wave
+                {
+                    amplitude = amplitude,
+                    frequency = 18f,
+                    cycleOffset = 0f
+                },
+                Mathf.Max(0.05f, DrogozConfig.DragonPunchImpactShakeDuration.Value),
+                Mathf.Max(1f, DrogozConfig.DragonPunchImpactShakeRadius.Value),
+                true);
         }
 
 

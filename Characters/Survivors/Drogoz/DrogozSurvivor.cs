@@ -50,6 +50,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
 
             assetBundle = Modules.Asset.LoadAssetBundle("drogozassetbundle");
             modelPrefab = assetBundle ? assetBundle.LoadAsset<GameObject>("mdlDrogoz") : null;
+            Modules.DrogozUnlockables.Init();
             if (modelPrefab)
                 CreateModelBody();
             else
@@ -86,6 +87,16 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Language.Add(TokenPrefix + "OUTRO_FAILURE", "The dragon falls.");
             Modules.Language.Add(TokenPrefix + "SKIN_DEFAULT", "Default");
             Modules.Language.Add(TokenPrefix + "SKIN_TERRORMORPH", "Terrormorph");
+            Modules.Language.Add(TokenPrefix + "UNLOCK_SURVIVOR_NAME", "Drogoz");
+            Modules.Language.Add(TokenPrefix + "UNLOCK_TERRORMORPH_NAME", "Terrormorph Drogoz");
+            Modules.Language.Add("ACHIEVEMENT_" + Modules.DrogozUnlockables.SurvivorAchievementIdentifier.ToUpperInvariant() + "_NAME",
+                "Dragon Rocketman");
+            Modules.Language.Add("ACHIEVEMENT_" + Modules.DrogozUnlockables.SurvivorAchievementIdentifier.ToUpperInvariant() + "_DESCRIPTION",
+                "Reach stage 3.");
+            Modules.Language.Add("ACHIEVEMENT_" + Modules.DrogozUnlockables.TerrormorphAchievementIdentifier.ToUpperInvariant() + "_NAME",
+                "Apex Predator");
+            Modules.Language.Add("ACHIEVEMENT_" + Modules.DrogozUnlockables.TerrormorphAchievementIdentifier.ToUpperInvariant() + "_DESCRIPTION",
+                "Complete a run as Drogoz on Monsoon or higher, or on Eclipse.");
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Booster");
             Modules.Language.Add(TokenPrefix + "EASY_TARGET", "Easy Target");
             Modules.Language.Add(TokenPrefix + "SITTING_DUCK", "Sitting Duck");
@@ -343,7 +354,10 @@ namespace DrogozSurvivor.Survivors.Drogoz
                     bodyPrefab.GetComponent<ModelLocator>().modelTransform,
                     prefabCharacterModel.baseRendererInfos, prefabCharacterModel.gameObject);
                 if (terrormorphSkin)
+                {
+                    terrormorphSkin.unlockableDef = Modules.DrogozUnlockables.TerrormorphUnlockable;
                     skins = new[] { defaultSkin, terrormorphSkin };
+                }
             }
             skinController.skins = skins;
             if (animator)
@@ -1024,7 +1038,10 @@ namespace DrogozSurvivor.Survivors.Drogoz
                         terrormorphPrefab, modelRoot.transform, characterModel.baseRendererInfos,
                         characterModel.gameObject, 0.55f, 0f);
                     if (displayTerrormorph)
+                    {
+                        displayTerrormorph.unlockableDef = Modules.DrogozUnlockables.TerrormorphUnlockable;
                         displaySkins = new[] { displayDefault, displayTerrormorph };
+                    }
                 }
             }
             skinController.skins = displaySkins;
@@ -1073,7 +1090,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
             survivorDef.outroFlavorToken = TokenPrefix + "OUTRO_FLAVOR";
             survivorDef.mainEndingEscapeFailureFlavorToken = TokenPrefix + "OUTRO_FAILURE";
             survivorDef.desiredSortPosition = 100f;
-            survivorDef.unlockableDef = null;
+            survivorDef.unlockableDef = Modules.DrogozUnlockables.SurvivorUnlockable;
             Modules.Content.AddSurvivorDef(survivorDef);
             Log.Message("Registered the Drogoz survivor and skill loadout.");
         }

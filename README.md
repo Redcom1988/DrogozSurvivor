@@ -94,6 +94,15 @@ All players in a network session must use the same mod version.
 - A surface hit consumes Fire Spit and shows an impact burst with no damage.
 - An untouched Fire Spit expires after 5 seconds without exploding.
 
+## Unlocks
+
+| Unlock | Achievement | Condition |
+| --- | --- | --- |
+| Drogoz | Dragon Rocketman | Reach stage 3. |
+| Terrormorph skin | Apex Predator | Complete a run as Drogoz on Monsoon or higher, or on Eclipse. |
+
+The Terrormorph achievement needs the Drogoz unlock first.
+
 ## Test commands
 
 Enable cheats in the game console, then use:
@@ -217,6 +226,15 @@ The body scale is fixed at `2.0`.
 | FuelEfficiencyReduction | 0.2 (20% less fuel use) |
 | FuelEfficiencyDuration | 5s for both Afterburner effects |
 | RedirectMaxTurnAngle | 135 degrees per Thrust |
+
+### Dragon Punch impact
+
+| Setting | Default |
+| --- | --- |
+| DragonPunchImpactHitStop | 0.08s |
+| DragonPunchImpactShakeAmplitude | 1.2 |
+| DragonPunchImpactShakeDuration | 0.25s |
+| DragonPunchImpactShakeRadius | 30m |
 
 ### Loadout Cards
 
