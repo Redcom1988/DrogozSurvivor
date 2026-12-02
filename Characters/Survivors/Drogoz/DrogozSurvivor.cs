@@ -147,6 +147,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 Percent(Modules.DrogozConfig.DragonPunchDamage.Value) + " base damage</style>. " +
                 "<style=cIsDamage>Executes</style> enemies below <style=cIsHealth>" +
                 Percent(Modules.DrogozConfig.DragonPunchExecuteThreshold.Value) + " health</style>. " +
+                "While channeling, gain <style=cIsHealing>Heat Shielding</style>. " +
                 "Grants <style=cIsUtility>Ironclad</style>. " +
                 "After channeling, you can cancel. Cancel or timeout refunds <style=cIsUtility>" + Percent(Modules.DrogozConfig.DragonPunchRefund.Value) +
                 " cooldown</style>.");
@@ -168,7 +169,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 Number(Modules.DrogozCards.SalvoBaseRefundCap) + "s. Reload starts after the barrage.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_HEAT_SHIELDING",
                 "<style=cKeywordName>Heat Shielding</style><style=cSub>Gain " +
-                Percent(Modules.DrogozConfig.WyrmJetsAirDamageReduction.Value) + " damage reduction from to your booster plumes</style>");
+                Percent(Modules.DrogozConfig.WyrmJetsAirDamageReduction.Value) + " damage reduction.</style>");
             Modules.Language.Add(TokenPrefix + "MISC_WYRM_JETS_NAME", "Wyrm Jets");
             Modules.Language.Add(TokenPrefix + "MISC_WYRM_JETS_DESCRIPTION",
                 "Booster overall speed and thrust is increased. Provides <style=cIsHealing>Heat Shielding</style> while airborne.");
@@ -730,7 +731,12 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 canceledFromSprinting = false,
                 cancelSprintingOnActivation = false,
                 forceSprintDuringState = false,
-                keywordTokens = new[] { TokenPrefix + "KEYWORD_SITTING_DUCK", TokenPrefix + "KEYWORD_IRONCLAD" }
+                keywordTokens = new[]
+                {
+                    TokenPrefix + "KEYWORD_SITTING_DUCK",
+                    TokenPrefix + "KEYWORD_HEAT_SHIELDING",
+                    TokenPrefix + "KEYWORD_IRONCLAD"
+                }
             });
 
             DragonPunchCancelDef = Modules.Skills.CreateSkillDef<DragonPunchCancelSkillDef>(new Modules.SkillDefInfo
