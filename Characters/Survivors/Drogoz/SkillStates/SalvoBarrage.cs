@@ -120,7 +120,7 @@ namespace DrogozSurvivor.SkillStates
 
         public override InterruptPriority GetMinimumInterruptPriority()
         {
-            return shotIndex > 0 ? InterruptPriority.Skill : InterruptPriority.PrioritySkill;
+            return InterruptPriority.PrioritySkill;
         }
     }
 }

@@ -90,7 +90,7 @@ namespace DrogozSurvivor.SkillStates
 
         public override InterruptPriority GetMinimumInterruptPriority()
         {
-            return fixedAge >= 0.15f ? InterruptPriority.Skill : InterruptPriority.PrioritySkill;
+            return InterruptPriority.PrioritySkill;
         }
     }
 }
