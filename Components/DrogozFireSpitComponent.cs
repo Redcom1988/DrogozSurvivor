@@ -321,8 +321,12 @@ namespace DrogozSurvivor.Components
                 float directCoefficient = Mathf.Max(0.01f, DrogozConfig.FireSpitDirectDamage.Value);
                 float baseDamage = damage.damage > 0f ? damage.damage / directCoefficient :
                     (shotBaseDamage > 0f ? shotBaseDamage : 1f);
-                float finalBaseDamage = baseDamage * Mathf.Max(0f, DrogozConfig.FireSpitDetonationDamage.Value);
-                Log.Debug("Abilities", $"Fire Spit detonation baseDamage={baseDamage:0.###} projectileDamage={damage.damage:0.###} shotBaseDamage={shotBaseDamage:0.###} directCoefficient={directCoefficient:0.###} detonationCoefficient={DrogozConfig.FireSpitDetonationDamage.Value:0.###} finalBaseDamage={finalBaseDamage:0.###} falloff={(DrogozConfig.FireSpitUseFalloff.Value ? "HalfLinear" : "None")} crit={damage.crit}");
+                float detonationCoefficient = Mathf.Max(0f, DrogozConfig.FireSpitDetonationDamage.Value);
+                DrogozMiscComponent misc = ownerBody ? ownerBody.GetComponent<DrogozMiscComponent>() : null;
+                if (misc && misc.HasCombustible)
+                    detonationCoefficient = 9f;
+                float finalBaseDamage = baseDamage * detonationCoefficient;
+                Log.Debug("Abilities", $"Fire Spit detonation baseDamage={baseDamage:0.###} projectileDamage={damage.damage:0.###} shotBaseDamage={shotBaseDamage:0.###} directCoefficient={directCoefficient:0.###} detonationCoefficient={detonationCoefficient:0.###} finalBaseDamage={finalBaseDamage:0.###} falloff={(DrogozConfig.FireSpitUseFalloff.Value ? "HalfLinear" : "None")} crit={damage.crit}");
                 BlastAttack attack = new BlastAttack
                 {
                     position = position,

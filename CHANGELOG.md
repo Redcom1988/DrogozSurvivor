@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4
+
+- Combustible now reduces Fire Spit detonation damage to 900% and adds successive hits for 540% total damage while Igniting enemies.
+
 ## 0.2.3
 
 - Loadout Cards: 4 slots, 12 points total, max rank 5 per card. Old saves are migrated/clamped when possible.

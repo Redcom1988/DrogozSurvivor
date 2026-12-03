@@ -168,8 +168,10 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "TALENT_2", "Talent 2");
             Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_NAME", "Combustible");
+            float combustibleHitDamage = Modules.DrogozConfig.FireSpitDirectDamage.Value * 1.5f;
             Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_DESCRIPTION",
-                "Fire Spit detonations unleash a series of damaging hits that knock enemies back while <style=cIsDamage>Igniting</style> them.");
+                "Reduces Fire Spit detonation damage to <style=cIsDamage>900%</style>. Detonations now knock enemies back and inflict a series of successive hits, dealing <style=cIsDamage>" +
+                Percent(combustibleHitDamage * 3f) + "</style> total damage and <style=cIsDamage>Igniting</style> enemies.");
             Modules.Language.Add(TokenPrefix + "TALENT_FUSILLADE_NAME", "Fusillade");
             Modules.Language.Add(TokenPrefix + "TALENT_FUSILLADE_DESCRIPTION",
                 "Direct hits with Rocket Launcher and Salvo are critical hits. Rockets fired from the bottom half of your magazine heal for <style=cIsHealing>10% of damage dealt</style>.");

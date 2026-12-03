@@ -28,7 +28,7 @@ All players in a network session must use the same mod version.
 
 ## Current content
 
-- **Version 0.2.3.**
+- **Version 0.2.4.**
 - **Skins.** `DrogozDefault`. `DrogozDreadhunter` (skin01a, renamed from Terrormorph). `DrogozTerrormorph` (skin01b recolor, reuses Dreadhunter mesh/Maw). Skin01b can load materials from the bundle or runtime textures from `<plugin>/DrogozSurvivor/Skin01B/`. 
 - Animated Paladins Drogoz model with 78 animation clips and the baked rocket launcher.
 - Real Paladins body, head, wing, and weapon textures.
@@ -84,7 +84,7 @@ All players in a network session must use the same mod version.
 - Salvo arms the rockets currently in the magazine over 1 second. Press Primary to fire the armed barrage.
 - Salvo deals 350% damage per rocket and double damage to shields and barriers.
 - Salvo has a 20 second cooldown. The cooldown starts when the barrage is released. Reload starts after the barrage.
-- Combustible: Fire Spit detonations unleash a series of damaging hits that knock enemies back while Igniting them.
+- Combustible reduces Fire Spit detonation damage to 900%. Detonations knock enemies back and inflict successive hits for 540% total damage while Igniting them.
 - Fusillade makes direct rocket hits critical hits. Rockets fired from the bottom half of your magazine heal for 10% of damage dealt.
 - Wyrm Jets increases Booster overall speed and thrust and provides Heat Shielding (33% damage reduction) while airborne.
 - Reign of Terror makes Salvo instant, refills 6 rockets, transforms Primary into a six-rocket barrage, and reduces Salvo cooldown by 10 seconds. Enhanced Salvo hits reduce its own cooldown; at 20 hits Salvo fully resets and rocket damage increases to 400%. With Dragon Punch, it becomes a ram that does not end on hit. It flies for 6s, deals 2200% base damage, and grows stronger and larger with each hit. Kills extend duration by 1.25s (75% effectiveness per next kill) and refund 4s cooldown.
