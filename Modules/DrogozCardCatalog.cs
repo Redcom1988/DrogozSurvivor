@@ -17,8 +17,8 @@ namespace DrogozSurvivor.Modules
     internal static class DrogozCardCatalog
     {
         internal const int SlotCount = 4;
-        internal const int PointLimit = 16;
-        internal const int MaxRank = 4;
+        internal const int PointLimit = 12;
+        internal const int MaxRank = 5;
 
         internal static readonly CardDefinition[] Cards =
         {

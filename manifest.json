@@ -1,6 +1,6 @@
 {
   "name": "DrogozSurvivor",
-  "version_number": "0.2.2",
+  "version_number": "0.2.3",
   "website_url": "https://github.com/Redcom1988/DrogozSurvivor",
   "description": "A work-in-progress Drogoz survivor port for Risk of Rain 2. Includes Rocket Launcher, Fire Spit, Thrust, Salvo, Booster, talents, the alternate Paladins model, and 78 animation clips.",
   "dependencies": [

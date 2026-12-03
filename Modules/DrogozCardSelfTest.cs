@@ -21,7 +21,7 @@ namespace DrogozSurvivor.Modules
             CardLoadout loadout = component ? component.GetLoadout() : null;
             if (loadout == null || !loadout.IsComplete())
             {
-                log("Card self-test failed: save a complete four-slot loadout with 16 points first.");
+                log("Card self-test failed: save a complete four-slot loadout with 12 points first.");
                 return;
             }
 

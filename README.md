@@ -28,7 +28,7 @@ All players in a network session must use the same mod version.
 
 ## Current content
 
-- **Version 0.2.2.**
+- **Version 0.2.3.**
 - **Skins.** `DrogozDefault`. `DrogozDreadhunter` (skin01a, renamed from Terrormorph). `DrogozTerrormorph` (skin01b recolor, reuses Dreadhunter mesh/Maw). Skin01b can load materials from the bundle or runtime textures from `<plugin>/DrogozSurvivor/Skin01B/`. 
 - Animated Paladins Drogoz model with 78 animation clips and the baked rocket launcher.
 - Real Paladins body, head, wing, and weapon textures.
@@ -247,7 +247,7 @@ The body scale is fixed at `2.0`.
 
 ### Loadout Cards
 
-The loadout screen has four card slots and a 16-point limit. Each card can reach rank 4. A card can occupy only one slot. The row shows only selected cards and their ranks.
+The loadout screen has four card slots and a 12-point limit. Each card can reach rank 5. A card can occupy only one slot. The row shows only selected cards and their ranks.
 
 Click a slot to open the card picker. The picker shows all cards, point cost, rank controls, and the current point total.
 
@@ -270,9 +270,9 @@ Click a slot to open the card picker. The picker shows all cards, point cost, ra
 | Adrenaline | Below 40% health, gain 15% movement speed per rank for 4s (6 second cooldown). |
 | Concussive Round | Direct Rocket Launcher hits have a 12% chance per rank to stun the enemy for 1.0s (3 second cooldown). |
 
-The selected slots and ranks save in `com.Personal.DrogozSurvivor.cards.json`. Each player sends this loadout to the server at spawn. The server checks the 16-point limit and applies the effects for that player. Old 5-slot saves are migrated when possible; invalid old saves are cleared.
+The selected slots and ranks save in `com.Personal.DrogozSurvivor.cards.json`. Each player sends this loadout to the server at spawn. The server checks the 12-point limit and applies the effects for that player. Old saves are migrated when possible; invalid old saves are cleared.
 
-To edit cards, open the normal loadout screen and click the Loadout Cards row. Select a slot, select a card, then set its rank. A loadout is valid only when all four slots are filled and exactly 16 points are used. Close cancels without saving. Save appears only for a valid loadout and saves it. Changes apply on the next run.
+To edit cards, open the normal loadout screen and click the Loadout Cards row. Select a slot, select a card, then set its rank. A loadout is valid only when all four slots are filled and exactly 12 points are used. Close cancels without saving. Save appears only for a valid loadout and saves it. Changes apply on the next run.
 
 Loadout Cards are off by default. Set `General -> LoadoutCardsEnabled = true` to show the card row and enable all card effects. Restart is required.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- Loadout Cards: 4 slots, 12 points total, max rank 5 per card. Old saves are migrated/clamped when possible.
+
 ## 0.2.2
 
 - Combustible Fire Spit now deals 3 quick hits in succession instead of a single burn burst, applying 3 Ignite stacks per hit (9 total) with the same proc coefficient. Each hit also procs Thrust cooldown refund.
