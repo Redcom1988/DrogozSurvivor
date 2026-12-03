@@ -8,9 +8,9 @@ Third-party asset notices and license information are in `THIRD_PARTY_NOTICES.md
 
 ## Preview
 
-![Drogoz preview 1](modpreview1.png)
-![Drogoz preview 2](modpreview2.png)
-![Drogoz preview 3](modpreview3.png)
+![Drogoz preview 1](https://i.imgur.com/W1VhDxe.png)
+![Drogoz preview 2](https://i.imgur.com/s4nrWxx.png)
+![Drogoz preview 3](https://i.imgur.com/duSydpv.png)
 
 ## Requirements
 
