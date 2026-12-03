@@ -12,16 +12,16 @@ namespace DrogozSurvivor.Modules
 {
     internal static class DrogozCards
     {
-        internal const float SalvoRefundCap = 5f;
-        internal const float SalvoBaseRefundCap = 4.5f;
-        internal const float SalvoBaseRefundPerHit = 0.225f;
-        internal const float ScentTrailRefundCap = 5f;
-        internal const float ScentTrailCooldown = 6f;
-        internal const float ConcussiveCooldown = 5f;
-        internal const float HotSwapChancePerRank = 0.06f;
-        internal const int HotSwapSalvoExtraCap = 6;
-        internal const float SpitfireSpeedDuration = 3f;
-        internal const float SpitfireSpeedPerRank = 0.1f;
+        internal const float SalvoRefundCap = 12f;
+        internal const float SalvoBaseRefundCap = 0f;
+        internal const float SalvoBaseRefundPerHit = 0f;
+        internal const float ScentTrailRefundCap = 8f;
+        internal const float ScentTrailCooldown = 4f;
+        internal const float ConcussiveCooldown = 3f;
+        internal const float HotSwapChancePerRank = 0.10f;
+        internal const int HotSwapSalvoExtraCap = 10;
+        internal const float SpitfireSpeedDuration = 5f;
+        internal const float SpitfireSpeedPerRank = 0.15f;
 
         internal static BuffDef thrustPlatingBuff;
         internal static BuffDef baskBuff;
@@ -107,7 +107,7 @@ namespace DrogozSurvivor.Modules
             {
                 int rank = GetRank(body, "booster_capacity");
                 if (rank > 0)
-                    args.moveSpeedMultAdd += 0.10f * rank;
+                    args.moveSpeedMultAdd += 0.15f * rank;
             }
             if (spitfireBuff && body.HasBuff(spitfireBuff))
             {
@@ -155,8 +155,8 @@ namespace DrogozSurvivor.Modules
             int rank = GetRank(body, "thrust_plating");
             if (!body || !thrustPlatingBuff || rank <= 0)
                 return;
-            body.AddTimedBuff(thrustPlatingBuff, 3f);
-            Log.Debug("Buffs", $"Survival applied body={body.name} rank={rank} reduction={0.05f * rank:0.00} duration=3s buffIndex={thrustPlatingBuff.buffIndex} hasIcon={thrustPlatingBuff.iconSprite != null}");
+            body.AddTimedBuff(thrustPlatingBuff, 8f);
+            Log.Debug("Buffs", $"Survival applied body={body.name} rank={rank} reduction={0.10f * rank:0.00} duration=8s buffIndex={thrustPlatingBuff.buffIndex} hasIcon={thrustPlatingBuff.iconSprite != null}");
         }
 
         internal static void HealEmergencyFlare(CharacterBody body)
@@ -164,7 +164,7 @@ namespace DrogozSurvivor.Modules
             int rank = GetRank(body, "emergency_flare");
             if (!NetworkServer.active || !body || !body.healthComponent || rank <= 0)
                 return;
-            float amount = body.maxHealth * 0.02f * rank;
+            float amount = body.maxHealth * 0.06f * rank;
             body.healthComponent.Heal(amount, default(ProcChainMask));
             Log.Debug("Abilities", $"Emergency Flare healed body={body.name} rank={rank} amount={amount:0.0}");
         }
@@ -181,13 +181,13 @@ namespace DrogozSurvivor.Modules
         internal static float GetFireSpitRadius(CharacterBody body)
         {
             return Mathf.Max(0.5f, DrogozConfig.FireSpitDetonationRadius.Value +
-                0.7f * GetRank(body, "fire_spit_reach"));
+                1.5f * GetRank(body, "fire_spit_reach"));
         }
 
         internal static float GetRocketRadius(CharacterBody body, float baseRadius)
         {
             int rank = GetRank(body, "rocket_radius");
-            float radius = Mathf.Max(0.5f, baseRadius + 0.25f * rank);
+            float radius = Mathf.Max(0.5f, baseRadius + 0.6f * rank);
             if (rank > 0)
                 Log.Debug("Abilities", $"Wide Blast body={body.name} rank={rank} base={baseRadius:0.00} radius={radius:0.00}");
             return radius;
@@ -197,15 +197,15 @@ namespace DrogozSurvivor.Modules
         {
             int rank = GetRank(body, "rocket_jump");
             if (rank > 0)
-                Log.Debug("Abilities", $"Rocket Jump body={body.name} rank={rank} multiplier={1f + 0.15f * rank:0.00}");
-            return 1f + 0.15f * rank;
+                Log.Debug("Abilities", $"Rocket Jump body={body.name} rank={rank} multiplier={1f + 0.30f * rank:0.00}");
+            return 1f + 0.30f * rank;
         }
 
         internal static float GetThrustForceMultiplier(CharacterBody body)
         {
             int rank = GetRank(body, "thrust_force");
             float multiplier = Mathf.Max(0f, DrogozConfig.ThrustForceMultiplier.Value) *
-                (1f + 0.10f * rank);
+                (1f + 0.20f * rank);
             if (rank > 0)
                 Log.Debug("Abilities", $"Propel body={body.name} rank={rank} forceMultiplier={multiplier:0.00}");
             return multiplier;
@@ -213,7 +213,7 @@ namespace DrogozSurvivor.Modules
 
         internal static float GetBoosterControlMultiplier(CharacterBody body)
         {
-            return 1f + 0.05f * GetRank(body, "booster_control");
+            return 1f + 0.12f * GetRank(body, "booster_control");
         }
 
         internal static bool TryBeginScentTrailDetonation(CharacterBody owner)
@@ -263,7 +263,32 @@ namespace DrogozSurvivor.Modules
             if (!salvo)
                 return;
 
-            RefundBaseSalvo(owner);
+            DrogozMiscComponent misc = owner.GetComponent<DrogozMiscComponent>();
+            if (misc && misc.HasReignOfTerror)
+            {
+                DrogozSalvoModeComponent salvoMode = owner.GetComponent<DrogozSalvoModeComponent>();
+                if (salvoMode)
+                {
+                    salvoMode.RegisterSalvoHit();
+                    if (owner.skillLocator && owner.skillLocator.special)
+                    {
+                        float interval = owner.skillLocator.special.GetFinalRechargeInterval();
+                        float amount = interval / 20f;
+                        if (owner.hasEffectiveAuthority)
+                        {
+                            ReduceSalvoCooldown(owner, amount);
+                        }
+                        else
+                        {
+                            NetworkIdentity identity = owner.GetComponent<NetworkIdentity>();
+                            if (identity && identity.connectionToClient != null)
+                                new SyncSalvoRefund(identity.netId, amount).Send(identity.connectionToClient);
+                        }
+                        Log.Debug("Abilities", $"Enhanced Salvo hit refund body={owner.name} hits={salvoMode.SalvoHitCount}/20 amount={amount:0.00} boost={salvoMode.EnhancedDamageBoost}");
+                    }
+                }
+            }
+
             RefundSalvo(owner);
             HealFromSalvo(owner);
             RestoreSalvoFuel(owner);
@@ -279,9 +304,9 @@ namespace DrogozSurvivor.Modules
                 return false;
 
             int failures = loadout.ConcussiveFailures + 1;
-            int guaranteeAt = Mathf.Max(8, 16 - rank);
+            int guaranteeAt = Mathf.Max(4, 10 - rank);
             float roll = forcedRoll ?? UnityEngine.Random.value;
-            float chance = 0.08f * rank;
+            float chance = 0.12f * rank;
             bool guaranteed = failures >= guaranteeAt;
             bool success = guaranteed || roll <= chance;
             loadout.RegisterConcussiveAttempt(success);
@@ -290,8 +315,8 @@ namespace DrogozSurvivor.Modules
                 return false;
 
             loadout.NextConcussiveTime = Time.time + ConcussiveCooldown;
-            SetStateOnHurt.SetStunOnObject(victim.gameObject, 0.5f);
-            Log.Debug("Abilities", $"Concussive Round stunned target={victim.name} duration=0.5s cooldown={ConcussiveCooldown:0.0}s");
+            SetStateOnHurt.SetStunOnObject(victim.gameObject, 1.0f);
+            Log.Debug("Abilities", $"Concussive Round stunned target={victim.name} duration=1.0s cooldown={ConcussiveCooldown:0.0}s");
             return true;
         }
 
@@ -314,7 +339,7 @@ namespace DrogozSurvivor.Modules
             }
 
             int failures = loadout.HotSwapFailures + 1;
-            int guaranteeAt = Mathf.Max(10, 20 - 2 * rank);
+            int guaranteeAt = Mathf.Max(6, 14 - 2 * rank);
             float roll = forcedRoll ?? UnityEngine.Random.value;
             float chance = HotSwapChancePerRank * rank;
             bool guaranteed = failures >= guaranteeAt;
@@ -370,7 +395,7 @@ namespace DrogozSurvivor.Modules
             if (!mode || !mode.CardBarrageActive)
                 return;
 
-            float amount = Mathf.Min(0.2f * rank,
+            float amount = Mathf.Min(0.75f * rank,
                 Mathf.Max(0f, SalvoRefundCap - mode.CardRefundUsed));
             if (amount <= 0f)
                 return;
@@ -415,8 +440,8 @@ namespace DrogozSurvivor.Modules
             int baskRank = GetRank(owner, "bask");
             if (baskRank > 0)
             {
-                float healPercent = Mathf.Min(0.02f * baskRank,
-                    Mathf.Max(0f, 0.10f - healPercentUsed));
+                float healPercent = Mathf.Min(0.04f * baskRank,
+                    Mathf.Max(0f, 0.20f - healPercentUsed));
                 if (healPercent > 0f)
                 {
                     healPercentUsed += healPercent;
@@ -426,7 +451,7 @@ namespace DrogozSurvivor.Modules
                     if (!heal)
                         heal = owner.gameObject.AddComponent<DrogozHealOverTime>();
                     heal.AddHeal(owner.maxHealth * healPercent, 0.5f);
-                    Log.Debug("Buffs", $"Bask Dragon Punch heal body={owner.name} rank={baskRank} percent={healPercent:0.00} used={healPercentUsed:0.00}/0.10");
+                    Log.Debug("Buffs", $"Bask Dragon Punch heal body={owner.name} rank={baskRank} percent={healPercent:0.00} used={healPercentUsed:0.00}/0.20");
                 }
             }
         }
@@ -450,15 +475,15 @@ namespace DrogozSurvivor.Modules
             DrogozSalvoModeComponent mode = owner.GetComponent<DrogozSalvoModeComponent>();
             if (rank <= 0 || !mode)
                 return;
-            float healPercent = Mathf.Min(0.01f * rank,
-                Mathf.Max(0f, 0.10f - mode.CardHealPercentUsed));
+            float healPercent = Mathf.Min(0.03f * rank,
+                Mathf.Max(0f, 0.20f - mode.CardHealPercentUsed));
             if (healPercent <= 0f)
                 return;
 
             mode.AddCardHealPercent(healPercent);
             if (baskBuff)
                 owner.AddTimedBuff(baskBuff, 0.5f);
-            Log.Debug("Buffs", $"Bask healing body={owner.name} rank={rank} percent={healPercent:0.00} used={mode.CardHealPercentUsed:0.00}/0.10 buff={(baskBuff ? baskBuff.buffIndex.ToString() : "none")}");
+            Log.Debug("Buffs", $"Bask healing body={owner.name} rank={rank} percent={healPercent:0.00} used={mode.CardHealPercentUsed:0.00}/0.20 buff={(baskBuff ? baskBuff.buffIndex.ToString() : "none")}");
             DrogozHealOverTime heal = owner.gameObject.GetComponent<DrogozHealOverTime>();
             if (!heal)
                 heal = owner.gameObject.AddComponent<DrogozHealOverTime>();
@@ -471,8 +496,8 @@ namespace DrogozSurvivor.Modules
             DrogozSalvoModeComponent mode = owner.GetComponent<DrogozSalvoModeComponent>();
             if (rank <= 0 || !mode)
                 return;
-            float fuelPercent = Mathf.Min(0.01f * rank,
-                Mathf.Max(0f, 0.20f - mode.CardFuelPercentUsed));
+            float fuelPercent = Mathf.Min(0.03f * rank,
+                Mathf.Max(0f, 0.30f - mode.CardFuelPercentUsed));
             if (fuelPercent <= 0f)
                 return;
             DrogozBooster booster = owner.GetComponent<DrogozBooster>();
@@ -481,7 +506,7 @@ namespace DrogozSurvivor.Modules
 
             mode.AddCardFuelPercent(fuelPercent);
             booster.SetFuel(booster.Fuel + booster.FuelCapacity * fuelPercent);
-            Log.Debug("Abilities", $"Hyper Boost fuel body={owner.name} rank={rank} percent={fuelPercent:0.00} used={mode.CardFuelPercentUsed:0.00}/0.20 fuel={booster.Fuel:0.0}/{booster.FuelCapacity:0.0}");
+            Log.Debug("Abilities", $"Hyper Boost fuel body={owner.name} rank={rank} percent={fuelPercent:0.00} used={mode.CardFuelPercentUsed:0.00}/0.30 fuel={booster.Fuel:0.0}/{booster.FuelCapacity:0.0}");
         }
 
         static void HandleTakeDamage(On.RoR2.HealthComponent.orig_TakeDamage orig,
@@ -509,22 +534,24 @@ namespace DrogozSurvivor.Modules
                 DrogozDragonPunchComponent punch = self.body.GetComponent<DrogozDragonPunchComponent>();
                 if (punch && punch.IsActive && !punch.IsFlying)
                 {
-                    float channelReduction = Mathf.Clamp01(DrogozConfig.WyrmJetsAirDamageReduction.Value);
-                    if (channelReduction > 0f)
-                    {
-                        float before = damageInfo.damage;
-                        damageInfo.damage *= 1f - channelReduction;
-                        Log.Debug("Abilities", $"Dragon Punch channel damage reduction body={self.body.name} reduction={channelReduction:0.00} before={before:0.0} after={damageInfo.damage:0.0}");
-                    }
-
                     int hyperBoostRank = GetRank(self.body, "hyper_boost");
                     if (hyperBoostRank > 0)
                     {
-                        float reduction = Mathf.Min(0.5f, 0.1f * hyperBoostRank);
+                        float reduction = Mathf.Min(0.6f, 0.15f * hyperBoostRank);
                         float before = damageInfo.damage;
                         damageInfo.damage *= 1f - reduction;
                         Log.Debug("Buffs", $"Hyper Boost channel damage reduction body={self.body.name} rank={hyperBoostRank} reduction={reduction:0.00} before={before:0.0} after={damageInfo.damage:0.0}");
                     }
+                }
+
+                if (DrogozIronclad.buffDef && self.body.HasBuff(DrogozIronclad.buffDef.buffIndex))
+                {
+                    DrogozMiscComponent talents = self.body.GetComponent<DrogozMiscComponent>();
+                    bool enhanced = talents && talents.HasReignOfTerror;
+                    float ironcladReduction = enhanced ? 0.33f : 0.20f;
+                    float before = damageInfo.damage;
+                    damageInfo.damage *= 1f - ironcladReduction;
+                    Log.Debug("Abilities", $"Ironclad reduced damage body={self.body.name} reduction={ironcladReduction:0.00} enhanced={enhanced} before={before:0.0} after={damageInfo.damage:0.0}");
                 }
             }
 
@@ -533,7 +560,7 @@ namespace DrogozSurvivor.Modules
                 self.body.GetBuffCount(thrustPlatingBuff.buffIndex) > 0 && rank > 0)
             {
                 float before = damageInfo.damage;
-                damageInfo.damage *= 1f - Mathf.Clamp01(0.05f * rank);
+                damageInfo.damage *= 1f - Mathf.Clamp01(0.10f * rank);
                 Log.Debug("Buffs", $"Survival reduced damage body={self.body.name} rank={rank} before={before:0.0} after={damageInfo.damage:0.0}");
             }
             orig(self, damageInfo);

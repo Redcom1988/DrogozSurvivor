@@ -7,6 +7,7 @@ namespace DrogozSurvivor.Modules
         internal static DamageAPI.ModdedDamageType RocketSplash;
         internal static DamageAPI.ModdedDamageType SalvoRocket;
         internal static DamageAPI.ModdedDamageType SalvoLastRocket;
+        internal static DamageAPI.ModdedDamageType FusilladeLifesteal;
         internal static bool initialized;
 
         internal static void Init()
@@ -16,6 +17,7 @@ namespace DrogozSurvivor.Modules
             RocketSplash = DamageAPI.ReserveDamageType();
             SalvoRocket = DamageAPI.ReserveDamageType();
             SalvoLastRocket = DamageAPI.ReserveDamageType();
+            FusilladeLifesteal = DamageAPI.ReserveDamageType();
             initialized = true;
         }
     }

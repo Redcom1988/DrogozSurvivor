@@ -28,7 +28,7 @@ All players in a network session must use the same mod version.
 
 ## Current content
 
-- **Version 0.2.1.**
+- **Version 0.2.2.**
 - **Skins.** `DrogozDefault`. `DrogozDreadhunter` (skin01a, renamed from Terrormorph). `DrogozTerrormorph` (skin01b recolor, reuses Dreadhunter mesh/Maw). Skin01b can load materials from the bundle or runtime textures from `<plugin>/DrogozSurvivor/Skin01B/`. 
 - Animated Paladins Drogoz model with 78 animation clips and the baked rocket launcher.
 - Real Paladins body, head, wing, and weapon textures.
@@ -78,17 +78,16 @@ All players in a network session must use the same mod version.
 - Fire Spit projectile speed: 20m/s.
 - Draconic Brand gives 30% extra damage from all sources for 4 seconds.
 - Fire Spit detonation: 1500% damage in a 15m radius.
-- Fire Spit uses a scaled vanilla omni explosion effect.
 - Fire Spit splash uses gradual falloff. Splash keeps 50% damage at the edge.
 - Your rockets and Salvo rockets detonate nearby Fire Spit.
 - Each enemy hit by a Fire Spit detonation reduces Thrust cooldown by 1.5 seconds.
 - Salvo arms the rockets currently in the magazine over 1 second. Press Primary to fire the armed barrage.
 - Salvo deals 350% damage per rocket and double damage to shields and barriers.
-- Salvo has a 20 second cooldown. The cooldown starts when the barrage is released. Every Salvo hit reduces cooldown by 0.15s, capped at 3s per barrage. Reload starts after the barrage.
-- Combustible ignites hit enemies and applies strong upward knockback to Fire Spit detonations only.
-- Fusillade makes direct rocket hits critical hits.
-- Wyrm Jets increases Booster overall speed and thrust and provides Heat Shielding (15% damage reduction) while airborne.
-- Reign of Terror makes Salvo instant, refills 6 rockets, transforms Primary into a six-rocket barrage, and reduces Salvo cooldown by 5 seconds. With Dragon Punch, it becomes a ram that does not end on hit. It flies for 6s, deals 2200% base damage, and grows stronger and larger with each hit. Kills extend the duration and refund 3s cooldown.
+- Salvo has a 20 second cooldown. The cooldown starts when the barrage is released. Reload starts after the barrage.
+- Combustible: Fire Spit detonations unleash a series of damaging hits that knock enemies back while Igniting them.
+- Fusillade makes direct rocket hits critical hits. Rockets fired from the bottom half of your magazine heal for 10% of damage dealt.
+- Wyrm Jets increases Booster overall speed and thrust and provides Heat Shielding (33% damage reduction) while airborne.
+- Reign of Terror makes Salvo instant, refills 6 rockets, transforms Primary into a six-rocket barrage, and reduces Salvo cooldown by 10 seconds. Enhanced Salvo hits reduce its own cooldown; at 20 hits Salvo fully resets and rocket damage increases to 400%. With Dragon Punch, it becomes a ram that does not end on hit. It flies for 6s, deals 2200% base damage, and grows stronger and larger with each hit. Kills extend duration by 1.25s (75% effectiveness per next kill) and refund 4s cooldown.
 - All four options are in the Talent row.
 - Draconic Brand uses its custom status icon with per-source tracking.
 - Test console commands for Thrust refunds and Booster fuel.
@@ -248,32 +247,32 @@ The body scale is fixed at `2.0`.
 
 ### Loadout Cards
 
-The loadout screen has five card slots and a 15-point limit. Each card can reach rank 5. A card can occupy only one slot. The row shows only selected cards and their ranks.
+The loadout screen has four card slots and a 16-point limit. Each card can reach rank 4. A card can occupy only one slot. The row shows only selected cards and their ranks.
 
 Click a slot to open the card picker. The picker shows all cards, point cost, rank controls, and the current point total.
 
 | Card | Effect per rank |
 | --- | --- |
-| Wide Blast | Add 0.25m to Rocket Launcher explosion radius. |
-| Rocket Jump | Increase rocket self-knockback by 15% per rank. |
-| Hot Swap | 6% chance per rank to refund one Primary rocket on a rocket hit. Failed attempts build toward a guaranteed refund. Salvo waits up to 4s for in-flight refunds. Cap: 6 extra rockets. |
-| Lung Capacity | Heal 1% max health per unique Fire Spit detonation enemy hit. Cap: 10%. |
-| Scent Trail | Reduce Fire Spit cooldown by 0.25s per unique detonation enemy hit. Cap: 5s per detonation. Cooldown: 6s. |
-| Expanded Blast | Add 0.7m to Fire Spit detonation radius per rank. |
-| Lasting Brand | Direct Fire Spit hits add 0.5s to Draconic Brand duration per rank. |
-| Survival | Gain 5% damage reduction for 3 seconds after Thrust. |
-| Propel | Increase Thrust impulse and velocity by 10% per rank. |
-| Emergency Flare | Heal 2% max health immediately after Thrust. |
-| Spitfire | Gain 0.15s Salvo cooldown refund per unique enemy hit. Cap: 3s per barrage. Dragon Punch: after it ends, gain 10% movement speed per rank for 3s (cap 50%). |
-| Bask | Heal 1% max health per unique Salvo enemy hit over 0.5s. Cap: 10%. Dragon Punch: heal 2% max health per kill (cap 10% per punch). |
-| Hyper Boost | Restore 1% Booster fuel per unique Salvo enemy hit. Cap: 20%. Dragon Punch: gain 10% damage reduction per rank while channeling (cap 50%). |
-| Altitude | Add 5% custom Booster strafing and steering per rank while flying. Uses the Fuel Tank art. |
-| Adrenaline | Below 30% health, gain 10% movement speed per rank for 2s (10 second cooldown). Uses the Altitude art. |
-| Concussive Round | Direct Rocket Launcher hits have an 8% chance per rank to stun the enemy for 0.5s (5 second cooldown). |
+| Wide Blast | Add 0.6m to Rocket Launcher explosion radius. |
+| Rocket Jump | Increase rocket self-knockback by 30%. |
+| Hot Swap | 10% chance to refund one Primary rocket on a rocket hit. Failed attempts build toward a guaranteed refund. Salvo waits up to 4s for in-flight refunds. Cap: 10 extra rockets. |
+| Lung Capacity | Heal 3% max health per unique Fire Spit detonation enemy hit. Cap: 20% per detonation. |
+| Scent Trail | Reduce Fire Spit cooldown by 0.6s per unique detonation enemy hit. Cap: 8s per detonation. Cooldown: 4s. |
+| Expanded Blast | Add 1.5m to Fire Spit detonation radius. |
+| Lasting Brand | Direct Fire Spit hits add 1.0s to Draconic Brand duration. |
+| Survival | Gain 10% damage reduction for 8 seconds after Thrust ends. |
+| Propel | Increase Thrust impulse and velocity by 20%. |
+| Emergency Flare | Heal 6% max health immediately after Thrust ends. |
+| Spitfire | Salvo: refund 0.75s cooldown per unique enemy hit (cap 12s per barrage). Dragon Punch: after it ends, gain 15% movement speed per rank for 5s (cap 60%). |
+| Bask | Salvo: heal 3% max health per unique enemy hit over 0.5s (cap 20% per barrage). Dragon Punch: heal 4% max health per kill (cap 20% per punch). |
+| Hyper Boost | Salvo: restore 3% Booster fuel per unique enemy hit (cap 30% per barrage). Dragon Punch: gain 15% damage reduction per rank while channeling (cap 60%). |
+| Altitude | Add 12% Booster strafing and steering while flying. |
+| Adrenaline | Below 40% health, gain 15% movement speed per rank for 4s (6 second cooldown). |
+| Concussive Round | Direct Rocket Launcher hits have a 12% chance per rank to stun the enemy for 1.0s (3 second cooldown). |
 
-The selected slots and ranks save in `com.Personal.DrogozSurvivor.cards.json`. Each player sends this loadout to the server at spawn. The server checks the 15-point limit and applies the effects for that player.
+The selected slots and ranks save in `com.Personal.DrogozSurvivor.cards.json`. Each player sends this loadout to the server at spawn. The server checks the 16-point limit and applies the effects for that player. Old 5-slot saves are migrated when possible; invalid old saves are cleared.
 
-To edit cards, open the normal loadout screen and click the Loadout Cards row. Select a slot, select a card, then set its rank. A loadout is valid only when all five slots are filled and exactly 15 points are used. Close cancels without saving. Save appears only for a valid loadout and saves it. Changes apply on the next run.
+To edit cards, open the normal loadout screen and click the Loadout Cards row. Select a slot, select a card, then set its rank. A loadout is valid only when all four slots are filled and exactly 16 points are used. Close cancels without saving. Save appears only for a valid loadout and saves it. Changes apply on the next run.
 
 Loadout Cards are off by default. Set `General -> LoadoutCardsEnabled = true` to show the card row and enable all card effects. Restart is required.
 

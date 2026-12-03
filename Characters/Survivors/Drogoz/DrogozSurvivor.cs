@@ -107,7 +107,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Language.Add(TokenPrefix + "KEYWORD_SITTING_DUCK",
                 "<style=cKeywordName>Sitting Duck</style><style=cSub>Enemies strongly prefer to attack you while you channel Dragon Punch.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_IRONCLAD",
-                "<style=cKeywordName>Ironclad</style><style=cSub>Immune to crowd control effects.</style>");
+                "<style=cKeywordName>Ironclad</style><style=cSub>Immune to crowd control effects and gain <style=cIsHealing>20% damage reduction</style>.</style>");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
                 "<style=cIsDamage>Easy Target</style>. Hold jump in the air to fly. Booster uses fuel. " +
                 $"Fuel refills after {Number(Modules.DrogozConfig.BoosterFuelRefillDelay.Value)} seconds from the last use.");
@@ -159,7 +159,6 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 Percent(Modules.DrogozConfig.DragonPunchDamage.Value) + " base damage</style>. " +
                 "<style=cIsDamage>Executes</style> enemies below <style=cIsHealth>" +
                 Percent(Modules.DrogozConfig.DragonPunchExecuteThreshold.Value) + " health</style>. " +
-                "While channeling, gain <style=cIsHealing>Heat Shielding</style>. " +
                 "Grants <style=cIsUtility>Ironclad</style>. " +
                 "After channeling, you can cancel. Cancel or timeout refunds <style=cIsUtility>" + Percent(Modules.DrogozConfig.DragonPunchRefund.Value) +
                 " cooldown</style>.");
@@ -170,15 +169,13 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Language.Add(TokenPrefix + "TALENT_2", "Talent 2");
             Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_NAME", "Combustible");
             Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_DESCRIPTION",
-                "Fire Spit detonations apply knockback and <style=cIsDamage>Ignites enemies</style> hit.");
+                "Fire Spit detonations unleash a series of damaging hits that knock enemies back while <style=cIsDamage>Igniting</style> them.");
             Modules.Language.Add(TokenPrefix + "TALENT_FUSILLADE_NAME", "Fusillade");
             Modules.Language.Add(TokenPrefix + "TALENT_FUSILLADE_DESCRIPTION",
-                "Direct hits with Rocket Launcher and Salvo are critical hits.");
+                "Direct hits with Rocket Launcher and Salvo are critical hits. Rockets fired from the bottom half of your magazine heal for <style=cIsHealing>10% of damage dealt</style>.");
             Modules.Language.Add(TokenPrefix + "SALVO_BARRAGE_DESCRIPTION",
                 "<style=cIsUtility>Agile</style>. Fire the armed Salvo barrage for <style=cIsDamage>" +
-                Percent(Modules.DrogozConfig.SalvoDamage.Value) + " damage</style> each. Every hit reduces Salvo cooldown by " +
-                Number(Modules.DrogozCards.SalvoBaseRefundPerHit) + "s, capped at " +
-                Number(Modules.DrogozCards.SalvoBaseRefundCap) + "s. Reload starts after the barrage.");
+                Percent(Modules.DrogozConfig.SalvoDamage.Value) + " damage</style> each. Reload starts after the barrage.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_HEAT_SHIELDING",
                 "<style=cKeywordName>Heat Shielding</style><style=cSub>Gain " +
                 Percent(Modules.DrogozConfig.WyrmJetsAirDamageReduction.Value) + " damage reduction.</style>");
@@ -194,12 +191,15 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 Modules.DrogozConfig.ReignOfTerrorAmmo.Value +
                 " rockets, turns Primary into a barrage, and reduces Salvo cooldown by " +
                 Number(Modules.DrogozConfig.ReignOfTerrorCooldownReduction.Value) +
-                " seconds. Reload starts after the barrage.</style>");
+                " seconds. Each Salvo hit reduces its own cooldown; at <style=cIsDamage>20 hits</style> Salvo fully resets and rocket damage increases to <style=cIsDamage>400%</style>. Reload starts after the barrage.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ENHANCED_DRAGON_PUNCH",
                 "<style=cKeywordName>Enhanced Dragon Punch</style><style=cSub>Dragon Punch becomes a ram that does not end on hit. " +
                 "It deals <style=cIsDamage>" + Percent(Modules.DrogozConfig.DragonPunchReignDamage.Value) +
-                " base damage</style>, grows stronger and larger with each hit, and each kill extends its duration and reduces its cooldown by " +
-                Number(Modules.DrogozConfig.DragonPunchReignCooldownReductionPerKill.Value) + " seconds.</style>");
+                " base damage</style>, grows stronger and larger with each hit. Each kill extends duration by <style=cIsUtility>" +
+                Number(Modules.DrogozConfig.DragonPunchReignKillDurationBonus.Value) +
+                "s</style> (75% effectiveness per next kill) and reduces cooldown by <style=cIsUtility>" +
+                Number(Modules.DrogozConfig.DragonPunchReignCooldownReductionPerKill.Value) +
+                "s</style>. While Enhanced Dragon Punch is active, <style=cIsHealing>Ironclad</style> grants <style=cIsHealing>33% damage reduction</style>.</style>");
         }
 
         static string Percent(float value)
@@ -1020,7 +1020,6 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 keywordTokens = new[]
                 {
                     TokenPrefix + "KEYWORD_SITTING_DUCK",
-                    TokenPrefix + "KEYWORD_HEAT_SHIELDING",
                     TokenPrefix + "KEYWORD_IRONCLAD"
                 }
             });

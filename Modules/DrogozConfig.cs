@@ -331,8 +331,8 @@ namespace DrogozSurvivor.Modules
                 "Seconds after the last Salvo rocket before reload starts.");
             SalvoShieldBonus = Config.BindAndOptions("Salvo", "ShieldBonus", 1f,
                 "Extra Salvo damage against shielded targets. 1 is 100% extra. Set 0 to disable.");
-            CombustibleBurnStacks = Config.BindAndOptions("Combustible", "BurnStacks", 8,
-                "Number of vanilla Burn stacks applied per Fire Spit hit.");
+            CombustibleBurnStacks = Config.BindAndOptions("Combustible", "BurnStacks", 3,
+                "Number of vanilla Burn stacks applied per Combustible hit (3 hits, 9 total).");
             CombustibleBurnDuration = Config.BindAndOptions("Combustible", "BurnDuration", 4f,
                 "Duration of each vanilla Burn stack in seconds.");
             CombustibleBurnDamageMultiplier = Config.BindAndOptions("Combustible", "BurnDamageMultiplier", 0.25f,
@@ -349,11 +349,11 @@ namespace DrogozSurvivor.Modules
                 "Booster maximum horizontal speed multiplier with Wyrm Jets.");
             WyrmJetsSteeringMultiplier = Config.BindAndOptions("WyrmJets", "SteeringMultiplier", 1.3f,
                 "Booster steering speed multiplier with Wyrm Jets.");
-            WyrmJetsAirDamageReduction = Config.BindAndOptions("WyrmJets", "AirDamageReduction", 0.15f,
+            WyrmJetsAirDamageReduction = Config.BindAndOptions("WyrmJets", "AirDamageReduction", 0.33f,
                 "Fraction of incoming damage reduced while airborne with Wyrm Jets.");
             ReignOfTerrorAmmo = Config.BindAndOptions("ReignOfTerror", "Ammo", 6,
                 "Primary ammo granted when Reign of Terror starts Salvo mode.");
-            ReignOfTerrorCooldownReduction = Config.BindAndOptions("ReignOfTerror", "CooldownReduction", 5f,
+            ReignOfTerrorCooldownReduction = Config.BindAndOptions("ReignOfTerror", "CooldownReduction", 10f,
                 "Seconds removed from Salvo cooldown per Reign of Terror stack.");
 
             DragonPunchCooldown = Config.BindAndOptions("DragonPunch", "DragonPunchCooldown", 30f,
@@ -396,7 +396,7 @@ namespace DrogozSurvivor.Modules
                 "Cone length in meters for Reign of Terror Dragon Punch.");
             DragonPunchReignProc = Config.BindAndOptions("DragonPunch", "DragonPunchReignProc", 1f,
                 "Proc coefficient for each Reign of Terror Dragon Punch cone hit.");
-            DragonPunchReignCooldownReductionPerKill = Config.BindAndOptions("DragonPunch", "DragonPunchReignCooldownReductionPerKill", 3f,
+            DragonPunchReignCooldownReductionPerKill = Config.BindAndOptions("DragonPunch", "DragonPunchReignCooldownReductionPerKill", 4f,
                 "Seconds removed from Dragon Punch cooldown for each enemy killed by the Reign of Terror ram.");
             DragonPunchReignFlightTime = Config.BindAndOptions("DragonPunch", "DragonPunchReignFlightTime", 6f,
                 "Base maximum seconds the Reign of Terror Dragon Punch ram can fly.");
@@ -406,9 +406,9 @@ namespace DrogozSurvivor.Modules
                 "Damage multiplier growth per Reign of Terror ram hit.");
             DragonPunchReignMaxDamageMultiplier = Config.BindAndOptions("DragonPunch", "DragonPunchReignMaxDamageMultiplier", 3f,
                 "Maximum damage multiplier for the Reign of Terror ram.");
-            DragonPunchReignKillDurationBonus = Config.BindAndOptions("DragonPunch", "DragonPunchReignKillDurationBonus", 1f,
+            DragonPunchReignKillDurationBonus = Config.BindAndOptions("DragonPunch", "DragonPunchReignKillDurationBonus", 1.25f,
                 "Seconds added to the Reign of Terror ram duration for the first kill.");
-            DragonPunchReignKillDurationFalloff = Config.BindAndOptions("DragonPunch", "DragonPunchReignKillDurationFalloff", 0.5f,
+            DragonPunchReignKillDurationFalloff = Config.BindAndOptions("DragonPunch", "DragonPunchReignKillDurationFalloff", 0.75f,
                 "Multiplier applied to the duration bonus for each kill after the first.");
             DragonPunchReignHitStop = Config.BindAndOptions("DragonPunch", "DragonPunchReignHitStop", 0.05f,
                 "Seconds the Reign of Terror ram stops on each hit.");

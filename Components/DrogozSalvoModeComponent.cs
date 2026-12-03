@@ -20,6 +20,8 @@ namespace DrogozSurvivor.Components
         float cardFuelPercentUsed;
         int cardAmmo;
         int pendingRockets;
+        int salvoHitCount;
+        bool enhancedDamageBoost;
 
         public SkillDef primarySkillOverride;
 
@@ -32,6 +34,8 @@ namespace DrogozSurvivor.Components
         public int CardAmmo => cardAmmo;
         public bool HasPendingRockets => pendingRockets > 0;
         public int PendingRocketCount => pendingRockets;
+        public int SalvoHitCount => salvoHitCount;
+        public bool EnhancedDamageBoost => enhancedDamageBoost;
 
         public void BeginCardBarrage()
         {
@@ -42,6 +46,8 @@ namespace DrogozSurvivor.Components
             cardFuelPercentUsed = 0f;
             cardAmmo = 0;
             pendingRockets = 0;
+            salvoHitCount = 0;
+            enhancedDamageBoost = false;
         }
 
         public void EndCardBarrage()
@@ -53,6 +59,17 @@ namespace DrogozSurvivor.Components
             cardFuelPercentUsed = 0f;
             cardAmmo = 0;
             pendingRockets = 0;
+            salvoHitCount = 0;
+            enhancedDamageBoost = false;
+        }
+
+        public void RegisterSalvoHit()
+        {
+            if (!cardBarrageActive)
+                return;
+            salvoHitCount++;
+            if (salvoHitCount >= 20)
+                enhancedDamageBoost = true;
         }
 
         public void AddBaseRefund(float amount)

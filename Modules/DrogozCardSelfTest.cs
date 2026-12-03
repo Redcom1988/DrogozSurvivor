@@ -21,7 +21,7 @@ namespace DrogozSurvivor.Modules
             CardLoadout loadout = component ? component.GetLoadout() : null;
             if (loadout == null || !loadout.IsComplete())
             {
-                log("Card self-test failed: save a complete five-slot loadout with 15 points first.");
+                log("Card self-test failed: save a complete four-slot loadout with 16 points first.");
                 return;
             }
 
@@ -77,7 +77,7 @@ namespace DrogozSurvivor.Modules
                         case "fire_spit_sustain":
                             health.health = body.maxHealth * 0.5f;
                             float healthBefore = health.health;
-                            DrogozCards.HealFireSpitSustain(body, 0.01f * rank);
+                            DrogozCards.HealFireSpitSustain(body, 0.03f * rank);
                             log((health.health > healthBefore ? "PASS" : "FAIL") + " Lung Capacity R" + rank + ": heal " + (health.health - healthBefore).ToString("0.0"));
                             break;
                         case "scent_trail":
@@ -88,10 +88,10 @@ namespace DrogozSurvivor.Modules
                                 component.NextScentTrailTime = 0f;
                                 bool began = DrogozCards.TryBeginScentTrailDetonation(body);
                                 float cooldownBefore = secondary.cooldownRemaining;
-                                DrogozCards.RefundFireSpit(body, 0.25f * rank);
+                                DrogozCards.RefundFireSpit(body, 0.6f * rank);
                                 bool ok = began && secondary.cooldownRemaining < cooldownBefore &&
                                     component.NextScentTrailTime > Time.time;
-                                log((ok ? "PASS" : "FAIL") + " Scent Trail R" + rank + ": refund " + (cooldownBefore - secondary.cooldownRemaining).ToString("0.00") + "s cooldown=6s");
+                                log((ok ? "PASS" : "FAIL") + " Scent Trail R" + rank + ": refund " + (cooldownBefore - secondary.cooldownRemaining).ToString("0.00") + "s cooldown=4s");
                             }
                             break;
                         case "fire_spit_reach":
@@ -101,7 +101,7 @@ namespace DrogozSurvivor.Modules
                             brandedTarget = FindEnemy(body);
                             if (brandedTarget)
                             {
-                                DrogozMark.Apply(brandedTarget, body.gameObject, 0.5f * rank);
+                                DrogozMark.Apply(brandedTarget, body.gameObject, 1.0f * rank);
                                 log((brandedTarget.HasBuff(DrogozMark.buffDef) ? "PASS" : "FAIL") + " Lasting Brand R" + rank + ": enemy buff applied hasIcon=" + (DrogozMark.buffDef != null && DrogozMark.buffDef.iconSprite != null));
                             }
                             else

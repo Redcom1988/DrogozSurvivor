@@ -173,7 +173,7 @@ namespace DrogozSurvivor.Components
             Backing(column);
 
             pointsLabel = Label(column, CardHeader(), 24f, 44f, bodyColor);
-            validationLabel = Label(column, "Fill all 5 slots and use 15 / 15 points.",
+            validationLabel = Label(column, "Fill all 4 slots and use 16 / 16 points.",
                 18f, 28f, new Color(1f, 0.65f, 0.25f));
             Label(column, "Equipped slots", 18f, 28f, new Color(0.85f, 0.85f, 0.85f));
 
@@ -691,7 +691,7 @@ namespace DrogozSurvivor.Components
             SetButtonText(closeButton.gameObject, loadout.IsComplete() ? "Save" : "Close");
             SetTooltip(closeButton, loadout.IsComplete() ? "Save" : "Close", loadout.IsComplete()
                 ? "Save this complete loadout and close the picker."
-                : "Close without saving. Fill all five slots and use exactly 15 points to save.", bodyColor);
+                : "Close without saving. Fill all four slots and use exactly 16 points to save.", bodyColor);
             int filledSlots = 0;
             for (int i = 0; i < loadout.Slots.Length; i++)
             {

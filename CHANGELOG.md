@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.2
+
+- Combustible Fire Spit now deals 3 quick hits in succession instead of a single burn burst, applying 3 Ignite stacks per hit (9 total) with the same proc coefficient. Each hit also procs Thrust cooldown refund.
+- Fusillade now grants 10% lifesteal on rockets fired from the bottom half of the magazine.
+- Wyrm Jets airborne Heat Shielding increased to 33% damage reduction.
+- Ironclad now grants 20% damage reduction in addition to crowd-control immunity. Removed Heat Shielding from Dragon Punch channeling and removed the Heat Shielding keyword from Dragon Punch.
+- Enhanced Dragon Punch (Reign of Terror): kill cooldown refund is 4s; kill duration bonus is 1.25s with 75% effectiveness per subsequent kill. Ironclad grants 33% damage reduction during Enhanced Dragon Punch.
+- Enhanced Salvo (Reign of Terror): cooldown reduction is 10s; each Salvo hit reduces its own cooldown, 20 hits fully reset Salvo and boost Salvo rocket damage to 400%.
+- Removed base Salvo hit cooldown refund. Spitfire loadout card now refunds 0.75s per hit (cap 12s per barrage).
+- Updated Combustible/Fire Spit descriptions.
+
 ## 0.2.1
 
 - Renamed skin01a `DrogozTerrormorph` to `DrogozDreadhunter`. Added `DrogozDreadhunterAchievement`, `SKIN_DREADHUNTER`, `DreadhunterUnlockable`, and `Skins.DrogozSurvivor.Dreadhunter`. This corrects the 0.2.0 Terrormorph naming.
@@ -14,6 +25,9 @@
 - Fixed Dragon Punch voiceline playback. Voicelines are Wwise events in `DrogozSoundbank.bnk`; code now plays them by event name when needed. Audio playback default is now Unity `AudioClip` first, with Wwise as fallback. Voiceline wavs were added to `drogozassetbundle` for AudioClip fallback.
 - Rebuilt `drogozassetbundle` to include Skin01B body/head materials, Skin01B textures, and voiceline wavs (`ultvoiceline_default.wav`, `ultvoiceline_terrormorph.wav`).
 - Tuned Dreadhunter/Terrormorph skin materials: always clone skin materials, darken Terrormorph emission to `0.2x` while keeping emission map, add Hopoo emission/rim property handling, improve runtime texture filtering/sRGB, and add a small color sharpness boost.
+- Reworked Loadout Cards to quality-over-quantity: 4 slots, 16 points, max rank 4 (was 5/15/5). Old 5-slot saves are migrated when possible; invalid old saves are cleared.
+- Buffed all loadout cards for higher impact. Highlights: Survival gives 10% DR for 8s per rank; Emergency Flare heals 6% max health per rank; Lung Capacity heals 3% per hit (20% cap); Bask heals 3%/20% Salvo and 4%/20% Dragon Punch per rank; Scent Trail refunds 0.6s per hit (8s cap, 4s cooldown); Hot Swap 10% per rank with up to 10 extra Salvo rockets; Concussive Round 12% per rank, 1.0s stun, 3s cooldown; Adrenaline triggers below 40% for 15% speed per rank for 4s (6s cooldown).
+- Checked card healing paths: Emergency Flare, Lung Capacity, Bask, and Dragon Punch heals run on server/authority paths; `DrogozHealOverTime` heals on `NetworkServer.active`. No missing heal application found in code; amounts were increased because they felt too small.
 
 ## 0.2.0
 

@@ -27,14 +27,14 @@ namespace DrogozSurvivor.Components
                 return;
 
             float healthPercent = Mathf.Clamp01(body.healthComponent.health / body.maxHealth);
-            if (lastHealthPercent > 0.30f && healthPercent <= 0.30f && Time.time >= nextAdrenalineTime)
+            if (lastHealthPercent > 0.40f && healthPercent <= 0.40f && Time.time >= nextAdrenalineTime)
             {
                 int rank = DrogozCards.GetRank(body, "booster_capacity");
                 if (rank > 0 && DrogozCards.adrenalineBuff)
                 {
-                    body.AddTimedBuff(DrogozCards.adrenalineBuff, 2f);
-                    nextAdrenalineTime = Time.time + 10f;
-                    Log.Debug("Buffs", $"Adrenaline applied body={body.name} rank={rank} speedBonus={0.10f * rank:0.00} duration=2s");
+                    body.AddTimedBuff(DrogozCards.adrenalineBuff, 4f);
+                    nextAdrenalineTime = Time.time + 6f;
+                    Log.Debug("Buffs", $"Adrenaline applied body={body.name} rank={rank} speedBonus={0.15f * rank:0.00} duration=4s");
                 }
             }
             lastHealthPercent = healthPercent;

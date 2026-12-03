@@ -40,6 +40,12 @@ namespace DrogozSurvivor.Modules
                         damageInfo.damage *= 1f + Mathf.Max(0f, DrogozConfig.SalvoShieldBonus.Value);
                     }
 
+                    if (damageInfo.HasModdedDamageType(DrogozDamageTypes.FusilladeLifesteal) &&
+                        attacker.healthComponent)
+                    {
+                        attacker.healthComponent.Heal(damageInfo.damage * 0.10f, damageInfo.procChainMask);
+                    }
+
                     DrogozCards.OnRocketHit(attacker, self, damageInfo.inflictor,
                         damageInfo.HasModdedDamageType(DrogozDamageTypes.SalvoRocket), directHit);
                 }

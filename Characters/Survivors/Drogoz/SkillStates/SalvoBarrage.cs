@@ -95,12 +95,22 @@ namespace DrogozSurvivor.SkillStates
             DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.SalvoRocket);
             if (remaining <= 1)
                 DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.SalvoLastRocket);
+            DrogozMiscComponent misc = GetComponent<DrogozMiscComponent>();
+            if (misc && misc.HasFusillade && skillLocator && skillLocator.primary)
+            {
+                int maxStock = Mathf.Max(1, skillLocator.primary.maxStock);
+                if (skillLocator.primary.stock <= Mathf.CeilToInt(maxStock * 0.5f))
+                    DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.FusilladeLifesteal);
+            }
+            float salvoDamage = Mathf.Max(0f, DrogozConfig.SalvoDamage.Value);
+            if (mode && mode.EnhancedDamageBoost)
+                salvoDamage = Mathf.Max(salvoDamage, 4.0f);
             ProjectileManager.instance.FireProjectile(
                 Projectiles.SalvoRocketPrefab,
                 origin,
                 Util.QuaternionSafeLookRotation(direction),
                 gameObject,
-                damageStat * Mathf.Max(0f, DrogozConfig.SalvoDamage.Value),
+                damageStat * salvoDamage,
                 Mathf.Max(0f, DrogozConfig.RocketForce.Value),
                 RollCrit(),
                 DamageColorIndex.Default,

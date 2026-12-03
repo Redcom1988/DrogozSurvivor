@@ -220,34 +220,26 @@ namespace DrogozSurvivor.Modules
 
         static CardLoadout Normalize(CardLoadout loadout)
         {
-            if (loadout == null || loadout.Slots == null ||
-                loadout.Slots.Length != DrogozCardCatalog.SlotCount)
+            if (loadout == null || loadout.Slots == null)
                 return new CardLoadout();
-            CardLoadout result = loadout.Clone();
 
-            for (int i = 0; i < result.Slots.Length; i++)
+            CardLoadout result = new CardLoadout();
+            int write = 0;
+            for (int i = 0; i < loadout.Slots.Length && write < result.Slots.Length; i++)
             {
-                if (result.Slots[i] == null)
-                    result.Slots[i] = new CardSlot();
-                if (DrogozCardCatalog.Find(result.Slots[i].CardId) == null)
-                    result.ClearSlot(i);
-                else
-                    result.Slots[i].Rank = Mathf.Clamp(result.Slots[i].Rank, 0,
-                        DrogozCardCatalog.MaxRank);
-                if (result.Slots[i].Rank <= 0)
-                    result.ClearSlot(i);
-            }
-
-            for (int i = 0; i < result.Slots.Length; i++)
-            {
-                for (int j = i + 1; j < result.Slots.Length; j++)
-                {
-                    if (!string.IsNullOrEmpty(result.Slots[i].CardId) &&
-                        result.Slots[i].CardId == result.Slots[j].CardId)
-                    {
-                        result.ClearSlot(j);
-                    }
-                }
+                CardSlot slot = loadout.Slots[i];
+                if (slot == null || string.IsNullOrEmpty(slot.CardId))
+                    continue;
+                if (DrogozCardCatalog.Find(slot.CardId) == null)
+                    continue;
+                if (result.FindSlot(slot.CardId) >= 0)
+                    continue;
+                int rank = Mathf.Clamp(slot.Rank, 0, DrogozCardCatalog.MaxRank);
+                if (rank <= 0)
+                    continue;
+                result.Slots[write].CardId = slot.CardId;
+                result.Slots[write].Rank = rank;
+                write++;
             }
 
             while (result.TotalPoints() > DrogozCardCatalog.PointLimit)

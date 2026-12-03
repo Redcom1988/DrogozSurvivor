@@ -1,3 +1,4 @@
+using DrogozSurvivor.Components;
 using DrogozSurvivor.Modules;
 using EntityStates;
 using RoR2;
@@ -54,6 +55,15 @@ namespace DrogozSurvivor.SkillStates
             Ray aim = GetAimRay();
             DrogozProjectileAim.GetMuzzleAim(gameObject, aim, out Vector3 origin, out Vector3 direction);
             DrogozSounds.PlayRocketShoot(origin);
+            DamageTypeCombo damageType = new DamageTypeCombo(DamageType.Generic,
+                DamageTypeExtended.Generic, DamageSource.Primary);
+            DrogozMiscComponent misc = GetComponent<DrogozMiscComponent>();
+            if (misc && misc.HasFusillade && skillLocator && skillLocator.primary)
+            {
+                int maxStock = Mathf.Max(1, skillLocator.primary.maxStock);
+                if (skillLocator.primary.stock <= Mathf.CeilToInt(maxStock * 0.5f))
+                    R2API.DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.FusilladeLifesteal);
+            }
             ProjectileManager.instance.FireProjectile(
                 Projectiles.RocketPrefab,
                 origin,
@@ -65,8 +75,7 @@ namespace DrogozSurvivor.SkillStates
                 DamageColorIndex.Default,
                 null,
                 -1f,
-                new DamageTypeCombo(DamageType.Generic,
-                    DamageTypeExtended.Generic, DamageSource.Primary));
+                damageType);
         }
 
         bool IsHighPriorityGestureActive()

@@ -172,7 +172,7 @@ namespace DrogozSurvivor.Components
                 controller.owner.GetComponent<CharacterBody>() : null;
             if (directHit && victim && owner)
             {
-                float bonusDuration = 0.5f * DrogozCards.GetRank(owner, "masterful");
+                float bonusDuration = 1.0f * DrogozCards.GetRank(owner, "masterful");
                 DrogozMark.Apply(victim, owner.gameObject, bonusDuration);
             }
 
@@ -182,8 +182,8 @@ namespace DrogozSurvivor.Components
                 if (talents && talents.HasCombustible)
                     ApplyCombustible(victim, owner);
 
-                float healPercent = Mathf.Min(0.01f * DrogozCards.GetRank(owner, "fire_spit_sustain"),
-                    Mathf.Max(0f, 0.10f - sustainHealPercent));
+                float healPercent = Mathf.Min(0.03f * DrogozCards.GetRank(owner, "fire_spit_sustain"),
+                    Mathf.Max(0f, 0.20f - sustainHealPercent));
                 if (healPercent > 0f)
                 {
                     sustainHealPercent += healPercent;
@@ -194,7 +194,7 @@ namespace DrogozSurvivor.Components
                     scentTrailActive = DrogozCards.TryBeginScentTrailDetonation(owner);
                 if (scentTrailActive)
                 {
-                    float refund = Mathf.Min(0.25f * DrogozCards.GetRank(owner, "scent_trail"),
+                    float refund = Mathf.Min(0.6f * DrogozCards.GetRank(owner, "scent_trail"),
                         Mathf.Max(0f, DrogozCards.ScentTrailRefundCap - cooldownRefundUsed));
                     if (refund > 0f)
                     {
@@ -225,29 +225,25 @@ namespace DrogozSurvivor.Components
                     direction * Mathf.Max(0f, force), true, false);
             }
 
-            int stacks = Mathf.Clamp(DrogozConfig.CombustibleBurnStacks.Value, 0, 20);
-            float duration = Mathf.Max(0.1f, DrogozConfig.CombustibleBurnDuration.Value);
-            float multiplier = Mathf.Max(0f, DrogozConfig.CombustibleBurnDamageMultiplier.Value);
-            ProcChainMask procChainMask = controller ? controller.procChainMask : default;
-            for (int i = 0; i < stacks; i++)
-            {
-                InflictDotInfo dotInfo = new InflictDotInfo
-                {
-                    victimObject = victim.gameObject,
-                    attackerObject = owner.gameObject,
-                    dotIndex = DotController.DotIndex.Burn,
-                    duration = duration,
-                    damageMultiplier = multiplier,
-                    hitHurtBox = victim.mainHurtBox,
-                    procChainMask = procChainMask
-                };
-                if (owner.inventory)
-                    StrengthenBurnUtils.CheckDotForUpgrade(owner.inventory, ref dotInfo);
-                DotController.InflictDot(ref dotInfo);
-            }
+            if (!NetworkServer.active || !victim || !victim.healthComponent || !owner)
+                return;
+
+            DrogozCombustibleSequence seq = victim.gameObject.AddComponent<DrogozCombustibleSequence>();
+            seq.attackerBody = owner;
+            seq.attackerObject = owner.gameObject;
+            seq.inflictor = gameObject;
+            seq.victimBody = victim;
+            seq.victimHealth = victim.healthComponent;
+            seq.damage = owner.damage * Mathf.Max(0f, DrogozConfig.FireSpitDirectDamage.Value) * 1.5f;
+            seq.crit = damage && damage.crit;
+            seq.procCoefficient = Mathf.Clamp01((controller ? controller.procCoefficient : 1f) *
+                DrogozConfig.FireSpitDetonationProc.Value);
+            seq.procChainMask = controller ? controller.procChainMask : default;
+            seq.damageColorIndex = damage ? damage.damageColorIndex : DamageColorIndex.Default;
+            seq.damageType = damage ? damage.damageType : new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.NoneSpecified);
         }
 
-        static void RefundThrust(CharacterBody owner, float seconds)
+        internal static void RefundThrust(CharacterBody owner, float seconds)
         {
             if (seconds <= 0f || float.IsNaN(seconds) || float.IsInfinity(seconds))
                 return;
