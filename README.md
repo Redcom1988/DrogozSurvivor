@@ -28,7 +28,7 @@ All players in a network session must use the same mod version.
 
 ## Current content
 
-- **Version 0.2.4.**
+- **Version 0.2.5.**
 - **Skins.** `DrogozDefault`. `DrogozDreadhunter` (skin01a, renamed from Terrormorph). `DrogozTerrormorph` (skin01b recolor, reuses Dreadhunter mesh/Maw). Skin01b can load materials from the bundle or runtime textures from `<plugin>/DrogozSurvivor/Skin01B/`. 
 - Animated Paladins Drogoz model with 78 animation clips and the baked rocket launcher.
 - Real Paladins body, head, wing, and weapon textures.

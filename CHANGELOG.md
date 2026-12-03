@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5
+
+- Combustible now deals 10 damage instances over 2.5 seconds, each applying Ignite. Total damage and talent description unchanged.
+
 ## 0.2.4
 
 - Combustible now reduces Fire Spit detonation damage to 900% and adds successive hits for 540% total damage while Igniting enemies.

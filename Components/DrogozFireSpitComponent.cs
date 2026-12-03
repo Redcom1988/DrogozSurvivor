@@ -234,7 +234,7 @@ namespace DrogozSurvivor.Components
             seq.inflictor = gameObject;
             seq.victimBody = victim;
             seq.victimHealth = victim.healthComponent;
-            seq.damage = owner.damage * Mathf.Max(0f, DrogozConfig.FireSpitDirectDamage.Value) * 1.5f;
+            seq.damage = owner.damage * Mathf.Max(0f, DrogozConfig.FireSpitDirectDamage.Value) * 0.45f;
             seq.crit = damage && damage.crit;
             seq.procCoefficient = Mathf.Clamp01((controller ? controller.procCoefficient : 1f) *
                 DrogozConfig.FireSpitDetonationProc.Value);
