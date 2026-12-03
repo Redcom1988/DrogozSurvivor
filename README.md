@@ -6,6 +6,12 @@ Dragon Punch is implemented as an alternate Special. Reign of Terror turns it in
 
 Third-party asset notices and license information are in `THIRD_PARTY_NOTICES.md`.
 
+## Preview
+
+![Drogoz preview 1](modpreview1.png)
+![Drogoz preview 2](modpreview2.png)
+![Drogoz preview 3](modpreview3.png)
+
 ## Requirements
 
 - Risk of Rain 2
@@ -22,6 +28,8 @@ All players in a network session must use the same mod version.
 
 ## Current content
 
+- **Version 0.2.1.**
+- **Skins.** `DrogozDefault`. `DrogozDreadhunter` (skin01a, renamed from Terrormorph). `DrogozTerrormorph` (skin01b recolor, reuses Dreadhunter mesh/Maw). Skin01b can load materials from the bundle or runtime textures from `<plugin>/DrogozSurvivor/Skin01B/`. 
 - Animated Paladins Drogoz model with 78 animation clips and the baked rocket launcher.
 - Real Paladins body, head, wing, and weapon textures.
 - Fire Spit uses a transparent green-yellow amorphous blob with a pulsing and rotating visual.
@@ -29,6 +37,7 @@ All players in a network session must use the same mod version.
 - Rocket Launcher uses extracted Paladins shoot, impact, and explosion audio.
 - Thrust and Salvo use extracted Paladins audio.
 - All Drogoz sound effects use a Wwise soundbank and follow the game master and SFX volume settings.
+- **Dragon Punch voice.** `DrogozSoundbank`. `DrogozVoice`. `Play_ultvoiceline_default` for default skin, `Play_ultvoiceline_terrormorph` for Dreadhunter/Terrormorph. `DragonPunch.OnEnter`. `<plugin>\SoundBanks\DrogozSoundbank.bnk`. No `RoR2.VoiceBase`.
 - Walking uses Paladins footstep sounds. Booster uses the Paladins third-person flying loop.
 - Primary rockets use the RocketSurvivor-style rocket and trail.
 - The supplied official Paladins Drogoz thumbnail is used in character select and loadouts.
@@ -99,9 +108,9 @@ All players in a network session must use the same mod version.
 | Unlock | Achievement | Condition |
 | --- | --- | --- |
 | Drogoz | Dragon Rocketman | Reach stage 3. |
-| Terrormorph skin | Apex Predator | Complete a run as Drogoz on Monsoon or higher, or on Eclipse. |
+| Dreadhunter skin | Apex Predator | Complete a run as Drogoz on Monsoon or higher, or on Eclipse. |
 
-The Terrormorph achievement needs the Drogoz unlock first.
+The Dreadhunter achievement needs the Drogoz unlock first.
 
 ## Test commands
 

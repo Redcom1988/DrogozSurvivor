@@ -86,16 +86,17 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Language.Add(TokenPrefix + "OUTRO_FLAVOR", "The dragon takes flight.");
             Modules.Language.Add(TokenPrefix + "OUTRO_FAILURE", "The dragon falls.");
             Modules.Language.Add(TokenPrefix + "SKIN_DEFAULT", "Default");
+            Modules.Language.Add(TokenPrefix + "SKIN_DREADHUNTER", "Dreadhunter");
             Modules.Language.Add(TokenPrefix + "SKIN_TERRORMORPH", "Terrormorph");
             Modules.Language.Add(TokenPrefix + "UNLOCK_SURVIVOR_NAME", "Drogoz");
-            Modules.Language.Add(TokenPrefix + "UNLOCK_TERRORMORPH_NAME", "Terrormorph Drogoz");
+            Modules.Language.Add(TokenPrefix + "UNLOCK_DREADHUNTER_NAME", "Dreadhunter Drogoz");
             Modules.Language.Add("ACHIEVEMENT_" + Modules.DrogozUnlockables.SurvivorAchievementIdentifier.ToUpperInvariant() + "_NAME",
                 "Dragon Rocketman");
             Modules.Language.Add("ACHIEVEMENT_" + Modules.DrogozUnlockables.SurvivorAchievementIdentifier.ToUpperInvariant() + "_DESCRIPTION",
                 "Reach stage 3.");
-            Modules.Language.Add("ACHIEVEMENT_" + Modules.DrogozUnlockables.TerrormorphAchievementIdentifier.ToUpperInvariant() + "_NAME",
+            Modules.Language.Add("ACHIEVEMENT_" + Modules.DrogozUnlockables.DreadhunterAchievementIdentifier.ToUpperInvariant() + "_NAME",
                 "Apex Predator");
-            Modules.Language.Add("ACHIEVEMENT_" + Modules.DrogozUnlockables.TerrormorphAchievementIdentifier.ToUpperInvariant() + "_DESCRIPTION",
+            Modules.Language.Add("ACHIEVEMENT_" + Modules.DrogozUnlockables.DreadhunterAchievementIdentifier.ToUpperInvariant() + "_DESCRIPTION",
                 "Complete a run as Drogoz on Monsoon or higher, or on Eclipse.");
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Booster");
             Modules.Language.Add(TokenPrefix + "EASY_TARGET", "Easy Target");
@@ -341,22 +342,42 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 bodyPrefab.GetComponent<ModelLocator>().modelTransform, "7_MICGlass_1_0_0", true);
 
             SkinDef[] skins = { defaultSkin };
-            GameObject terrormorphPrefab = assetBundle ?
+            GameObject dreadhunterPrefab = assetBundle ?
                 assetBundle.LoadAsset<GameObject>("mdlDrogozTerrormorph") : null;
-            if (terrormorphPrefab)
+            if (dreadhunterPrefab)
             {
+                Sprite dreadhunterIcon = Modules.Skins.CreatePaletteIcon(
+                    new Color(0.20f, 0.70f, 0.20f),
+                    new Color(0.08f, 0.35f, 0.10f),
+                    new Color(0.55f, 0.55f, 0.55f),
+                    new Color(0.18f, 0.18f, 0.18f));
+                SkinDef dreadhunterSkin = BuildDreadhunterSkin(dreadhunterIcon, dreadhunterPrefab,
+                    bodyPrefab.GetComponent<ModelLocator>().modelTransform,
+                    prefabCharacterModel.baseRendererInfos, prefabCharacterModel.gameObject);
+                if (dreadhunterSkin)
+                {
+                    dreadhunterSkin.unlockableDef = Modules.DrogozUnlockables.DreadhunterUnlockable;
+                    skins = new[] { defaultSkin, dreadhunterSkin };
+                }
+
+                // skin01b Terrormorph. No own mesh. Recolor of skin01a. Needs
+                // matDrogozTerrormorphSkin01BBody / matDrogozTerrormorphSkin01BHead
+                // in the asset bundle (see BuildDrogozTerrormorphSkin01B.cs).
                 Sprite terrormorphIcon = Modules.Skins.CreatePaletteIcon(
                     new Color(0.80f, 0.05f, 0.05f),
                     new Color(0.35f, 0.02f, 0.03f),
                     new Color(0.45f, 0.45f, 0.45f),
                     new Color(0.12f, 0.12f, 0.12f));
-                SkinDef terrormorphSkin = BuildTerrormorphSkin(terrormorphIcon, terrormorphPrefab,
+                SkinDef terrormorphSkin = BuildTerrormorphSkin01B(
+                    terrormorphIcon, dreadhunterPrefab, assetBundle,
                     bodyPrefab.GetComponent<ModelLocator>().modelTransform,
                     prefabCharacterModel.baseRendererInfos, prefabCharacterModel.gameObject);
                 if (terrormorphSkin)
                 {
-                    terrormorphSkin.unlockableDef = Modules.DrogozUnlockables.TerrormorphUnlockable;
-                    skins = new[] { defaultSkin, terrormorphSkin };
+                    System.Collections.Generic.List<SkinDef> list =
+                        new System.Collections.Generic.List<SkinDef>(skins);
+                    list.Add(terrormorphSkin);
+                    skins = list.ToArray();
                 }
             }
             skinController.skins = skins;
@@ -367,7 +388,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
             }
         }
 
-        SkinDef BuildTerrormorphSkin(Sprite icon, GameObject sourcePrefab,
+        SkinDef BuildDreadhunterSkin(Sprite icon, GameObject sourcePrefab,
             Transform targetRoot, CharacterModel.RendererInfo[] baseRendererInfos,
             GameObject rootObject, float materialBrightness = 1f,
             float emissionScale = 1f)
@@ -387,24 +408,42 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 return null;
             }
 
-            SkinDef skin = Modules.Skins.CreateSkinDef("DrogozTerrormorph", icon,
+            SkinDef skin = Modules.Skins.CreateSkinDef("DrogozDreadhunter", icon,
                 baseRendererInfos, rootObject);
-            skin.nameToken = TokenPrefix + "SKIN_TERRORMORPH";
+            skin.nameToken = TokenPrefix + "SKIN_DREADHUNTER";
             skin.unlockableDef = null;
             CharacterModel.RendererInfo[] rendererInfos =
                 (CharacterModel.RendererInfo[])skin.skinDefParams.rendererInfos.Clone();
             for (int i = 0; i < rendererInfos.Length; i++)
             {
                 SkinnedMeshRenderer source = null;
+                string diffFile = null;
+                string specFile = null;
                 if (rendererInfos[i].renderer == targetBody)
+                {
                     source = sourceBody;
+                    diffFile = "t_pc_drogoz_id1_skin01a_diff.png";
+                    specFile = "t_pc_drogoz_id1_skin01a_spc.png";
+                }
                 else if (rendererInfos[i].renderer == targetHead)
+                {
                     source = sourceHead;
+                    diffFile = "t_pc_drogoz_id2_skin01a_diff.png";
+                    specFile = "t_pc_drogoz_id2_skin01a_spc.png";
+                }
                 else if (rendererInfos[i].renderer == targetLauncher)
+                {
                     source = sourceMaw;
+                    diffFile = "t_wep_drogoz_skin01a_1p_diff.png";
+                    specFile = "t_wep_drogoz_skin01a_1p_spc.png";
+                }
                 if (source)
-                    rendererInfos[i].defaultMaterial = CreateSkinMaterial(source.sharedMaterial,
+                {
+                    Material material = CreateSkinMaterial(source.sharedMaterial,
                         materialBrightness, emissionScale);
+                    ApplyHighResTextures(material, diffFile, specFile);
+                    rendererInfos[i].defaultMaterial = material;
+                }
             }
             skin.skinDefParams.rendererInfos = rendererInfos;
             skin.skinDefParams.meshReplacements = new[]
@@ -438,9 +477,9 @@ namespace DrogozSurvivor.Survivors.Drogoz
 
         static Material CreateSkinMaterial(Material source, float brightness, float emissionScale)
         {
-            if (!source || (Mathf.Approximately(brightness, 1f) && Mathf.Approximately(emissionScale, 1f)))
-                return source;
-            Material material = new Material(source);
+            if (!source) return null;
+            Material material = new Material(source) { name = source.name + "_SkinInstance" };
+
             if (material.HasProperty("_Color"))
             {
                 Color color = material.GetColor("_Color");
@@ -449,20 +488,251 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 color.b *= brightness;
                 material.SetColor("_Color", color);
             }
-            if (material.HasProperty("_EmissionColor"))
-            {
-                Color emission = material.GetColor("_EmissionColor");
-                emission.r *= emissionScale;
-                emission.g *= emissionScale;
-                emission.b *= emissionScale;
-                material.SetColor("_EmissionColor", emission);
-            }
+
+            ScaleEmission(material, emissionScale);
+
             if (emissionScale <= 0f)
             {
-                material.DisableKeyword("_EMISSION");
-                material.SetTexture("_EmissionMap", null);
+                DisableEmission(material);
+                DisableRim(material);
             }
+
+            BoostColorSharpness(material, 1.06f, 1.03f);
             return material;
+        }
+
+        static void ScaleEmission(Material material, float scale)
+        {
+            if (!material) return;
+            string[] colorProps = { "_EmissionColor", "_EmColor" };
+            for (int i = 0; i < colorProps.Length; i++)
+            {
+                string p = colorProps[i];
+                if (!material.HasProperty(p)) continue;
+                Color c = material.GetColor(p);
+                c.r *= scale; c.g *= scale; c.b *= scale;
+                material.SetColor(p, c);
+            }
+            if (material.HasProperty("_EmPower"))
+                material.SetFloat("_EmPower", material.GetFloat("_EmPower") * scale);
+        }
+
+        static void DisableEmission(Material material)
+        {
+            if (!material) return;
+            material.DisableKeyword("_EMISSION");
+            if (material.HasProperty("_EmissionMap")) material.SetTexture("_EmissionMap", null);
+            if (material.HasProperty("_EmTex")) material.SetTexture("_EmTex", null);
+            if (material.HasProperty("_EmPower")) material.SetFloat("_EmPower", 0f);
+        }
+
+        static void DisableRim(Material material)
+        {
+            if (!material) return;
+            if (material.HasProperty("_RimColor")) material.SetColor("_RimColor", Color.black);
+            if (material.HasProperty("_RimStrength")) material.SetFloat("_RimStrength", 0f);
+            if (material.HasProperty("_RimPower")) material.SetFloat("_RimPower", 0f);
+            if (material.HasProperty("_FresnelEmissionEnabled")) material.SetFloat("_FresnelEmissionEnabled", 0f);
+            if (material.HasProperty("_FresnelPower")) material.SetFloat("_FresnelPower", 0f);
+        }
+
+        static void BoostColorSharpness(Material material, float saturation = 1.08f, float contrast = 1.04f)
+        {
+            if (!material || !material.HasProperty("_Color")) return;
+            Color c = material.GetColor("_Color");
+            float gray = c.r * 0.299f + c.g * 0.587f + c.b * 0.114f;
+            c.r = Mathf.Clamp01((gray + (c.r - gray) * saturation - 0.5f) * contrast + 0.5f);
+            c.g = Mathf.Clamp01((gray + (c.g - gray) * saturation - 0.5f) * contrast + 0.5f);
+            c.b = Mathf.Clamp01((gray + (c.b - gray) * saturation - 0.5f) * contrast + 0.5f);
+            material.SetColor("_Color", c);
+        }
+
+        SkinDef BuildTerrormorphSkin01B(Sprite icon, GameObject sourcePrefab, AssetBundle assetBundle,
+            Transform targetRoot, CharacterModel.RendererInfo[] baseRendererInfos, GameObject rootObject)
+        {
+            if (!sourcePrefab)
+                return null;
+
+            SkinnedMeshRenderer sourceBody = FindRenderer(sourcePrefab.transform, "DrogozBody");
+            SkinnedMeshRenderer sourceHead = FindRenderer(sourcePrefab.transform, "DrogozHead");
+            SkinnedMeshRenderer sourceMaw = FindRenderer(sourcePrefab.transform, "Drogoz_TerrormorphMaw");
+            SkinnedMeshRenderer targetBody = FindRenderer(targetRoot, "DrogozBody");
+            SkinnedMeshRenderer targetHead = FindRenderer(targetRoot, "DrogozHead");
+            SkinnedMeshRenderer targetLauncher = FindRenderer(targetRoot, "40_MICWEPDrogozV2_1_0_0");
+            SkinnedMeshRenderer targetGlass = FindRenderer(targetRoot, "7_MICGlass_1_0_0");
+
+            Material skin01bBody = assetBundle ? assetBundle.LoadAsset<Material>("matDrogozTerrormorphSkin01BBody") : null;
+            Material skin01bHead = assetBundle ? assetBundle.LoadAsset<Material>("matDrogozTerrormorphSkin01BHead") : null;
+            Material skin01bWeapon = assetBundle ? assetBundle.LoadAsset<Material>("matDrogozTerrormorphSkin01BWeapon") : null;
+            if (!skin01bBody)
+                skin01bBody = CreateSkin01BMaterialRuntime(sourceBody ? sourceBody.sharedMaterial : null,
+                    "t_pc_drogoz_id1_skin01b_diff.png", "t_pc_drogoz_id1_skin01b_spc.png");
+            if (!skin01bHead)
+                skin01bHead = CreateSkin01BMaterialRuntime(sourceHead ? sourceHead.sharedMaterial : null,
+                    "t_pc_drogoz_id2_skin01b_diff.png", "t_pc_drogoz_id2_skin01b_spc.png");
+            if (!skin01bWeapon)
+                skin01bWeapon = CreateSkin01BMaterialRuntime(sourceMaw ? sourceMaw.sharedMaterial : null,
+                    "t_wep_drogoz_skin01b_1p_diff.png", "t_wep_drogoz_skin01b_1p_spc.png");
+
+            if (!targetBody || !targetHead || !targetLauncher || !targetGlass ||
+                !sourceBody || !sourceHead || !sourceMaw ||
+                !sourceBody.sharedMesh || !sourceHead.sharedMesh || !sourceMaw.sharedMesh ||
+                !skin01bBody || !skin01bHead)
+            {
+                Log.Error("Terrormorph skin01b setup failed: a body/head/maw renderer, mesh, or material is missing.");
+                return null;
+            }
+
+            SkinDef skin = Modules.Skins.CreateSkinDef("DrogozTerrormorph", icon, baseRendererInfos, rootObject);
+            skin.nameToken = TokenPrefix + "SKIN_TERRORMORPH";
+            skin.unlockableDef = null;
+
+            CharacterModel.RendererInfo[] rendererInfos =
+                (CharacterModel.RendererInfo[])skin.skinDefParams.rendererInfos.Clone();
+            for (int i = 0; i < rendererInfos.Length; i++)
+            {
+                if (rendererInfos[i].renderer == targetBody)
+                    rendererInfos[i].defaultMaterial = skin01bBody;
+                else if (rendererInfos[i].renderer == targetHead)
+                    rendererInfos[i].defaultMaterial = skin01bHead;
+                else if (rendererInfos[i].renderer == targetLauncher)
+                    rendererInfos[i].defaultMaterial = skin01bWeapon ? skin01bWeapon : sourceMaw.sharedMaterial;
+            }
+            skin.skinDefParams.rendererInfos = rendererInfos;
+
+            // skin01b has no own mesh. Same skeleton/mesh as skin01a. Recolor only.
+            skin.skinDefParams.meshReplacements = new[]
+            {
+                new SkinDefParams.MeshReplacement { renderer = targetBody, mesh = sourceBody.sharedMesh },
+                new SkinDefParams.MeshReplacement { renderer = targetHead, mesh = sourceHead.sharedMesh },
+                new SkinDefParams.MeshReplacement { renderer = targetLauncher, mesh = sourceMaw.sharedMesh }
+            };
+            skin.skinDefParams.gameObjectActivations = new[]
+            {
+                new SkinDefParams.GameObjectActivation
+                {
+                    gameObject = targetGlass.gameObject,
+                    shouldActivate = false
+                }
+            };
+
+            return skin;
+        }
+
+        static Material CreateSkin01BMaterialRuntime(Material sourceMaterial, string diffFile, string specFile)
+        {
+            if (!sourceMaterial)
+                return null;
+
+            Texture2D diff = LoadTextureFromPluginFolder(diffFile, false);
+            Texture2D spec = LoadTextureFromPluginFolder(specFile, true);
+            if (!diff)
+            {
+                Log.Warning($"Terrormorph skin01b: missing texture '{diffFile}'.");
+                return null;
+            }
+
+            Material material = new Material(sourceMaterial);
+            material.name = sourceMaterial.name + "_Skin01B_Runtime";
+            ApplyTexturesToMaterial(material, diff, spec);
+            // Keep source emission map for depth/contour, but darken emission to avoid glow.
+            ScaleEmission(material, 0.2f);
+            if (material.HasProperty("_EmissionColor") || material.HasProperty("_EmColor") || material.HasProperty("_EmPower"))
+                material.EnableKeyword("_EMISSION");
+            BoostColorSharpness(material, 1.08f, 1.04f);
+            return material;
+        }
+
+        static void ApplyHighResTextures(Material material, string diffFile, string specFile)
+        {
+            if (!material || string.IsNullOrEmpty(diffFile))
+                return;
+            Texture2D diff = LoadTextureFromPluginFolder(diffFile, false);
+            Texture2D spec = string.IsNullOrEmpty(specFile) ? null : LoadTextureFromPluginFolder(specFile, true);
+            if (!diff)
+                return;
+            ApplyTexturesToMaterial(material, diff, spec);
+        }
+
+        static void ApplyTexturesToMaterial(Material material, Texture2D diff, Texture2D spec)
+        {
+            if (!material)
+                return;
+            if (diff && material.HasProperty("_MainTex"))
+                material.SetTexture("_MainTex", diff);
+            if (spec)
+            {
+                if (material.HasProperty("_SpecGlossMap"))
+                    material.SetTexture("_SpecGlossMap", spec);
+                if (material.HasProperty("_MetallicGlossMap"))
+                    material.SetTexture("_MetallicGlossMap", spec);
+            }
+        }
+
+        static Texture2D LoadTextureFromPluginFolder(string fileName, bool linear = false)
+        {
+            try
+            {
+                System.Collections.Generic.List<string> roots =
+                    new System.Collections.Generic.List<string>();
+
+                string assemblyDir = System.IO.Path.GetDirectoryName(typeof(DrogozSurvivorPlugin).Assembly.Location);
+                if (!string.IsNullOrEmpty(assemblyDir)) roots.Add(assemblyDir);
+
+                string pluginInfoLoc = DrogozSurvivorPlugin.instance?.Info?.Location;
+                if (!string.IsNullOrEmpty(pluginInfoLoc))
+                {
+                    string infoDir = System.IO.Path.GetDirectoryName(pluginInfoLoc);
+                    if (!string.IsNullOrEmpty(infoDir) && !roots.Contains(infoDir)) roots.Add(infoDir);
+                }
+
+                string bepPlugins = BepInEx.Paths.PluginPath;
+                if (!string.IsNullOrEmpty(bepPlugins))
+                {
+                    string[] known =
+                    {
+                        System.IO.Path.Combine(bepPlugins, "DrogozSurvivor", "DrogozSurvivor"),
+                        System.IO.Path.Combine(bepPlugins, "FFTeam-DrogozSurvivor", "DrogozSurvivor"),
+                        System.IO.Path.Combine(bepPlugins, "DrogozSurvivor"),
+                        System.IO.Path.Combine(bepPlugins, "FFTeam-DrogozSurvivor")
+                    };
+                    for (int k = 0; k < known.Length; k++)
+                        if (System.IO.Directory.Exists(known[k]) && !roots.Contains(known[k])) roots.Add(known[k]);
+                }
+
+                for (int r = 0; r < roots.Count; r++)
+                {
+                    string dir = roots[r];
+                    string[] candidates =
+                    {
+                        System.IO.Path.Combine(dir, "Skin01B", fileName),
+                        System.IO.Path.Combine(dir, "Skin01A", fileName),
+                        System.IO.Path.Combine(dir, fileName)
+                    };
+                    for (int i = 0; i < candidates.Length; i++)
+                    {
+                        string path = candidates[i];
+                        if (!System.IO.File.Exists(path))
+                            continue;
+                        byte[] bytes = System.IO.File.ReadAllBytes(path);
+                        Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, true, linear);
+                        if (tex.LoadImage(bytes))
+                        {
+                            tex.name = System.IO.Path.GetFileNameWithoutExtension(fileName);
+                            tex.filterMode = FilterMode.Trilinear;
+                            tex.anisoLevel = 8;
+                            tex.wrapMode = TextureWrapMode.Repeat;
+                            return tex;
+                        }
+                        UnityEngine.Object.Destroy(tex);
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Warning($"Terrormorph skin01b: failed to load '{fileName}': {e.Message}");
+            }
+            return null;
         }
 
         static void SetMeshReplacementsToCurrent(SkinDef skin, Transform root)
@@ -1029,24 +1299,34 @@ namespace DrogozSurvivor.Survivors.Drogoz
             }
             SetMeshReplacementsToCurrent(displayDefault, modelRoot.transform);
             SetGameObjectActivation(displayDefault, modelRoot.transform, "7_MICGlass_1_0_0", true);
-            SkinDef[] displaySkins = { displayDefault };
+            System.Collections.Generic.List<SkinDef> displaySkinList =
+                new System.Collections.Generic.List<SkinDef> { displayDefault };
             if (bodySkins != null && bodySkins.Length > 1 && bodySkins[1])
             {
-                GameObject terrormorphPrefab = assetBundle ?
+                GameObject dreadhunterPrefab = assetBundle ?
                     assetBundle.LoadAsset<GameObject>("mdlDrogozTerrormorph") : null;
-                if (terrormorphPrefab)
+                if (dreadhunterPrefab)
                 {
-                    SkinDef displayTerrormorph = BuildTerrormorphSkin(bodySkins[1].icon,
-                        terrormorphPrefab, modelRoot.transform, characterModel.baseRendererInfos,
+                    SkinDef displayDreadhunter = BuildDreadhunterSkin(bodySkins[1].icon,
+                        dreadhunterPrefab, modelRoot.transform, characterModel.baseRendererInfos,
                         characterModel.gameObject, 0.55f, 0f);
-                    if (displayTerrormorph)
+                    if (displayDreadhunter)
                     {
-                        displayTerrormorph.unlockableDef = Modules.DrogozUnlockables.TerrormorphUnlockable;
-                        displaySkins = new[] { displayDefault, displayTerrormorph };
+                        displayDreadhunter.unlockableDef = Modules.DrogozUnlockables.DreadhunterUnlockable;
+                        displaySkinList.Add(displayDreadhunter);
+                    }
+
+                    if (bodySkins.Length > 2 && bodySkins[2])
+                    {
+                        SkinDef displayTerrormorph = BuildTerrormorphSkin01B(bodySkins[2].icon,
+                            dreadhunterPrefab, assetBundle, modelRoot.transform,
+                            characterModel.baseRendererInfos, characterModel.gameObject);
+                        if (displayTerrormorph)
+                            displaySkinList.Add(displayTerrormorph);
                     }
                 }
             }
-            skinController.skins = displaySkins;
+            skinController.skins = displaySkinList.ToArray();
             if (animator)
             {
                 skinController.animatorControllerRef.directRef = animator.runtimeAnimatorController;

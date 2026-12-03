@@ -7,9 +7,11 @@ namespace DrogozSurvivor.Components
         public float duration = 0.45f;
         public float maxScale = 3f;
         public bool billboard = true;
+        public Color color = Color.white;
 
         MeshRenderer renderer;
         Material material;
+        Color baseColor;
         Color baseEmission;
         bool hasEmission;
         float baseAlpha;
@@ -23,10 +25,25 @@ namespace DrogozSurvivor.Components
                 material = renderer.material;
                 if (material)
                 {
-                    baseAlpha = material.color.a;
+                    baseColor = material.color;
+                    if (color != Color.white)
+                    {
+                        baseColor.r *= color.r;
+                        baseColor.g *= color.g;
+                        baseColor.b *= color.b;
+                    }
+                    baseAlpha = baseColor.a;
                     hasEmission = material.HasProperty("_EmissionColor");
                     if (hasEmission)
+                    {
                         baseEmission = material.GetColor("_EmissionColor");
+                        if (color != Color.white)
+                        {
+                            baseEmission.r *= color.r;
+                            baseEmission.g *= color.g;
+                            baseEmission.b *= color.b;
+                        }
+                    }
                 }
             }
         }
@@ -47,12 +64,12 @@ namespace DrogozSurvivor.Components
 
             if (material)
             {
-                Color color = material.color;
-                color.a = baseAlpha * (1f - t);
-                material.color = color;
+                Color c = baseColor;
+                c.a = baseAlpha * (1f - t);
+                material.color = c;
                 if (hasEmission)
                 {
-                    Color emission = material.GetColor("_EmissionColor");
+                    Color emission = baseEmission;
                     emission.a = baseEmission.a * (1f - t);
                     material.SetColor("_EmissionColor", emission);
                 }

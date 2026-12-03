@@ -1425,6 +1425,32 @@
 								</Event>
 							</ChildrenList>
 						</Folder>
+						<Folder Name="DrogozVoice" ID="{EF8BC998-FB31-41CB-AA81-9248C2438B14}" ShortID="875010006">
+							<ChildrenList>
+								<Event Name="Play_ultvoiceline_default" ID="{EACFA0CD-7A20-447D-943C-A2BB17412B05}">
+									<ChildrenList>
+										<Action Name="" ID="{83DDD793-1A38-4628-87F3-AAD0D7E38799}" ShortID="926600668">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="ultvoiceline_default" ID="{63D19AD8-3E4C-4D77-8FBA-E268BDBF5BF3}" WorkUnitID="{C3F36631-1D40-4B73-9493-71BF2542C91B}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_ultvoiceline_terrormorph" ID="{BDC31EBF-D591-41C1-A93B-59125C55E968}">
+									<ChildrenList>
+										<Action Name="" ID="{28D7EFF6-8376-46F1-A96E-83865546EDB1}" ShortID="996658871">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="ultvoiceline_terrormorph" ID="{078A9317-BCA5-4A89-B45C-8B85563EDA12}" WorkUnitID="{C3F36631-1D40-4B73-9493-71BF2542C91B}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
 					</ChildrenList>
 				</Folder>
 			</ChildrenList>

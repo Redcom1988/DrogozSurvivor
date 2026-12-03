@@ -28,6 +28,8 @@ namespace DrogozSurvivor.Modules
         internal static AudioClip[] DragonPunchLoop;
         internal static AudioClip[] DragonPunchImpact;
         internal static AudioClip[] DragonPunchShutdown;
+        internal static AudioClip[] DragonPunchVoice;
+        internal static AudioClip[] DragonPunchVoiceTerrormorph;
 
         internal static string[] RocketShootEvents;
         internal static string[] RocketImpactEvents;
@@ -43,6 +45,8 @@ namespace DrogozSurvivor.Modules
         internal static string[] DragonPunchLoopEvents;
         internal static string[] DragonPunchImpactEvents;
         internal static string[] DragonPunchShutdownEvents;
+        internal static string[] DragonPunchVoiceEvents;
+        internal static string[] DragonPunchVoiceTerrormorphEvents;
 
         internal static void Init(AssetBundle bundle)
         {
@@ -65,6 +69,9 @@ namespace DrogozSurvivor.Modules
             DragonPunchLoop = Find(all, "drogoz_dragonpunch_loop");
             DragonPunchImpact = Find(all, "drogoz_dragonpunch_impact");
             DragonPunchShutdown = Find(all, "drogoz_dragonpunch_shutdown");
+            // Paladins WWB_VOX_Drogoz s001 + WWB_VOX_Drogoz_Skin01 s001 -> these events.
+            DragonPunchVoice = Find(all, "ultvoiceline_default");
+            DragonPunchVoiceTerrormorph = Find(all, "ultvoiceline_terrormorph");
 
             RocketShootEvents = EventNames(RocketShoot);
             RocketImpactEvents = EventNames(RocketImpact);
@@ -80,6 +87,8 @@ namespace DrogozSurvivor.Modules
             DragonPunchLoopEvents = EventNames(DragonPunchLoop);
             DragonPunchImpactEvents = EventNames(DragonPunchImpact);
             DragonPunchShutdownEvents = EventNames(DragonPunchShutdown);
+            DragonPunchVoiceEvents = EventNames(DragonPunchVoice);
+            DragonPunchVoiceTerrormorphEvents = EventNames(DragonPunchVoiceTerrormorph);
 
             Log.Message($"Drogoz audio mode: {(UseWwise ? "Wwise" : "Unity fallback")}. " +
                 $"shoot={Count(RocketShoot)}, impact={Count(RocketImpact)}, " +
@@ -154,8 +163,9 @@ namespace DrogozSurvivor.Modules
 
         internal static float GetVolumeScale()
         {
-            float defaultScale = Mathf.Clamp01(DrogozConfig.AudioVolumeScale.Value);
-            return Mathf.Clamp01(defaultScale * GetVolumePercent("volume_master") * GetVolumePercent("volume_sfx"));
+            // Wwise/Unity game audio is already routed through RoR2 volume settings.
+            // Multiplying by volume_master/volume_sfx here makes sounds too quiet.
+            return Mathf.Clamp01(DrogozConfig.AudioVolumeScale.Value);
         }
 
         static float GetVolumePercent(string commandName)
@@ -175,31 +185,43 @@ namespace DrogozSurvivor.Modules
         static void Play(AudioClip[] clips, string[] events, Vector3 position, float volume, float maxDistance,
             float closeRangeDistance = 0f)
         {
-            if (clips == null || clips.Length == 0 || events == null || events.Length != clips.Length)
+            if (clips == null || clips.Length == 0)
+            {
+                // No AudioClip. Try Wwise-only fallback.
+                if (UseWwise && events != null && events.Length > 0)
+                {
+                    int eIndex = UnityEngine.Random.Range(0, events.Length);
+                    PlayWwiseEvent(events[eIndex], position, 4f);
+                }
                 return;
+            }
+
             int index = UnityEngine.Random.Range(0, clips.Length);
             AudioClip clip = clips[index];
-            if (!clip)
-                return;
+            string eventName = events != null && index < events.Length ? events[index] : null;
 
-            if (UseWwise)
+            if (UseWwise && !string.IsNullOrEmpty(eventName))
             {
                 GameObject sourceObject = new GameObject("DrogozOneShotSound");
                 sourceObject.transform.position = position;
                 sourceObject.AddComponent<AkGameObj>();
                 float wwiseScale = ApplyWwiseCloseRangeScale(sourceObject, position, closeRangeDistance);
-                uint playingId = Util.PlaySound(events[index], sourceObject);
+                uint playingId = Util.PlaySound(eventName, sourceObject);
                 if (playingId != 0)
                 {
-                    Log.Debug("Audio", $"Drogoz Wwise sound started: {events[index]}, id={playingId}, volumeScale={wwiseScale:0.00}.");
-                    UnityEngine.Object.Destroy(sourceObject, clip.length + 0.1f);
+                    Log.Debug("Audio", $"Drogoz Wwise sound started: {eventName}, id={playingId}, volumeScale={wwiseScale:0.00}.");
+                    float destroyAfter = clip ? clip.length + 0.1f : 4f;
+                    UnityEngine.Object.Destroy(sourceObject, destroyAfter);
                     return;
                 }
                 UnityEngine.Object.Destroy(sourceObject);
-                Log.Debug("Audio", $"Drogoz Wwise event missing, falling back to Unity: {events[index]}.");
+                Log.Debug("Audio", $"Drogoz Wwise event missing, falling back to Unity: {eventName}.");
             }
 
-            PlayUnity(clip, position, volume, maxDistance);
+            if (clip)
+            {
+                PlayUnity(clip, position, volume, maxDistance);
+            }
         }
 
         static float ApplyWwiseCloseRangeScale(GameObject sourceObject, Vector3 position, float distance)
@@ -234,6 +256,35 @@ namespace DrogozSurvivor.Modules
             ApplyWwiseCloseRangeScale(sourceObject, sourceObject.transform.position, 0f);
         }
 
+        static UnityEngine.Audio.AudioMixerGroup sfxMixerGroup;
+
+        static UnityEngine.Audio.AudioMixerGroup GetSfxMixerGroup()
+        {
+            if (sfxMixerGroup)
+                return sfxMixerGroup;
+            try
+            {
+                UnityEngine.Audio.AudioMixerGroup[] groups = Resources.FindObjectsOfTypeAll<UnityEngine.Audio.AudioMixerGroup>();
+                for (int i = 0; i < groups.Length; i++)
+                {
+                    string name = groups[i] ? groups[i].name : null;
+                    if (string.IsNullOrEmpty(name)) continue;
+                    if (name.IndexOf("SFX", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        name.IndexOf("Gameplay", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        sfxMixerGroup = groups[i];
+                        return sfxMixerGroup;
+                    }
+                }
+                for (int i = 0; i < groups.Length; i++)
+                {
+                    if (groups[i]) { sfxMixerGroup = groups[i]; return sfxMixerGroup; }
+                }
+            }
+            catch { }
+            return null;
+        }
+
         static void PlayUnity(AudioClip clip, Vector3 position, float volume, float maxDistance)
         {
             GameObject sourceObject = new GameObject("DrogozOneShotSound");
@@ -246,8 +297,11 @@ namespace DrogozSurvivor.Modules
             source.maxDistance = Mathf.Max(3f, maxDistance);
             source.rolloffMode = AudioRolloffMode.Linear;
             source.dopplerLevel = 0f;
+            UnityEngine.Audio.AudioMixerGroup mixerGroup = GetSfxMixerGroup();
+            if (mixerGroup)
+                source.outputAudioMixerGroup = mixerGroup;
             source.Play();
-            Log.Debug("Audio", $"Drogoz Unity sound started: {clip.name}, global={GetVolumeScale():0.00}.");
+            Log.Debug("Audio", $"Drogoz Unity sound started: {clip.name}, global={GetVolumeScale():0.00}, mixer={mixerGroup?.name ?? "none"}.");
             UnityEngine.Object.Destroy(sourceObject, clip.length + 0.1f);
         }
 
@@ -272,6 +326,37 @@ namespace DrogozSurvivor.Modules
 
         internal static void PlayDragonPunchLaunch(Vector3 position) =>
             Play(DragonPunchLaunch, DragonPunchLaunchEvents, position, 0.45f, 60f);
+
+        internal static void PlayDragonPunchVoice(CharacterBody body)
+        {
+            Vector3 position = body ? body.corePosition : Vector3.zero;
+            bool skin01 = body && body.skinIndex >= 1;
+            if (skin01)
+            {
+                Play(DragonPunchVoiceTerrormorph, DragonPunchVoiceTerrormorphEvents, position, 0.55f, 60f);
+                return;
+            }
+            Play(DragonPunchVoice, DragonPunchVoiceEvents, position, 0.55f, 60f);
+        }
+
+        static void PlayWwiseEvent(string eventName, Vector3 position, float destroyAfterSeconds)
+        {
+            if (string.IsNullOrEmpty(eventName))
+                return;
+            GameObject sourceObject = new GameObject("DrogozWwiseSound");
+            sourceObject.transform.position = position;
+            sourceObject.AddComponent<AkGameObj>();
+            ApplyWwiseDefaultVolume(sourceObject);
+            uint playingId = Util.PlaySound(eventName, sourceObject);
+            if (playingId != 0)
+            {
+                Log.Debug("Audio", $"Drogoz Wwise sound started: {eventName}, id={playingId}, volumeScale={GetVolumeScale():0.00}.");
+                UnityEngine.Object.Destroy(sourceObject, Mathf.Max(0.1f, destroyAfterSeconds));
+                return;
+            }
+            UnityEngine.Object.Destroy(sourceObject);
+            Log.Debug("Audio", $"Drogoz Wwise event failed: {eventName}.");
+        }
 
         internal static void PlayDragonPunchImpact(Vector3 position) =>
             Play(DragonPunchImpact, DragonPunchImpactEvents, position, 0.65f, 80f, 8f);

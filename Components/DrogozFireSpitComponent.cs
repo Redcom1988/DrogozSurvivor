@@ -23,6 +23,7 @@ namespace DrogozSurvivor.Components
 
         public GameObject explosionEffect;
         public GameObject terrormorphExplosionEffect;
+        public GameObject terrormorphRedExplosionEffect;
         public GameObject defaultExplosionEffect;
         public GameObject impactEffect;
         public GameObject vanillaExplosionEffect;
@@ -295,8 +296,11 @@ namespace DrogozSurvivor.Components
             float radius = DrogozCards.GetFireSpitRadius(ownerBody);
             float effectScale = Mathf.Max(3f, radius * 0.5f *
                 Mathf.Max(0.1f, DrogozConfig.FireSpitExplosionScale.Value));
-            GameObject skinExplosionEffect = ownerBody && ownerBody.skinIndex == 1 ?
-                terrormorphExplosionEffect : defaultExplosionEffect;
+            GameObject skinExplosionEffect = defaultExplosionEffect;
+            if (ownerBody && ownerBody.skinIndex == 1)
+                skinExplosionEffect = terrormorphExplosionEffect ? terrormorphExplosionEffect : defaultExplosionEffect;
+            else if (ownerBody && ownerBody.skinIndex == 2)
+                skinExplosionEffect = terrormorphRedExplosionEffect ? terrormorphRedExplosionEffect : defaultExplosionEffect;
             if (skinExplosionEffect)
             {
                 EffectManager.SpawnEffect(skinExplosionEffect, new EffectData

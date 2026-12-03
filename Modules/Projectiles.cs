@@ -227,6 +227,64 @@ namespace DrogozSurvivor.Modules
                 DrogozRocketComponent salvoVfx = SalvoRocketPrefab.GetComponent<DrogozRocketComponent>();
                 if (salvoVfx)
                     salvoVfx.terrormorphExplosionEffect = terrormorphExplosion;
+
+                GameObject terrormorphRedExplosion = bundle.LoadAsset<GameObject>("fxDrogozFireSpitExplosion");
+                if (terrormorphRedExplosion)
+                {
+                    terrormorphRedExplosion = PrefabAPI.InstantiateClone(terrormorphRedExplosion, "fxDrogozFireSpitRedExplosion", false);
+                    if (!terrormorphRedExplosion.GetComponent<DestroyOnTimer>())
+                        terrormorphRedExplosion.AddComponent<DestroyOnTimer>().duration = 1.5f;
+                    EffectComponent redEffectComponent = terrormorphRedExplosion.GetComponent<EffectComponent>();
+                    if (!redEffectComponent)
+                        redEffectComponent = terrormorphRedExplosion.AddComponent<EffectComponent>();
+                    redEffectComponent.applyScale = true;
+                    if (!terrormorphRedExplosion.GetComponent<NetworkIdentity>())
+                        terrormorphRedExplosion.AddComponent<NetworkIdentity>();
+                    if (!terrormorphRedExplosion.GetComponent<VFXAttributes>())
+                    {
+                        VFXAttributes attributes = terrormorphRedExplosion.AddComponent<VFXAttributes>();
+                        attributes.vfxPriority = VFXAttributes.VFXPriority.Always;
+                    }
+                    bool showRedParticles = DrogozConfig.FireSpitTerrormorphParticles.Value;
+                    Color redTint = new Color(1f, 0.35f, 0.1f, 1f);
+                    ParticleSystem[] redParticles = terrormorphRedExplosion.GetComponentsInChildren<ParticleSystem>(true);
+                    for (int i = 0; i < redParticles.Length; i++)
+                    {
+                        ParticleSystem.MainModule main = redParticles[i].main;
+                        main.playOnAwake = showRedParticles;
+                        if (showRedParticles)
+                        {
+                            main.startSize = ScaleMinMaxCurve(main.startSize, 0.35f);
+                            main.startSpeed = ScaleMinMaxCurve(main.startSpeed, 0.25f);
+                            ParticleSystem.ShapeModule shape = redParticles[i].shape;
+                            shape.radius = shape.radius * 0.2f;
+                            TintParticleSystem(redParticles[i], redTint);
+                        }
+                        else
+                        {
+                            redParticles[i].Clear();
+                        }
+                    }
+                    ParticleSystemRenderer[] redRenderers =
+                        terrormorphRedExplosion.GetComponentsInChildren<ParticleSystemRenderer>(true);
+                    for (int i = 0; i < redRenderers.Length; i++)
+                        redRenderers[i].enabled = showRedParticles;
+                    Transform redFlash = terrormorphRedExplosion.transform.Find("Flash");
+                    if (redFlash)
+                    {
+                        DrogozExplosionFlash flashEffect = redFlash.GetComponent<DrogozExplosionFlash>();
+                        if (!flashEffect)
+                            flashEffect = redFlash.gameObject.AddComponent<DrogozExplosionFlash>();
+                        flashEffect.duration = 0.15f;
+                        flashEffect.color = new Color(1f, 0.45f, 0.15f, 1f);
+                    }
+                    Content.CreateAndAddEffectDef(terrormorphRedExplosion);
+                    spit.terrormorphRedExplosionEffect = terrormorphRedExplosion;
+                    if (rocketVfx)
+                        rocketVfx.terrormorphRedExplosionEffect = terrormorphRedExplosion;
+                    if (salvoVfx)
+                        salvoVfx.terrormorphRedExplosionEffect = terrormorphRedExplosion;
+                }
             }
             GameObject defaultExplosion = bundle ?
                 bundle.LoadAsset<GameObject>("fxDrogozFireSpitOrangeExplosion") : null;
@@ -355,6 +413,59 @@ namespace DrogozSurvivor.Modules
                 default:
                     return source;
             }
+        }
+
+        static void TintParticleSystem(ParticleSystem ps, Color tint)
+        {
+            if (!ps) return;
+            ParticleSystem.MainModule main = ps.main;
+            main.startColor = TintMinMaxGradient(main.startColor, tint);
+
+            ParticleSystem.ColorOverLifetimeModule col = ps.colorOverLifetime;
+            if (col.enabled)
+                col.color = TintMinMaxGradient(col.color, tint);
+
+            ParticleSystem.ColorBySpeedModule cbs = ps.colorBySpeed;
+            if (cbs.enabled)
+                cbs.color = TintMinMaxGradient(cbs.color, tint);
+        }
+
+        static ParticleSystem.MinMaxGradient TintMinMaxGradient(ParticleSystem.MinMaxGradient g, Color tint)
+        {
+            switch (g.mode)
+            {
+                case ParticleSystemGradientMode.Color:
+                    g.color = MultiplyColor(g.color, tint);
+                    return g;
+                case ParticleSystemGradientMode.TwoColors:
+                    g.colorMin = MultiplyColor(g.colorMin, tint);
+                    g.colorMax = MultiplyColor(g.colorMax, tint);
+                    return g;
+                case ParticleSystemGradientMode.Gradient:
+                    g.gradient = TintGradient(g.gradient, tint);
+                    return g;
+                case ParticleSystemGradientMode.TwoGradients:
+                    g.gradientMin = TintGradient(g.gradientMin, tint);
+                    g.gradientMax = TintGradient(g.gradientMax, tint);
+                    return g;
+                default:
+                    return g;
+            }
+        }
+
+        static Gradient TintGradient(Gradient g, Color tint)
+        {
+            if (g == null) return g;
+            GradientColorKey[] ck = g.colorKeys;
+            for (int i = 0; i < ck.Length; i++)
+                ck[i].color = MultiplyColor(ck[i].color, tint);
+            g.colorKeys = ck;
+            return g;
+        }
+
+        static Color MultiplyColor(Color c, Color tint)
+        {
+            return new Color(c.r * tint.r, c.g * tint.g, c.b * tint.b, c.a);
         }
 
         static void ConfigureFireSpitVisual(GameObject visual)

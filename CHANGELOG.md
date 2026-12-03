@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.1
+
+- Renamed skin01a `DrogozTerrormorph` to `DrogozDreadhunter`. Added `DrogozDreadhunterAchievement`, `SKIN_DREADHUNTER`, `DreadhunterUnlockable`, and `Skins.DrogozSurvivor.Dreadhunter`. This corrects the 0.2.0 Terrormorph naming.
+- Added `DrogozTerrormorph` as the skin01b recolor. It reuses the `mdlDrogozTerrormorph` mesh/skeleton (same as Dreadhunter), including the Maw mesh and glass disabled. Body/head/weapon use skin01b materials. `SKIN_TERRORMORPH`.
+- Dreadhunter and Terrormorph can use high-res runtime textures from `<plugin>/DrogozSurvivor/Skin01A/` and `<plugin>/DrogozSurvivor/Skin01B/` when bundle textures are low-res or missing. Skin01b also falls back to runtime materials if `matDrogozTerrormorphSkin01BBody/Head/Weapon` are missing from the bundle.
+- Added high-res skin texture files in package (extracted with `UEViewer_hirez`, Smite mode, `MergedFileIndexCache`): Skin01A body/head/weapon and Skin01B body/head/weapon diff/spc PNGs.
+- Updated skin icons: Dreadhunter uses green/dark green/gray/dark gray; Terrormorph uses the previous red/dark red/gray/dark gray palette.
+- Added Terrormorph skin01b to the character select display model.
+- Added Dragon Punch ultimate voice hook. `DrogozSounds.PlayDragonPunchVoice` plays `Play_ultvoiceline_default` for default skin and `Play_ultvoiceline_terrormorph` for Dreadhunter/Terrormorph (skin index >= 1) on `DragonPunch.OnEnter`. No `RoR2.VoiceBase`.
+- Updated `DrogozSoundbank.bnk` with `DrogozVoice` events (`Play_ultvoiceline_default`, `Play_ultvoiceline_terrormorph`). Wwise 2023.1.8.8601, BKHD v150.
+- Fixed Terrormorph skin01b runtime texture loading. `LoadTextureFromPluginFolder` now also checks `DrogozSurvivorPlugin.instance.Info.Location` and `BepInEx.Paths.PluginPath` known Drogoz folders, so Skin01B PNGs load even when `Assembly.Location` is not the plugin folder.
+- Fixed Dragon Punch voiceline playback. Voicelines are Wwise events in `DrogozSoundbank.bnk`; code now plays them by event name when needed. Audio playback default is now Unity `AudioClip` first, with Wwise as fallback. Voiceline wavs were added to `drogozassetbundle` for AudioClip fallback.
+- Rebuilt `drogozassetbundle` to include Skin01B body/head materials, Skin01B textures, and voiceline wavs (`ultvoiceline_default.wav`, `ultvoiceline_terrormorph.wav`).
+- Tuned Dreadhunter/Terrormorph skin materials: always clone skin materials, darken Terrormorph emission to `0.2x` while keeping emission map, add Hopoo emission/rim property handling, improve runtime texture filtering/sRGB, and add a small color sharpness boost.
+
 ## 0.2.0
 
 - Thrust now uses its own state machine. It can be used during reloading, firing, Fire Spit, Salvo, and Booster without interrupting them. It cannot start while Dragon Punch is channeling or ongoing.

@@ -41,7 +41,7 @@ namespace DrogozSurvivor.SkillStates
         public override void HandleMovements()
         {
             base.HandleMovements();
-            if (DrogozConfig.UseRoR2Facing.Value || !characterDirection || !inputBank)
+            if (DrogozConfig.UseRoR2Facing == null || DrogozConfig.UseRoR2Facing.Value || !characterDirection || !inputBank)
                 return;
 
             Vector3 modelFacing = inputBank.aimDirection;
@@ -50,7 +50,8 @@ namespace DrogozSurvivor.SkillStates
                 return;
 
             modelFacing.Normalize();
-            modelFacing = Quaternion.Euler(0f, DrogozConfig.AimFacingYawOffset.Value, 0f) * modelFacing;
+            float yawOffset = DrogozConfig.AimFacingYawOffset != null ? DrogozConfig.AimFacingYawOffset.Value : 0f;
+            modelFacing = Quaternion.Euler(0f, yawOffset, 0f) * modelFacing;
             characterDirection.moveVector = modelFacing;
         }
 
@@ -62,14 +63,15 @@ namespace DrogozSurvivor.SkillStates
 
             Transform facingTransform = GetFacingTransform();
             Quaternion inputFacing = facingTransform.rotation;
-            if (!DrogozConfig.UseRoR2Facing.Value)
+            if (DrogozConfig.UseRoR2Facing != null && !DrogozConfig.UseRoR2Facing.Value)
             {
                 Vector3 flatAim = inputBank.aimDirection;
                 flatAim.y = 0f;
                 if (flatAim.sqrMagnitude > 0.0001f)
                 {
                     inputFacing = Quaternion.LookRotation(flatAim.normalized, Vector3.up);
-                    inputFacing = Quaternion.Euler(0f, DrogozConfig.AimFacingYawOffset.Value, 0f) * inputFacing;
+                    float yawOffset = DrogozConfig.AimFacingYawOffset != null ? DrogozConfig.AimFacingYawOffset.Value : 0f;
+                    inputFacing = Quaternion.Euler(0f, yawOffset, 0f) * inputFacing;
                 }
             }
             Vector3 localMove = Quaternion.Inverse(inputFacing) * inputBank.moveVector;
@@ -134,14 +136,17 @@ namespace DrogozSurvivor.SkillStates
                 float blendPitch = Mathf.Abs(pitch) <= AimPitchDeadZone ? 0f :
                     (pitch - Mathf.Sign(pitch) * AimPitchDeadZone) / (AimPitchRange - AimPitchDeadZone);
                 float blendYaw = 0f;
-                if (DrogozConfig.UseRoR2Facing.Value)
+                if (DrogozConfig.UseRoR2Facing != null && DrogozConfig.UseRoR2Facing.Value)
                 {
                     Vector3 localAim = GetFacingTransform().InverseTransformDirection(aimDirection);
                     float yaw = Mathf.Atan2(localAim.x, localAim.z) * Mathf.Rad2Deg;
                     blendYaw = Mathf.Clamp(yaw / 55f, -1f, 1f);
                 }
                 if (animator.GetBool("Boosting"))
-                    blendPitch += Mathf.Max(0f, DrogozConfig.BoosterAimPitchOffset.Value);
+                {
+                    float pitchOffset = DrogozConfig.BoosterAimPitchOffset != null ? DrogozConfig.BoosterAimPitchOffset.Value : 0f;
+                    blendPitch += Mathf.Max(0f, pitchOffset);
+                }
                 targetAim = new Vector2(blendYaw, Mathf.Clamp(blendPitch, -1f, 1f));
             }
 

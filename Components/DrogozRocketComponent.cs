@@ -21,6 +21,7 @@ namespace DrogozSurvivor.Components
         public bool salvo;
         public GameObject explosionEffect;
         public GameObject terrormorphExplosionEffect;
+        public GameObject terrormorphRedExplosionEffect;
         public GameObject defaultExplosionEffect;
 
         ProjectileImpactExplosion explosion;
@@ -205,8 +206,11 @@ namespace DrogozSurvivor.Components
             CharacterBody ownerBody = controller && controller.owner ?
                 controller.owner.GetComponent<CharacterBody>() : null;
             float explosionScale = Mathf.Max(0.1f, attack.radius);
-            GameObject skinExplosionEffect = ownerBody && ownerBody.skinIndex == 1 ?
-                terrormorphExplosionEffect : defaultExplosionEffect;
+            GameObject skinExplosionEffect = defaultExplosionEffect;
+            if (ownerBody && ownerBody.skinIndex == 1)
+                skinExplosionEffect = terrormorphExplosionEffect ? terrormorphExplosionEffect : defaultExplosionEffect;
+            else if (ownerBody && ownerBody.skinIndex == 2)
+                skinExplosionEffect = terrormorphRedExplosionEffect ? terrormorphRedExplosionEffect : defaultExplosionEffect;
             if (skinExplosionEffect)
             {
                 EffectManager.SpawnEffect(skinExplosionEffect, new EffectData

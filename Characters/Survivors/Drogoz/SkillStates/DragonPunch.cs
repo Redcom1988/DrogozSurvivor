@@ -82,6 +82,7 @@ namespace DrogozSurvivor.SkillStates
             PlayChannelAnimation();
             FreezeCharacter();
             DrogozSounds.PlayDragonPunchLaunch(characterBody ? characterBody.corePosition : transform.position);
+            DrogozSounds.PlayDragonPunchVoice(characterBody);
 
             Log.Debug("Abilities", $"DragonPunch channel started body={(characterBody ? characterBody.name : "null")}");
         }
@@ -597,9 +598,12 @@ namespace DrogozSurvivor.SkillStates
             GameObject effect = spit.explosionEffect ? spit.explosionEffect : spit.vanillaExplosionEffect;
             if (!effect)
             {
-                effect = characterBody && characterBody.skinIndex == 1
-                    ? spit.terrormorphExplosionEffect
-                    : spit.defaultExplosionEffect;
+                if (characterBody && characterBody.skinIndex == 1)
+                    effect = spit.terrormorphExplosionEffect;
+                else if (characterBody && characterBody.skinIndex == 2)
+                    effect = spit.terrormorphRedExplosionEffect ? spit.terrormorphRedExplosionEffect : spit.defaultExplosionEffect;
+                else
+                    effect = spit.defaultExplosionEffect;
             }
             return effect;
         }

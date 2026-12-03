@@ -27,7 +27,7 @@ namespace DrogozSurvivor
         //   this shouldn't even have to be said
         public const string MODUID = "com.Personal.DrogozSurvivor";
         public const string MODNAME = "DrogozSurvivor";
-        public const string MODVERSION = "0.2.0";
+        public const string MODVERSION = "0.2.1";
 
         // A prefix for name tokens to prevent conflicts.
         public const string DEVELOPER_PREFIX = "PERSONAL";

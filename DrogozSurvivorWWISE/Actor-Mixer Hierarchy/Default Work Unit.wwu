@@ -4067,6 +4067,54 @@
 								</Sound>
 							</ChildrenList>
 						</Folder>
+						<Folder Name="DrogozVoice" ID="{6DBDDCFB-2188-4F6B-8434-88A12CDFB8D2}" ShortID="535545840">
+							<ChildrenList>
+								<Sound Name="ultvoiceline_default" ID="{63D19AD8-3E4C-4D77-8FBA-E268BDBF5BF3}" ShortID="959321861">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="ultvoiceline_default" ID="{F0C26AE0-FCC3-45A1-B865-EA434B61A3A9}">
+											<Language>SFX</Language>
+											<AudioFile>ultvoiceline_default.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="844519026"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="ultvoiceline_default" ID="{F0C26AE0-FCC3-45A1-B865-EA434B61A3A9}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="ultvoiceline_terrormorph" ID="{078A9317-BCA5-4A89-B45C-8B85563EDA12}" ShortID="252480688">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D122DBC8-4810-4E3C-A6E2-8B6FAB862739}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A25E19F2-9F4B-47A5-A332-542E3BC67A97}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="ultvoiceline_terrormorph" ID="{50F4EE9A-D30D-4F6D-8F2B-6AE76A44DCC6}">
+											<Language>SFX</Language>
+											<AudioFile>ultvoiceline_terrormorph.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="531027258"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="ultvoiceline_terrormorph" ID="{50F4EE9A-D30D-4F6D-8F2B-6AE76A44DCC6}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
 					</ChildrenList>
 				</Folder>
 			</ChildrenList>

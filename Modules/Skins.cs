@@ -22,7 +22,7 @@ namespace DrogozSurvivor.Modules
             skinDef.name = skinName;
 
             SkinDefParams parameters = ScriptableObject.CreateInstance<SkinDefParams>();
-            parameters.rendererInfos = (CharacterModel.RendererInfo[])defaultRendererInfos.Clone();
+            parameters.rendererInfos = FilterRendererInfos(defaultRendererInfos, root);
             parameters.gameObjectActivations = Array.Empty<SkinDefParams.GameObjectActivation>();
             parameters.meshReplacements = Array.Empty<SkinDefParams.MeshReplacement>();
             parameters.projectileGhostReplacements = Array.Empty<SkinDefParams.ProjectileGhostReplacement>();
@@ -62,6 +62,30 @@ namespace DrogozSurvivor.Modules
             texture.Apply();
             return Sprite.Create(texture, new Rect(0f, 0f, size, size),
                 new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        static CharacterModel.RendererInfo[] FilterRendererInfos(
+            CharacterModel.RendererInfo[] rendererInfos, GameObject root)
+        {
+            if (rendererInfos == null || rendererInfos.Length == 0 || !root)
+                return Array.Empty<CharacterModel.RendererInfo>();
+
+            Transform rootTransform = root.transform;
+            System.Collections.Generic.List<CharacterModel.RendererInfo> filtered =
+                new System.Collections.Generic.List<CharacterModel.RendererInfo>(rendererInfos.Length);
+            for (int i = 0; i < rendererInfos.Length; i++)
+            {
+                Renderer renderer = rendererInfos[i].renderer;
+                if (!renderer)
+                    continue;
+                if (!renderer.transform.IsChildOf(rootTransform))
+                {
+                    Log.Warning($"Drogoz skin: filtered renderer '{renderer.name}' not under '{root.name}'.");
+                    continue;
+                }
+                filtered.Add(rendererInfos[i]);
+            }
+            return filtered.ToArray();
         }
 
         private static void DoNothing(On.RoR2.SkinDef.orig_Awake orig, SkinDef self)

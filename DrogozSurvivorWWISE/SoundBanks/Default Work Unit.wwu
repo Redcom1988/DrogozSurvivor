@@ -5,6 +5,7 @@
 			<ChildrenList>
 				<SoundBank Name="DrogozSoundbank" ID="{023E5325-498F-488F-81B2-4534EBCA2C5A}">
 					<ObjectInclusionList>
+						<ObjectRef Name="DrogozVoice" ID="{EF8BC998-FB31-41CB-AA81-9248C2438B14}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="BoosterLoop" ID="{C9C8596F-F01A-40B3-BE4B-F2EA71FAF567}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Thrust" ID="{035A3AC9-4C20-42C0-821C-C037B4994D9E}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="FireSpitImpact" ID="{65D894D3-9A1F-42F6-9B0A-1C26CD2363E2}" WorkUnitID="{F43CBCA3-6F9F-41E0-B6B0-FD671CDBC28D}" Origin="Manual" Filter="7"/>
