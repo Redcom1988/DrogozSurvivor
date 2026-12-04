@@ -1,8 +1,15 @@
 # Changelog
 
-## 0.2.5
+## 0.2.6
 
-- Combustible now deals 10 damage instances over 2.5 seconds, each applying Ignite. Total damage and talent description unchanged.
+- Dragon Punch (non-Reign of Terror) now stuns the target for 2 seconds on hit.
+- Dragon Punch channel start now creates a no-damage outward knockback shockwave (BootShockwave VFX) to push nearby enemies away.
+- Dragon Punch voiceline volume reduced by 15% in Wwise playback.
+- Removed Unity audio playback/setup; Drogoz audio now uses Wwise only. Wwise event durations use a hardcoded metadata map, so audio clips are not needed in the asset bundle for playback or destroy timers.
+- Skin01A/Skin01B high-res textures are now included in `drogozassetbundle`; loose Skin01A/Skin01B PNG folders removed from the zip to reduce package size. Runtime still falls back to plugin-folder PNGs if present.
+- Fire Spit now requires a key press (`mustKeyPress = true`) to prevent accidental double casts when holding the button with extra stocks.
+- Combustible tuned to 5 hits over 2.5 seconds, 2 Ignite stacks per hit, 600% total damage.
+- Drogoz now has 10 base armor and takes 50% less knockback from enemy hits by default.
 
 ## 0.2.4
 

@@ -8,6 +8,7 @@ using RoR2;
 using RoR2.Skills;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
 
 namespace DrogozSurvivor.SkillStates
@@ -83,6 +84,7 @@ namespace DrogozSurvivor.SkillStates
             FreezeCharacter();
             DrogozSounds.PlayDragonPunchLaunch(characterBody ? characterBody.corePosition : transform.position);
             DrogozSounds.PlayDragonPunchVoice(characterBody);
+            DoChannelShockwave();
 
             Log.Debug("Abilities", $"DragonPunch channel started body={(characterBody ? characterBody.name : "null")}");
         }
@@ -105,6 +107,56 @@ namespace DrogozSurvivor.SkillStates
             };
             characterMotor.velocity = Vector3.zero;
             characterMotor.Motor?.ForceUnground();
+        }
+
+        static GameObject channelShockwavePrefab;
+
+        void DoChannelShockwave()
+        {
+            Vector3 position = characterBody ? characterBody.corePosition : transform.position;
+            if (!channelShockwavePrefab)
+                channelShockwavePrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/FallBoots/BootShockwave.prefab").WaitForCompletion();
+
+            if (channelShockwavePrefab)
+            {
+                EffectManager.SpawnEffect(channelShockwavePrefab, new EffectData
+                {
+                    origin = position,
+                    scale = 1f
+                }, true);
+            }
+
+            if (!NetworkServer.active)
+                return;
+
+            float radius = 7f;
+            Collider[] overlaps = Physics.OverlapSphere(position, radius, LayerIndex.entityPrecise.mask, QueryTriggerInteraction.UseGlobal);
+            HashSet<HealthComponent> pushed = new HashSet<HealthComponent>();
+            for (int i = 0; i < overlaps.Length; i++)
+            {
+                HurtBox hurtBox = overlaps[i] ? overlaps[i].GetComponent<HurtBox>() : null;
+                HealthComponent hc = hurtBox ? hurtBox.healthComponent : null;
+                if (!hc || !hc.body || hc == healthComponent || pushed.Contains(hc))
+                    continue;
+                if (!FriendlyFireManager.ShouldSplashHitProceed(hc, teamComponent ? teamComponent.teamIndex : TeamIndex.None))
+                    continue;
+
+                pushed.Add(hc);
+                CharacterMotor motor = hc.body.characterMotor;
+                if (!motor)
+                    continue;
+
+                bool airborne = !motor.isGrounded;
+                float force = airborne ?
+                    DrogozConfig.CombustibleAirKnockbackForce.Value :
+                    DrogozConfig.CombustibleKnockbackForce.Value;
+                Vector3 direction = hc.body.corePosition - position;
+                if (direction.sqrMagnitude < 0.001f)
+                    direction = Vector3.up;
+                direction.y = Mathf.Max(direction.y, 0.6f);
+                direction.Normalize();
+                motor.ApplyForce(direction * Mathf.Max(0f, force), true, false);
+            }
         }
 
         public override void FixedUpdate()

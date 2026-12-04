@@ -90,10 +90,12 @@ namespace DrogozSurvivor.Networking
             GlobalEventManager.instance.OnHitEnemy(info, victim.gameObject);
             GlobalEventManager.instance.OnHitAll(info, victim.gameObject);
 
+            float threshold = Mathf.Clamp01(executeThreshold);
+            if (threshold > 0f && victim.alive)
+                SetStateOnHurt.SetStunOnObject(victim.gameObject, 2f);
+
             if (!victim.alive || victim.health <= 0f)
                 return true;
-
-            float threshold = Mathf.Clamp01(executeThreshold);
             bool immune = victim.body &&
                 (victim.body.bodyFlags & CharacterBody.BodyFlags.ImmuneToExecutes) != 0;
             if (threshold > 0f && !immune && victim.combinedHealthFraction <= threshold)

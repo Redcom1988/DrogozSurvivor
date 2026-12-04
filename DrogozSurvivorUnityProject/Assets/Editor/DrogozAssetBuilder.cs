@@ -168,11 +168,8 @@ public static class DrogozAssetBuilder
         ConfigureTexture(TerrormorphHeadNormalPath, true);
         ConfigureTexture(MawTexturePath, false);
         ConfigureTexture(MawNormalPath, true);
-        string[] audioPaths = Directory.GetFiles(AudioFolder, "drogoz_*.ogg")
-            .Select(path => path.Replace('\\', '/'))
-            .ToArray();
-        for (int i = 0; i < audioPaths.Length; i++)
-            ConfigureAudioClip(audioPaths[i]);
+        ConfigureSkinTextureSet("Assets/DrogozAssets/Skin01A");
+        ConfigureSkinTextureSet("Assets/DrogozAssets/Skin01B");
 
         Material bodyMaterial = CreateMaterial(BodyMaterialPath, "matDrogozBody",
             BodyTexturePath, BodyNormalPath, 0.15f);
@@ -264,9 +261,28 @@ public static class DrogozAssetBuilder
         SetBundleName(TerrormorphFlashMaterialPath, BundleName);
         SetBundleName(DefaultFlashMaterialPath, BundleName);
         SetBundleName(FireSpitImpactPrefabPath, BundleName);
+        SetBundleNameForFolder("Assets/DrogozAssets/Skin01A", "*.png", BundleName);
+        SetBundleNameForFolder("Assets/DrogozAssets/Skin01B", "*.png", BundleName);
+        SetBundleNameForFolder("Assets/DrogozAssets/Skin01B/Materials", "*.mat", BundleName);
+        // Explicit skin texture/material paths (fallback if folder scan misses)
+        string[] skinAssets = {
+            "Assets/DrogozAssets/Skin01A/t_pc_drogoz_id1_skin01a_diff.png",
+            "Assets/DrogozAssets/Skin01A/t_pc_drogoz_id1_skin01a_spc.png",
+            "Assets/DrogozAssets/Skin01A/t_pc_drogoz_id2_skin01a_diff.png",
+            "Assets/DrogozAssets/Skin01A/t_pc_drogoz_id2_skin01a_spc.png",
+            "Assets/DrogozAssets/Skin01A/t_wep_drogoz_skin01a_1p_diff.png",
+            "Assets/DrogozAssets/Skin01A/t_wep_drogoz_skin01a_1p_spc.png",
+            "Assets/DrogozAssets/Skin01B/t_pc_drogoz_id1_skin01b_diff.png",
+            "Assets/DrogozAssets/Skin01B/t_pc_drogoz_id1_skin01b_spc.png",
+            "Assets/DrogozAssets/Skin01B/t_pc_drogoz_id2_skin01b_diff.png",
+            "Assets/DrogozAssets/Skin01B/t_pc_drogoz_id2_skin01b_spc.png",
+            "Assets/DrogozAssets/Skin01B/t_wep_drogoz_skin01b_1p_diff.png",
+            "Assets/DrogozAssets/Skin01B/t_wep_drogoz_skin01b_1p_spc.png",
+            "Assets/DrogozAssets/Skin01B/Materials/matDrogozTerrormorphSkin01BBody.mat",
+            "Assets/DrogozAssets/Skin01B/Materials/matDrogozTerrormorphSkin01BHead.mat"
+        };
+        for (int i = 0; i < skinAssets.Length; i++) SetBundleName(skinAssets[i], BundleName);
 
-        for (int i = 0; i < audioPaths.Length; i++)
-            SetBundleName(audioPaths[i], BundleName);
         SetBundleName(RocketFbxPath, BundleName);
         SetBundleName(RocketTexturePath, BundleName);
         SetBundleName(RocketNormalPath, BundleName);
@@ -360,19 +376,30 @@ public static class DrogozAssetBuilder
         importer.SaveAndReimport();
     }
 
-    static void ConfigureAudioClip(string path)
+    static void ConfigureSkinTextureSet(string folder)
     {
-        AudioImporter importer = AssetImporter.GetAtPath(path) as AudioImporter;
-        if (importer == null)
-            throw new InvalidOperationException("Audio clip was not imported: " + path);
-        importer.forceToMono = false;
-        importer.preloadAudioData = true;
-        AudioImporterSampleSettings settings = importer.defaultSampleSettings;
-        settings.loadType = AudioClipLoadType.CompressedInMemory;
-        settings.compressionFormat = AudioCompressionFormat.Vorbis;
-        settings.quality = 0.7f;
-        importer.defaultSampleSettings = settings;
-        importer.SaveAndReimport();
+        if (!Directory.Exists(folder))
+            return;
+        string[] pngs = Directory.GetFiles(folder, "*.png", SearchOption.TopDirectoryOnly)
+            .Select(p => p.Replace('\\', '/')).ToArray();
+        for (int i = 0; i < pngs.Length; i++)
+        {
+            string p = pngs[i];
+            bool isSpec = p.EndsWith("_spc.png");
+            TextureImporter importer = AssetImporter.GetAtPath(p) as TextureImporter;
+            if (importer == null)
+            {
+                AssetDatabase.ImportAsset(p, ImportAssetOptions.ForceSynchronousImport);
+                importer = AssetImporter.GetAtPath(p) as TextureImporter;
+            }
+            if (importer == null)
+                continue;
+            importer.textureType = TextureImporterType.Default;
+            importer.sRGBTexture = !isSpec;
+            importer.mipmapEnabled = true;
+            importer.wrapMode = TextureWrapMode.Repeat;
+            importer.SaveAndReimport();
+        }
     }
 
     static Material CreateMaterial(string path, string materialName, string texturePath,
@@ -1384,9 +1411,24 @@ public static class DrogozAssetBuilder
     {
         AssetImporter importer = AssetImporter.GetAtPath(path);
         if (importer == null)
+        {
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+            importer = AssetImporter.GetAtPath(path);
+        }
+        if (importer == null)
             return;
         importer.assetBundleName = bundleName;
         importer.SaveAndReimport();
+    }
+
+    static void SetBundleNameForFolder(string folder, string pattern, string bundleName)
+    {
+        if (!Directory.Exists(folder))
+            return;
+        string[] paths = Directory.GetFiles(folder, pattern, SearchOption.TopDirectoryOnly)
+            .Select(p => p.Replace('\\', '/')).ToArray();
+        for (int i = 0; i < paths.Length; i++)
+            SetBundleName(paths[i], bundleName);
     }
 
     static void AddFloat(AnimatorController controller, string name, float defaultValue = 0f)

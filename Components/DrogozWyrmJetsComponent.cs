@@ -19,7 +19,7 @@ namespace DrogozSurvivor.Components
 
         void FixedUpdate()
         {
-            if (!body || !DrogozCards.wyrmJetsAirBuff)
+            if (!body || !DrogozBodyHooks.wyrmJetsAirBuff)
                 return;
             if (!NetworkServer.active && !body.hasEffectiveAuthority)
                 return;
@@ -31,13 +31,13 @@ namespace DrogozSurvivor.Components
                 return;
 
             lastActive = active;
-            body.SetBuffCount(DrogozCards.wyrmJetsAirBuff.buffIndex, active ? 1 : 0);
+            body.SetBuffCount(DrogozBodyHooks.wyrmJetsAirBuff.buffIndex, active ? 1 : 0);
         }
 
         void OnDisable()
         {
-            if (body && DrogozCards.wyrmJetsAirBuff)
-                body.SetBuffCount(DrogozCards.wyrmJetsAirBuff.buffIndex, 0);
+            if (body && DrogozBodyHooks.wyrmJetsAirBuff)
+                body.SetBuffCount(DrogozBodyHooks.wyrmJetsAirBuff.buffIndex, 0);
         }
     }
 }

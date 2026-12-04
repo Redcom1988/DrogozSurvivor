@@ -18,7 +18,7 @@ namespace DrogozSurvivor.Components
         public DamageColorIndex damageColorIndex;
         public DamageTypeCombo damageType;
 
-        int hitsRemaining = 10;
+        int hitsRemaining = 5;
         float timer;
 
         void FixedUpdate()
@@ -38,7 +38,7 @@ namespace DrogozSurvivor.Components
             if (timer > 0f)
                 return;
 
-            timer = 0.25f;
+            timer = 0.5f;
             hitsRemaining--;
 
             DamageInfo damageInfo = new DamageInfo
@@ -57,18 +57,21 @@ namespace DrogozSurvivor.Components
 
             if (victimBody && victimBody.healthComponent && victimBody.healthComponent.alive)
             {
-                InflictDotInfo dotInfo = new InflictDotInfo
+                for (int i = 0; i < 2; i++)
                 {
-                    victimObject = victimBody.gameObject,
-                    attackerObject = attackerObject,
-                    dotIndex = DotController.DotIndex.Burn,
-                    duration = Mathf.Max(0.1f, DrogozSurvivor.Modules.DrogozConfig.CombustibleBurnDuration.Value),
-                    damageMultiplier = Mathf.Max(0f, DrogozSurvivor.Modules.DrogozConfig.CombustibleBurnDamageMultiplier.Value),
-                    hitHurtBox = victimBody.mainHurtBox
-                };
-                if (attackerBody && attackerBody.inventory)
-                    StrengthenBurnUtils.CheckDotForUpgrade(attackerBody.inventory, ref dotInfo);
-                DotController.InflictDot(ref dotInfo);
+                    InflictDotInfo dotInfo = new InflictDotInfo
+                    {
+                        victimObject = victimBody.gameObject,
+                        attackerObject = attackerObject,
+                        dotIndex = DotController.DotIndex.Burn,
+                        duration = Mathf.Max(0.1f, DrogozSurvivor.Modules.DrogozConfig.CombustibleBurnDuration.Value),
+                        damageMultiplier = Mathf.Max(0f, DrogozSurvivor.Modules.DrogozConfig.CombustibleBurnDamageMultiplier.Value),
+                        hitHurtBox = victimBody.mainHurtBox
+                    };
+                    if (attackerBody && attackerBody.inventory)
+                        StrengthenBurnUtils.CheckDotForUpgrade(attackerBody.inventory, ref dotInfo);
+                    DotController.InflictDot(ref dotInfo);
+                }
             }
 
             if (attackerBody)

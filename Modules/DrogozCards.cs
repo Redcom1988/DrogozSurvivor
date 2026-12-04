@@ -26,7 +26,6 @@ namespace DrogozSurvivor.Modules
         internal static BuffDef thrustPlatingBuff;
         internal static BuffDef baskBuff;
         internal static BuffDef adrenalineBuff;
-        internal static BuffDef wyrmJetsAirBuff;
         internal static BuffDef spitfireBuff;
         static bool hooked;
 
@@ -53,12 +52,6 @@ namespace DrogozSurvivor.Modules
                 null, new Color(1f, 0.65f, 0.2f), false, false);
             adrenalineBuff.isCooldown = false;
             adrenalineBuff.isHidden = false;
-            wyrmJetsAirBuff = Content.CreateAndAddBuff(
-                Survivors.Drogoz.DrogozSurvivor.TokenPrefix + "WYRM_JETS_AIR",
-                DrogozIcons.LoadEmbeddedSprite("thermalshielding.png"),
-                new Color(1f, 0.55f, 0.15f), false, false);
-            wyrmJetsAirBuff.isCooldown = false;
-            wyrmJetsAirBuff.isHidden = false;
             spitfireBuff = Content.CreateAndAddBuff(
                 Survivors.Drogoz.DrogozSurvivor.TokenPrefix + "SPITFIRE_SPEED",
                 null, new Color(1f, 0.6f, 0.2f), false, false);
@@ -67,7 +60,6 @@ namespace DrogozSurvivor.Modules
 
             if (!hooked)
             {
-                On.RoR2.HealthComponent.TakeDamage += HandleTakeDamage;
                 CharacterBody.onBodyAwakeGlobal += HandleBodyAwake;
                 RecalculateStatsAPI.GetStatCoefficients += HandleStatCoefficients;
                 hooked = true;
@@ -509,61 +501,31 @@ namespace DrogozSurvivor.Modules
             Log.Debug("Abilities", $"Hyper Boost fuel body={owner.name} rank={rank} percent={fuelPercent:0.00} used={mode.CardFuelPercentUsed:0.00}/0.30 fuel={booster.Fuel:0.0}/{booster.FuelCapacity:0.0}");
         }
 
-        static void HandleTakeDamage(On.RoR2.HealthComponent.orig_TakeDamage orig,
-            HealthComponent self, DamageInfo damageInfo)
+        internal static void ApplyTakeDamageCardEffects(HealthComponent self, CharacterBody body, DamageInfo damageInfo)
         {
-            if (NetworkServer.active && damageInfo.damage > 0f && self.body &&
-                self.body.characterMotor && !self.body.characterMotor.isGrounded)
-            {
-                DrogozMiscComponent talents = self.body.GetComponent<DrogozMiscComponent>();
-                bool hasWyrmJetsAirBuff = wyrmJetsAirBuff && self.body.GetBuffCount(wyrmJetsAirBuff.buffIndex) > 0;
-                if (hasWyrmJetsAirBuff || (talents && talents.HasWyrmJets))
-                {
-                    float reduction = Mathf.Clamp01(DrogozConfig.WyrmJetsAirDamageReduction.Value);
-                    if (reduction > 0f)
-                    {
-                        float before = damageInfo.damage;
-                        damageInfo.damage *= 1f - reduction;
-                        Log.Debug("Talents", $"Wyrm Jets reduced airborne damage body={self.body.name} reduction={reduction:0.00} before={before:0.0} after={damageInfo.damage:0.0}");
-                    }
-                }
-            }
+            if (!NetworkServer.active || damageInfo.damage <= 0f || !body)
+                return;
 
-            if (NetworkServer.active && damageInfo.damage > 0f && self.body)
+            DrogozDragonPunchComponent punch = body.GetComponent<DrogozDragonPunchComponent>();
+            if (punch && punch.IsActive && !punch.IsFlying)
             {
-                DrogozDragonPunchComponent punch = self.body.GetComponent<DrogozDragonPunchComponent>();
-                if (punch && punch.IsActive && !punch.IsFlying)
+                int hyperBoostRank = GetRank(body, "hyper_boost");
+                if (hyperBoostRank > 0)
                 {
-                    int hyperBoostRank = GetRank(self.body, "hyper_boost");
-                    if (hyperBoostRank > 0)
-                    {
-                        float reduction = Mathf.Min(0.6f, 0.15f * hyperBoostRank);
-                        float before = damageInfo.damage;
-                        damageInfo.damage *= 1f - reduction;
-                        Log.Debug("Buffs", $"Hyper Boost channel damage reduction body={self.body.name} rank={hyperBoostRank} reduction={reduction:0.00} before={before:0.0} after={damageInfo.damage:0.0}");
-                    }
-                }
-
-                if (DrogozIronclad.buffDef && self.body.HasBuff(DrogozIronclad.buffDef.buffIndex))
-                {
-                    DrogozMiscComponent talents = self.body.GetComponent<DrogozMiscComponent>();
-                    bool enhanced = talents && talents.HasReignOfTerror;
-                    float ironcladReduction = enhanced ? 0.33f : 0.20f;
+                    float reduction = Mathf.Min(0.6f, 0.15f * hyperBoostRank);
                     float before = damageInfo.damage;
-                    damageInfo.damage *= 1f - ironcladReduction;
-                    Log.Debug("Abilities", $"Ironclad reduced damage body={self.body.name} reduction={ironcladReduction:0.00} enhanced={enhanced} before={before:0.0} after={damageInfo.damage:0.0}");
+                    damageInfo.damage *= 1f - reduction;
+                    Log.Debug("Buffs", $"Hyper Boost channel damage reduction body={body.name} rank={hyperBoostRank} reduction={reduction:0.00} before={before:0.0} after={damageInfo.damage:0.0}");
                 }
             }
 
-            int rank = GetRank(self.body, "thrust_plating");
-            if (NetworkServer.active && damageInfo.damage > 0f && self.body && thrustPlatingBuff &&
-                self.body.GetBuffCount(thrustPlatingBuff.buffIndex) > 0 && rank > 0)
+            int survivalRank = GetRank(body, "thrust_plating");
+            if (thrustPlatingBuff && body.GetBuffCount(thrustPlatingBuff.buffIndex) > 0 && survivalRank > 0)
             {
                 float before = damageInfo.damage;
-                damageInfo.damage *= 1f - Mathf.Clamp01(0.10f * rank);
-                Log.Debug("Buffs", $"Survival reduced damage body={self.body.name} rank={rank} before={before:0.0} after={damageInfo.damage:0.0}");
+                damageInfo.damage *= 1f - Mathf.Clamp01(0.10f * survivalRank);
+                Log.Debug("Buffs", $"Survival reduced damage body={body.name} rank={survivalRank} before={before:0.0} after={damageInfo.damage:0.0}");
             }
-            orig(self, damageInfo);
         }
     }
 }

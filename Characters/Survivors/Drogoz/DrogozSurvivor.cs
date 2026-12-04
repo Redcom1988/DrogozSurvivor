@@ -109,8 +109,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Language.Add(TokenPrefix + "KEYWORD_IRONCLAD",
                 "<style=cKeywordName>Ironclad</style><style=cSub>Immune to crowd control effects and gain <style=cIsHealing>20% damage reduction</style>.</style>");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
-                "<style=cIsDamage>Easy Target</style>. Hold jump in the air to fly. Booster uses fuel. " +
-                $"Fuel refills after {Number(Modules.DrogozConfig.BoosterFuelRefillDelay.Value)} seconds from the last use.");
+                "<style=cIsDamage>Easy Target</style>. Gain <style=cIsHealing>10 armor</style> and take <style=cIsUtility>50% less knockback</style>. " +
+                "Hold jump in the air to fly. Booster uses fuel and refills shortly after you stop using it.");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Rocket Launcher");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
                 "<style=cIsUtility>Agile</style>. Fire a rocket for <style=cIsDamage>" +
@@ -157,6 +157,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 "Channel for " + Number(Modules.DrogozConfig.DragonPunchChannel.Value) +
                 " seconds, then jet through the air and hunt an enemy for <style=cIsDamage>" +
                 Percent(Modules.DrogozConfig.DragonPunchDamage.Value) + " base damage</style>. " +
+                "<style=cIsDamage>Stunning</style> for 2 seconds. " +
                 "<style=cIsDamage>Executes</style> enemies below <style=cIsHealth>" +
                 Percent(Modules.DrogozConfig.DragonPunchExecuteThreshold.Value) + " health</style>. " +
                 "Grants <style=cIsUtility>Ironclad</style>. " +
@@ -168,10 +169,10 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "TALENT_2", "Talent 2");
             Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_NAME", "Combustible");
-            float combustibleHitDamage = Modules.DrogozConfig.FireSpitDirectDamage.Value * 1.5f;
+            float combustibleHitDamage = Modules.DrogozConfig.FireSpitDirectDamage.Value;
             Modules.Language.Add(TokenPrefix + "TALENT_COMBUSTIBLE_DESCRIPTION",
                 "Reduces Fire Spit detonation damage to <style=cIsDamage>900%</style>. Detonations now knock enemies back and inflict a series of successive hits, dealing <style=cIsDamage>" +
-                Percent(combustibleHitDamage * 3f) + "</style> total damage and <style=cIsDamage>Igniting</style> enemies.");
+                Percent(combustibleHitDamage * 5f) + "</style> total damage and <style=cIsDamage>Igniting</style> enemies.");
             Modules.Language.Add(TokenPrefix + "TALENT_FUSILLADE_NAME", "Fusillade");
             Modules.Language.Add(TokenPrefix + "TALENT_FUSILLADE_DESCRIPTION",
                 "Direct hits with Rocket Launcher and Salvo are critical hits. Rockets fired from the bottom half of your magazine heal for <style=cIsHealing>10% of damage dealt</style>.");
@@ -195,7 +196,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 Number(Modules.DrogozConfig.ReignOfTerrorCooldownReduction.Value) +
                 " seconds. Each Salvo hit reduces its own cooldown; at <style=cIsDamage>20 hits</style> Salvo fully resets and rocket damage increases to <style=cIsDamage>400%</style>. Reload starts after the barrage.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ENHANCED_DRAGON_PUNCH",
-                "<style=cKeywordName>Enhanced Dragon Punch</style><style=cSub>Dragon Punch becomes a ram that does not end on hit. " +
+                "<style=cKeywordName>Enhanced Dragon Punch</style><style=cSub>Dragon Punch becomes a ram that does not end on hit and does not stun. " +
                 "It deals <style=cIsDamage>" + Percent(Modules.DrogozConfig.DragonPunchReignDamage.Value) +
                 " base damage</style>, grows stronger and larger with each hit. Each kill extends duration by <style=cIsUtility>" +
                 Number(Modules.DrogozConfig.DragonPunchReignKillDurationBonus.Value) +
@@ -243,7 +244,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 podPrefab = LegacyResourcesAPI.Load<GameObject>("Prefabs/NetworkedObjects/SurvivorPod"),
                 maxHealth = 110f,
                 healthRegen = 1f,
-                armor = 0f,
+                armor = 10f,
                 damage = 12f,
                 attackSpeed = 1f,
                 crit = 1f,
@@ -675,6 +676,14 @@ namespace DrogozSurvivor.Survivors.Drogoz
         {
             try
             {
+                AssetBundle bundle = Modules.Asset.LoadAssetBundle("drogozassetbundle");
+                if (bundle)
+                {
+                    Texture2D bundled = bundle.LoadAsset<Texture2D>(System.IO.Path.GetFileNameWithoutExtension(fileName));
+                    if (bundled)
+                        return bundled;
+                }
+
                 System.Collections.Generic.List<string> roots =
                     new System.Collections.Generic.List<string>();
 
@@ -790,7 +799,6 @@ namespace DrogozSurvivor.Survivors.Drogoz
             if (!boosterAudio)
                 boosterAudio = bodyPrefab.AddComponent<Components.DrogozBoosterAudio>();
             boosterAudio.clips = Modules.DrogozSounds.BoosterLoopEvents;
-            boosterAudio.unityClips = Modules.DrogozSounds.BoosterLoop;
             if (!bodyPrefab.GetComponent<Components.DrogozMiscComponent>())
                 bodyPrefab.AddComponent<Components.DrogozMiscComponent>();
             if (!bodyPrefab.GetComponent<Components.DrogozWyrmJetsComponent>())
@@ -977,6 +985,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
                 typeof(FireSpit), 1, Modules.DrogozConfig.FireSpitCooldown.Value, 1, 1, true);
             FireSpitDef.dontAllowPastMaxStocks = false;
+            FireSpitDef.mustKeyPress = true;
             FireSpitDef.keywordTokens = new[]
             {
                 "KEYWORD_AGILE",
@@ -1021,6 +1030,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 forceSprintDuringState = false,
                 keywordTokens = new[]
                 {
+                    "KEYWORD_STUNNING",
                     TokenPrefix + "KEYWORD_SITTING_DUCK",
                     TokenPrefix + "KEYWORD_IRONCLAD"
                 }

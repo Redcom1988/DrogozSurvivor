@@ -98,7 +98,7 @@ namespace DrogozSurvivor.Modules
             Log.Message("Created the Drogoz Salvo rocket projectile.");
 
             CreateFireSpitPrefab(source);
-            DrogozSounds.Init(Asset.LoadAssetBundle("drogozassetbundle"));
+            DrogozSounds.Init();
         }
 
         static void CreateFireSpitPrefab(GameObject source)
