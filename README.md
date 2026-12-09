@@ -81,13 +81,13 @@ All players in a network session must use the same mod version.
 - Fire Spit splash uses gradual falloff. Splash keeps 50% damage at the edge.
 - Your rockets and Salvo rockets detonate nearby Fire Spit.
 - Each enemy hit by a Fire Spit detonation reduces Thrust cooldown by 1.5 seconds.
-- Salvo arms the rockets currently in the magazine over 1 second. Press Primary to fire the armed barrage.
+- Salvo tap fires the rockets currently loaded. Hold up to 2 seconds to add more rockets, then release. Primary fires the armed barrage.
 - Salvo deals 350% damage per rocket and double damage to shields and barriers.
-- Salvo has a 20 second cooldown. The cooldown starts when the barrage is released. Reload starts after the barrage.
+- Salvo has a 20 second cooldown. By default the cooldown starts when the barrage ends. Reload starts after the barrage. `Salvo -> CooldownOnArm` starts the cooldown when arming finishes instead.
 - Combustible reduces Fire Spit detonation damage to 900%. Detonations knock enemies back and inflict successive hits for 600% total damage while Igniting them.
-- Fusillade makes direct rocket hits critical hits. Rockets fired from the bottom half of your magazine heal for 10% of damage dealt.
+- Fusillade makes direct rocket hits critical hits. Every other rocket heals for 10% of damage dealt.
 - Wyrm Jets increases Booster overall speed and thrust and provides Heat Shielding (33% damage reduction) while airborne.
-- Reign of Terror makes Salvo instant, refills 6 rockets, transforms Primary into a six-rocket barrage, and reduces Salvo cooldown by 10 seconds. Enhanced Salvo hits reduce its own cooldown; at 20 hits Salvo fully resets and rocket damage increases to 400%. With Dragon Punch, it becomes a ram that does not end on hit and does not stun. It flies for 6s, deals 2200% base damage, and grows stronger and larger with each hit. Kills extend duration by 1.25s (75% effectiveness per next kill) and refund 4s cooldown.
+- Reign of Terror makes Salvo instant at 2x the current Primary max stock and transforms Primary into a barrage. Holding Salvo doubles that ammo again; the arming time grows with the barrage size. Each Salvo hit refunds 0.25s of Salvo cooldown. With Dragon Punch, it becomes a ram that does not end on hit and does not stun. It flies for 6s, deals 2200% base damage, and grows stronger and larger with each hit. Kills extend duration by 1.25s (75% effectiveness per next kill) and refund 4s cooldown.
 - All four options are in the Talent row.
 - Draconic Brand uses its custom status icon with per-source tracking.
 - Test console commands for Thrust refunds and Booster fuel.
@@ -133,7 +133,6 @@ Example:
 | Setting | Default |
 | --- | --- |
 | UseRoR2Facing | false |
-| AllowTwoTalents | false |
 | LoadoutCardsEnabled | false |
 
 ### Debug
@@ -319,10 +318,15 @@ Loadout Cards are off by default. Set `General -> LoadoutCardsEnabled = true` to
 | ShotInterval | 0.08s |
 | ReloadDelay | 0.5s |
 | ShieldBonus | 1.0 (100% extra) |
+| ChargeMaxTime | 2s |
+| ChargeMaxMultiplier | 2.0 |
+| ReignMultiplier | 2.0 |
+| ReignHitCooldownRefund | 0.25s |
+| CooldownOnArm | false |
 
 ### Talents
 
-`General -> AllowTwoTalents = true` adds a second talent row after restart. The first row selects Combustible or Fusillade. The second selects Wyrm Jets or Reign of Terror. With the setting off, all four stay in one row.
+All four options are in one Talent row.
 
 | Setting | Default |
 | --- | --- |
@@ -344,7 +348,6 @@ Loadout Cards are off by default. Set `General -> LoadoutCardsEnabled = true` to
 | Setting | Default |
 | --- | --- |
 | Ammo | 6 |
-| CooldownReduction | 5s |
 
 ## Work in progress
 

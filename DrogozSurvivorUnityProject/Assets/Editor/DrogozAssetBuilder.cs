@@ -715,6 +715,7 @@ public static class DrogozAssetBuilder
         AddBool(controller, "DragonPunchAiming");
         AddFloat(controller, "Fire.playbackRate", 1f);
         AddFloat(controller, "Reload.playbackRate", 1f);
+        AddFloat(controller, "SalvoArm.playbackRate", 1f);
         AddFloat(controller, "Emote.playbackRate", 1f);
 
         AnimatorControllerLayer baseLayer = controller.layers[0];
@@ -781,7 +782,10 @@ public static class DrogozAssetBuilder
 
         AddOverrideLayer(controller, "FullBody, Override", new[]
         {
-            new ClipState("BufferEmpty", null),
+            // Use a real pose for the buffer state. A null-motion buffer keeps the last
+            // full-body pose (for example Thrust) in the layer and flashes it when a new
+            // action starts, such as the reload animation.
+            new ClipState("BufferEmpty", "idle_com"),
             new ClipState("Thrust", "ability_03_jetpack", 1f, 0.18f),
             new ClipState("SalvoArm", "ability_04_preload", 1f, 0.02f),
             new ClipState("SalvoFull", "ability_04_fire_last_round", 1f, 0.02f),
@@ -919,7 +923,15 @@ public static class DrogozAssetBuilder
             state.motion = string.IsNullOrEmpty(item.ClipName) ? null : FindClip(clips, item.ClipName);
             state.writeDefaultValues = !string.IsNullOrEmpty(item.ClipName);
             if (item.StateName == "Reload" || item.StateName == "EnterReload")
+            {
                 state.speedParameter = "Reload.playbackRate";
+                state.speedParameterActive = true;
+            }
+            if (item.StateName == "SalvoArm")
+            {
+                state.speedParameter = "SalvoArm.playbackRate";
+                state.speedParameterActive = true;
+            }
             if (first == null)
                 first = state;
             else if (!string.IsNullOrEmpty(item.ClipName) && item.StateName != "Death" &&

@@ -32,6 +32,13 @@ namespace DrogozSurvivor.Components
         float thrustActiveUntil;
         float fuelEfficiencyUntil;
         float fuelEfficiencyReduction;
+        int extraJumpBonusFromStats;
+
+        internal void SetExtraJumpBonus(int extraJumps)
+        {
+            extraJumpBonusFromStats = Mathf.Max(0, extraJumps);
+            ApplyExtraJumpFuel();
+        }
 
         void Awake()
         {
@@ -255,22 +262,9 @@ namespace DrogozSurvivor.Components
             return maxSpeed;
         }
 
-        void UpdateFuelFromJumpItems()
+        void ApplyExtraJumpFuel()
         {
-            if (!body)
-                return;
-
-            // Drogoz uses Booster instead of extra jumps.
-            body.baseJumpCount = 1;
-            int extraJumps = 0;
-            if (body.inventory)
-            {
-                extraJumps += body.inventory.GetItemCountEffective(RoR2Content.Items.Feather);
-                int vessels = DLC4Content.Items.RechargeableJump ?
-                    body.inventory.GetItemCountEffective(DLC4Content.Items.RechargeableJump) : 0;
-                if (vessels > 0)
-                    extraJumps += 1 + 2 * vessels;
-            }
+            int extraJumps = Mathf.Max(0, extraJumpBonusFromStats);
             if (extraJumps == lastExtraJumps)
                 return;
 
@@ -282,6 +276,20 @@ namespace DrogozSurvivor.Components
                 Fuel = Mathf.Min(FuelCapacity, Fuel + FuelCapacity - oldCapacity);
             else
                 Fuel = Mathf.Min(Fuel, FuelCapacity);
+        }
+
+        void UpdateFuelFromJumpItems()
+        {
+            if (!body)
+                return;
+
+            // Fallback for cases where stats were not recalculated yet.
+            int computedExtra = Mathf.Max(0, body.maxJumpCount - Mathf.Max(1, body.baseJumpCount));
+            if (computedExtra > extraJumpBonusFromStats)
+            {
+                extraJumpBonusFromStats = computedExtra;
+                ApplyExtraJumpFuel();
+            }
         }
 
         void SetMomentumMode(bool active, bool boosting)
@@ -392,6 +400,18 @@ namespace DrogozSurvivor.Components
             GUI.DrawTexture(new Rect(x - 2f, y - 2f, width + 4f, height + 4f), Texture2D.whiteTexture);
             GUI.color = new Color(1f, 1f, 1f, 1f);
             GUI.DrawTexture(new Rect(x, y, width * FuelPercent, height), Texture2D.whiteTexture);
+
+            DrogozSalvoModeComponent salvo = GetComponent<DrogozSalvoModeComponent>();
+            if (salvo && salvo.IsCharging)
+            {
+                float cy = y - 20f;
+                Color bar = salvo.IsReignCharging ? new Color(1f, 0.45f, 0.1f, 1f) : new Color(1f, 0.8f, 0.2f, 1f);
+                GUI.color = new Color(0f, 0f, 0f, 0.7f);
+                GUI.DrawTexture(new Rect(x - 2f, cy - 2f, width + 4f, height + 4f), Texture2D.whiteTexture);
+                GUI.color = bar;
+                GUI.DrawTexture(new Rect(x, cy, width * Mathf.Clamp01(salvo.Charge01), height), Texture2D.whiteTexture);
+            }
+
             GUI.color = oldColor;
         }
     }

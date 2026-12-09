@@ -85,7 +85,7 @@ namespace DrogozSurvivor.Modules
 
         internal static int GetRank(CharacterBody body, string cardId)
         {
-            if (!DrogozConfig.LoadoutCardsEnabled.Value || !body || string.IsNullOrEmpty(cardId))
+            if (!DrogozConfig.LoadoutCardsEnabledAtStartup || !body || string.IsNullOrEmpty(cardId))
                 return 0;
             DrogozCardLoadoutComponent loadout = body.GetComponent<DrogozCardLoadoutComponent>();
             return loadout ? loadout.GetRank(cardId) : 0;
@@ -122,7 +122,7 @@ namespace DrogozSurvivor.Modules
             DrogozCardLoadoutComponent loadout = body.GetComponent<DrogozCardLoadoutComponent>();
             if (!loadout)
                 loadout = body.gameObject.AddComponent<DrogozCardLoadoutComponent>();
-            if (!DrogozConfig.LoadoutCardsEnabled.Value)
+            if (!DrogozConfig.LoadoutCardsEnabledAtStartup)
             {
                 loadout.SetLoadout(new CardLoadout());
                 return true;
@@ -260,24 +260,21 @@ namespace DrogozSurvivor.Modules
             {
                 DrogozSalvoModeComponent salvoMode = owner.GetComponent<DrogozSalvoModeComponent>();
                 if (salvoMode)
-                {
                     salvoMode.RegisterSalvoHit();
-                    if (owner.skillLocator && owner.skillLocator.special)
+                float amount = Mathf.Max(0f, DrogozConfig.SalvoReignHitCooldownRefund.Value);
+                if (amount > 0f)
+                {
+                    if (owner.hasEffectiveAuthority)
                     {
-                        float interval = owner.skillLocator.special.GetFinalRechargeInterval();
-                        float amount = interval / 20f;
-                        if (owner.hasEffectiveAuthority)
-                        {
-                            ReduceSalvoCooldown(owner, amount);
-                        }
-                        else
-                        {
-                            NetworkIdentity identity = owner.GetComponent<NetworkIdentity>();
-                            if (identity && identity.connectionToClient != null)
-                                new SyncSalvoRefund(identity.netId, amount).Send(identity.connectionToClient);
-                        }
-                        Log.Debug("Abilities", $"Enhanced Salvo hit refund body={owner.name} hits={salvoMode.SalvoHitCount}/20 amount={amount:0.00} boost={salvoMode.EnhancedDamageBoost}");
+                        ReduceSalvoCooldown(owner, amount);
                     }
+                    else
+                    {
+                        NetworkIdentity identity = owner.GetComponent<NetworkIdentity>();
+                        if (identity && identity.connectionToClient != null)
+                            new SyncSalvoRefund(identity.netId, amount).Send(identity.connectionToClient);
+                    }
+                    Log.Debug("Abilities", $"Enhanced Salvo hit refund body={owner.name} hits={(salvoMode ? salvoMode.SalvoHitCount : 0)} amount={amount:0.00}");
                 }
             }
 

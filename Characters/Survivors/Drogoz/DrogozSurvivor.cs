@@ -14,7 +14,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
 {
     public class DrogozSurvivor
     {
-        public const float ModelScale = 2f;
+        public const float ModelScale = 2.1f;
         public const string BodyName = "DrogozBody";
         public const string DisplayName = "DrogozDisplay";
         public const string TokenPrefix = DrogozSurvivorPlugin.DEVELOPER_PREFIX + "_DROGOZ_";
@@ -109,7 +109,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Modules.Language.Add(TokenPrefix + "KEYWORD_IRONCLAD",
                 "<style=cKeywordName>Ironclad</style><style=cSub>Immune to crowd control effects and gain <style=cIsHealing>20% damage reduction</style>.</style>");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
-                "<style=cIsDamage>Easy Target</style>. Gain <style=cIsHealing>10 armor</style> and take <style=cIsUtility>50% less knockback</style>. " +
+                "<style=cIsDamage>Easy Target</style>. " +
                 "Hold jump in the air to fly. Booster uses fuel and refills shortly after you stop using it.");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Rocket Launcher");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
@@ -146,12 +146,12 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 Number(Modules.DrogozConfig.ThrustRefundPerEnemy.Value) + "s each.");
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Salvo");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
-                "Arm all loaded rockets over 1 second. Press Primary to fire them in a rapid barrage for " +
+                "Arm all loaded rockets. Tap to arm and fire the currently loaded rockets. Hold to charge the loaded rockets up to <style=cIsDamage>" +
+                Number(Modules.DrogozConfig.SalvoChargeMaxMultiplier.Value) +
+                "x</style>. Release to fire a rapid barrage for " +
                 "<style=cIsDamage>" + Percent(Modules.DrogozConfig.SalvoDamage.Value) + " damage</style> each. " +
                 "Salvo deals " + Percent(Modules.DrogozConfig.SalvoShieldBonus.Value) +
-                " extra damage to shields and barriers. Every Salvo hit reduces cooldown by " +
-                Number(Modules.DrogozCards.SalvoBaseRefundPerHit) + "s, capped at " +
-                Number(Modules.DrogozCards.SalvoBaseRefundCap) + "s per barrage.");
+                " extra damage to shields and barriers.");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DRAGON_PUNCH_NAME", "Dragon Punch");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DRAGON_PUNCH_DESCRIPTION",
                 "Channel for " + Number(Modules.DrogozConfig.DragonPunchChannel.Value) +
@@ -175,7 +175,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 Percent(combustibleHitDamage * 5f) + "</style> total damage and <style=cIsDamage>Igniting</style> enemies.");
             Modules.Language.Add(TokenPrefix + "TALENT_FUSILLADE_NAME", "Fusillade");
             Modules.Language.Add(TokenPrefix + "TALENT_FUSILLADE_DESCRIPTION",
-                "Direct hits with Rocket Launcher and Salvo are critical hits. Rockets fired from the bottom half of your magazine heal for <style=cIsHealing>10% of damage dealt</style>.");
+                "Direct hits with Rocket Launcher and Salvo are critical hits. Every other rocket heals for <style=cIsHealing>10% of damage dealt</style>.");
             Modules.Language.Add(TokenPrefix + "SALVO_BARRAGE_DESCRIPTION",
                 "<style=cIsUtility>Agile</style>. Fire the armed Salvo barrage for <style=cIsDamage>" +
                 Percent(Modules.DrogozConfig.SalvoDamage.Value) + " damage</style> each. Reload starts after the barrage.");
@@ -190,11 +190,10 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 "Improves your Special. Grants <style=cIsUtility>Enhanced Salvo</style> or " +
                 "<style=cIsUtility>Enhanced Dragon Punch</style>.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ENHANCED_SALVO",
-                "<style=cKeywordName>Enhanced Salvo</style><style=cSub>Salvo activates instantly, refills " +
-                Modules.DrogozConfig.ReignOfTerrorAmmo.Value +
-                " rockets, turns Primary into a barrage, and reduces Salvo cooldown by " +
-                Number(Modules.DrogozConfig.ReignOfTerrorCooldownReduction.Value) +
-                " seconds. Each Salvo hit reduces its own cooldown; at <style=cIsDamage>20 hits</style> Salvo fully resets and rocket damage increases to <style=cIsDamage>400%</style>. Reload starts after the barrage.</style>");
+                "<style=cKeywordName>Enhanced Salvo</style><style=cSub>Salvo refills ammo to <style=cIsDamage>" +
+                Number(Modules.DrogozConfig.SalvoReignMultiplier.Value) +
+                "x</style> and activates instantly. Charging Salvo can double that refilled ammo. Each Salvo hit reduces Salvo cooldown by <style=cIsUtility>" +
+                Number(Modules.DrogozConfig.SalvoReignHitCooldownRefund.Value) + "s</style>. Reload starts after the barrage.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ENHANCED_DRAGON_PUNCH",
                 "<style=cKeywordName>Enhanced Dragon Punch</style><style=cSub>Dragon Punch becomes a ram that does not end on hit and does not stun. " +
                 "It deals <style=cIsDamage>" + Percent(Modules.DrogozConfig.DragonPunchReignDamage.Value) +
@@ -966,12 +965,6 @@ namespace DrogozSurvivor.Survivors.Drogoz
             GenericSkill talent = Modules.Skills.CreateGenericSkillWithSkillFamily(
                 bodyPrefab, "Talent", false);
             talent.loadoutTitleToken = TokenPrefix + "TALENT";
-            GenericSkill talent2 = null;
-            if (Modules.DrogozConfig.AllowTwoTalents.Value)
-            {
-                talent2 = Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, "Talent2", false);
-                talent2.loadoutTitleToken = TokenPrefix + "TALENT_2";
-            }
             Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, SkillSlot.Primary);
             Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, SkillSlot.Secondary);
             Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, SkillSlot.Utility);
@@ -999,6 +992,9 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
                 typeof(Salvo), 1, Modules.DrogozConfig.SalvoCooldown.Value, 1, 1, true, true);
             SalvoDef.dontAllowPastMaxStocks = false;
+            // Vanilla charged-skill behavior: starting a sprint cancels the charge,
+            // so the player cannot sprint and charge at the same time.
+            SalvoDef.canceledFromSprinting = true;
             SalvoBarrageDef = CreateSkill("DrogozSalvoBarrage",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SALVO_BARRAGE_DESCRIPTION",
                 typeof(SalvoBarrage), Mathf.Max(1, Modules.DrogozConfig.ReignOfTerrorAmmo.Value),
@@ -1116,16 +1112,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
             };
             WyrmJetsDef.icon = LoadBundleSprite("talent_wyrmjets");
             ReignOfTerrorDef.icon = LoadBundleSprite("talent_reign_of_terror");
-            if (Modules.DrogozConfig.AllowTwoTalents.Value && talent2)
-            {
-                Modules.Skills.AddSkillsToFamily(talent.skillFamily, CombustibleDef, FusilladeDef);
-                Modules.Skills.AddSkillsToFamily(talent2.skillFamily, WyrmJetsDef, ReignOfTerrorDef);
-            }
-            else
-            {
-                Modules.Skills.AddSkillsToFamily(talent.skillFamily,
-                    CombustibleDef, FusilladeDef, WyrmJetsDef, ReignOfTerrorDef);
-            }
+            Modules.Skills.AddSkillsToFamily(talent.skillFamily,
+                CombustibleDef, FusilladeDef, WyrmJetsDef, ReignOfTerrorDef);
 
             if (!bodyPrefab.GetComponent<Components.DrogozMagazineRechargeComponent>())
                 bodyPrefab.AddComponent<Components.DrogozMagazineRechargeComponent>();
@@ -1169,7 +1157,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 stockToConsume = stockToConsume,
                 resetCooldownTimerOnUse = true,
                 fullRestockOnAssign = true,
-                dontAllowPastMaxStocks = true,
+                dontAllowPastMaxStocks = false,
                 mustKeyPress = false,
                 beginSkillCooldownOnSkillEnd = false,
                 isCombatSkill = combatSkill,
@@ -1267,7 +1255,7 @@ namespace DrogozSurvivor.Survivors.Drogoz
         void SetupDisplayModel()
         {
             GameObject modelRoot = displayModelRoot ? displayModelRoot : displayPrefab;
-            modelRoot.transform.localScale *= 1.2f;
+            modelRoot.transform.localScale *= 1.45f;
             CharacterModel characterModel = modelRoot.GetComponentInChildren<CharacterModel>();
             if (!characterModel)
                 characterModel = modelRoot.AddComponent<CharacterModel>();
@@ -1370,6 +1358,43 @@ namespace DrogozSurvivor.Survivors.Drogoz
         public bool ReduceThrustCooldown(CharacterBody body, float seconds)
         {
             return SkillStates.Thrust.ReduceCooldown(body, seconds);
+        }
+
+        public static void ApplyLiveConfig()
+        {
+            DrogozSurvivor s = instance;
+            if (s == null) return;
+
+            if (s.RocketLauncherDef)
+            {
+                s.RocketLauncherDef.baseMaxStock = Mathf.Max(1, Modules.DrogozConfig.RocketMaxStock.Value);
+                s.RocketLauncherDef.rechargeStock = s.RocketLauncherDef.baseMaxStock;
+            }
+
+            if (s.FireSpitDef)
+            {
+                s.FireSpitDef.baseRechargeInterval = Mathf.Max(0.1f, Modules.DrogozConfig.FireSpitCooldown.Value);
+            }
+
+            if (s.ThrustDef)
+            {
+                s.ThrustDef.baseRechargeInterval = Mathf.Max(0.1f, Modules.DrogozConfig.ThrustCooldown.Value);
+            }
+
+            if (s.SalvoDef)
+            {
+                s.SalvoDef.baseRechargeInterval = Mathf.Max(0.1f, Modules.DrogozConfig.SalvoCooldown.Value);
+            }
+
+            if (s.SalvoBarrageDef)
+            {
+                s.SalvoBarrageDef.baseMaxStock = Mathf.Max(1, Modules.DrogozConfig.ReignOfTerrorAmmo.Value);
+            }
+
+            if (s.DragonPunchDef)
+            {
+                s.DragonPunchDef.baseRechargeInterval = Mathf.Max(0.5f, Modules.DrogozConfig.DragonPunchCooldown.Value);
+            }
         }
 
         void RegisterSurvivor()

@@ -58,12 +58,8 @@ namespace DrogozSurvivor.SkillStates
             DamageTypeCombo damageType = new DamageTypeCombo(DamageType.Generic,
                 DamageTypeExtended.Generic, DamageSource.Primary);
             DrogozMiscComponent misc = GetComponent<DrogozMiscComponent>();
-            if (misc && misc.HasFusillade && skillLocator && skillLocator.primary)
-            {
-                int maxStock = Mathf.Max(1, skillLocator.primary.maxStock);
-                if (skillLocator.primary.stock <= Mathf.CeilToInt(maxStock * 0.5f))
-                    R2API.DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.FusilladeLifesteal);
-            }
+            if (misc && misc.ConsumeFusilladeLifestealShot())
+                R2API.DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.FusilladeLifesteal);
             ProjectileManager.instance.FireProjectile(
                 Projectiles.RocketPrefab,
                 origin,

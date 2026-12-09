@@ -27,7 +27,8 @@ namespace DrogozSurvivor.SkillStates
             mode = GetComponent<DrogozSalvoModeComponent>();
             if (!mode)
                 mode = gameObject.AddComponent<DrogozSalvoModeComponent>();
-            mode.StartCooldown();
+            if (!DrogozConfig.SalvoCooldownOnArm.Value)
+                mode.StartCooldown();
             DrogozMagazineRechargeComponent reload = GetComponent<DrogozMagazineRechargeComponent>();
             if (reload)
                 reload.InterruptReload(1f);
@@ -96,15 +97,9 @@ namespace DrogozSurvivor.SkillStates
             if (remaining <= 1)
                 DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.SalvoLastRocket);
             DrogozMiscComponent misc = GetComponent<DrogozMiscComponent>();
-            if (misc && misc.HasFusillade && skillLocator && skillLocator.primary)
-            {
-                int maxStock = Mathf.Max(1, skillLocator.primary.maxStock);
-                if (skillLocator.primary.stock <= Mathf.CeilToInt(maxStock * 0.5f))
-                    DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.FusilladeLifesteal);
-            }
+            if (misc && misc.ConsumeFusilladeLifestealShot())
+                DamageAPI.AddModdedDamageType(ref damageType, DrogozDamageTypes.FusilladeLifesteal);
             float salvoDamage = Mathf.Max(0f, DrogozConfig.SalvoDamage.Value);
-            if (mode && mode.EnhancedDamageBoost)
-                salvoDamage = Mathf.Max(salvoDamage, 4.0f);
             ProjectileManager.instance.FireProjectile(
                 Projectiles.SalvoRocketPrefab,
                 origin,

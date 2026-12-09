@@ -34,9 +34,17 @@ namespace DrogozSurvivor.Components
                 Object.Destroy(oldRows[i].gameObject);
             }
 
-            orig(self);
+            try
+            {
+                orig(self);
+            }
+            catch (System.Exception e)
+            {
+                Log.Error("LoadoutPanelController.Rebuild failed. Skipping Drogoz card row for this rebuild. " + e.Message);
+                return;
+            }
 
-            if (!self || !DrogozConfig.LoadoutCardsEnabled.Value)
+            if (!self || !DrogozConfig.LoadoutCardsEnabledAtStartup)
                 return;
 
             MPEventSystemLocator locator = self.GetComponent<MPEventSystemLocator>();

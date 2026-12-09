@@ -31,7 +31,10 @@ namespace DrogozSurvivor.Modules
             RocketPrefab = PrefabAPI.InstantiateClone(source, "DrogozRocketProjectile", true);
             ProjectileController rocketController = RocketPrefab.GetComponent<ProjectileController>();
             if (rocketController)
+            {
                 rocketController.startSound = string.Empty;
+                rocketController.procCoefficient = 1f;
+            }
             ProjectileDamage damage = RocketPrefab.GetComponent<ProjectileDamage>();
             damage.damageType = new DamageTypeCombo(DamageType.Generic,
                 DamageTypeExtended.Generic, DamageSource.Primary);
@@ -83,6 +86,9 @@ namespace DrogozSurvivor.Modules
             Log.Message("Created the Drogoz rocket projectile.");
 
             SalvoRocketPrefab = PrefabAPI.InstantiateClone(RocketPrefab, "DrogozSalvoRocketProjectile", true);
+            ProjectileController salvoController = SalvoRocketPrefab.GetComponent<ProjectileController>();
+            if (salvoController)
+                salvoController.procCoefficient = 1f;
             ProjectileImpactExplosion salvoExplosion = SalvoRocketPrefab.GetComponent<ProjectileImpactExplosion>();
             salvoExplosion.blastRadius = Mathf.Max(0.5f, DrogozConfig.SalvoRadius.Value);
             salvoExplosion.falloffModel = BlastAttack.FalloffModel.QuarterLinear;
@@ -466,6 +472,72 @@ namespace DrogozSurvivor.Modules
         static Color MultiplyColor(Color c, Color tint)
         {
             return new Color(c.r * tint.r, c.g * tint.g, c.b * tint.b, c.a);
+        }
+
+        internal static void ApplyLiveConfig()
+        {
+            if (RocketPrefab)
+            {
+                ProjectileDamage damage = RocketPrefab.GetComponent<ProjectileDamage>();
+                if (damage) damage.force = Mathf.Max(0f, DrogozConfig.RocketForce.Value);
+
+                ProjectileSimple simple = RocketPrefab.GetComponent<ProjectileSimple>();
+                if (simple) simple.desiredForwardSpeed = Mathf.Max(1f, DrogozConfig.RocketSpeed.Value);
+
+                ProjectileImpactExplosion explosion = RocketPrefab.GetComponent<ProjectileImpactExplosion>();
+                if (explosion)
+                {
+                    explosion.blastRadius = Mathf.Max(0.5f, DrogozConfig.RocketRadius.Value);
+                    explosion.falloffModel = DrogozConfig.RocketUseFalloff.Value
+                        ? BlastAttack.FalloffModel.HalfLinear : BlastAttack.FalloffModel.None;
+                }
+
+                DrogozRocketComponent rocket = RocketPrefab.GetComponent<DrogozRocketComponent>();
+                if (rocket)
+                {
+                    rocket.selfKnockbackForce = Mathf.Max(0f, DrogozConfig.RocketSelfKnockback.Value);
+                    rocket.selfKnockbackHorizontal = Mathf.Max(0f, DrogozConfig.RocketSelfKnockbackHorizontal.Value);
+                    rocket.selfKnockbackRadius = explosion ? explosion.blastRadius : rocket.selfKnockbackRadius;
+                    rocket.allowSelfDamage = DrogozConfig.RocketSelfDamage.Value;
+                    rocket.selfDamageMultiplier = Mathf.Max(0f, DrogozConfig.RocketSelfDamageMultiplier.Value);
+                }
+            }
+
+            if (SalvoRocketPrefab)
+            {
+                ProjectileImpactExplosion salvoExplosion = SalvoRocketPrefab.GetComponent<ProjectileImpactExplosion>();
+                if (salvoExplosion)
+                    salvoExplosion.blastRadius = Mathf.Max(0.5f, DrogozConfig.SalvoRadius.Value);
+
+                DrogozRocketComponent salvoRocket = SalvoRocketPrefab.GetComponent<DrogozRocketComponent>();
+                ProjectileImpactExplosion salvoBase = SalvoRocketPrefab.GetComponent<ProjectileImpactExplosion>();
+                if (salvoRocket && salvoBase)
+                    salvoRocket.selfKnockbackRadius = salvoBase.blastRadius;
+            }
+
+            ApplyFireSpitLiveConfig(FireSpitPrefab);
+            ApplyFireSpitLiveConfig(FireSpitPrefabDefault);
+        }
+
+        static void ApplyFireSpitLiveConfig(GameObject prefab)
+        {
+            if (!prefab) return;
+
+            ProjectileDamage damage = prefab.GetComponent<ProjectileDamage>();
+            if (damage) damage.force = Mathf.Max(0f, DrogozConfig.FireSpitForce.Value);
+
+            ProjectileSimple simple = prefab.GetComponent<ProjectileSimple>();
+            if (simple) simple.desiredForwardSpeed = Mathf.Max(1f, DrogozConfig.FireSpitSpeed.Value);
+
+            ProjectileImpactExplosion explosion = prefab.GetComponent<ProjectileImpactExplosion>();
+            if (explosion)
+            {
+                explosion.blastRadius = Mathf.Max(0.5f, DrogozConfig.FireSpitDetonationRadius.Value);
+                explosion.falloffModel = DrogozConfig.FireSpitUseFalloff.Value
+                    ? BlastAttack.FalloffModel.HalfLinear : BlastAttack.FalloffModel.None;
+            }
+
+            // Fire spit detonation radii are read from config at runtime.
         }
 
         static void ConfigureFireSpitVisual(GameObject visual)

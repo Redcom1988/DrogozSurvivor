@@ -25,8 +25,42 @@ namespace DrogozSurvivor.Modules
             if (!hooked)
             {
                 On.RoR2.HealthComponent.TakeDamage += HandleTakeDamage;
+                On.RoR2.CharacterBody.RecalculateStats += HandleRecalculateStats;
                 hooked = true;
             }
+        }
+
+        static readonly System.Reflection.MethodInfo MaxJumpCountSetter =
+            typeof(CharacterBody).GetProperty(nameof(CharacterBody.maxJumpCount),
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic)
+            ?.GetSetMethod(true);
+
+        static void SetMaxJumpCount(CharacterBody body, int value)
+        {
+            if (body == null || MaxJumpCountSetter == null)
+                return;
+            MaxJumpCountSetter.Invoke(body, new object[] { value });
+        }
+
+        static void HandleRecalculateStats(On.RoR2.CharacterBody.orig_RecalculateStats orig, CharacterBody self)
+        {
+            int preMaxJumpCount = self ? self.maxJumpCount : 1;
+            int preBaseJumpCount = self ? self.baseJumpCount : 1;
+            orig(self);
+            if (!self || !self.GetComponent<DrogozMiscComponent>())
+                return;
+
+            // Capture final jump bonus (vanilla + modded) before forcing jumps off.
+            int extraJumps = Mathf.Max(0, self.maxJumpCount - Mathf.Max(1, self.baseJumpCount));
+            int preExtra = Mathf.Max(0, preMaxJumpCount - Mathf.Max(1, preBaseJumpCount));
+            if (preExtra > extraJumps) extraJumps = preExtra;
+
+            DrogozBooster booster = self.GetComponent<DrogozBooster>();
+            if (booster)
+                booster.SetExtraJumpBonus(extraJumps);
+
+            self.baseJumpCount = 1;
+            SetMaxJumpCount(self, 1);
         }
 
         static void HandleTakeDamage(On.RoR2.HealthComponent.orig_TakeDamage orig,

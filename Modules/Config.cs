@@ -38,7 +38,7 @@ namespace DrogozSurvivor.Modules
                 description = name;
             }
 
-            if (restartRequired)
+            if (restartRequired && !description.Contains("Restart required"))
             {
                 description += " (restart required)";
             }

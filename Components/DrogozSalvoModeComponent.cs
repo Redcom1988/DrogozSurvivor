@@ -21,7 +21,13 @@ namespace DrogozSurvivor.Components
         int cardAmmo;
         int pendingRockets;
         int salvoHitCount;
-        bool enhancedDamageBoost;
+        float charge01;
+        bool charging;
+        bool reignCharge;
+        bool armed;
+        float armTimeRemaining;
+        int minAmmo;
+        int maxAmmo;
 
         public SkillDef primarySkillOverride;
 
@@ -35,7 +41,10 @@ namespace DrogozSurvivor.Components
         public bool HasPendingRockets => pendingRockets > 0;
         public int PendingRocketCount => pendingRockets;
         public int SalvoHitCount => salvoHitCount;
-        public bool EnhancedDamageBoost => enhancedDamageBoost;
+        public float Charge01 => charge01;
+        public bool IsCharging => charging;
+        public bool IsReignCharging => reignCharge;
+        public bool IsArmed => armed;
 
         public void BeginCardBarrage()
         {
@@ -47,7 +56,6 @@ namespace DrogozSurvivor.Components
             cardAmmo = 0;
             pendingRockets = 0;
             salvoHitCount = 0;
-            enhancedDamageBoost = false;
         }
 
         public void EndCardBarrage()
@@ -60,7 +68,6 @@ namespace DrogozSurvivor.Components
             cardAmmo = 0;
             pendingRockets = 0;
             salvoHitCount = 0;
-            enhancedDamageBoost = false;
         }
 
         public void RegisterSalvoHit()
@@ -68,8 +75,6 @@ namespace DrogozSurvivor.Components
             if (!cardBarrageActive)
                 return;
             salvoHitCount++;
-            if (salvoHitCount >= 20)
-                enhancedDamageBoost = true;
         }
 
         public void AddBaseRefund(float amount)
@@ -158,12 +163,27 @@ namespace DrogozSurvivor.Components
         {
             if (cooldownDeferred && cooldownSkill)
                 cooldownSkill.rechargeStopwatch = 0f;
+
+            if (active && !armed)
+            {
+                armTimeRemaining -= Time.fixedDeltaTime;
+                if (armTimeRemaining <= 0f)
+                {
+                    armTimeRemaining = 0f;
+                    armed = true;
+                }
+            }
         }
 
         SkillDef BarrageSkill => primarySkillOverride ?
             primarySkillOverride : Survivors.Drogoz.DrogozSurvivor.instance?.SalvoBarrageDef;
 
         public bool Begin(CharacterBody body, int? ammoOverride = null)
+        {
+            return Begin(body, ammoOverride, 0f, 0, 0);
+        }
+
+        public bool Begin(CharacterBody body, int? ammoOverride, float armDuration, int minAmmoOverride, int maxAmmoOverride)
         {
             if (active || !body || !body.skillLocator || !body.skillLocator.primary)
                 return false;
@@ -176,9 +196,11 @@ namespace DrogozSurvivor.Components
 
             transformation = GetComponent<SkillTransformationController>();
             manualOverride = false;
-            int requestedAmmo = ammoOverride ??
-                Mathf.Clamp(DrogozConfig.ReignOfTerrorAmmo.Value, 1, primary.maxStock);
-            int ammo = Mathf.Clamp(requestedAmmo, 1, primary.maxStock);
+            int requestedAmmo = ammoOverride ?? Mathf.Max(1, primary.maxStock);
+            maxAmmo = Mathf.Max(1, primary.maxStock * 8);
+            minAmmo = Mathf.Clamp(minAmmoOverride > 0 ? minAmmoOverride : requestedAmmo, 1, maxAmmo);
+            maxAmmo = Mathf.Clamp(maxAmmoOverride > 0 ? maxAmmoOverride : Mathf.Max(minAmmo, requestedAmmo), minAmmo, maxAmmo);
+            int ammo = Mathf.Clamp(requestedAmmo, 0, maxAmmo);
             if (transformation)
             {
                 transformation.SetAllOverrides();
@@ -198,12 +220,70 @@ namespace DrogozSurvivor.Components
                 manualOverride = true;
             }
             primary.stock = ammo;
+            armed = armDuration <= 0f;
+            armTimeRemaining = Mathf.Max(0f, armDuration);
             active = true;
             return true;
         }
 
+        public void UpdateAmmoFromCharge(float t)
+        {
+            if (!active || !primary)
+                return;
+            int cap = maxAmmo > 0 ? maxAmmo : Mathf.Max(1, primary.maxStock * 8);
+            int target = Mathf.Clamp(Mathf.RoundToInt(Mathf.Lerp(minAmmo, cap, Mathf.Clamp01(t))), 0, cap);
+            if (primary.stock != target)
+                primary.stock = target;
+        }
+
+        public void SetCharge(float value01, bool reign)
+        {
+            charging = true;
+            charge01 = Mathf.Clamp01(value01);
+            reignCharge = reign;
+        }
+
+        public void ClearCharge()
+        {
+            charging = false;
+            charge01 = 0f;
+            reignCharge = false;
+        }
+
+        /// <summary>
+        /// Cancel a charge that never fired (sprint or other interrupt).
+        /// Reverts the primary override and restores the pre-charge ammo.
+        /// </summary>
+        public void AbortCharge(int restoreAmmo)
+        {
+            ClearCharge();
+            if (!active)
+                return;
+            active = false;
+            armed = false;
+            armTimeRemaining = 0f;
+            minAmmo = 0;
+            maxAmmo = 0;
+            if (primary)
+            {
+                if (manualOverride)
+                    primary.UnsetSkillOverride(this, BarrageSkill, GenericSkill.SkillOverridePriority.Upgrade);
+                primary.stock = Mathf.Max(0, restoreAmmo);
+                primary.rechargeStopwatch = 0f;
+            }
+            if (!transformation)
+                transformation = GetComponent<SkillTransformationController>();
+            if (transformation)
+                transformation.UnSetAllOverrides();
+            transformation = null;
+            manualOverride = false;
+            if (cooldownDeferred)
+                StartCooldown();
+        }
+
         public void End()
         {
+            ClearCharge();
             EndCardBarrage();
             if (cooldownDeferred)
                 StartCooldown();
@@ -217,6 +297,10 @@ namespace DrogozSurvivor.Components
                 primary = slot;
             }
             active = false;
+            armed = false;
+            armTimeRemaining = 0f;
+            minAmmo = 0;
+            maxAmmo = 0;
             if (!transformation)
                 transformation = GetComponent<SkillTransformationController>();
             if (primary)

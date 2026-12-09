@@ -69,7 +69,7 @@ namespace DrogozSurvivor.Components
                 return;
             }
 
-            if (!DrogozConfig.LoadoutCardsEnabled.Value || !panel ||
+            if (!DrogozConfig.LoadoutCardsEnabledAtStartup || !panel ||
                 DrogozCardLoadoutStorage.Current == null)
                 return;
 

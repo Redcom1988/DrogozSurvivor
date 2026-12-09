@@ -7,16 +7,32 @@ namespace DrogozSurvivor.Components
 {
     public class DrogozMiscComponent : MonoBehaviour
     {
+        int fusilladeShotCounter;
+
         public bool HasCombustible => HasSelectedSkill("Talent",
             Survivors.Drogoz.DrogozSurvivor.instance.CombustibleDef);
         public bool HasFusillade => HasSelectedSkill("Talent",
             Survivors.Drogoz.DrogozSurvivor.instance.FusilladeDef);
-        public bool HasWyrmJets => HasSelectedSkill(SecondaryTalentSlot,
+        public bool HasWyrmJets => HasSelectedSkill("Talent",
             Survivors.Drogoz.DrogozSurvivor.instance.WyrmJetsDef);
-        public bool HasReignOfTerror => HasSelectedSkill(SecondaryTalentSlot,
+        public bool HasReignOfTerror => HasSelectedSkill("Talent",
             Survivors.Drogoz.DrogozSurvivor.instance.ReignOfTerrorDef);
 
-        static string SecondaryTalentSlot => DrogozConfig.AllowTwoTalents.Value ? "Talent2" : "Talent";
+        public bool ConsumeFusilladeLifestealShot()
+        {
+            if (!HasFusillade)
+            {
+                fusilladeShotCounter = 0;
+                return false;
+            }
+
+            fusilladeShotCounter++;
+            if (fusilladeShotCounter < 2)
+                return false;
+
+            fusilladeShotCounter = 0;
+            return true;
+        }
 
         bool HasSelectedSkill(string slotName, SkillDef skill)
         {

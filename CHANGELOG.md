@@ -1,5 +1,52 @@
 # Changelog
 
+## 0.2.9
+
+- Enhanced Salvo (Reign of Terror): removed the 400% damage bonus at 20 hits.
+- Salvo now supports hold-to-charge for all modes.
+- Default Salvo: tap fires now (1x loaded rockets), hold charges up to 2x rockets, release to fire.
+- Reign of Terror Enhanced Salvo: tap fires 2x magazine instantly, hold charges up to 4x rockets, release to fire.
+- Reign of Terror Enhanced Salvo refills from primary max stock, so it always arms 2x max rockets even when the magazine is low; holding doubles that again.
+- Fixed a brief wrong pose (it looked like Thrust) when the reload animation started. The full-body buffer state now uses a real idle pose instead of a null motion that kept the last pose.
+- Added a simple Salvo charge bar (above the booster fuel HUD).
+- Removed the Reign of Terror cooldown reduction config. Enhanced Salvo hits now refund `0.25s` of Salvo cooldown per hit (`Salvo.ReignHitCooldownRefund`).
+- Added config: `Salvo.ChargeMaxTime` (2s), `Salvo.ChargeMaxMultiplier` (2x), `Salvo.ReignMultiplier` (2x; hold can double).
+- Salvo arming animation now stretches to the full charge time.
+- Salvo arming time for Reign of Terror scales with barrage size (0.25s per extra rocket; 12 -> 24 rockets = 3s).
+- Starting a sprint cancels Salvo charging and refunds the Special charge, so the player cannot sprint and charge at the same time.
+- Added config: `Salvo.CooldownOnArm` (off by default). When on, the cooldown starts when arming finishes instead of when the barrage ends.
+- Config schema version bumped to 0.2.9 (old/missing config will rebuild once).
+- In-game model scale set to 5% above normal (`ModelScale` 2.1).
+- Fixed rocket/salvo projectile proc setup: set `ProjectileController.procCoefficient` on rocket and salvo projectile prefabs (Maldamba-style prefab proc setup).
+- Fusillade lifesteal changed: every other rocket heals for 10% of damage dealt (instead of bottom-half magazine).
+- Utility/skill bonus stocks: set `dontAllowPastMaxStocks = false` for created skills (fixes Hardlight-style bonus stocks being blocked).
+- Extra jump fuel bonus increased to `+50%` base fuel per extra jump stat (`BoosterFuelPerExtraJump` default 50).
+
+## 0.2.8
+
+- Enhanced Salvo (Reign of Terror): removed the 400% damage bonus at 20 hits.
+- Salvo now supports hold-to-charge for all modes.
+- Default Salvo: tap fires now (1x loaded rockets), hold charges up to 2x rockets, release to fire.
+- Reign of Terror Enhanced Salvo: tap fires 2x magazine instantly, hold charges up to 4x rockets, release to fire.
+- Added a simple Salvo charge bar (above the booster fuel HUD).
+- Removed Reign of Terror cooldown reduction (config + skill cooldown reduction removed).
+- Added config: `Salvo.ChargeMaxTime` (1.5s), `Salvo.ChargeMaxMultiplier` (2x), `Salvo.ReignMultiplier` (2x), `Salvo.ReignOverchargeMaxMultiplier` (4x).
+- Config schema version bumped to 0.2.8 (old/missing config will rebuild once).
+- In-game model scale set to 5% above normal (`ModelScale` 2.1).
+- Fixed rocket/salvo projectile proc setup: set `ProjectileController.procCoefficient` on rocket and salvo projectile prefabs (Maldamba-style prefab proc setup).
+
+## 0.2.7
+
+- Configs now apply live when changed (skill and projectile values refresh on config change).
+- Config descriptions now show tags: `[Restart required | Host/Server]`, `[Host/Server | Live]`, `[Local | Live]`.
+- Removed `AllowTwoTalents`. Drogoz now uses one Talent row.
+- `LoadoutCardsEnabled` is still restart-required, and its UI now waits for startup value (no live popup before restart).
+- Loadout UI hook now catches vanilla rebuild errors to avoid hard crashes when old saved loadout data does not match.
+- Character select display scale increased to 1.45x.
+- In-game model scale increased by 25% (`ModelScale` 2.0 -> 2.5).
+- Config now stores `Internal.ConfigVersion`. If missing or different from mod config schema version, config is rebuilt to defaults.
+- Removed old base Salvo cooldown-refund text from the Salvo description (base refund was already removed).
+
 ## 0.2.6
 
 - Dragon Punch (non-Reign of Terror) now stuns the target for 2 seconds on hit.

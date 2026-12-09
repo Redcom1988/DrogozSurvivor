@@ -22,12 +22,7 @@ namespace DrogozSurvivor.SkillStates
 
         public override float GetRechargeInterval(GenericSkill skillSlot)
         {
-            float interval = base.GetRechargeInterval(skillSlot);
-            CharacterBody body = skillSlot ? skillSlot.characterBody : null;
-            DrogozMiscComponent misc = body ? body.GetComponent<DrogozMiscComponent>() : null;
-            if (misc && misc.HasReignOfTerror)
-                interval -= Mathf.Max(0f, DrogozConfig.ReignOfTerrorCooldownReduction.Value);
-            return Mathf.Max(0.5f, interval);
+            return Mathf.Max(0.5f, base.GetRechargeInterval(skillSlot));
         }
 
         static bool IsFlying(GenericSkill skillSlot)
