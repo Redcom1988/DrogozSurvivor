@@ -1,8 +1,8 @@
 # Drogoz Survivor
 
-A work-in-progress fan port of Drogoz from Paladins to Risk of Rain 2.
+A work-in-progress fan port of Drogoz from Paladins to Risk of Rain 2. It adds Rocket Launcher, Fire Spit, Thrust, Booster, Salvo, Dragon Punch, two alternate skins, four talents, loadout cards, and Paladins audio.
 
-Dragon Punch is implemented as an alternate Special. It stuns the target for 2 seconds on hit. Reign of Terror turns it into a ram. While channeling, Sitting Duck pulls enemy aggro and Drogoz takes 15% less damage (uses `WyrmJets -> AirDamageReduction`).
+Dragon Punch is an alternate Special. It channels, then flies at a target. It stuns for 2 seconds, grants Ironclad (20% damage reduction and crowd control immunity), and executes low-health targets. Sitting Duck pulls enemy aggro while you channel. Reign of Terror turns it into a ram.
 
 Third-party asset notices and license information are in `THIRD_PARTY_NOTICES.md`.
 
@@ -28,9 +28,11 @@ All players in a network session must use the same mod version.
 
 ## Current content
 
-- **Version 0.2.5.**
-- **Skins.** `DrogozDefault`. `DrogozDreadhunter` (skin01a, renamed from Terrormorph). `DrogozTerrormorph` (skin01b recolor, reuses Dreadhunter mesh/Maw). Skin01b can load materials from the bundle or runtime textures from `<plugin>/DrogozSurvivor/Skin01B/`. 
+- **Version 0.3.1.**
+- **Skins.** `DrogozDefault`. `DrogozDreadhunter` (skin01a, renamed from Terrormorph). `DrogozTerrormorph` (skin01b recolor, reuses Dreadhunter mesh/Maw). Skin01b can load materials from the bundle or runtime textures from `<plugin>/DrogozSurvivor/Skin01B/`.
+- **Base kit.** 10 armor by default. Enemy knockback on Drogoz is reduced by 50%.
 - Animated Paladins Drogoz model with 78 animation clips and the baked rocket launcher.
+- In-game model scale is 2.1. Character-select display scale is 1.45.
 - Real Paladins body, head, wing, and weapon textures.
 - Fire Spit uses a transparent green-yellow amorphous blob with a pulsing and rotating visual.
 - Fire Spit uses extracted Paladins shoot, explosion, and impact audio.
@@ -44,8 +46,8 @@ All players in a network session must use the same mod version.
 - Real Paladins skill and talent icons are used.
 - Reign of Terror uses the supplied Paladins Rain of Fire talent icon.
 - The model has separate body, head, launcher, and glass renderers.
+- The Death animation plays on death.
 - The loadout display uses the first idle pose and is grounded to the floor.
-- Model size is 100% bigger than the original model.
 - Rocket Launcher with 6 stocks.
 - Rocket damage: 480% for direct hits and splash.
 - Rocket splash radius: 6m.
@@ -66,8 +68,8 @@ All players in a network session must use the same mod version.
 - Fuel refills in the air and on the ground at the same default rate.
 - Fuel refill delay defaults to 0. The config remains available.
 - After the tank reaches zero, Booster restarts only after fuel reaches 15%.
-- Feather and Earthbound Vessel add 25 Booster fuel per converted extra jump instead of extra jumps.
-- Rocket Launcher, Fire Spit, Thrust, and the Salvo barrage can be used while sprinting.
+- Feather and Earthbound Vessel add 50 Booster fuel per converted extra jump instead of extra jumps.
+- Rocket Launcher, Fire Spit, Thrust, and the Salvo barrage can be used while sprinting. Starting a sprint cancels Salvo charging and refunds the Special charge.
 - Thrust launches Drogoz up and forward and grants Afterburner for 5 seconds.
 - Thrust runs on its own state machine, so it can be used during reloading, firing, Fire Spit, Salvo, and Booster without cancelling them. It cannot start while Dragon Punch is channeling or ongoing.
 - Rockets use a short sphere cast along their path to keep small targets as direct hits, so the ground does not win the impact first. `RocketLauncher -> DirectHitAssistRadius` controls the assist radius.
@@ -87,8 +89,10 @@ All players in a network session must use the same mod version.
 - Combustible reduces Fire Spit detonation damage to 900%. Detonations knock enemies back and inflict successive hits for 600% total damage while Igniting them.
 - Fusillade makes direct rocket hits critical hits. Every other rocket heals for 10% of damage dealt.
 - Wyrm Jets increases Booster overall speed and thrust and provides Heat Shielding (33% damage reduction) while airborne.
+- Dragon Punch channels for 2 seconds, then flies at a target. It deals 8000% base damage, stuns for 2 seconds, and executes enemies below 35% health. Cancel or timeout refunds 30% of the cooldown.
+- Dragon Punch grants Ironclad: 20% damage reduction and immunity to crowd control. During Enhanced Dragon Punch, Ironclad grants 33% damage reduction.
 - Reign of Terror makes Salvo instant at 2x the current Primary max stock and transforms Primary into a barrage. Holding Salvo doubles that ammo again; the arming time grows with the barrage size. Each Salvo hit refunds 0.25s of Salvo cooldown. With Dragon Punch, it becomes a ram that does not end on hit and does not stun. It flies for 6s, deals 2200% base damage, and grows stronger and larger with each hit. Kills extend duration by 1.25s (75% effectiveness per next kill) and refund 4s cooldown.
-- All four options are in the Talent row.
+- All four talent options are in one Talent row.
 - Draconic Brand uses its custom status icon with per-source tracking.
 - Test console commands for Thrust refunds and Booster fuel.
 
@@ -133,12 +137,20 @@ Example:
 | Setting | Default |
 | --- | --- |
 | UseRoR2Facing | false |
+| AimFacingYawOffset | -20 |
 | LoadoutCardsEnabled | false |
+
+### Skins
+
+| Setting | Default |
+| --- | --- |
+| MawLookForAllSkins | false |
+
+When this is on, every skin uses the Maw material setup for the body, head, and launcher. It has low gloss and emission. When this is off, the Terrormorph body and head use the flat skin01b materials. Restart is required.
 
 ### Debug
 
 `Debug -> Enabled` is the master switch. Each tag can be turned on separately.
-
 | Setting | Default |
 | --- | --- |
 | Enabled | false |
@@ -192,14 +204,14 @@ Example:
 
 ### Body
 
-The body scale is fixed at `2.0`.
+The body scale is fixed at `2.1`.
 
 ### Booster
 
 | Setting | Default |
 | --- | --- |
-| FuelPerExtraJump | 25 |
-| AimPitchOffset | 0.25 |
+| FuelPerExtraJump | 50 |
+| AimPitchOffset | 0.107 |
 | FuelCapacity | 100 |
 | FuelDrainRate | 31.25/s |
 | FuelRefillDelay | 0s |
@@ -326,11 +338,13 @@ Loadout Cards are off by default. Set `General -> LoadoutCardsEnabled = true` to
 
 ### Talents
 
-All four options are in one Talent row.
+All four talent options are in one Talent row.
+
+### Combustible
 
 | Setting | Default |
 | --- | --- |
-| BurnStacks | 8 |
+| BurnStacks | 3 |
 | BurnDuration | 4s |
 | BurnDamageMultiplier | 0.25 |
 | KnockbackForce | 1800 grounded / 1200 airborne |
@@ -341,13 +355,39 @@ All four options are in one Talent row.
 | --- | --- |
 | VerticalSpeedMultiplier | 2.0 |
 | VerticalAccelerationMultiplier | 1.57 |
-| AirDamageReduction | 0.15 (15%) |
+| HorizontalSpeedMultiplier | 2.0 |
+| SteeringMultiplier | 1.3 |
+| AirDamageReduction | 0.33 (33%) |
+
+### Dragon Punch
+
+| Setting | Default |
+| --- | --- |
+| Cooldown | 30s |
+| Channel | 2s |
+| Damage | 80 (8000%) |
+| ProcCoefficient | 3.0 |
+| FlightTime | 4s |
+| Speed | 35m/s |
+| Radius | 1.6m |
+| ExecuteThreshold | 0.35 (35%) |
+| CancelRefund | 0.30 (30%) |
+| CancelLockout | 0.5s |
+
+Ironclad grants 20% damage reduction and crowd control immunity. During Enhanced Dragon Punch, Ironclad grants 33% damage reduction.
 
 ### Reign of Terror
 
 | Setting | Default |
 | --- | --- |
 | Ammo | 6 |
+| Damage | 22 (2200%) |
+| FlightTime | 6s |
+| ConeAngle | 80 degrees |
+| ConeRadius | 12m |
+| CooldownReductionPerKill | 4s |
+| KillDurationBonus | 1.25s |
+| KillDurationFalloff | 0.75 |
 
 ## Work in progress
 

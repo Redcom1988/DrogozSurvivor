@@ -4,7 +4,7 @@ namespace DrogozSurvivor.Modules
 {
     internal static class DrogozConfig
     {
-        internal const string ConfigSchemaVersion = "0.2.9";
+        internal const string ConfigSchemaVersion = "0.3.0";
         internal static ConfigEntry<string> ConfigVersion;
 
         internal static ConfigEntry<bool> UseRoR2Facing;
@@ -160,6 +160,7 @@ namespace DrogozSurvivor.Modules
         internal static ConfigEntry<float> BoosterAirControlMultiplier;
         internal static ConfigEntry<float> NormalAirControlMultiplier;
         internal static ConfigEntry<bool> BoosterShowFuelHud;
+        internal static ConfigEntry<bool> MawLookForAllSkins;
 
         internal static ConfigEntry<bool> AirAggroEnabled;
         internal static ConfigEntry<float> AirAggroChance;
@@ -493,6 +494,8 @@ namespace DrogozSurvivor.Modules
                 "[Host/Server | Live] Air control used while airborne without Booster. Lower this to reduce vanilla speed dampening. Movement-speed bonuses reduce this dampening further. The original value is restored on landing.");
             BoosterShowFuelHud = Config.BindAndOptions("Booster", "ShowFuelHud", true,
                 "[Local | Live] Show the local player Booster fuel meter.");
+            MawLookForAllSkins = Config.BindAndOptions("Skins", "MawLookForAllSkins", false,
+                "[Restart required | Local] Apply the Maw material setup (low gloss and emission) to every skin and every body, head, and launcher material. Off keeps the flat skin01b body and head materials.");
 
             AirAggroEnabled = Config.BindAndOptions("AirAggro", "Enabled", true,
                 "[Host/Server | Live] Give airborne Drogoz a small chance to be targeted by nearby enemies.");

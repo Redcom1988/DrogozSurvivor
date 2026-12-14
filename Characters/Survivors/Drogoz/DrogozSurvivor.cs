@@ -265,15 +265,21 @@ namespace DrogozSurvivor.Survivors.Drogoz
             SetupModelAttachments();
             prefabCharacterModel = Modules.Prefabs.SetupCharacterModel(bodyPrefab,
                 CreateRendererInfos());
+            Material mawMaterial = assetBundle ? assetBundle.LoadAsset<Material>("matDrogozTerrormorphMaw") : null;
             for (int i = 0; i < prefabCharacterModel.baseRendererInfos.Length; i++)
             {
                 Material material = prefabCharacterModel.baseRendererInfos[i].defaultMaterial;
-                if (material)
-                {
-                    material.SetSpecular(0.08f, 12f);
-                    material.SetNormal(0.55f);
-                    Log.Message("Drogoz material shader: " + material.shader.name);
-                }
+                if (!material)
+                    continue;
+                material.SetSpecular(0.08f, 12f);
+                material.SetNormal(0.55f);
+                Renderer renderer = prefabCharacterModel.baseRendererInfos[i].renderer;
+                if (DrogozConfig.MawLookForAllSkins.Value && mawMaterial && renderer &&
+                    (renderer.gameObject.name == "DrogozBody" ||
+                     renderer.gameObject.name == "DrogozHead" ||
+                     renderer.gameObject.name == "40_MICWEPDrogozV2_1_0_0"))
+                    ApplyMawMaterialStyle(material, mawMaterial);
+                Log.Message("Drogoz material shader: " + material.shader.name);
             }
             SetupBodySkin();
             ForceCoreTransform(prefabCharacterBody, modelTransform);
@@ -444,6 +450,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
                     Material material = CreateSkinMaterial(source.sharedMaterial,
                         materialBrightness, emissionScale);
                     ApplyHighResTextures(material, diffFile, specFile);
+                    if (DrogozConfig.MawLookForAllSkins.Value && sourceMaw && sourceMaw.sharedMaterial)
+                        ApplyMawMaterialStyle(material, sourceMaw.sharedMaterial);
                     rendererInfos[i].defaultMaterial = material;
                 }
             }
@@ -501,6 +509,24 @@ namespace DrogozSurvivor.Survivors.Drogoz
 
             BoostColorSharpness(material, 1.06f, 1.03f);
             return material;
+        }
+
+        static void ApplyMawMaterialStyle(Material material, Material maw)
+        {
+            if (!material || !maw)
+                return;
+            if (material.HasProperty("_Glossiness") && maw.HasProperty("_Glossiness"))
+                material.SetFloat("_Glossiness", maw.GetFloat("_Glossiness"));
+            if (material.HasProperty("_Color") && maw.HasProperty("_Color"))
+                material.SetColor("_Color", maw.GetColor("_Color"));
+            if (material.HasProperty("_EmissionColor") && maw.HasProperty("_EmissionColor"))
+                material.SetColor("_EmissionColor", maw.GetColor("_EmissionColor"));
+            if (material.HasProperty("_EmissionMap"))
+            {
+                if (!material.GetTexture("_EmissionMap") && material.HasProperty("_MainTex"))
+                    material.SetTexture("_EmissionMap", material.GetTexture("_MainTex"));
+                material.EnableKeyword("_EMISSION");
+            }
         }
 
         static void ScaleEmission(Material material, float scale)
@@ -573,8 +599,27 @@ namespace DrogozSurvivor.Survivors.Drogoz
                 skin01bHead = CreateSkin01BMaterialRuntime(sourceHead ? sourceHead.sharedMaterial : null,
                     "t_pc_drogoz_id2_skin01b_diff.png", "t_pc_drogoz_id2_skin01b_spc.png");
             if (!skin01bWeapon)
-                skin01bWeapon = CreateSkin01BMaterialRuntime(sourceMaw ? sourceMaw.sharedMaterial : null,
+                skin01bWeapon = CreateSkin01BMaterialRuntime(skin01bBody ? skin01bBody : (sourceMaw ? sourceMaw.sharedMaterial : null),
                     "t_wep_drogoz_skin01b_1p_diff.png", "t_wep_drogoz_skin01b_1p_spc.png");
+
+            if (DrogozConfig.MawLookForAllSkins.Value && sourceMaw && sourceMaw.sharedMaterial)
+            {
+                Material maw = sourceMaw.sharedMaterial;
+                Material body = CreateSkin01BMaterialRuntime(maw,
+                    "t_pc_drogoz_id1_skin01b_diff.png", "t_pc_drogoz_id1_skin01b_spc.png",
+                    "drogoz_body_normal.png", true);
+                Material head = CreateSkin01BMaterialRuntime(maw,
+                    "t_pc_drogoz_id2_skin01b_diff.png", "t_pc_drogoz_id2_skin01b_spc.png",
+                    "drogoz_head_normal.png", true);
+                Material weapon = CreateSkin01BMaterialRuntime(maw,
+                    "t_wep_drogoz_skin01b_1p_diff.png", "t_wep_drogoz_skin01b_1p_spc.png");
+                if (body)
+                    skin01bBody = body;
+                if (head)
+                    skin01bHead = head;
+                if (weapon)
+                    skin01bWeapon = weapon;
+            }
 
             if (!targetBody || !targetHead || !targetLauncher || !targetGlass ||
                 !sourceBody || !sourceHead || !sourceMaw ||
@@ -621,7 +666,8 @@ namespace DrogozSurvivor.Survivors.Drogoz
             return skin;
         }
 
-        static Material CreateSkin01BMaterialRuntime(Material sourceMaterial, string diffFile, string specFile)
+        static Material CreateSkin01BMaterialRuntime(Material sourceMaterial, string diffFile, string specFile,
+            string normalFile = null, bool useDiffAsEmission = false)
         {
             if (!sourceMaterial)
                 return null;
@@ -637,6 +683,14 @@ namespace DrogozSurvivor.Survivors.Drogoz
             Material material = new Material(sourceMaterial);
             material.name = sourceMaterial.name + "_Skin01B_Runtime";
             ApplyTexturesToMaterial(material, diff, spec);
+            if (!string.IsNullOrEmpty(normalFile))
+            {
+                Texture2D normal = LoadTextureFromPluginFolder(normalFile, true);
+                if (normal && material.HasProperty("_BumpMap"))
+                    material.SetTexture("_BumpMap", normal);
+            }
+            if (useDiffAsEmission && material.HasProperty("_EmissionMap"))
+                material.SetTexture("_EmissionMap", diff);
             // Keep source emission map for depth/contour, but darken emission to avoid glow.
             ScaleEmission(material, 0.2f);
             if (material.HasProperty("_EmissionColor") || material.HasProperty("_EmColor") || material.HasProperty("_EmPower"))

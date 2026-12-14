@@ -1,12 +1,25 @@
 # Changelog
 
-## 0.2.9
+## 0.3.1
 
+- Version 0.3.1.
+- Fixed high attack speed. The Rocket Launcher state could end before its fire delay, so no rocket spawned. The fire delay now scales with attack speed and always fits inside the state duration.
+- Fixed the same high attack speed case for Fire Spit. Its cast delay now scales with attack speed.
+- The shot and reload animation crossfades now shorten with the state duration. Reload playback rate is capped.
+- Fixed the Rocket Launcher, Fire Spit, Reload, and EnterReload states on clients. These states now exit on their duration instead of staying active until interrupted.
+- Guarded the attack speed math against zero and NaN values.
+- Restored the Death animation. The Base layer now has a Death state, and the death guard no longer hides all renderers on death.
+
+## 0.3.0
+
+- Version 0.3.0.
 - Enhanced Salvo (Reign of Terror): removed the 400% damage bonus at 20 hits.
 - Salvo now supports hold-to-charge for all modes.
 - Default Salvo: tap fires now (1x loaded rockets), hold charges up to 2x rockets, release to fire.
 - Reign of Terror Enhanced Salvo: tap fires 2x magazine instantly, hold charges up to 4x rockets, release to fire.
 - Reign of Terror Enhanced Salvo refills from primary max stock, so it always arms 2x max rockets even when the magazine is low; holding doubles that again.
+- Terrormorph weapon: the Maw launcher now uses a dedicated `matDrogozTerrormorphSkin01BWeapon` with the same material setup as the body and head.
+- Added config `Skins -> MawLookForAllSkins` (off by default). It applies the Maw material setup (low gloss and emission) to every skin and to the body, head, and launcher.
 - Fixed a brief wrong pose (it looked like Thrust) when the reload animation started. The full-body buffer state now uses a real idle pose instead of a null motion that kept the last pose.
 - Added a simple Salvo charge bar (above the booster fuel HUD).
 - Removed the Reign of Terror cooldown reduction config. Enhanced Salvo hits now refund `0.25s` of Salvo cooldown per hit (`Salvo.ReignHitCooldownRefund`).
@@ -15,7 +28,7 @@
 - Salvo arming time for Reign of Terror scales with barrage size (0.25s per extra rocket; 12 -> 24 rockets = 3s).
 - Starting a sprint cancels Salvo charging and refunds the Special charge, so the player cannot sprint and charge at the same time.
 - Added config: `Salvo.CooldownOnArm` (off by default). When on, the cooldown starts when arming finishes instead of when the barrage ends.
-- Config schema version bumped to 0.2.9 (old/missing config will rebuild once).
+- Config schema version bumped to 0.3.0 (old/missing config will rebuild once).
 - In-game model scale set to 5% above normal (`ModelScale` 2.1).
 - Fixed rocket/salvo projectile proc setup: set `ProjectileController.procCoefficient` on rocket and salvo projectile prefabs (Maldamba-style prefab proc setup).
 - Fusillade lifesteal changed: every other rocket heals for 10% of damage dealt (instead of bottom-half magazine).

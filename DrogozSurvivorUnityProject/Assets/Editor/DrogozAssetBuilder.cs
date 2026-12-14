@@ -104,6 +104,10 @@ public static class DrogozAssetBuilder
         Directory.CreateDirectory(BundleOutput);
         AssetDatabase.Refresh();
 
+        // Build the skin01b materials first so the bundle always contains the body,
+        // head, and weapon materials.
+        BuildDrogozTerrormorphSkin01B.Build();
+
         ModelImporter importer = AssetImporter.GetAtPath(FbxPath) as ModelImporter;
         if (importer == null)
             throw new InvalidOperationException("Drogoz FBX was not imported: " + FbxPath);
@@ -279,7 +283,8 @@ public static class DrogozAssetBuilder
             "Assets/DrogozAssets/Skin01B/t_wep_drogoz_skin01b_1p_diff.png",
             "Assets/DrogozAssets/Skin01B/t_wep_drogoz_skin01b_1p_spc.png",
             "Assets/DrogozAssets/Skin01B/Materials/matDrogozTerrormorphSkin01BBody.mat",
-            "Assets/DrogozAssets/Skin01B/Materials/matDrogozTerrormorphSkin01BHead.mat"
+            "Assets/DrogozAssets/Skin01B/Materials/matDrogozTerrormorphSkin01BHead.mat",
+            "Assets/DrogozAssets/Skin01B/Materials/matDrogozTerrormorphSkin01BWeapon.mat"
         };
         for (int i = 0; i < skinAssets.Length; i++) SetBundleName(skinAssets[i], BundleName);
 
@@ -742,6 +747,8 @@ public static class DrogozAssetBuilder
         fall.motion = FindClip(clips, "jump_com_downstate");
         AnimatorState land = baseMachine.AddState("Land");
         land.motion = FindClip(clips, "jump_com_land");
+        AnimatorState death = baseMachine.AddState("Death");
+        death.motion = FindClip(clips, "death");
         AnimatorState fly = baseMachine.AddState("BoosterFlight");
         fly.motion = CreateMovementBlendTree(controller, clips, "DrogozBoosterBlend", "booster_run_");
         baseMachine.defaultState = idle;

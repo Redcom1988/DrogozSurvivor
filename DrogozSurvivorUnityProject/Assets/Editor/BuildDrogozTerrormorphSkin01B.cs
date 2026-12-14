@@ -33,14 +33,19 @@ public static class BuildDrogozTerrormorphSkin01B
 
         Material body = CreateMat("matDrogozTerrormorphSkin01BBody", id1Diff, id1Normal, id1Spc, null);
         Material head = CreateMat("matDrogozTerrormorphSkin01BHead", id2Diff, id2Normal, id2Spc, null);
+        // The skin replaces the launcher with the Maw mesh. Build a matching weapon
+        // material so the weapon uses the same material setup as the body and head.
+        string wepDiff = Skin01BFolder + "/t_wep_drogoz_skin01b_1p_diff.png";
+        string wepSpc = Skin01BFolder + "/t_wep_drogoz_skin01b_1p_spc.png";
+        string mawNormal = AssetsFolder + "/Textures/drogoz_maw_normal.png";
+        Material weapon = CreateMat("matDrogozTerrormorphSkin01BWeapon", wepDiff, mawNormal, wepSpc, null);
 
         // Keep base glass/wings materials. Only swap id1 + id2 recolor.
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
 
         Debug.Log("skin01b Terrormorph materials created:\n" +
-                  body + "\n" + head + "\n" +
-                  "Add SkinDef \"DrogozTerrormorph\" reusing mdlDrogozTerrormorph mesh + these materials.");
+                  body + "\n" + head + "\n" + weapon);
     }
 
     static string CopyTex(string stem)

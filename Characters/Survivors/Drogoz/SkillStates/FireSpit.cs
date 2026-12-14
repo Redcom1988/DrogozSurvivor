@@ -11,26 +11,36 @@ namespace DrogozSurvivor.SkillStates
         const float FireDelay = 0.15f;
 
         float duration = 0.35f;
+        float fireDelay;
         bool fired;
 
         public override void OnEnter()
         {
             base.OnEnter();
-            duration = Mathf.Max(0.1f, DrogozConfig.FireSpitCastDuration.Value) /
-                Mathf.Max(0.01f, attackSpeedStat);
+            float attackRate = attackSpeedStat;
+            if (float.IsNaN(attackRate) || attackRate < 0.01f)
+                attackRate = 0.01f;
+            fireDelay = FireDelay / attackRate;
+            duration = Mathf.Max(fireDelay,
+                Mathf.Max(0.1f, DrogozConfig.FireSpitCastDuration.Value) / attackRate);
             Components.DrogozMagazineRechargeComponent reload = GetComponent<Components.DrogozMagazineRechargeComponent>();
             if (reload)
                 reload.InterruptReload(duration);
             StartAimMode(GetAimRay(), 1f);
-            PlayCrossfade("Gesture, Override", "FireSpit", 0.10f);
+            PlayCrossfade("Gesture, Override", "FireSpit",
+                Mathf.Min(0.10f, Mathf.Max(0.02f, duration * 0.5f)));
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
             if (!isAuthority)
+            {
+                if (fixedAge >= duration)
+                    outer.SetNextStateToMain();
                 return;
-            if (!fired && fixedAge >= FireDelay)
+            }
+            if (!fired && fixedAge >= fireDelay)
             {
                 fired = true;
                 Fire();

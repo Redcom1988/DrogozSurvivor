@@ -7,28 +7,40 @@ namespace DrogozSurvivor.SkillStates
 {
     public class Reload : BaseSkillState
     {
+        float duration;
+        float crossfade;
+
         public override void OnEnter()
         {
             base.OnEnter();
-            float duration = Mathf.Max(0.1f, DrogozConfig.RocketReloadDuration.Value) /
-                Mathf.Max(0.01f, attackSpeedStat);
+            duration = GetReloadDuration();
+            crossfade = Mathf.Min(0.15f, Mathf.Max(0.02f, duration * 0.5f));
             PlayCrossfade("FullBody, Override", "Reload", "Reload.playbackRate",
-                duration, 0.15f);
+                duration, crossfade);
+        }
+
+        float GetReloadDuration()
+        {
+            float attackRate = attackSpeedStat;
+            if (float.IsNaN(attackRate) || attackRate < 0.01f)
+                attackRate = 0.01f;
+            return Mathf.Max(0.1f, DrogozConfig.RocketReloadDuration.Value) / attackRate;
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            float duration = Mathf.Max(0.1f, DrogozConfig.RocketReloadDuration.Value) /
-                Mathf.Max(0.01f, attackSpeedStat);
-            if (!isAuthority || fixedAge < duration)
+            if (fixedAge < duration)
                 return;
 
-            GenericSkill primary = skillLocator ? skillLocator.primary : null;
-            if (primary)
+            if (isAuthority)
             {
-                primary.stock = primary.maxStock;
-                primary.rechargeStopwatch = 0f;
+                GenericSkill primary = skillLocator ? skillLocator.primary : null;
+                if (primary)
+                {
+                    primary.stock = primary.maxStock;
+                    primary.rechargeStopwatch = 0f;
+                }
             }
             outer.SetNextStateToMain();
         }

@@ -56,9 +56,17 @@ namespace DrogozSurvivor.Components
                 // Best-effort cleanup; disabling CharacterModel should already unsubscribe.
             }
 
-            Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
-            for (int i = 0; i < renderers.Length; i++)
-                renderers[i].enabled = false;
+            DrogozAnimationLayerController layerController = GetComponent<DrogozAnimationLayerController>();
+            if (layerController)
+                layerController.enabled = false;
+
+            Animator animator = GetComponentInChildren<Animator>(true);
+            if (animator)
+            {
+                animator.SetLayerWeight(0, 1f);
+                for (int i = 1; i < animator.layerCount; i++)
+                    animator.SetLayerWeight(i, 0f);
+            }
         }
     }
 }

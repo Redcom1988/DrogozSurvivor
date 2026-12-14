@@ -138,8 +138,10 @@ namespace DrogozSurvivor.Components
 
             float duration = GetReloadDuration();
             float playbackRate = reloadClipLength > 0f ? reloadClipLength / duration : 1f;
+            playbackRate = Mathf.Clamp(playbackRate, 0.1f, 12f);
+            float crossfade = Mathf.Min(0.15f, Mathf.Max(0.02f, duration * 0.5f));
             animator.SetFloat("Reload.playbackRate", playbackRate);
-            animator.CrossFadeInFixedTime("Reload", 0.15f, layerIndex);
+            animator.CrossFadeInFixedTime("Reload", crossfade, layerIndex);
             Log.Debug("Animation", $"Drogoz reload animation started. duration={duration:0.00}s rate={playbackRate:0.00}.");
         }
 
